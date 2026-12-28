@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+ * MockCompass Design System v0.1.0
+ * Follows modern-web-guidance light-dark() + <meta name="color-scheme">
+ * plus CD-IELTS Yellow-on-Black / Black-on-Yellow accessibility contrast.
+ */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces & Ink */
+  --mc-bg: light-dark(#f8fafc, #0f1117);
+  --mc-surface: light-dark(#ffffff, #171a23);
+  --mc-surface-muted: light-dark(#f1f5f9, #1f2430);
+  --mc-border: light-dark(#e2e8f0, #2b3242);
+  --mc-text: light-dark(#0f172a, #eef2ff);
+  --mc-muted: light-dark(#475569, #94a3b8);
+
+  /* Brand */
+  --mc-brand: light-dark(#0b3b8c, #60a5fa);
+  --mc-brand-strong: light-dark(#072b66, #3b82f6);
+  --mc-brand-soft: light-dark(#e0ecff, #162441);
+
+  /* Skill Color Coding (high legibility, calm saturation) */
+  --mc-listening: light-dark(#0d8fa3, #38bdf8);
+  --mc-listening-soft: light-dark(#e0f7fb, #0c2c38);
+  --mc-reading: light-dark(#1f7a4d, #4ade80);
+  --mc-reading-soft: light-dark(#e6f6ee, #0d2a1c);
+  --mc-writing: light-dark(#c26d18, #fbbf24);
+  --mc-writing-soft: light-dark(#fef3e2, #312109);
+  --mc-speaking: light-dark(#b0415b, #fb7185);
+  --mc-speaking-soft: light-dark(#fce9ee, #33131b);
+
+  /* Token GID annotation highlights */
+  --mc-hl-user: light-dark(#fde68a, #715210);
+  --mc-hl-guide: light-dark(#bbf7d0, #164e32);
+  --mc-hl-note: light-dark(#bae6fd, #103a54);
+  --mc-hl-active-ring: light-dark(#16a34a, #4ade80);
+}
+
+/* Official CD-IELTS accessibility contrast mode (Black text on soft warm yellow) */
+:root[data-contrast="yellow-black"] {
+  color-scheme: light;
+  --mc-bg: #fff9c4;
+  --mc-surface: #fff59d;
+  --mc-surface-muted: #f7eb82;
+  --mc-border: #3a3200;
+  --mc-text: #0b0b0b;
+  --mc-muted: #262200;
+  --mc-brand: #001f66;
+  --mc-brand-strong: #001440;
+  --mc-brand-soft: #eee06e;
+  --mc-hl-user: #ffd54f;
+  --mc-hl-guide: #c8e6c9;
+  --mc-hl-note: #b3e5fc;
+  --mc-hl-active-ring: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--mc-bg);
+  color: var(--mc-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Interactive Token GID styling */
+.mc-word {
+  border-radius: 3px;
+  padding: 0 1px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.mc-word:hover {
+  background-color: color-mix(in srgb, var(--mc-brand) 16%, transparent);
+}
+.mc-word[data-highlighted="true"] {
+  background-color: var(--mc-hl-user);
+}
+.mc-word[data-noted="true"] {
+  border-bottom: 2px solid var(--mc-brand);
+}
+.mc-sentence[data-guided="true"] {
+  background-color: var(--mc-hl-guide);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-hl-active-ring) 45%, transparent);
+  padding: 1px 3px;
+}
+
+/* Resizable split handle */
+.mc-splitter {
+  cursor: col-resize;
+  touch-action: none;
+  background-color: var(--mc-border);
+  transition: background-color 150ms ease;
+}
+.mc-splitter:hover,
+.mc-splitter:focus-visible {
+  background-color: var(--mc-brand);
+  outline: none;
+}
+
+/* Smooth focus rings for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mc-brand);
+  outline-offset: 2px;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--mc-muted) 35%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

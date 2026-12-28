@@ -1,0 +1,142 @@
+{
+  "audioKey": "original-demo/mc-demo-01-p1.mp3",
+  "totalDurationMs": 140058,
+  "turns": [
+    {
+      "id": "l1-s1",
+      "speaker": "ANNOUNCER",
+      "voice": "en-GB-RyanNeural",
+      "text": "MockCompass original listening test, sample one, part one. You will hear a university student phoning a coastal marine centre about weekend volunteering. First, listen carefully and answer questions one to six.",
+      "startMs": 0,
+      "endMs": 14496,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s2",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "Hello, Harbour Marine Centre. Priya speaking. How can I help you today?",
+      "startMs": 14946,
+      "endMs": 22026,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s3",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Hi, good morning. I saw a poster on campus about your weekend coastal clean-up and wildlife survey programme. Could I ask a few details?",
+      "startMs": 22476,
+      "endMs": 34404,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s4",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "Of course! We run introductory volunteer sessions every Saturday morning at the West Pier education room. Are you registering just for yourself?",
+      "startMs": 34854,
+      "endMs": 45774,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s5",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Yes, just me. My name is Rafiq Hasan. How long does the first session last?",
+      "startMs": 46224,
+      "endMs": 54168,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s6",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "The orientation runs from nine fifteen until twelve thirty, so that's just over three hours. Most new volunteers arrive at nine to pick up a hi-vis vest and clipboard.",
+      "startMs": 54618,
+      "endMs": 66618,
+      "evidenceFor": [
+        1
+      ]
+    },
+    {
+      "id": "l1-s7",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Great. Do I need to bring any equipment or pay a fee?",
+      "startMs": 67068,
+      "endMs": 72516,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s8",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "There is no fee for full-time students if you bring your university card. We provide gloves and litter grabbers, though we ask everyone to wear waterproof boots because the tide pools get slippery.",
+      "startMs": 72966,
+      "endMs": 85350,
+      "evidenceFor": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "l1-s9",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Good to know. What kind of tasks do beginners usually start with?",
+      "startMs": 85800,
+      "endMs": 91680,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s10",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "In the first month, beginners help sort recyclable plastics by colour and record seabird counts using our tablet checklist. Once you complete thirty hours, you can join the kayak survey team.",
+      "startMs": 92130,
+      "endMs": 105354,
+      "evidenceFor": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "l1-s11",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Thirty hours sounds very doable. And how do I get to West Pier from Central Station?",
+      "startMs": 105804,
+      "endMs": 113196,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s12",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "Take the green line bus, number forty-two, right outside the east exit. Get off at the lighthouse stop and walk for five minutes along the boardwalk. The centre also has a bike locker next to the cafe.",
+      "startMs": 113646,
+      "endMs": 127926,
+      "evidenceFor": [
+        6
+      ]
+    },
+    {
+      "id": "l1-s13",
+      "speaker": "STUDENT",
+      "voice": "en-IN-PrabhatNeural",
+      "text": "Wonderful, thank you! I will register online this evening.",
+      "startMs": 128376,
+      "endMs": 134088,
+      "evidenceFor": []
+    },
+    {
+      "id": "l1-s14",
+      "speaker": "RECEPTIONIST",
+      "voice": "en-GB-SoniaNeural",
+      "text": "Look forward to welcoming you this Saturday, Rafiq. Take care!",
+      "startMs": 134538,
+      "endMs": 140058,
+      "evidenceFor": []
+    }
+  ]
+}

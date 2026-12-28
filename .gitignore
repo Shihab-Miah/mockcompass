@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+# Never commit third-party copyrighted audio dumps or private scraped JSON
+legacy_dumps/
+IELTS buddy/
+*.xlsx
