@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Languages",
+    "topics": [
+      {
+        "title": "Languages",
+        "items": [
+          "How many languages can you speak? [Why/Why not?]",
+          "How useful will English be to you in your future? [Why/Why not?]",
+          "What do you remember about learning languages at school? [Why/Why not?]",
+          "What do you think would be the hardest language for you to learn? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A website that you bought something from",
+    "topics": [
+      {
+        "title": "Describe a website that you bought something from.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the website is",
+          "what you bought from this website",
+          "how satisfied you were with what you bought"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you liked or disliked about using this website.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Shopping online & The culture of consumerism",
+    "topics": [
+      {
+        "title": "Shopping online",
+        "items": [
+          "What kinds of things do people in your country often buy from online shops?",
+          "Why do you think online shopping has become so popular nowadays?",
+          "What are some possible disadvantages of buying things from online shops?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The culture of consumerism",
+        "items": [
+          "Why do many people today keep buying things which they do not need?",
+          "Do you believe the benefits of a consumer society outweigh the disadvantages?",
+          "How possible is it to avoid the culture of consumerism?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

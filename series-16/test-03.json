@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Summer",
+    "topics": [
+      {
+        "title": "Summer",
+        "items": [
+          "Is summer your favourite time of year? [Why/Why not?]",
+          "What do you do in summer when the weather's very hot? [Why?]",
+          "Do you go on holiday every summer? [Why/Why not?]",
+          "Did you enjoy the summer holidays when you were at school? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A luxury item you would like to own in the future",
+    "topics": [
+      {
+        "title": "Describe a luxury item you would like to own in the future.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what item you would like to own",
+          "what this item looks like",
+          "why you would like to own this item"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain whether you think you will ever own this item.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Expensive items & Rich people",
+    "topics": [
+      {
+        "title": "Expensive items",
+        "items": [
+          "Which expensive items would many young people in your country like to buy?",
+          "How do the expensive items that younger people want to buy differ from those that older people want to buy?",
+          "Do you think that people are more likely to buy expensive items for their friends or for themselves?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Rich people",
+        "items": [
+          "How difficult is it to become very rich in today's world?",
+          "Do you agree that money does not necessarily bring happiness?",
+          "In what ways might rich people use their money to help society?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

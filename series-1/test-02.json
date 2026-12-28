@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Asking for more time",
+    "topics": [
+      {
+        "title": "Asking for more time",
+        "items": [
+          "Have you ever asked for more time to finish something? [Why/Why not?]",
+          "How do you usually feel when you need to ask for more time?",
+          "Do you prefer to ask for more time in person or in writing? [Why?]",
+          "Do you think it's okay to ask for more time very often? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you asked for an extension",
+    "topics": [
+      {
+        "title": "Describe a time when you asked for an extension.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the task or project was",
+          "who you asked for the extension from",
+          "how the other person responded"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what happened in the end and how you felt about it.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Asking for an extension & Deadlines and time management",
+    "topics": [
+      {
+        "title": "Asking for an extension",
+        "items": [
+          "When is it appropriate for someone to ask for an extension? [Why?]",
+          "How do people usually feel when they need to ask for an extension?",
+          "Why might some people give a false reason when asking for an extension?"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Deadlines and time management",
+        "items": [
+          "Why are some people better at meeting deadlines than others?",
+          "Do you think deadlines help people work more efficiently or cause unnecessary stress? [Why?]",
+          "How has technology changed the way people manage their time and meet deadlines?"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

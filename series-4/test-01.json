@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Friends",
+    "topics": [
+      {
+        "title": "Friends",
+        "items": [
+          "Are your friends mostly your age or different ages? [Why?]",
+          "Do you usually see your friends during the week or at weekends? [Why?]",
+          "The last time you saw your friends, what did you do together?",
+          "In what ways are your friends important to you?"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An interesting historic place",
+    "topics": [
+      {
+        "title": "Describe an interesting historic place.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what it is",
+          "where it is located",
+          "what you can see there now"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this place is interesting.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Looking after historic places & The teaching of history at school",
+    "topics": [
+      {
+        "title": "Looking after historic places",
+        "items": [
+          "How do people in your country feel about protecting historic buildings?",
+          "Do you think an area can benefit from having an interesting historic place locally? In what way?",
+          "What do you think will happen to historic places or buildings in the future? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The teaching of history at school",
+        "items": [
+          "How were you taught history when you were at school?",
+          "Are there other ways people can learn about history, apart from at school? [How?]",
+          "Do you think history will still be a school subject in the future? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

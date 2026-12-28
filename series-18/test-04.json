@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Sleep",
+    "topics": [
+      {
+        "title": "Sleep",
+        "items": [
+          "How many hours do you usually sleep at night?",
+          "Do you sometimes sleep during the day? [Why/Why not?]",
+          "What do you do if you can't get to sleep at night? [Why?]",
+          "Do you ever remember the dreams you've had while you were asleep?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you met someone who you became good friends with",
+    "topics": [
+      {
+        "title": "Describe a time when you met someone who you became good friends with.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who you met",
+          "when and where you met this person",
+          "what you thought about this person when you first met"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you think you became good friends with this person.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Friends at school & Making new friends",
+    "topics": [
+      {
+        "title": "Friends at school",
+        "items": [
+          "How important is it for children to have lots of friends at school?",
+          "Do you think it is wrong for parents to influence which friends their children have?",
+          "Why do you think children often choose different friends as they get older?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Making new friends",
+        "items": [
+          "If a person is moving to a new town, what is a good way for them to make friends?",
+          "Can you think of any disadvantages of making new friends online?",
+          "Would you say it is harder for people to make new friends as they get older?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

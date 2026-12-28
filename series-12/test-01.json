@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Health",
+    "topics": [
+      {
+        "title": "Health",
+        "items": [
+          "Is it important to you to eat healthy food? [Why/Why not?]",
+          "If you catch a cold, what do you do to help you feel better? [Why?]",
+          "Do you pay attention to public information about health? [Why/Why not?]",
+          "What could you do to have a healthier lifestyle?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An occasion when you had to wait a long time for someone or something to arrive",
+    "topics": [
+      {
+        "title": "Describe an occasion when you had to wait a long time for someone or something to arrive.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who or what you were waiting for",
+          "how long you had to wait",
+          "why you had to wait a long time"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about waiting a long time.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Arriving early & Being patient",
+    "topics": [
+      {
+        "title": "Arriving early",
+        "items": [
+          "In what kinds of situations should people always arrive early?",
+          "How important is it to arrive early in your country?",
+          "How can modern technology help people to arrive early?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Being patient",
+        "items": [
+          "What kinds of jobs require the most patience?",
+          "Is it always better to be patient at work or in studies?",
+          "Do you agree or disagree that the older people are, the more patient they are?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

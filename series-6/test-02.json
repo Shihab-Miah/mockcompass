@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Musical instruments",
+    "topics": [
+      {
+        "title": "Musical instruments",
+        "items": [
+          "Which instrument do you like listening to most? [Why?]",
+          "Have you ever learned to play a musical instrument? [Which one?]",
+          "Do you think children should learn to play a musical instrument at school? [Why/Why not?]",
+          "How easy would it be to learn to play an instrument without a teacher? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Something healthy you enjoy doing",
+    "topics": [
+      {
+        "title": "Describe something healthy you enjoy doing.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what you do",
+          "where you do it",
+          "who you do it with"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you think doing this is healthy.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Keeping fit and healthy & Health and modern lifestyles",
+    "topics": [
+      {
+        "title": "Keeping fit and healthy",
+        "items": [
+          "What do most people do to keep fit in your country?",
+          "How important is it for people to do some regular physical exercise?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s3-0-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Health and modern lifestyles",
+        "items": [
+          "Why do some people think that modern lifestyles are not healthy?",
+          "Why do some people choose to lead unhealthy lives?",
+          "Should individuals or governments be responsible for making people's lifestyle healthy?",
+          "What could be done to encourage people to live in a healthy way?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s3-1-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t2s3-1-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

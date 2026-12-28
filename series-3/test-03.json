@@ -1,0 +1,91 @@
+[
+  {
+    "part": 1,
+    "title": "Visitors",
+    "topics": [
+      {
+        "title": "Visitors",
+        "items": [
+          "What would you suggest a visitor should see and do in your country?",
+          "Are there any traditional arts or music you would recommend?",
+          "Tell me about the kind of foreign visitors or tourists who go to your country.",
+          "In what ways has tourism changed your country?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A memorable event in your life",
+    "topics": [
+      {
+        "title": "Describe a memorable event in your life.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when the event took place",
+          "where the event took place",
+          "what happened exactly"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this event was memorable for you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The role of ceremony in our lives & Attitudes to marriage in your country & Events of national/global significance",
+    "topics": [
+      {
+        "title": "The role of ceremony in our lives",
+        "items": [
+          "How important are ceremonies in our lives?",
+          "Do you see the role of private and public ceremonies changing in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s3-0-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Attitudes to marriage in your country",
+        "items": [
+          "Have attitudes to marriage changed in recent years?",
+          "In what ways do men and women feel differently about marriage, in your opinion?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s3-1-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Events of national/global significance",
+        "items": [
+          "What sort of national events make headlines in your country?",
+          "Does the media in your country pay more attention to global or national events?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t3s3-2-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t3s3-2-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

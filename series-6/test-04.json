@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Your friends",
+    "topics": [
+      {
+        "title": "Your friends",
+        "items": [
+          "Do you prefer to have one particular friend or a group of friends? [Why?]",
+          "What do you like doing most with your friends?",
+          "Do you think it's important to keep in contact with friends you knew as a child? [Why/Why not?]",
+          "What makes a friend into a good friend?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An important choice you had to make in your life",
+    "topics": [
+      {
+        "title": "Describe an important choice you had to make in your life.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when you had to make this choice",
+          "what you had to choose between",
+          "whether you made a good choice"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt when you were making this choice.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Important choices & Choices in everyday life",
+    "topics": [
+      {
+        "title": "Important choices",
+        "items": [
+          "What are the typical choices people make at different stages of their lives?",
+          "Should important choices be made by parents rather than by young adults?",
+          "Why do some people like to discuss choices with other people?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Choices in everyday life",
+        "items": [
+          "What kind of choices do people have to make in their everyday life?",
+          "Why do some people choose to do the same things every day? Are there any disadvantages in this?",
+          "Do you think that people today have more choices to make than in the past?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

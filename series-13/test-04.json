@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Animals",
+    "topics": [
+      {
+        "title": "Animals",
+        "items": [
+          "Are there many animals or birds where you live? [Why/Why not?]",
+          "How often do you watch programmes or read articles about wild animals? [Why?]",
+          "Have you ever been to a zoo or a wildlife park? [Why/Why not?]",
+          "Would you like to have a job working with animals? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A website you use that helps you a lot in your work or studies",
+    "topics": [
+      {
+        "title": "Describe a website you use that helps you a lot in your work or studies.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the website is",
+          "how often you use the website",
+          "what information the website gives you"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how your work or studies would change if this website didn't exist.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The internet & Social media websites",
+    "topics": [
+      {
+        "title": "The internet",
+        "items": [
+          "Why do some people find the internet addictive?",
+          "What would the world be like without the internet?",
+          "Do you think that the way people use the internet may change in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Social media websites",
+        "items": [
+          "What are the ways that social media can be used for positive purposes?",
+          "Why do some individuals post highly negative comments about other people on social media?",
+          "Do you think that companies' main form of advertising will be via social media in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

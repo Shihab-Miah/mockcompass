@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Email",
+    "topics": [
+      {
+        "title": "Email",
+        "items": [
+          "Do you often use email? [Why/Why not?]",
+          "On average, how many emails do you get in a day?",
+          "Do you think email is more convenient than other ways of communication? [Why/Why not?]",
+          "Have you ever received an important email that changed something in your life?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An important email you received",
+    "topics": [
+      {
+        "title": "Describe an important email you received.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who sent the email to you",
+          "when you received it",
+          "what the email was about"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this email was important to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The usage of email & The impact of email",
+    "topics": [
+      {
+        "title": "The usage of email",
+        "items": [
+          "What are the most common situations where people use email?",
+          "How do you manage your email inbox to keep it organised?",
+          "Do you think it's necessary to reply to an email right away? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The impact of email",
+        "items": [
+          "How has email changed the way people communicate in the workplace?",
+          "In what ways has email affected traditional postal services?",
+          "Do you believe that relying too much on email has negative impacts on face-to-face communication? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Money",
+    "topics": [
+      {
+        "title": "Money",
+        "items": [
+          "When you go shopping, do you prefer to pay for things in cash or by card? [Why?]",
+          "Do you ever save money to buy special things? [Why/Why not?]",
+          "Would you ever take a job which had low pay? [Why/Why not?]",
+          "Would winning a lot of money make a big difference to your life? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An interesting discussion you had as part of your work or studies",
+    "topics": [
+      {
+        "title": "Describe an interesting discussion you had as part of your work or studies.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the subject of the discussion was",
+          "who you discussed the subject with",
+          "what opinions were expressed"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you found the discussion interesting.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Discussing problems with others & Communication skills at work",
+    "topics": [
+      {
+        "title": "Discussing problems with others",
+        "items": [
+          "Why is it good to discuss problems with other people?",
+          "Do you think that it's better to talk to friends rather than family about problems?",
+          "Is it always a good idea to tell lots of people about a problem?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Communication skills at work",
+        "items": [
+          "Which communication skills are most important when taking part in meetings with colleagues?",
+          "What are the possible effects of poor written communication skills at work?",
+          "What do you think will be the future impact of technology on communication in the workplace?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

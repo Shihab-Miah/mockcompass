@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Flowers and plants",
+    "topics": [
+      {
+        "title": "Flowers and plants",
+        "items": [
+          "Do you have a favourite flower or plant? [Why/Why not?]",
+          "What kinds of flowers and plants grow near where you live? [Why/Why not?]",
+          "Is it important to you to have flowers and plants in your home? [Why/Why not?]",
+          "Have you ever bought flowers for someone else? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A review you read about a product or service",
+    "topics": [
+      {
+        "title": "Describe a review you read about a product or service.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you read the review",
+          "what the product or service was",
+          "what information the review gave about the product or service"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you did as a result of reading this review.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Online reviews & Customer service",
+    "topics": [
+      {
+        "title": "Online reviews",
+        "items": [
+          "What kinds of things do people write online reviews about in your country?",
+          "Why do some people write online reviews?",
+          "Do you think that online reviews are good for both shoppers and companies?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Customer service",
+        "items": [
+          "What do you think it might be like to work in a customer service job?",
+          "Do you agree that customers are more likely to complain nowadays?",
+          "How important is it for companies to take all customer complaints seriously?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

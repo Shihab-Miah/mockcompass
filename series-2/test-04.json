@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Buying books",
+    "topics": [
+      {
+        "title": "Buying books",
+        "items": [
+          "How often do you buy books? [Why?]",
+          "Do you usually buy books online or in physical bookstores? [Why?]",
+          "Have you ever bought a book based on a recommendation? [Why/Why not?]",
+          "What kind of books do you like to buy the most? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An important book for you",
+    "topics": [
+      {
+        "title": "Describe an important book for you.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the book is about",
+          "when and where you first read it",
+          "how it changed your view on something"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this book is important to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Buying books online & Buying books in physical stores",
+    "topics": [
+      {
+        "title": "Buying books online",
+        "items": [
+          "What are the main advantages of buying books online?",
+          "How has online book‑buying changed the way readers choose their books?",
+          "Do you think people buy more books online than they actually read?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Buying books in physical stores",
+        "items": [
+          "What unique experiences can people have when they buy books in physical stores?",
+          "Do you think the environment of a bookstore is more important than the books it sells? [Why/Why not?]",
+          "In the age of online book shopping, how can physical bookstores attract more customers?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

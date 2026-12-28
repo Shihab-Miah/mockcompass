@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Laughing",
+    "topics": [
+      {
+        "title": "Laughing",
+        "items": [
+          "What kinds of thing make you laugh?",
+          "Do you like making other people laugh? [Why/Why not?]",
+          "Do you think it's important for people to laugh? [Why/Why not?]",
+          "Is laughing the same as feeling happy, do you think? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An idea you had for improving something at work or college",
+    "topics": [
+      {
+        "title": "Describe an idea you had for improving something at work or college.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when and where you had your idea",
+          "what your idea was",
+          "who you told about your idea"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you thought your idea would make an improvement.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Ideas and education & Ideas in the workplace",
+    "topics": [
+      {
+        "title": "Ideas and education",
+        "items": [
+          "Some people think that education should be about memorising the important ideas of the past. Do you agree or disagree? [Why?]",
+          "Should education encourage students to have their own new ideas? [Why?]",
+          "How do you think teachers could help students to develop and share their own ideas?"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Ideas in the workplace",
+        "items": [
+          "Should employers encourage their workers to have new ideas about improving the company? [Why?]",
+          "Do you think people sometimes dislike ideas just because they are new? [Why?]",
+          "What is more difficult: having new ideas or putting them into practice? Which is more important for a successful company?"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

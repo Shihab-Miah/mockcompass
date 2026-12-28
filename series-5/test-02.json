@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Colour",
+    "topics": [
+      {
+        "title": "Colour",
+        "items": [
+          "What's your favourite colour? [Why?]",
+          "Do you like the same colours now as you did when you were younger? [Why/Why not?]",
+          "What can you learn about a person from the colours they like?",
+          "Do any colours have a special meaning in your culture?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A song or a piece of music you like",
+    "topics": [
+      {
+        "title": "Describe a song or a piece of music you like.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the song or music is",
+          "what kind of song or music it is",
+          "where you first heard it"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you like it.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Music and young people & Music and society",
+    "topics": [
+      {
+        "title": "Music and young people",
+        "items": [
+          "What kinds of music are popular with young people in your culture?",
+          "What do you think influences a young person's taste in music?",
+          "How has technology affected the kinds of music popular with young people?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Music and society",
+        "items": [
+          "Tell me about any traditional music in your culture.",
+          "How important is it for a culture to have musical traditions?",
+          "Why do you think countries have national anthems or songs?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

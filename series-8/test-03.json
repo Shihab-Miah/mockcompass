@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Flowers",
+    "topics": [
+      {
+        "title": "Flowers",
+        "items": [
+          "Do you like to have flowers in your home? [Why/Why not?]",
+          "Where would you go to buy flowers? [Why?]",
+          "On what occasions would you give someone flowers?",
+          "Are flowers important in your culture? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A meeting you remember going to at work, college or school",
+    "topics": [
+      {
+        "title": "Describe a meeting you remember going to at work, college or school.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when and where the meeting was held",
+          "who was at the meeting",
+          "what the people at the meeting talked about"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you remember going to this meeting.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Going to meetings & International meetings",
+    "topics": [
+      {
+        "title": "Going to meetings",
+        "items": [
+          "What are the different types of meeting that people often go to?",
+          "Some people say that no-one likes to go to meetings. What do you think?",
+          "Why can it sometimes be important to go to meetings?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "International meetings",
+        "items": [
+          "Why do you think world leaders often have meetings together?",
+          "What possible difficulties might be involved in organising meetings between world leaders?",
+          "Do you think that meetings between international leaders will become more frequent in the future? Or will there be less need for world leaders to meet?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Age",
+    "topics": [
+      {
+        "title": "Age",
+        "items": [
+          "Are you happy to be the age you are now? [Why/Why not?]",
+          "When you were a child, did you think a lot about your future? [Why/Why not?]",
+          "Do you think you have changed as you have got older? [Why/Why not?]",
+          "What will be different about your life in the future? [Why]"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you started using a new technological device",
+    "topics": [
+      {
+        "title": "Describe a time when you started using a new technological device (e.g. a new computer or phone).",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what device you started using",
+          "why you started using this device",
+          "how easy or difficult it was to use"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how helpful this device was to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Technology and education & Technology and society",
+    "topics": [
+      {
+        "title": "Technology and education",
+        "items": [
+          "What is the best age for children to start computer lessons?",
+          "Do you think that schools should use more technology to help children learn?",
+          "Do you agree or disagree that computers will replace teachers one day?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Technology and society",
+        "items": [
+          "How much has technology improved how we communicate with each other?",
+          "Do you agree that there are still many more major technological innovations to be made?",
+          "Could you suggest some reasons why some people are deciding to reduce their use of technology?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

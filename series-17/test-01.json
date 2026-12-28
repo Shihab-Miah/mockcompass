@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "History",
+    "topics": [
+      {
+        "title": "History",
+        "items": [
+          "What did you study in history lessons when you were at school?",
+          "Did you enjoy studying history at school? [Why/Why not?]",
+          "How often do you watch TV programmes about history now? [Why/Why not?]",
+          "What period in history would you like to learn more about? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "The neighbourhood you lived in when you were a child",
+    "topics": [
+      {
+        "title": "Describe the neighbourhood you lived in when you were a child.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where in your town/city the neighbourhood was",
+          "what kind of people lived there",
+          "what it was like to live in this neighbourhood"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain whether you would like to live in this neighbourhood in the future.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Neighbours & Facilities in cities",
+    "topics": [
+      {
+        "title": "Neighbours",
+        "items": [
+          "What sort of things can neighbours do to help each other?",
+          "How well do people generally know their neighbours in your country?",
+          "How important do you think it is to have good neighbours?"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Facilities in cities",
+        "items": [
+          "Which facilities are most important to people living in cities?",
+          "How does shopping in small local shops differ from shopping in large city centre shops?",
+          "Do you think that children should always go to the school nearest to where they live?"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

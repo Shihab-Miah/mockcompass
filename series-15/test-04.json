@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Jewellery",
+    "topics": [
+      {
+        "title": "Jewellery",
+        "items": [
+          "How often do you wear jewellery? [Why/Why not?]",
+          "What type of jewellery do you like best? [Why/Why not?]",
+          "When do people like to give jewellery in your country? [Why?]",
+          "Have you ever given jewellery to someone as a gift? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An interesting tv programme you watched about a science topic",
+    "topics": [
+      {
+        "title": "Describe an interesting TV programme you watched about a science topic.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what science topic this TV programme was about",
+          "when you saw this TV programme",
+          "what you learnt from this TV programme about a science topic"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you found this TV programme interesting.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Science and the public & Scientific discoveries",
+    "topics": [
+      {
+        "title": "Science and the public",
+        "items": [
+          "How interested are most people in your country in science?",
+          "Why do you think children today might be better at science than their parents?",
+          "How do you suggest the public can learn more about scientific developments?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Scientific discoveries",
+        "items": [
+          "What do you think are the most important scientific discoveries in the last 100 years?",
+          "Do you agree or disagree that there are no more major scientific discoveries left to make?",
+          "Who should pay for scientific research, governments or private companies?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

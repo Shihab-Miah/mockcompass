@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "The public holiday",
+    "topics": [
+      {
+        "title": "The public holiday",
+        "items": [
+          "What do you usually do on public holidays? [Why?]",
+          "Do you prefer to spend public holidays with family or friends? [Why?]",
+          "Have you ever travelled​ during a public holiday? [Why/Why not?]",
+          "Which public holiday in your country do you like the most? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A memorable public holiday experience",
+    "topics": [
+      {
+        "title": "Describe a memorable public holiday experience.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "which public holiday it was",
+          "where you spent the holiday",
+          "what activities you did during the holiday"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this public holiday experience was memorable to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The value of public holidays & Public holiday celebrations",
+    "topics": [
+      {
+        "title": "The value of public holidays",
+        "items": [
+          "Why are public holidays important for a society? ",
+          "Do you think public holidays are more important for adults or for children? [Why?]",
+          "Do you think public holidays help preserve a country's culture in the face of globalization? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Public holiday celebrations",
+        "items": [
+          "How have public holiday celebrations changed in your country over the years?",
+          "Do you think the way people celebrate public holidays will continue to change in the future? [Why/Why not?]",
+          "Do you think public holidays have become too commercialized these days? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

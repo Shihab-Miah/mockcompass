@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Television programmes",
+    "topics": [
+      {
+        "title": "Television programmes",
+        "items": [
+          "Where do you usually watch TV programmes/shows? [Why/Why not?]",
+          "What's your favourite TV programme/show? [Why?]",
+          "Are there any programmes/shows you don't like watching? [Why/Why not?]",
+          "Do you think you will watch more TV or fewer TV programmes/shows in the future? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Someone you know who has started a business",
+    "topics": [
+      {
+        "title": "Describe someone you know who has started a business.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this person is",
+          "what work this person does",
+          "why this person decided to start a business"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain whether you would like to do the same kind of work as this person.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Choosing work & Work-Life balance",
+    "topics": [
+      {
+        "title": "Choosing work",
+        "items": [
+          "What kinds of jobs do young people not want to do in your country?",
+          "Who is best at advising young people about choosing a job: teachers or parents?",
+          "Is money always the most important thing when choosing a job?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Work-Life balance",
+        "items": [
+          "Do you agree that many people nowadays are under pressure to work longer hours and take less holiday?",
+          "What is the impact on society of people having a poor work-life balance?",
+          "Could you recommend some effective strategies for governments and employers to ensure people have a good work-life balance?"
+        ],
+        "local_audio_files": [
+          "audio/a13/a13t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a13/a13t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Protecting the environment",
+    "topics": [
+      {
+        "title": "Protecting the environment",
+        "items": [
+          "Do you try to do anything to help the environment in your daily life? [Why/Why not?]",
+          "Do you often see people doing things to protect the environment around you?",
+          "Do you think it is important for people to protect the environment? [Why/Why not?]",
+          "Would you like to join an environmental group someday? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An environmental-friendly activity you took part in",
+    "topics": [
+      {
+        "title": "Describe an environmental-friendly activity you took part in.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the activity was",
+          "where and when you took part in it",
+          "what you did during the activity"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about this activity.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Environmental groups & Participating in environmental groups",
+    "topics": [
+      {
+        "title": "Environmental groups",
+        "items": [
+          "What are the main roles that environmental groups usually play in protecting the environment?",
+          "How significant is the role of environmental groups in promoting environmental awareness among the public?",
+          "In what ways can environmental groups influence the government's environmental policies?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Participating in environmental groups",
+        "items": [
+          "What are some ways for people to take part in environmental groups?",
+          "Do you think young people should be more actively involved in environmental groups? [Why/Why not?]",
+          "What advice would you give to someone who wants to start getting involved in environmental groups?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

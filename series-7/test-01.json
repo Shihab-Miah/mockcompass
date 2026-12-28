@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Keeping in contact with people",
+    "topics": [
+      {
+        "title": "Keeping in contact with people",
+        "items": [
+          "How do you usually contact your friends? [Why?]",
+          "Do you prefer to contact different people in different ways? [Why?]",
+          "Do you find it easy to keep in contact with friends and family? [Why/Why not?]",
+          "In your country, did people in the past keep in contact in the same ways as they do today? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A party that you enjoyed",
+    "topics": [
+      {
+        "title": "Describe a party that you enjoyed.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "whose party it was and what it was celebrating",
+          "where the party was held and who went to it",
+          "what people did during the party"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you enjoyed about this party.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Family parties & National celebrations",
+    "topics": [
+      {
+        "title": "Family parties",
+        "items": [
+          "What are the main reasons why people organise family parties in your country?",
+          "In some places people spend a lot of money on parties that celebrate special events. Is this ever true in your country? Do you think this is a good trend or a bad trend?",
+          "Are there many differences between family parties and parties given by friends? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "National celebrations",
+        "items": [
+          "What kinds of national celebration do you have in your country?",
+          "Who tends to enjoy national celebrations more: young people or old people? [Why?]",
+          "Why do you think some people think that national celebrations are a waste of government money? Would you agree or disagree with this view? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Online shopping",
+    "topics": [
+      {
+        "title": "Online shopping",
+        "items": [
+          "How often do you buy things online? [Why?]",
+          "What was the last thing you bought online?",
+          "Do you ever see things in shops and then buy them online? [Why/Why not?]",
+          "Do you think the popularity of online shopping is changing your town or city centre? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you enjoyed visiting a member of your family in their home",
+    "topics": [
+      {
+        "title": "Describe a time when you enjoyed visiting a member of your family in their home.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who you visited and where they lived",
+          "why you made this visit",
+          "what happened during this visit"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you enjoyed about this visit.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Family occasions & Everyday life in families",
+    "topics": [
+      {
+        "title": "Family occasions",
+        "items": [
+          "When do families celebrate together in your country?",
+          "How often do all the generations in a family come together in your country?",
+          "Why is it that some people might not enjoy attending family occasions?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Everyday life in families",
+        "items": [
+          "Do you think it is a good thing for parents to help their children with schoolwork?",
+          "How important do you think it is for families to eat together at least once a day?",
+          "Do you believe that everyone in a family should share household tasks?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

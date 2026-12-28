@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Traffic where you live",
+    "topics": [
+      {
+        "title": "Traffic where you live",
+        "items": [
+          "How do most people travel to work where you live?",
+          "What traffic problems are there in your area? [Why?]",
+          "How do traffic problems affect you?",
+          "How would you reduce the traffic problems in your area?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A game or sport you enjoy playing",
+    "topics": [
+      {
+        "title": "Describe a game or sport you enjoy playing.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what kind of game or sport it is",
+          "who you play it with",
+          "where you play it"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you enjoy playing it.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Children's games & Games and competition",
+    "topics": [
+      {
+        "title": "Children's games",
+        "items": [
+          "How have games changed from the time when you were a child?",
+          "Do you think this has been a positive change? [Why?]",
+          "Why do you think children like playing games?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Games and competition",
+        "items": [
+          "Do you think competitive games are good or bad for children? In what ways?",
+          "How can games sometimes help to unite people?",
+          "Why is competition often seen as important in today's society?"
+        ],
+        "local_audio_files": [
+          "audio/a6/a6t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a6/a6t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

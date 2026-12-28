@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Your neighbourhood",
+    "topics": [
+      {
+        "title": "Your neighbourhood",
+        "items": [
+          "Do you like the neighbourhood you live in? [Why/Why not?]",
+          "What do you do in your neighbourhood in your free time? [Why/Why not?]",
+          "What new things would you like to have in your neighbourhood? [Why/Why not?]",
+          "Would you like to live in another neighbourhood in your town or city? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A website you have bought something from",
+    "topics": [
+      {
+        "title": "Describe a website you have bought something from.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the website is",
+          "what you bought from this website",
+          "how satisfied you were with what you bought"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you liked and disliked about using this website.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Shopping online & Online retail businesses",
+    "topics": [
+      {
+        "title": "Shopping online",
+        "items": [
+          "What kinds of things do people in your country often buy from online shops?",
+          "Why has online shopping become so popular in many countries?",
+          "What are some possible disadvantages of buying things from online shops?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Online retail businesses",
+        "items": [
+          "Do you agree that the prices of all goods should be lower on internet shopping sites than in shops?",
+          "Will large shopping malls continue to be popular, despite the growth of internet shopping?",
+          "Do you think that some businesses, like banks and travel agents, will only operate online in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

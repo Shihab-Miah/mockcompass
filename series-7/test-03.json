@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Cold weather",
+    "topics": [
+      {
+        "title": "Cold weather",
+        "items": [
+          "Have you ever been in very cold weather? [When?]",
+          "How often is the weather cold where you come from?",
+          "Are some parts of your country colder than others? [Why?]",
+          "Would you prefer to live in a hot place or a cold place? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A competition that you took part in",
+    "topics": [
+      {
+        "title": "Describe a competition (e.g. TV, college/work or sports competition) that you took part in.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what kind of competition it was and how you found out about it",
+          "what you had to do",
+          "what the prizes were"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you chose to take part in this competition.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Competitions in school & Sporting competitions",
+    "topics": [
+      {
+        "title": "Competitions in school",
+        "items": [
+          "Why do you think some school teachers use competitions as class activities?",
+          "Do you think it is a good thing to give prizes to children who do well at school? [Why?]",
+          "Would you say that schools for young children have become more or less competitive since you were that age? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Sporting competitions",
+        "items": [
+          "What are the advantages and disadvantages of intensive training for young sportspeople?",
+          "Some people think that competition leads to a better performance from sports stars. Others think it just makes players feel insecure. What is your opinion?",
+          "Do you think that it is possible to become too competitive in sport? In what way?"
+        ],
+        "local_audio_files": [
+          "audio/a7/a7t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a7/a7t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

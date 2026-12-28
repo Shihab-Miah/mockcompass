@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Photographs",
+    "topics": [
+      {
+        "title": "Photographs",
+        "items": [
+          "What type of photos do you like taking? [Why/Why not?]",
+          "What do you do with photos you take? [Why/Why not?]",
+          "When you visit other places, do you take photos or buy postcards? [Why/Why not?]",
+          "Do you like people taking photos of you? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A day when you thought the weather was perfect",
+    "topics": [
+      {
+        "title": "Describe a day when you thought the weather was perfect.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you were on this day",
+          "what the weather was like on this day",
+          "what you did during the day"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you thought the weather was perfect on this day.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Types of weather & Weather forecasts",
+    "topics": [
+      {
+        "title": "Types of weather",
+        "items": [
+          "What types of weather do people in your country dislike most? [Why?]",
+          "What jobs can be affected by different weather conditions? [Why?]",
+          "Are there any important festivals in your country that celebrate a season or type of weather?"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Weather forecasts",
+        "items": [
+          "How important do you think it is for everyone to check what the next day's weather will be? [Why?]",
+          "What is the best way to get accurate information about the weather?",
+          "How easy or difficult is it to predict the weather in your country? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

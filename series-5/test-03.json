@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Entertainment",
+    "topics": [
+      {
+        "title": "Entertainment",
+        "items": [
+          "Do you prefer relaxing at home or going out in the evening? [Why?]",
+          "When you go out for an evening, what do you like to do?",
+          "How popular is this with other people in your country?",
+          "Is there any kind of entertainment you do not like? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "One of your friends",
+    "topics": [
+      {
+        "title": "Describe one of your friends.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "how you met",
+          "how long you have known each other",
+          "how you spend time together"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you like this person.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Qualities of friends & Other relationships",
+    "topics": [
+      {
+        "title": "Qualities of friends",
+        "items": [
+          "What do you think are the most important qualities for friends to have?",
+          "Which are more important to people, their family or their friends? [Why?]",
+          "What do you think causes friendships to break up?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Other relationships",
+        "items": [
+          "What other types of relationship, apart from friends or family, are important in people's lives today?",
+          "Have relationships with neighbours where you live changed in recent years? [How?]",
+          "How important do you think it is for a person to spend some time alone? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

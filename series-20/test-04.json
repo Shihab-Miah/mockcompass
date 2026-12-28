@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Personal qualities",
+    "topics": [
+      {
+        "title": "Personal qualities",
+        "items": [
+          "What do you think your best personal qualities are?",
+          "Do you have the same personal qualities as your parents?",
+          "What personal qualities are important to you in a friend?",
+          "Do you think you have the personal qualities to be a good/successful leader?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you had a long discussion about a news story",
+    "topics": [
+      {
+        "title": "Describe a time when you had a long discussion about a news story.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the news story was about",
+          "who you discussed this news story with",
+          "what people's opinions were"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you had such a long discussion about this news story.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The news & Discussion programmes on TV and radio",
+    "topics": [
+      {
+        "title": "The news",
+        "items": [
+          "How do most people find out about the news in your country?",
+          "Are people more interested in local news than national news?",
+          "How important is it to know about international news?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Discussion programmes on TV and radio",
+        "items": [
+          "Why are discussion programmes involving members of the public popular on TV and radio?",
+          "What kinds of people want to take part in discussion programmes?",
+          "Do discussion programmes influence people in a good or bad way?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

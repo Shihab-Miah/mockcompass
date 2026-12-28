@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Cafés",
+    "topics": [
+      {
+        "title": "Cafés",
+        "items": [
+          "Do you have a favourite café? [Why/Why not?]",
+          "Do you often go to cafés by yourself? [Why/Why not?]",
+          "What do you think helps to make a café very popular? [Why?]",
+          "Why do some people prefer cafes that are part of large chains, rather than small, local cafés?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A place you visited that has beautiful views",
+    "topics": [
+      {
+        "title": "Describe a place you visited that has beautiful views.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where this place is",
+          "when and why you visited it",
+          "what views you can see from this place"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you think these views are so beautiful.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The beauty industry & Beauty and culture",
+    "topics": [
+      {
+        "title": "The beauty industry",
+        "items": [
+          "Do you agree that most beauty products are a waste of money?",
+          "How does the beauty industry advertise its products so successfully?",
+          "What do you think of the view that beauty products should not be advertised to children?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Beauty and culture",
+        "items": [
+          "Why do many people equate youth with beauty?",
+          "Do you think that being beautiful could affect a person's success in life?",
+          "Why might society's ideas about beauty change over time?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

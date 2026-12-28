@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Science",
+    "topics": [
+      {
+        "title": "Science",
+        "items": [
+          "Did you like studying science when you were at school? [Why/Why not?]",
+          "What do you remember about your science teachers at school?",
+          "How interested are you in science now? [Why/Why not?]",
+          "What do you think has been an important recent scientific development? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A tourist attraction in your country that you would recommend",
+    "topics": [
+      {
+        "title": "Describe a tourist attraction in your country that you would recommend.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the tourist attraction is",
+          "where in your country this tourist attraction is",
+          "what visitors can see and do at this tourist attraction"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you would recommend this tourist attraction.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Museums and art galleries & The holiday industry",
+    "topics": [
+      {
+        "title": "Museums and art galleries",
+        "items": [
+          "What are the most popular museums and art galleries in the place where you live?",
+          "Do you believe that all museums and art galleries should be free?",
+          "What kinds of things make a museum or art gallery an interesting place to visit?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The holiday industry",
+        "items": [
+          "Why, do you think, do some people book package holidays rather than travelling independently?",
+          "Would you say that large numbers of tourists cause problems for local people?",
+          "What sort of impact can large holiday resorts have on the environment?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

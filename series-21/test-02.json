@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Cities",
+    "topics": [
+      {
+        "title": "Cities",
+        "items": [
+          "How well do you know the capital city of your country?",
+          "Do you think cities are exciting places to live?",
+          "Why do some people dislike living in a city?",
+          "If you could visit any city in the world, where would you go?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you read or heard something that you thought was not true",
+    "topics": [
+      {
+        "title": "Describe a time when you read or heard something that you thought was not true.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you read/heard this",
+          "what you read/heard",
+          "why you thought it was not true"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about reading/hearing this thing that you thought was not true.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Honesty and children & Honesty and advertising",
+    "topics": [
+      {
+        "title": "Honesty and children",
+        "items": [
+          "Do you think children are more honest than adults?",
+          "Why do adults tell children it's important to be honest?",
+          "Do you think there are sometimes good reasons for adults not to tell children the truth?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Honesty and advertising",
+        "items": [
+          "Are there any claims in advertisements that are sometimes not true?",
+          "Why do people still buy things even when they know advertisements aren't completely accurate?",
+          "Do you think advertisements that are dishonest should be banned?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Concerts",
+    "topics": [
+      {
+        "title": "Concerts",
+        "items": [
+          "Do you often go to concerts? [Why/Why not?]",
+          "What kind of concerts do you like best? [Why?]",
+          "Have you ever been to a concert by yourself? [Why/Why not?]",
+          "Would you like to go to more concerts in the future? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A concert you attended that impressed you a lot",
+    "topics": [
+      {
+        "title": "Describe a concert you attended that impressed you a lot.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "which concert it was",
+          "where the concert was held",
+          "who you went to the concert with"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this concert impressed you so much.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Organizing a concert & Attending a concert",
+    "topics": [
+      {
+        "title": "Organising a concert",
+        "items": [
+          "What are the key elements to consider when organising a concert?",
+          "Do you think the size of a concert venue affects the experience? [Why/Why not?]",
+          "What challenges do concert organisers usually face during the planning process?"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Attending a concert",
+        "items": [
+          "What makes a concert a memorable experience for the audience?",
+          "How do people usually prepare before going to a concert?",
+          "Do you think watching a concert live is a completely different experience from watching it on a screen? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a2/a2t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a2/a2t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

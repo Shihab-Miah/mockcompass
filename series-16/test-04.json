@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Fast food",
+    "topics": [
+      {
+        "title": "Fast food",
+        "items": [
+          "What kinds of fast food have you tried? [Why/Why not?]",
+          "Do you ever use a microwave to cook food quickly? [Why/Why not?]",
+          "How popular are fast food restaurants where you live? [Why/Why not?]",
+          "When would you go to a fast-food restaurant? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Some technology that you decided to stop using",
+    "topics": [
+      {
+        "title": "Describe some technology (e.g. an app, phone, software program) that you decided to stop using.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when and where you got this technology",
+          "why you started using this technology",
+          "why you decided to stop using it"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you feel about the decision you made.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Computer games & Technology in the classroom",
+    "topics": [
+      {
+        "title": "Computer games",
+        "items": [
+          "What kinds of computer games do people play in your country?",
+          "Why do people enjoy playing computer games?",
+          "Do you think that all computer games should have a minimum age for players?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Technology in the classroom",
+        "items": [
+          "In what ways can technology in the classroom be helpful?",
+          "Do you agree that students are often better at using technology than their teachers?",
+          "Do you believe that computers will ever replace human teachers?"
+        ],
+        "local_audio_files": [
+          "audio/a16/a16t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a16/a16t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

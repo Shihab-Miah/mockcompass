@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Maps",
+    "topics": [
+      {
+        "title": "Maps",
+        "items": [
+          "Do you think it's better to use a paper map or a map on your phone? [Why?]",
+          "When was the last time you needed to use a map? [Why/Why not?]",
+          "If you visit a new city, do you always use a map to find your way around? [Why/Why not?]",
+          "In general, do you find it easy to read maps? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An occasion when you had to do something in a hurry",
+    "topics": [
+      {
+        "title": "Describe an occasion when you had to do something in a hurry.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what you had to do",
+          "why you had to do this in a hurry",
+          "how well you did this"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about having to do this in a hurry.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Arriving late & Managing study time",
+    "topics": [
+      {
+        "title": "Arriving late",
+        "items": [
+          "Do you think it's OK to arrive late when meeting a friend?",
+          "What should happen to people who arrive late for work?",
+          "Can you suggest how people can make sure they don't arrive late?"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Managing study time",
+        "items": [
+          "Is it better to study for long periods or in shorter blocks of time?",
+          "What are the likely effects of students not managing their study time well?",
+          "How important is it for students to have enough leisure time?"
+        ],
+        "local_audio_files": [
+          "audio/a17/a17t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a17/a17t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

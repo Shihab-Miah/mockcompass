@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Future",
+    "topics": [
+      {
+        "title": "Future",
+        "items": [
+          "What job would you like to have ten years from now? [Why?]",
+          "How useful will English be for your future? [Why/Why not?]",
+          "How much travelling do you hope to do in the future? [Why/Why not?]",
+          "How do you think your life will change in the future? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A book that you enjoyed reading because you had to think a lot",
+    "topics": [
+      {
+        "title": "Describe a book that you enjoyed reading because you had to think a lot.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what this book was",
+          "why you decided to read it",
+          "what reading this book made you think about"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you enjoyed reading this book.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Children and reading & Electronic books",
+    "topics": [
+      {
+        "title": "Children and reading",
+        "items": [
+          "What are the most popular types of children's books in your country?",
+          "What are the benefits of parents reading books to their children?",
+          "Should parents always let children choose the books they read?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Electronic books",
+        "items": [
+          "How popular are electronic books in your country?",
+          "What are the advantages of parents reading electronic books compared to printed books?",
+          "Will electronic books ever completely replace printed books in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

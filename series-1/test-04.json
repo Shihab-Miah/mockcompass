@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Short trips",
+    "topics": [
+      {
+        "title": "Short trips",
+        "items": [
+          "Do you often go on short trips? [Why/Why not?]",
+          "Did you like going on short trips when you were a child? [Why/Why not?]",
+          "Do you prefer to go on short trips alone or with others? [Why/Why not?]",
+          "What kind of places do you usually go to on short trips? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An unforgettable experience during a short trip",
+    "topics": [
+      {
+        "title": "Describe an unforgettable experience during a short trip.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the trip was about",
+          "where it took place",
+          "who you went with"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this short trip was so memorable to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Planning a short trip & Travel habits and trends",
+    "topics": [
+      {
+        "title": "Planning a short trip",
+        "items": [
+          "What factors do people usually consider when planning a short trip?",
+          "How important is it to set a budget before planning a short trip?",
+          "Do you think it's better to plan a short trip in detail or leave some things to chance? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Travel habits and trends",
+        "items": [
+          "Do you think people rely too much on social media when choosing travel destinations? [Why/Why not?]",
+          "How have people's travel habits changed compared to the past?",
+          "Do you think technology has made travel more enjoyable or more stressful? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

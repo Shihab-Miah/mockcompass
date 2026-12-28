@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Museums",
+    "topics": [
+      {
+        "title": "Museums",
+        "items": [
+          "Did you enjoy going to museums when you were a child?",
+          "Are there any interesting museums near where you live now?",
+          "Do you think it is best to go to museums by yourself or with friends?",
+          "When you visit another city or country, do you think it's important to go to a museum there?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A piece of work you did for your job or your studies that you felt very satisfied with",
+    "topics": [
+      {
+        "title": "Describe a piece of work you did for your job or your studies that you felt very satisfied with.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what this piece of work was",
+          "why you did this piece of work",
+          "who or what helped you to do this work"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you felt so satisfied with this piece of work.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Being satisfied in life & Job satisfaction",
+    "topics": [
+      {
+        "title": "Being satisfied in life",
+        "items": [
+          "What are some aspects of people's lives that they can often be dissatisfied with?",
+          "Would you say that having ambitions in life is always a positive thing?",
+          "What do you believe the most important components are of a satisfying life?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Job satisfaction",
+        "items": [
+          "What makes a job more satisfying: a high salary or having good colleagues?",
+          "Do you think people need to change jobs regularly if they want to stay satisfied at work?",
+          "Is it possible to find job satisfaction in all types of work?"
+        ],
+        "local_audio_files": [
+          "audio/a20/a20t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a20/a20t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

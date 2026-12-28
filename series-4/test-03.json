@@ -1,0 +1,86 @@
+[
+  {
+    "part": 1,
+    "title": "Leisure",
+    "topics": [
+      {
+        "title": "Leisure",
+        "items": [
+          "Do you have any hobbies or interests? What are they?",
+          "How did you become interested in that?",
+          "What is there to do in your free time in your hometown?",
+          "How do you usually spend your holidays?",
+          "Is there anywhere you would particularly like to visit? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s1-0-3-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s1-0-4-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A river, lake or sea which you like",
+    "topics": [
+      {
+        "title": "Describe a river, lake or sea which you like.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the river, lake or sea is called",
+          "where it is",
+          "what the land near it is like"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you like this river, lake or sea.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Water-based leisure activities & The economic importance of rivers, lakes and the sea",
+    "topics": [
+      {
+        "title": "Water-based leisure activities",
+        "items": [
+          "What do people enjoy doing when they visit rivers, lakes or the sea? Why do you think these activities are popular?",
+          "What benefits do you think people get from the activities they enjoy in the water?",
+          "What are the different advantages of going to the sea or to a swimming pool to enjoy yourself? What do you think the disadvantages are?"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The economic importance of rivers, lakes and the sea",
+        "items": [
+          "How does water transport, like boats and ships, compare with other kinds? Are there any advantages/disadvantages of water transport?",
+          "How important is it for a town or city to be located near a river or the sea? [Why?]",
+          "Have there been any changes in the number of jobs available in fishing and transport industries, do you think? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

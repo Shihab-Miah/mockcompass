@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Clothes",
+    "topics": [
+      {
+        "title": "Clothes",
+        "items": [
+          "How important are clothes and fashion to you? [Why/Why not?]",
+          "What kind of clothes do you dislike? [Why?]",
+          "How different are the clothes you wear now from those you wore 10 years ago?",
+          "What do you think the clothes we wear say about us?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A festival that is important in your country",
+    "topics": [
+      {
+        "title": "Describe a festival that is important in your country.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "when the festival occurs",
+          "what you did during it",
+          "what you like or dislike about it"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this festival is important.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Purpose of festivals and celebrations & Festivals and the media",
+    "topics": [
+      {
+        "title": "Purpose of festivals and celebrations",
+        "items": [
+          "Why do you think festivals are important events in the working year?",
+          "Would you agree that the original significance of festivals is often lost today? Is it good or bad, do you think?",
+          "Do you think that new festivals will be introduced in the future? [What kind?]"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Festivals and the media",
+        "items": [
+          "What role does the media play in festivals, do you think?",
+          "Do you think it's good or bad to watch festivals on TV? [Why?]",
+          "How may globalisation affect different festivals around the world?"
+        ],
+        "local_audio_files": [
+          "audio/a5/a5t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a5/a5t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

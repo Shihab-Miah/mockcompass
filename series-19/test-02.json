@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Travelling by plane",
+    "topics": [
+      {
+        "title": "Travelling by plane",
+        "items": [
+          "Have you travelled a lot by plane? [To where?/Why not?]",
+          "Why do you think some people enjoy travelling by plane?",
+          "Would you like to live near an airport? [Why/Why not?]",
+          "In the future, do you think that you will travel by plane more often? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A person from your country who has won a prize, award or medal",
+    "topics": [
+      {
+        "title": "Describe a person from your country who has won a prize, award or medal.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this person is",
+          "which prize, award or medal they received",
+          "what they did to win this"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain whether you think it was right that this person received this prize, award or medal.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Rewards for children at school & Rewards for sportspeople",
+    "topics": [
+      {
+        "title": "Rewards for children at school",
+        "items": [
+          "What types of school prizes do children in your country receive?",
+          "What do you think are the advantages of rewarding schoolchildren for good work?",
+          "Do you agree that it's more important for children to receive rewards from their parents than from teachers?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Rewards for sportspeople",
+        "items": [
+          "Do you think that some sportspeople, like top footballers, are paid too much money?",
+          "Should everyone on a team get the same prize money when they win?",
+          "Do you agree with the view that, in sport, taking part is more important than winning?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

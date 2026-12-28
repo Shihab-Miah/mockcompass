@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Bread",
+    "topics": [
+      {
+        "title": "Bread",
+        "items": [
+          "When do you usually eat bread?",
+          "How important is bread in your culture?",
+          "Have you tried any kinds of bread from other countries?",
+          "Would you be interested in learning how to make bread?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A person you know who is very competitive",
+    "topics": [
+      {
+        "title": "Describe a person you know who is very competitive.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this person is",
+          "what this person is competitive about",
+          "how successful this person is"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you think this person is so competitive.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Competitions & Being competitive in sports",
+    "topics": [
+      {
+        "title": "Competitions",
+        "items": [
+          "What kinds of competitions do people like to enter in your country?",
+          "What do you think is the best kind of prize to win in a competition?",
+          "Why do people like watching quiz shows and other competitions on TV?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Being competitive in sports",
+        "items": [
+          "How important is it to be very competitive at sport?",
+          "Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
+          "Why do some people think that taking part in sport is more important than winning?"
+        ],
+        "local_audio_files": [
+          "audio/a21/a21t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a21/a21t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

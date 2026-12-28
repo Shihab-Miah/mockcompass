@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Paying bills",
+    "topics": [
+      {
+        "title": "Paying bills",
+        "items": [
+          "What kinds of bills do you have to pay?",
+          "How do you usually pay your bills, in cash or by another method? [Why?]",
+          "Have you ever forgotten to pay a bill? [Why/Why not?]",
+          "Is there anything you could do to make your bills cheaper? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Some food or drink that you learned to prepare",
+    "topics": [
+      {
+        "title": "Describe some food or drink that you learned to prepare.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what food or drink you learned to prepare",
+          "when and where you learned to prepare this",
+          "how you learned to prepare this"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about learning to prepare this food or drink.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Young people and cooking & Working as a chef",
+    "topics": [
+      {
+        "title": "Young people and cooking",
+        "items": [
+          "What kinds of things can children learn to cook?",
+          "Do you think it is important for children to learn to cook?",
+          "Do you think young people should learn to cook at home or at school?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Working as a chef",
+        "items": [
+          "How enjoyable do you think it would be to work as a professional chef?",
+          "What skills does a person need to be a great chef?",
+          "How much influence do celebrity/TV chefs have on what ordinary people cook?"
+        ],
+        "local_audio_files": [
+          "audio/a18/a18t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a18/a18t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

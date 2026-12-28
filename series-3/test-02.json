@@ -1,0 +1,91 @@
+[
+  {
+    "part": 1,
+    "title": "Festivals",
+    "topics": [
+      {
+        "title": "Festivals",
+        "items": [
+          "Tell me about the most important festival in your country.",
+          "What special food and activities are connected with this festival?",
+          "What do you most enjoy about it?",
+          "Do you think festivals are important for a country? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A film or a tv programme which has made a strong impression on you",
+    "topics": [
+      {
+        "title": "Describe a film or a TV programme which has made a strong impression on you.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what kind of film or TV programme it was, e.g. comedy",
+          "when you saw the film or TV programme",
+          "what the film or TV programme was about"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this film or TV programme made such an impression on you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "People's cinema-going habits nowadays & Making a film or TV drama of real/fictional events & Censorship and the freedom of the film-maker/TV producer",
+    "topics": [
+      {
+        "title": "People's cinema-going habits nowadays",
+        "items": [
+          "Do you think the cinema has increased or decreased in popularity in recent years?",
+          "In your opinion, will this trend continue into the future?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s3-0-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Making a film or TV drama of real/fictional events",
+        "items": [
+          "What are the advantages and disadvantages of making films of real-life events?",
+          "How important do you think it is for a film-maker to remain true to the original story?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s3-1-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Censorship and the freedom of the film-maker/TV producer",
+        "items": [
+          "Should films and television be censored or should we be free to choose what we see?",
+          "How do you think censorship laws will change in the next 20 years?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t2s3-2-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t2s3-2-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

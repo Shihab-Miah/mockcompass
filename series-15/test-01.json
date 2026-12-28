@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Email",
+    "topics": [
+      {
+        "title": "Email",
+        "items": [
+          "What kinds of emails do you receive about your work or studies?",
+          "Do you prefer to email, phone or text your friends? [Why?]",
+          "Do you reply to emails and messages as soon as you receive them? [Why/Why not?]",
+          "Are you happy to receive emails that are advertising things? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A hotel that you know",
+    "topics": [
+      {
+        "title": "Describe a hotel that you know.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where this hotel is",
+          "what this hotel looks like",
+          "what facilities this hotel has"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain whether you think this is a nice hotel to stay in.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Staying in hotels & Working in a hotel",
+    "topics": [
+      {
+        "title": "Staying in hotels",
+        "items": [
+          "What things are important when people are choosing a hotel?",
+          "Why do some people not like staying in hotels?",
+          "Do you think staying in a luxury hotel is a waste of money?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Working in a hotel",
+        "items": [
+          "Do you think hotel work is a good career for life?",
+          "How does working in a big hotel compare with working in a small hotel?",
+          "What skills are needed to be a successful hotel manager?"
+        ],
+        "local_audio_files": [
+          "audio/a15/a15t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a15/a15t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

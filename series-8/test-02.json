@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Newspapers and Magazines",
+    "topics": [
+      {
+        "title": "Newspapers and Magazines",
+        "items": [
+          "Which magazines and newspapers do you read? [Why?]",
+          "What kinds of article are you most interested in? [Why?]",
+          "Have you ever read a newspaper or magazine in a foreign language? [When/Why?]",
+          "Do you think reading a newspaper or magazine in a foreign language is a good way to learn the language? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A restaurant that you enjoyed going to",
+    "topics": [
+      {
+        "title": "Describe a restaurant that you enjoyed going to.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where the restaurant was",
+          "why you chose this restaurant",
+          "what type of food you ate in this restaurant"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you enjoyed eating in this restaurant.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Restaurants & Producing food",
+    "topics": [
+      {
+        "title": "Restaurants",
+        "items": [
+          "Why do you think people go to restaurants when they want to celebrate something?",
+          "Which are more popular in your country: fast food restaurants or traditional restaurants? [Why?]",
+          "Some people say that food in an expensive restaurant is always better than food in a cheap restaurant. Would you agree?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Producing food",
+        "items": [
+          "Do you think there will be a greater choice of food available in shops in the future, or will there be less choice?",
+          "What effects has modern technology had on the way food is produced?",
+          "How important is it for a country to be able to grow all the food it needs without importing any from other countries?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

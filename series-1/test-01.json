@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Clubs and associations",
+    "topics": [
+      {
+        "title": "Clubs and associations",
+        "items": [
+          "Are there many clubs and associations at your school or in your city? [Why/Why not?]",
+          "Have you ever joined any clubs or associations? [Why/Why not?]",
+          "If you could start a new club, what would it be? [Why?]",
+          "What benefits do you think people get from joining a club or association?"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A club or association you have joined",
+    "topics": [
+      {
+        "title": "Describe a club or association you have joined.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what kind of club or association it was",
+          "when you joined it",
+          "who else was in the club or association"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you joined it and how you felt about it.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Joining clubs and associations & Organizing clubs and associations",
+    "topics": [
+      {
+        "title": "Joining clubs and associations",
+        "items": [
+          "What factors do people usually consider when choosing a club or association to join?",
+          "How can joining a club or association benefit personal development?",
+          "Do you think it's better to join one club and be deeply involved, or join several clubs casually? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Organising clubs and associations",
+        "items": [
+          "What are the main challenges someone might face when organising a new club or association?",
+          "What qualities should a person have to successfully organise a club or association?",
+          "How important is it to have support from the school or the local community when organising a club or association?"
+        ],
+        "local_audio_files": [
+          "audio/a1/a1t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a1/a1t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

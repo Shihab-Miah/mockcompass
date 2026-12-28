@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Telephoning",
+    "topics": [
+      {
+        "title": "Telephoning",
+        "items": [
+          "How often do you make telephone calls? [Why/Why not?]",
+          "Who do you spend most time talking to on the telephone? [Why?]",
+          "When do you think you'll next make a telephone call? [Why?]",
+          "Do you sometimes prefer to send a text message instead of telephoning? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A journey [e.g. by car, plane, boat] that you remember well",
+    "topics": [
+      {
+        "title": "Describe a journey [e.g. by car, plane, boat] that you remember well.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you went",
+          "how you travelled",
+          "why you went on the journey"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you remember this journey well.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Reasons for daily travel & Benefits of international travel",
+    "topics": [
+      {
+        "title": "Reasons for daily travel",
+        "items": [
+          "Why do people need to travel every day?",
+          "What problems can people have when they are on their daily journey, for example to work or school? [Why?]",
+          "Some people say that daily journeys like these will not be so common in the future. Do you agree or disagree? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Benefits of international travel",
+        "items": [
+          "What do you think people can learn from travelling to other countries? [Why?]",
+          "Can travel make a positive difference to the economy of a country? [How?]",
+          "Do you think a society can benefit if its members have experience of travelling to other countries? In what ways?"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

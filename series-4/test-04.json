@@ -1,0 +1,86 @@
+[
+  {
+    "part": 1,
+    "title": "Your favourite place",
+    "topics": [
+      {
+        "title": "Your favourite place",
+        "items": [
+          "What place do you most like to visit?",
+          "How often do you visit this place?",
+          "Why do you like it so much?",
+          "Is it popular with many other people?",
+          "Has it changed very much since you first went there? In what way?"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s1-0-3-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s1-0-4-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A useful website you have visited",
+    "topics": [
+      {
+        "title": "Describe a useful website you have visited.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the website was",
+          "how you found the address for this website",
+          "what the website contained"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why it was useful to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The Internet and communication & The Internet and shopping",
+    "topics": [
+      {
+        "title": "The Internet and communication",
+        "items": [
+          "What effect has the Internet had on the way people generally communicate with each other?",
+          "Why do you think the Internet is being used more and more for communication?",
+          "How reliable do you think information from the Internet is? [Why?] What about the news on the Internet?"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The Internet and shopping",
+        "items": [
+          "Why do you think some people use the Internet for shopping? Why doesn't everyone use it in this way?",
+          "What kinds of things are easy to buy and sell online? Can you give me some examples?",
+          "Do you think shopping on the Internet will be more or less popular in the future? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

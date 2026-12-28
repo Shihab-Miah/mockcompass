@@ -1,0 +1,91 @@
+[
+  {
+    "part": 1,
+    "title": "Daily Routine",
+    "topics": [
+      {
+        "title": "Daily Routine",
+        "items": [
+          "What would you like to change in your daily routine?",
+          "Are all your days the same?",
+          "Tell me about your typical weekday and your typical weekend.",
+          "What is the balance of work/study and free time in your normal day?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Something you own which is very important to you",
+    "topics": [
+      {
+        "title": "Describe something you own which is very important to you.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you got it from",
+          "how long you have had it",
+          "what you use it for"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why it is so important to you.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "How values can change & The consumer society & The consumer market",
+    "topics": [
+      {
+        "title": "How values can change",
+        "items": [
+          "What kind of possessions show status in your country?",
+          "Do you think it was different for your grandparents?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s3-0-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The consumer society",
+        "items": [
+          "Modern society is often called 'materialistic'. Why do you think this is?",
+          "Do you think consumerism is a positive or a negative development?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s3-1-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The consumer market",
+        "items": [
+          "What is the role of advertising?",
+          "How do you think the Internet will affect buying patterns in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a3/a3t4s3-2-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a3/a3t4s3-2-1-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

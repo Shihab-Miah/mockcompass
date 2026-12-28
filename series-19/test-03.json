@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Holidays",
+    "topics": [
+      {
+        "title": "Holidays",
+        "items": [
+          "Do you prefer spending holidays with friends or with family? [Why?]",
+          "What kind of holiday accommodation do you like to stay in? [Why?]",
+          "What plans do you have for your next holiday?",
+          "Is your city or region a good place for other people to visit on holiday? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A car journey you made that took longer than expected",
+    "topics": [
+      {
+        "title": "Describe a car journey you made that took longer than expected.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "where you were going",
+          "who you were with",
+          "how you felt during the journey"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this car journey took longer than expected.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Driving a car & Electric cars",
+    "topics": [
+      {
+        "title": "Driving a car",
+        "items": [
+          "How interested are young people in your country in learning to drive?",
+          "What are the differences between driving in the countryside and driving in the city?",
+          "Do you consider most drivers where you live to be good drivers?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Electric cars",
+        "items": [
+          "How popular are electric cars in your country?",
+          "In what ways could more people be persuaded to buy electric cars?",
+          "Do you think all cars will be electric one day?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

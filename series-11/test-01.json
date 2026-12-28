@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Food and cooking",
+    "topics": [
+      {
+        "title": "Food and cooking",
+        "items": [
+          "What sorts of food do you like eating most? [Why?]",
+          "Who normally does the cooking in your home? [Why/Why not?]",
+          "Do you watch cookery programmes on TV? [Why/Why not?]",
+          "In general, do you prefer eating out or eating at home? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A house/apartment that someone you know lives in",
+    "topics": [
+      {
+        "title": "Describe a house/apartment that someone you know lives in.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "whose house/apartment this is",
+          "where the house/apartment is",
+          "what it looks like inside"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you like or dislike about this person's house/apartment.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Different types of home & Finding a place to live",
+    "topics": [
+      {
+        "title": "Different types of home",
+        "items": [
+          "What kinds of home are most popular in your country? [Why?]",
+          "What do you think are the advantages of living in a house rather than an apartment?",
+          "Do you think that everyone would like to live in a larger home? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Finding a place to live",
+        "items": [
+          "How easy is it to find a place to live in your country?",
+          "Do you think it's better to rent or to buy a place to live in? [Why/Why not?]",
+          "Do you agree that there is a right age for young adults to stop living with their parents? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

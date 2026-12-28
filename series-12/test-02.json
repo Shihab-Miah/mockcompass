@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Songs and singing",
+    "topics": [
+      {
+        "title": "Songs and singing",
+        "items": [
+          "Did you enjoy singing when you were younger? [Why/Why not?]",
+          "How often do you sing now? [Why?]",
+          "Do you have a favourite song you like listening to? [Why/Why not?]",
+          "How important is singing in your culture? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A film/movie actor from your country who is very popular",
+    "topics": [
+      {
+        "title": "Describe a film/movie actor from your country who is very popular.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this actor is",
+          "what kinds of films/movies he/she acts in",
+          "what you know about this actor's life"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why this actor is so popular.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Watching films/movies & Theatre",
+    "topics": [
+      {
+        "title": "Watching films/movies",
+        "items": [
+          "What are the most popular types of films in your country?",
+          "What is the difference between watching a film in the cinema and watching a film at home?",
+          "Do you think cinemas will close in the future?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Theatre",
+        "items": [
+          "How important is the theatre in your country's history?",
+          "How strong a tradition is it today in your country to go to the theatre?",
+          "Do you think the theatre should be run as a business or as a public service?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

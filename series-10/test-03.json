@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Travel",
+    "topics": [
+      {
+        "title": "Travel",
+        "items": [
+          "Do you enjoy travelling? [Why/Why not?]",
+          "Have you done much travelling? [Why/Why not?]",
+          "Do you think it's better to travel alone or with other people? [Why?]",
+          "Where would you like to travel in the future? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a10/a10t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A child that you know",
+    "topics": [
+      {
+        "title": "Describe a child that you know.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this child is and how often you see him or her",
+          "how old this child is",
+          "what he or she is like"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what you feel about this child.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Relationships between parents and children & Children's free-time activities",
+    "topics": [
+      {
+        "title": "Relationships between parents and children",
+        "items": [
+          "How much time do children spend with their parents in your country? Do you think that is enough?",
+          "How important do you think spending time together is for the relationships between parents and children? [Why?]",
+          "Have relationships between parents and children changed in recent years? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a10/a10t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Children's free-time activities",
+        "items": [
+          "What are the most popular free-time activities with children today?",
+          "Do you think the free-time activities children do today are good for their health? [Why?]",
+          "How do you think children's activities will change in the future? Will this be a positive change?"
+        ],
+        "local_audio_files": [
+          "audio/a10/a10t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a10/a10t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

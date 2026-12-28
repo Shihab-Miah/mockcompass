@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Art",
+    "topics": [
+      {
+        "title": "Art",
+        "items": [
+          "Did you enjoy doing art lessons when you were a child? [Why/Why not?]",
+          "Do you ever draw or paint pictures now? [Why/Why not?]",
+          "When was the last time you went to an art gallery or exhibition? [Why?]",
+          "What kind of pictures do you like having in your home? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you visited a friend or family member at their workplace",
+    "topics": [
+      {
+        "title": "Describe a time when you visited a friend or family member at their workplace.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who you visited",
+          "where this person worked",
+          "why you visited this person's workplace"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about visiting this person's workplace.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Different kinds of workplaces & The importance of work",
+    "topics": [
+      {
+        "title": "Different kinds of workplaces",
+        "items": [
+          "What things make an office comfortable to work in?",
+          "Why do some people prefer to work outdoors?",
+          "Do you agree that the building people work in is more important than the colleagues they work with?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "The importance of work",
+        "items": [
+          "What would life be like if people didn't have to work?",
+          "Are all jobs of equal importance?",
+          "Why do some people become workaholics?"
+        ],
+        "local_audio_files": [
+          "audio/a12/a12t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a12/a12t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

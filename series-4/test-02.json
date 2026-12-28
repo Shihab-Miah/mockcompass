@@ -1,0 +1,86 @@
+[
+  {
+    "part": 1,
+    "title": "Food and cooking",
+    "topics": [
+      {
+        "title": "Food and cooking",
+        "items": [
+          "What kinds of food do you like to eat?",
+          "What kind of new food would you like to try? [Why?]",
+          "Do you like cooking? [Why/Why not?]",
+          "What was the last meal you cooked?",
+          "Do you prefer home-cooked food or food from restaurants? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s1-0-3-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s1-0-4-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "An interest or hobby that you enjoy",
+    "topics": [
+      {
+        "title": "Describe an interest or hobby that you enjoy.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "how you became interested in it",
+          "how long you have been doing it",
+          "why you enjoy it"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain what benefits you get from this interest or hobby.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "The social benefits of hobbies & Leisure time",
+    "topics": [
+      {
+        "title": "The social benefits of hobbies",
+        "items": [
+          "Do you think having a hobby is good for people's social life? In what way?",
+          "Are there any negative effects of a person spending too much time on their hobby? What are they?",
+          "Why do you think people need to have an interest or hobby?"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Leisure time",
+        "items": [
+          "In your country, how much time do people spend on work and how much time on leisure? Is this a good balance, do you think?",
+          "Would you say the amount of free time has changed much in the last fifty years?",
+          "Do you think people will have more or less free time in the future? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a4/a4t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a4/a4t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

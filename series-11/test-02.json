@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Friends",
+    "topics": [
+      {
+        "title": "Friends",
+        "items": [
+          "How often do you go out with friends? [Why/Why not?]",
+          "Tell me about your best friend at school.",
+          "How friendly are you with your neighbours? [Why/Why not?]",
+          "Which is more important to you, friends or family? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t2s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A writer you would like to meet",
+    "topics": [
+      {
+        "title": "Describe a writer you would like to meet.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who the writer is",
+          "what you know about this writer already",
+          "what you would like to find out about him/her"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you would like to meet this writer.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Reading and children & Reading for different purposes",
+    "topics": [
+      {
+        "title": "Reading and children",
+        "items": [
+          "What kinds of book are most popular with children in your country? [Why?]",
+          "Why do you think some children do not read books very often?",
+          "How do you think children can be encouraged to read more?"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t2s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Reading for different purposes",
+        "items": [
+          "Are there any occasions when reading at speed is a useful skill to have? What are they?",
+          "Are there any jobs where people need to read a lot? What are they?",
+          "Do you think that reading novels is more interesting than reading factual books? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a11/a11t2s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a11/a11t2s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

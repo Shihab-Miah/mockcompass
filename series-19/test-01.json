@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "International food",
+    "topics": [
+      {
+        "title": "International food",
+        "items": [
+          "Can you find food from many different countries where you live? [Why/Why not?]",
+          "How often do you eat typical food from other countries? [Why/Why not?]",
+          "Have you ever tried making food from another country? [Why/Why not?]",
+          "What food from your country would you recommend to people from other countries? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A law that was introduced in your country and that you thought was a very good idea",
+    "topics": [
+      {
+        "title": "Describe a law that was introduced in your country and that you thought was a very good idea.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the law was",
+          "who introduced it",
+          "when and why it was introduced"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain why you thought this law was such a good idea.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "School rules & Working in the legal profession",
+    "topics": [
+      {
+        "title": "School rules",
+        "items": [
+          "What kinds of rules are common in a school?",
+          "How important is it to have rules in a school?",
+          "What do you recommend should happen if children break school rules?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Working in the legal profession",
+        "items": [
+          "Can you suggest why many students decide to study law at university?",
+          "What are the key personal qualities needed to be a successful lawyer?",
+          "Do you agree that working in the legal profession is very stressful?"
+        ],
+        "local_audio_files": [
+          "audio/a19/a19t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a19/a19t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

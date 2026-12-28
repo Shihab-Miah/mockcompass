@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Neighbours",
+    "topics": [
+      {
+        "title": "Neighbours",
+        "items": [
+          "How often do you see you see your neighbours? [Why/Why not?]",
+          "Do you invite your neighbours to your home? [Why/Why not?]",
+          "Do you think you are a good neighbour? [Why/Why not?]",
+          "Has a neighbour ever helped you? [Why/Why not?]"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t3s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A very difficult task that you succeeded in doing as part of your work or studies",
+    "topics": [
+      {
+        "title": "Describe a very difficult task that you succeeded in doing as part of your work or studies.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what task you did",
+          "why this task was very difficult",
+          "how you worked on this task"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt when you had successfully completed this task.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Difficult jobs & Personal and career success",
+    "topics": [
+      {
+        "title": "Difficult jobs",
+        "items": [
+          "What are the most difficult jobs that people do?",
+          "Why do you think some people choose to do difficult jobs?",
+          "Do you agree or disagree that all jobs are difficult sometimes?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t3s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Personal and career success",
+        "items": [
+          "How important is it for everyone to have a goal in their personal life?",
+          "Is it always necessary to work hard in order to achieve career success?",
+          "Do you think that successful people are always happy people?"
+        ],
+        "local_audio_files": [
+          "audio/a14/a14t3s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a14/a14t3s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

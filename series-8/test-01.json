@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Neighbours",
+    "topics": [
+      {
+        "title": "Neighbours",
+        "items": [
+          "How well do you know the people who live next door to you?",
+          "How often do you see them? [Why/Why not?]",
+          "What kinds of problem do people sometimes have with their neighbours?",
+          "How do you think neighbours can help each other?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t1s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A time when you were asked to give your opinion in a questionnaire or survey",
+    "topics": [
+      {
+        "title": "Describe a time when you were asked to give your opinion in a questionnaire or survey.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "what the questionnaire/survey was about",
+          "why you were asked to give your opinions",
+          "what opinions you gave"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you felt about giving your opinions in this questionnaire/survey.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Asking questions & Questionnaires in school",
+    "topics": [
+      {
+        "title": "Asking questions",
+        "items": [
+          "What kinds of organisation want to find out about people's opinions?",
+          "Do you think that questionnaires or surveys are good ways of finding out people's opinions?",
+          "What reasons might people have for not wanting to give their opinions?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t1s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Questionnaires in school",
+        "items": [
+          "Do you think it would be a good idea for schools to ask students their opinions about lessons?",
+          "What would the advantages for schools be if they asked students their opinions?",
+          "Would there be any disadvantages in asking students' opinions?"
+        ],
+        "local_audio_files": [
+          "audio/a8/a8t1s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a8/a8t1s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

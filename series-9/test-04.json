@@ -1,0 +1,84 @@
+[
+  {
+    "part": 1,
+    "title": "Bicycles",
+    "topics": [
+      {
+        "title": "Bicycles",
+        "items": [
+          "How popular are bicycles in your home town? [Why?]",
+          "How often do you ride a bicycle? [Why/Why not?]",
+          "Do you think that bicycles are suitable for all ages? [Why/Why not?]",
+          "What are the advantages of a bicycle compared to a car? [Why??]"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t4s1-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s1-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s1-0-2-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s1-0-3-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A person who has done a lot of work to help people",
+    "topics": [
+      {
+        "title": "Describe a person who has done a lot of work to help people.",
+        "items": [],
+        "local_audio_files": []
+      },
+      {
+        "title": "You should say:",
+        "items": [
+          "who this person is/was",
+          "where this person lives/lived",
+          "what he/she has done to help people"
+        ],
+        "local_audio_files": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "and explain how you know about this person.",
+        "items": [],
+        "local_audio_files": []
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Helping other people in the community & Community Services",
+    "topics": [
+      {
+        "title": "Helping other people in the community",
+        "items": [
+          "What are some of the ways people can help others in the community? Which is most important?",
+          "Why do you think some people like to help other people?",
+          "Some people say that people help others in the community more now than they did in the past. Do you agree or disagree? [Why?]"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t4s3-0-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s3-0-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s3-0-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      },
+      {
+        "title": "Community Services",
+        "items": [
+          "What types of services, such as libraries or health centres, are available to the people who live in your area? Do you think there are enough of them?",
+          "Which groups of people generally need most support in a community? [Why?]",
+          "Who do you think should pay for the services that are available to the people in a community? Should it be the government or individual people?"
+        ],
+        "local_audio_files": [
+          "audio/a9/a9t4s3-1-0-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s3-1-1-en_male_alex_uranus_bigtts.mp3",
+          "audio/a9/a9t4s3-1-2-en_male_alex_uranus_bigtts.mp3"
+        ]
+      }
+    ]
+  }
+]

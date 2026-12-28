@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28T13:25:26.724785+00:00",
+  "project": "MockCompass — IELTS Speaking Dataset (Academic 01–21)",
+  "root_path": "/sdcard/Download/IELTS buddy/03_🗣️_IELTS_SPEAKING",
+  "parent_folder": "/sdcard/Download/IELTS buddy",
+  "status": "COMPLETE",
+  "quick_entry_points": {
+    "master_index": "/sdcard/Download/IELTS buddy/03_🗣️_IELTS_SPEAKING/00_🤖_AI_AGENT_MASTER_INDEX.json",
+    "audio_dir": "/sdcard/Download/IELTS buddy/03_🗣️_IELTS_SPEAKING/audio",
+    "audio_index": "/sdcard/Download/IELTS buddy/03_🗣️_IELTS_SPEAKING/audio/audio_index.json"
+  },
+  "verified_totals": {
+    "series_count": 21,
+    "test_json_files": 84,
+    "speaking_parts": 252,
+    "topics_count": 508,
+    "question_or_cue_items": 1096,
+    "audio_mp3_referenced": 844,
+    "audio_mp3_downloaded": 844,
+    "audio_mp3_failed": 0,
+    "json_size_kb": 226.3,
+    "audio_size_mb": 27.63,
+    "external_urls_in_test_jsons": 0
+  },
+  "folder_structure": {
+    "00_🤖_AI_AGENT_MASTER_INDEX.json": "THIS FILE — read first for complete Speaking layout, counts, schemas, and audio mapping.",
+    "series-1 .. series-21": "21 series folders -> test-01..04.json (84 files, 252 parts: Part 1, Part 2 cue card, Part 3).",
+    "audio/": "844/844 verified examiner prompt MP3s mirrored by aXX/filename + audio_index.json."
+  },
+  "schema": {
+    "path_pattern": "series-{1..21}/test-{01..04}.json",
+    "root_type": "array of 3 part objects (Part 1, Part 2, Part 3)",
+    "part_keys": [
+      "part",
+      "title",
+      "topics"
+    ],
+    "topic_keys": [
+      "title",
+      "items",
+      "local_audio_files"
+    ],
+    "notes": "Part 2 is a cue card (title = prompt, 'You should say:' items = bullet points, empty audio_urls). Parts 1 & 3 include 1:1 local_audio_files MP3s for every examiner question."
+  },
+  "rules_for_next_ai_agent": [
+    "This folder (03_🗣️_IELTS_SPEAKING) is the SOLE, complete source for all IELTS Academic Speaking data.",
+    "Play examiner prompt MP3s from 'local_audio_files' (audio/aXX/<file>) — no external jumpinto URLs remain in test JSONs.",
+    "Part 2 cue cards intentionally have no examiner audio_files (empty strings)."
+  ],
+  "series": [
+    {
+      "series": 1,
+      "folder": "series-1",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 11.0
+    },
+    {
+      "series": 2,
+      "folder": "series-2",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.7
+    },
+    {
+      "series": 3,
+      "folder": "series-3",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 53,
+      "audio_files": 41,
+      "json_size_kb": 11.4
+    },
+    {
+      "series": 4,
+      "folder": "series-4",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 55,
+      "audio_files": 43,
+      "json_size_kb": 11.1
+    },
+    {
+      "series": 5,
+      "folder": "series-5",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.3
+    },
+    {
+      "series": 6,
+      "folder": "series-6",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.3
+    },
+    {
+      "series": 7,
+      "folder": "series-7",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 11.3
+    },
+    {
+      "series": 8,
+      "folder": "series-8",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.9
+    },
+    {
+      "series": 9,
+      "folder": "series-9",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 11.1
+    },
+    {
+      "series": 10,
+      "folder": "series-10",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.9
+    },
+    {
+      "series": 11,
+      "folder": "series-11",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.6
+    },
+    {
+      "series": 12,
+      "folder": "series-12",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.5
+    },
+    {
+      "series": 13,
+      "folder": "series-13",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 11.0
+    },
+    {
+      "series": 14,
+      "folder": "series-14",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.7
+    },
+    {
+      "series": 15,
+      "folder": "series-15",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.6
+    },
+    {
+      "series": 16,
+      "folder": "series-16",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.8
+    },
+    {
+      "series": 17,
+      "folder": "series-17",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.5
+    },
+    {
+      "series": 18,
+      "folder": "series-18",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.8
+    },
+    {
+      "series": 19,
+      "folder": "series-19",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.7
+    },
+    {
+      "series": 20,
+      "folder": "series-20",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.7
+    },
+    {
+      "series": 21,
+      "folder": "series-21",
+      "tests": 4,
+      "parts": 12,
+      "question_or_cue_items": 52,
+      "audio_files": 40,
+      "json_size_kb": 10.5
+    }
+  ]
+}
