@@ -1,36 +1,37 @@
-# Build Manifest — `MockCompass_V0.1.0_20261228_1840`
+# Build Manifest — `MockCompass_V0.2.0_20261228_2320`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
-- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (Private, branch `main`)
-- **Stack**: React 19.1, Vite 6.3, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` 12.31 (`allowBuilds: { esbuild: true }` in `pnpm-workspace.yaml`).
-- **Node/Termux**: Node `v24.24.0`, Python `3.14`, `edge-tts`, `ffmpeg`.
+- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (currently `PUBLIC` on GitHub — see `SERIES_CONTEXT.md` notice!)
+- **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` 12.31 (`pnpm` ONLY).
+- **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
 
-## Key Files & Responsibilities
-- `index.html`: `<meta name="color-scheme" content="light dark">` + FOUC-prevention inline theme/contrast script.
-- `src/config/buildMeta.ts`: Semantic version metadata + `resolveAudioUrl(audioKey)` Cloudflare R2 / local `/audio/` adapter.
-- `src/utils/answerNormalizer.ts`: Deterministic L/R grader (`gradeAnswer`, `normalizeAnswer`), `listeningRawToBand`, `academicReadingRawToBand`, `gtReadingRawToBand`, `calculateOverallBand`, `ieltsToClb`.
-- `src/hooks/usePersistentState.ts`: Safe `localStorage` hook + `VocabCard` SM-2 scheduler (`scheduleVocabCard`).
-- `src/data/demoTests.ts`: Original Reading Passage 1 (*Living Walls Along the Bay of Bengal*), original Listening Q1–Q6, original Writing Task 1 (SVG chart data) & Task 2 prompt, multilingual mini-dictionary (`bn`/`hi`/`ur`).
-- `src/data/demoListeningTimestamps.json`: Frame-accurate speaker-turn timestamps matching `public/audio/original-demo/mc-demo-01-p1.mp3`.
-- `src/components/Header.tsx`: Nav shell + progressive-disclosure Display & CD-IELTS High Contrast dialog.
-- `src/components/HomeView.tsx`: Calm hero, Academic/GT track tabs, skill cards, calculator/vocab entry points.
-- `src/components/ListeningPlayer.tsx`: Audio player (`±10s`, `0.75×–2×`), synced click-to-seek transcript, Guided Mode, normalized score report.
-- `src/components/ReadingPlayer.tsx`: Accessible pointer+keyboard resizable split pane, token-GID highlights/notes/glossary/starring, Guided Evidence Mode, normalized score report.
-- `src/components/WritingWorkspace.tsx`: Spellcheck-off default editor, 60-min timer, inline SVG chart, autosaved drafts.
-- `src/components/BandCalculator.tsx`: Raw→band sliders, overall rounding, Target Band gap planner, CLB mapping.
-- `src/components/VocabNotebook.tsx`: Starred deck + SM-2 flip-card review.
-- `scripts/generate_demo_audio.py`: Reproducible multi-accent original MP3 generator (`edge-tts` + `ffmpeg`, retry/fallback safe).
-- `public/audio/original-demo/mc-demo-01-p1.mp3`: 822.9 KB, 140.1s original Part 1 demo audio (`en-GB-RyanNeural`, `en-GB-SoniaNeural`, `en-IN-PrabhatNeural`).
+## Architecture & Lazy-Loading Data Plan
+- `src/types/ielts.ts`: Strict TS interfaces for raw external Listening (4-part array, wrapped `questions.test_question`), Reading (single-part object, unwrapped `questions[]`), Writing (2-task array), Speaking (3-part array), and unified UI models.
+- `src/config/buildMeta.ts`: Pluggable `resolveAudioUrl` / `resolveImageUrl` using `VITE_AUDIO_CDN_BASE_URL`, `VITE_DATA_BASE_URL`, and `VITE_IMAGE_CDN_BASE_URL`. Blocks `oss.jumpinto.com` / `www.jumpinto.com` hotlinks. Zero secrets or GitHub tokens.
+- `src/data/contentAdapter.ts`: Zero-bundle runtime loader (`fetchAuthorizedJson` with `AbortController` + in-memory cache) and schema normalizers (`adaptListeningPayload`, `adaptReadingPartPayload`, `adaptWritingPayload`, `adaptSpeakingPayload`, `parseInlineTokens`, `computeRangeLabel`).
+- `src/data/originalFullPack.ts`: 100% original 4-skill demo test exercising EVERY question type, `<input=EXAMPLE>`, SVG map labeling, multi-select MCQ, silent reading breaks, non-uniform Reading ranges (`Q1–6`, `Q7–13`, `Q14–18`), Writing Task 1 SVG chart + Band 8 model samples, and Speaking Part 2 cue card with blank audio.
 
-## Local `localStorage` Keys
-- `mockcompass:color-scheme`, `mockcompass:color-scheme-ui`, `mockcompass:high-contrast`, `mockcompass:hc-bool`
-- `mockcompass:vocab-cards`
-- `mc:r1:answers`, `mc:r1:highlights`, `mc:r1:notes`
-- `mc:l1:answers`, `mc:w1:draft`, `mc:w2:draft`
+## UI Components
+- `src/components/Header.tsx`: All 4 skills + Vocab + Calc nav, global **Practice / Exam** mode pill, Keyboard Shortcuts button, Display & CD-IELTS High-Contrast menu (`Auto`, `Light`, `Dark`, `Black on Yellow`, `Yellow on Black`).
+- `src/components/HomeView.tsx`: Calm hero, Data/Audio storage badges, **Resume Last Practice** banner, Academic/GT track tabs, all 4 skill cards active, Calculator & Vocab entry points.
+- `src/components/ListeningPlayer.tsx`: Multi-part tabs, Exam lock mode, play/pause/seek/`±10s`/speed/volume/mute/loading/retry, pauses on part switch/unmount, live transcript highlight + manual-scroll-safe auto-scroll ("Follow Live"), reading breaks, `Space`/`←`/`→` shortcuts, Question Palette, Review Dashboard.
+- `src/components/ReadingPlayer.tsx`: Dynamic passage ranges, mobile `Passage | Questions` tabs, accessible pointer+keyboard split handle, mouse/touch multi-word selection bar (3 colors + Note + Clear), inline word glossary (BN/HI/UR), Guided Evidence Mode, Question Palette, Review Dashboard.
+- `src/components/QuestionRenderer.tsx`: Supports `input-note`, `input-table`, `input-summary`, `input-sentence`, `select-summary-given-list`, `select-given-list`, `mcq-single`, `mcq-multi`, `tfng`, `ynng`, `map-labeling`, and read-only `<input=EXAMPLE>` parsing + flag toggle.
+- `src/components/QuestionPalette.tsx`: Dynamic part-grouped numbered pills (`unanswered`, `answered`, `current`, `flagged`, `correct`, `wrong`) + completion count.
+- `src/components/ReviewDashboard.tsx`: Raw→band estimate, per-part summary, question-type accuracy bars, filter chips (`All / Incorrect / Unanswered / Flagged`), side-by-side table, evidence jump, retry/reset.
+- `src/components/WritingWorkspace.tsx`: `20m/40m/60m` presets, low-time warning, spellcheck-OFF default, SVG chart/image slot, progress bar, Exam-locked Band 8 model sample panel.
+- `src/components/SpeakingSimulator.tsx`: Parts 1–3, cue card (`1m prep → 2m speak` auto-transition), graceful blank-audio omission on Part 2, local `MediaRecorder` record/playback with mic-denied fallback.
+- `src/components/ShortcutsModal.tsx`: Accessible keyboard shortcuts dialog.
+- `src/components/BandCalculator.tsx` & `src/components/VocabNotebook.tsx`.
 
-## Next Steps (Phase 2)
-1. Connect backend API (Hono/FastAPI + PostgreSQL/Neon + Upstash Redis sliding-window quotas).
-2. Add SSE-streamed AI Writing Evaluator (JSON inline error spans + "+1 Band Rewrite" diff) + human anchor calibration suite.
-3. Add dual-path Speaking Recorder (`Web Speech API` eligibility + `MediaRecorder` `webm`/`mp4` → ASR + prosody metrics).
-4. Add full Longitudinal Analytics Dashboard (band trends, question-type weakness heatmap, pacing diagnostics).
-5. Expand original bank to 5+ full 4-skill Academic & General Training mock tests served from Cloudflare R2.
+## Tests & Utilities
+- `src/utils/answerNormalizer.ts`: Pipe-separated `|` splitting, date equivalence (`13 January` / `13th Jan` / `13.01`), multi-select unordered matching (`A,C` == `c & a`), UK/US spelling, number words, optional stopwords, unit shorthand, compact code matching, word-limit checks.
+- `tests/normalizer-and-adapter.test.ts`: 9 deterministic Node unit tests (`pnpm test:unit`).
+
+## LocalStorage Keys (`v2`)
+- `mockcompass:color-scheme`, `mockcompass:color-scheme-ui`, `mockcompass:high-contrast`, `mockcompass:v2:contrast-mode`
+- `mockcompass:v2:practice-mode`, `mockcompass:v2:last-session`, `mockcompass:vocab-cards`
+- `mc:v2:<testId>:l-answers`, `l-flags`, `l-submitted`, `l-timer`
+- `mc:v2:<testId>:r-answers`, `r-flags`, `r-highlights`, `r-notes`, `r-submitted`, `r-timer`
+- `mc:v2:<testId>:w1-draft`, `w2-draft`, `w-submitted`, `w-timer`
+- `mc:v2:speaking-notes`

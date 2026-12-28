@@ -7,29 +7,37 @@ import {
   Layers,
   Mic,
   PenLine,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { AUDIO_STORAGE_MODE, BUILD_META } from '../config/buildMeta';
+import { AUDIO_STORAGE_MODE, BUILD_META, DATA_STORAGE_MODE } from '../config/buildMeta';
+import type { LastSessionRecord, PracticeMode } from '../types/ielts';
 import type { AppView } from './Header';
 
 interface HomeViewProps {
   onNavigate: (view: AppView) => void;
   vocabCount: number;
+  practiceMode: PracticeMode;
+  onChangePracticeMode: (mode: PracticeMode) => void;
+  lastSession: LastSessionRecord | null;
 }
 
-export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
+export function HomeView({
+  onNavigate,
+  vocabCount,
+  practiceMode,
+  onChangePracticeMode,
+  lastSession,
+}: HomeViewProps) {
   const [track, setTrack] = useState<'academic' | 'general'>('academic');
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Calm Hero */}
       <section
-        className="rounded-2xl border p-6 sm:p-10"
-        style={{
-          backgroundColor: 'var(--mc-surface)',
-          borderColor: 'var(--mc-border)',
-        }}
+        className="rounded-2xl border p-6 sm:p-9"
+        style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -43,7 +51,13 @@ export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
             style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}
           >
-            Audio Source: {AUDIO_STORAGE_MODE}
+            Data: {DATA_STORAGE_MODE}
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+            style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}
+          >
+            Audio: {AUDIO_STORAGE_MODE}
           </span>
         </div>
 
@@ -52,19 +66,19 @@ export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
           <span style={{ color: 'var(--mc-brand)' }}>South Asian students</span>.
         </h1>
         <p className="mt-3 max-w-2xl text-sm sm:text-base" style={{ color: 'var(--mc-muted)' }}>
-          Practice with Guided Evidence Mode, token-level highlights &amp; Bangla / Hindi / Urdu quick
-          glossary, CD-IELTS high-contrast mode, normalized answer checking, and click-to-seek
-          multi-accent Listening audio.
+          All 4 IELTS skills with Practice &amp; Simulation Exam modes, dynamic question palettes,
+          text-selection highlighting &amp; notes, Bangla / Hindi / Urdu glossary, normalized
+          pipe-variant grading, and CD-IELTS accessibility contrast themes.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('listening')}
             className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-95"
             style={{ backgroundColor: 'var(--mc-brand)' }}
           >
-            Try Listening Demo
+            Start Listening
             <ArrowRight className="h-4 w-4" />
           </button>
           <button
@@ -73,22 +87,62 @@ export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
             className="inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-bold transition"
             style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface-muted)' }}
           >
-            Try Reading Player
+            Open Reading
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('calculator')}
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition"
-            style={{ borderColor: 'var(--mc-border)' }}
+
+          <div
+            className="inline-flex items-center rounded-xl border p-1"
+            style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
           >
-            <Calculator className="h-4 w-4" />
-            Band Calculator
-          </button>
+            {(['practice', 'exam'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={practiceMode === m}
+                onClick={() => onChangePracticeMode(m)}
+                className="rounded-lg px-3 py-1 text-xs font-bold capitalize"
+                style={{
+                  backgroundColor: practiceMode === m ? (m === 'exam' ? '#b45309' : 'var(--mc-brand)') : 'transparent',
+                  color: practiceMode === m ? '#fff' : 'var(--mc-muted)',
+                }}
+              >
+                {m} Mode
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
+      {/* Resume Where You Left Off */}
+      {lastSession && (
+        <section
+          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4"
+          style={{ backgroundColor: 'var(--mc-brand-soft)', borderColor: 'var(--mc-brand)' }}
+        >
+          <div className="flex items-center gap-3">
+            <PlayCircle className="h-6 w-6 shrink-0" style={{ color: 'var(--mc-brand)' }} />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+                Resume Last Practice · {lastSession.mode} Mode
+              </p>
+              <p className="text-sm font-semibold">
+                {lastSession.label} — Part {lastSession.part} ({lastSession.answeredCount}/{lastSession.totalCount})
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate(lastSession.skill)}
+            className="rounded-xl px-4 py-2 text-xs font-bold text-white"
+            style={{ backgroundColor: 'var(--mc-brand)' }}
+          >
+            Resume
+          </button>
+        </section>
+      )}
+
       {/* Track Tabs */}
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="IELTS Track"
@@ -123,20 +177,20 @@ export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
         </span>
       </div>
 
-      {/* Original Sample Test Card */}
+      {/* All 4 Active Skill Cards */}
       <section className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <SkillCard
-          title="Listening · Part 1"
-          subtitle="Harbour Marine Centre Enquiry (Multi-accent TTS + Turn Seek)"
-          badge="Original Audio"
+          title="Listening · Parts 1–2"
+          subtitle="Multi-accent MP3 + live sentence highlight, silent break marker, SVG map & multi-select MCQ."
+          badge="Audio Synced"
           color="var(--mc-listening)"
           soft="var(--mc-listening-soft)"
           icon={<Headphones className="h-5 w-5" />}
           onClick={() => onNavigate('listening')}
         />
         <SkillCard
-          title={track === 'academic' ? 'Reading · Passage 1' : 'Reading · GT Preview'}
-          subtitle="Living Walls Along the Bay of Bengal (Token-GID + Glossary)"
+          title={track === 'academic' ? 'Reading · 3 Passages' : 'Reading · Dynamic Preview'}
+          subtitle="Shifted Q1–6 / Q7–13 / Q14–18 ranges, table/TFNG/YNNG/headings, selection highlight & notes."
           badge="Split Pane"
           color="var(--mc-reading)"
           soft="var(--mc-reading-soft)"
@@ -145,21 +199,21 @@ export function HomeView({ onNavigate, vocabCount }: HomeViewProps) {
         />
         <SkillCard
           title="Writing · Tasks 1 & 2"
-          subtitle="Spellcheck-off CD-IELTS workspace + SVG data chart"
-          badge="Draft Autosave"
+          subtitle="20m/40m/60m timer, spellcheck-off default, SVG chart, and Exam-locked Band 8 model samples."
+          badge="Autosaved"
           color="var(--mc-writing)"
           soft="var(--mc-writing-soft)"
           icon={<PenLine className="h-5 w-5" />}
           onClick={() => onNavigate('writing')}
         />
         <SkillCard
-          title="Speaking · Phase 2"
-          subtitle="Dual-path Web Speech + MediaRecorder + SSE rubric grading"
-          badge="Next Milestone"
+          title="Speaking · Parts 1–3"
+          subtitle="Part 2 cue card (1m prep → 2m speak timer), local MediaRecorder playback & blank-audio guard."
+          badge="Interactive"
           color="var(--mc-speaking)"
           soft="var(--mc-speaking-soft)"
           icon={<Mic className="h-5 w-5" />}
-          disabled
+          onClick={() => onNavigate('speaking')}
         />
       </section>
 
@@ -227,7 +281,6 @@ function SkillCard({
   soft,
   icon,
   onClick,
-  disabled,
 }: {
   title: string;
   subtitle: string;
@@ -235,15 +288,13 @@ function SkillCard({
   color: string;
   soft: string;
   icon: React.ReactNode;
-  onClick?: () => void;
-  disabled?: boolean;
+  onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
-      className="flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition hover:shadow-md disabled:cursor-not-allowed disabled:opacity-75"
+      className="flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition hover:shadow-md"
       style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
     >
       <div>
@@ -267,8 +318,8 @@ function SkillCard({
         </p>
       </div>
       <div className="mt-4 flex items-center gap-1 text-xs font-bold" style={{ color }}>
-        {disabled ? 'Planned in Phase 2' : 'Start Practice'}
-        {!disabled && <ArrowRight className="h-3.5 w-3.5" />}
+        Start Practice
+        <ArrowRight className="h-3.5 w-3.5" />
       </div>
     </button>
   );

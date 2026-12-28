@@ -1,11 +1,14 @@
 /**
  * Deterministic IELTS Listening & Reading answer normalizer + official band converters.
- * Fixes common naive string-match bugs such as:
- *  - "kn2656t" vs "KN26 56T" (whitespace/casing)
- *  - "30" vs "thirty" (number-word equivalence)
- *  - "23rd March" vs "23rd (of) March" (optional connector tokens)
- *  - "color" vs "colour" (UK/US spelling pairs)
- *  - "1.5m" / "1.5 meters" / "1.5 metres" (unit normalization)
+ * Handles:
+ *  - Pipe-separated accepted variants: "10 | ten", "roads | road system", "13 January | 13th January | 13.01 | 13.1"
+ *  - Whitespace & casing: "kn2656t" vs "KN26 56T"
+ *  - Number-word equivalence: "30" vs "thirty"
+ *  - Optional connector tokens: "23rd March" vs "23rd (of) March"
+ *  - UK/US spelling pairs: "color" vs "colour", "metre" vs "meter"
+ *  - Unit shorthand: "1.5m" / "1.5 meters" / "1.5 metres"
+ *  - Date equivalence: "13 January" / "13th Jan" / "13.01" / "13.1"
+ *  - Multi-select unordered MCQ sets: "C, A" == "A,C" == "A & C" == "AC"
  */
 
 const NUMBER_WORDS: Record<string, string> = {
@@ -39,6 +42,33 @@ const NUMBER_WORDS: Record<string, string> = {
   ninety: '90',
 };
 
+const MONTH_MAP: Record<string, string> = {
+  jan: '1',
+  january: '1',
+  feb: '2',
+  february: '2',
+  mar: '3',
+  march: '3',
+  apr: '4',
+  april: '4',
+  may: '5',
+  jun: '6',
+  june: '6',
+  jul: '7',
+  july: '7',
+  aug: '8',
+  august: '8',
+  sep: '9',
+  sept: '9',
+  september: '9',
+  oct: '10',
+  october: '10',
+  nov: '11',
+  november: '11',
+  dec: '12',
+  december: '12',
+};
+
 const UK_US_SPELLING: Array<[string, string]> = [
   ['colour', 'color'],
   ['centre', 'center'],
@@ -65,6 +95,13 @@ const UK_US_SPELLING: Array<[string, string]> = [
   ['harbour', 'harbor'],
   ['labour', 'labor'],
   ['honour', 'honor'],
+  ['catalogue', 'catalog'],
+  ['dialogue', 'dialog'],
+  ['modelling', 'modeling'],
+  ['enrolment', 'enrollment'],
+  ['fulfil', 'fulfill'],
+  ['kilometre', 'kilometer'],
+  ['centimetre', 'centimeter'],
 ];
 
 const OPTIONAL_STOPWORDS = new Set(['a', 'an', 'the', 'of']);
@@ -75,6 +112,7 @@ export interface AnswerRule {
   ignoreWhitespace?: boolean;
   allowOptionalStopwords?: boolean;
   allowUnitShorthand?: boolean;
+  isMultiSelect?: boolean;
 }
 
 export interface GradeResult {
@@ -83,6 +121,31 @@ export interface GradeResult {
   wordCount: number;
   normalizedUser: string;
   matchedAnswer?: string;
+}
+
+/** Splits pipe-separated raw answer keys (e.g. "10 | ten" or "roads | road system") cleanly. */
+export function splitAcceptedVariants(raw: string | string[]): string[] {
+  const list = Array.isArray(raw) ? raw : [raw];
+  const out: string[] = [];
+  for (const item of list) {
+    if (!item) continue;
+    for (const part of item.split('|')) {
+      const cleaned = part.trim();
+      if (cleaned && !out.includes(cleaned)) out.push(cleaned);
+    }
+  }
+  return out;
+}
+
+/** Builds an AnswerRule directly from a pipe-delimited string or string array. */
+export function buildAnswerRule(
+  raw: string | string[],
+  opts?: Omit<AnswerRule, 'accepted'>
+): AnswerRule {
+  return {
+    accepted: splitAcceptedVariants(raw),
+    ...opts,
+  };
 }
 
 export function countWords(input: string): number {
@@ -103,6 +166,56 @@ function canonicalizeToken(token: string): string {
   return t;
 }
 
+/** Normalizes simple date expressions like "13th January", "13.01", "13.1" -> "date:13-1". */
+function tryNormalizeDate(input: string): string | null {
+  const s = input.trim().toLowerCase().replace(/\bof\b/g, ' ').replace(/\s+/g, ' ');
+  // "13.01" / "13/1" / "13-01"
+  const numMatch = s.match(/^(\d{1,2})[./-](\d{1,2})$/);
+  if (numMatch) {
+    const d = Number(numMatch[1]);
+    const m = Number(numMatch[2]);
+    if (d >= 1 && d <= 31 && m >= 1 && m <= 12) {
+      return `date:${d}-${m}`;
+    }
+  }
+  // "13th january" / "13 jan"
+  const dm = s.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)$/);
+  if (dm && dm[2] in MONTH_MAP) {
+    return `date:${Number(dm[1])}-${MONTH_MAP[dm[2]]}`;
+  }
+  // "january 13th"
+  const md = s.match(/^([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?$/);
+  if (md && md[1] in MONTH_MAP) {
+    return `date:${Number(md[2])}-${MONTH_MAP[md[1]]}`;
+  }
+  return null;
+}
+
+/** Normalizes unordered multi-select option codes like "C, A", "A & C", "AC" -> "A,C". */
+export function normalizeMultiSelect(input: string): string {
+  const cleaned = input.trim().toUpperCase().replace(/\bAND\b/g, ',');
+  const rawTokens = cleaned.split(/[\s,/&;]+/).filter(Boolean);
+  const letters: string[] = [];
+  for (const tok of rawTokens) {
+    if (/^[A-Z]$/.test(tok)) {
+      letters.push(tok);
+    } else if (/^[A-Z]{2,5}$/.test(tok)) {
+      letters.push(...tok.split(''));
+    } else {
+      letters.push(tok);
+    }
+  }
+  return Array.from(new Set(letters)).sort().join(',');
+}
+
+/** Expands optional parenthetical text inside answer keys like "23rd (of) March" -> both forms. */
+function expandParentheticals(candidate: string): string[] {
+  if (!candidate.includes('(')) return [candidate];
+  const without = candidate.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const withText = candidate.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  return Array.from(new Set([withText, without].filter(Boolean)));
+}
+
 export function normalizeAnswer(
   raw: string,
   options?: { ignoreWhitespace?: boolean; allowOptionalStopwords?: boolean; allowUnitShorthand?: boolean }
@@ -110,7 +223,7 @@ export function normalizeAnswer(
   let s = raw.trim().toLowerCase();
   if (!s) return '';
 
-  // Preserve decimal points between digits and normalize % / "per cent" -> "percent"
+  // Normalize percentages, currency spacing, apostrophes, and punctuation
   s = s
     .replace(/(\d)\s*%/g, '$1 percent ')
     .replace(/\bper\s+cent\b/g, 'percent')
@@ -120,8 +233,9 @@ export function normalizeAnswer(
 
   if (options?.allowUnitShorthand) {
     s = s
-      .replace(/(\d+(?:\.\d+)?)\s*(?:m|meter|meters|metre|metres)\b/g, '$1 meter')
+      .replace(/(\d+(?:\.\d+)?)\s*(?:cm|centimetre|centimetres|centimeter|centimeters)\b/g, '$1 centimeter')
       .replace(/(\d+(?:\.\d+)?)\s*(?:km|kilometre|kilometres|kilometer|kilometers)\b/g, '$1 kilometer')
+      .replace(/(\d+(?:\.\d+)?)\s*(?:m|meter|meters|metre|metres)\b/g, '$1 meter')
       .replace(/(\d+(?:\.\d+)?)\s*(?:kg|kilo|kilos|kilogram|kilograms)\b/g, '$1 kilogram')
       .replace(/(\d+(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)\b/g, '$1 hour')
       .replace(/(\d+(?:\.\d+)?)\s*(?:min|mins|minute|minutes)\b/g, '$1 minute');
@@ -137,31 +251,34 @@ export function normalizeAnswer(
     tokens = tokens.filter((t) => !OPTIONAL_STOPWORDS.has(t));
   }
 
-  if (options?.ignoreWhitespace) {
-    return tokens.join('');
-  }
-  return tokens.join(' ');
+  return options?.ignoreWhitespace ? tokens.join('') : tokens.join(' ');
 }
 
 export function gradeAnswer(userInput: string, rule: AnswerRule): GradeResult {
   const trimmed = userInput.trim();
   if (!trimmed) {
-    return {
-      isCorrect: false,
-      status: 'unanswered',
-      wordCount: 0,
-      normalizedUser: '',
-    };
+    return { isCorrect: false, status: 'unanswered', wordCount: 0, normalizedUser: '' };
+  }
+
+  const expandedCandidates = splitAcceptedVariants(rule.accepted).flatMap(expandParentheticals);
+  if (expandedCandidates.length === 0) {
+    return { isCorrect: false, status: 'wrong', wordCount: countWords(trimmed), normalizedUser: trimmed.toLowerCase() };
+  }
+
+  // Multi-select unordered matching ("A,C" == "c & a" == "AC")
+  if (rule.isMultiSelect) {
+    const uSet = normalizeMultiSelect(trimmed);
+    for (const cand of expandedCandidates) {
+      if (uSet === normalizeMultiSelect(cand)) {
+        return { isCorrect: true, status: 'correct', wordCount: countWords(trimmed), normalizedUser: uSet, matchedAnswer: cand };
+      }
+    }
+    return { isCorrect: false, status: 'wrong', wordCount: countWords(trimmed), normalizedUser: uSet };
   }
 
   const wc = countWords(trimmed);
   if (rule.maxWords && wc > rule.maxWords) {
-    return {
-      isCorrect: false,
-      status: 'over-limit',
-      wordCount: wc,
-      normalizedUser: normalizeAnswer(trimmed, rule),
-    };
+    return { isCorrect: false, status: 'over-limit', wordCount: wc, normalizedUser: normalizeAnswer(trimmed, rule) };
   }
 
   const normOpts = {
@@ -171,36 +288,39 @@ export function gradeAnswer(userInput: string, rule: AnswerRule): GradeResult {
   };
 
   const userNorm = normalizeAnswer(trimmed, normOpts);
-  for (const candidate of rule.accepted) {
+  const userDate = tryNormalizeDate(trimmed);
+
+  for (const candidate of expandedCandidates) {
     const candNorm = normalizeAnswer(candidate, normOpts);
     if (userNorm === candNorm) {
-      return {
-        isCorrect: true,
-        status: 'correct',
-        wordCount: wc,
-        normalizedUser: userNorm,
-        matchedAnswer: candidate,
-      };
+      return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userNorm, matchedAnswer: candidate };
+    }
+    // Date equivalence (e.g. "13.1" == "13th January" == "13 January")
+    if (userDate) {
+      const candDate = tryNormalizeDate(candidate);
+      if (candDate && candDate === userDate) {
+        return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userDate, matchedAnswer: candidate };
+      }
+    }
+    // Compact code match (e.g. "kn2656t" == "KN26 56T")
+    if (
+      /\d/.test(userNorm) &&
+      userNorm.replace(/\s+/g, '') === candNorm.replace(/\s+/g, '')
+    ) {
+      return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userNorm, matchedAnswer: candidate };
     }
   }
 
-  // Fallback compact comparison for codes like postcodes ("KN26 56T" vs "kn2656t")
-  if (userNorm.replace(/\s+/g, '') === normalizeAnswer(rule.accepted[0], normOpts).replace(/\s+/g, '') && /\d/.test(userNorm)) {
-    return {
-      isCorrect: true,
-      status: 'correct',
-      wordCount: wc,
-      normalizedUser: userNorm,
-      matchedAnswer: rule.accepted[0],
-    };
-  }
+  return { isCorrect: false, status: 'wrong', wordCount: wc, normalizedUser: userNorm };
+}
 
-  return {
-    isCorrect: false,
-    status: 'wrong',
-    wordCount: wc,
-    normalizedUser: userNorm,
-  };
+/** Scales raw score from a partial quiz (e.g. 6 or 12 Qs) cleanly onto 0-40 only when displaying band estimates. */
+export function scaledRawToBand(correct: number, total: number, kind: 'listening' | 'academic-reading' | 'gt-reading'): number {
+  if (total <= 0) return 0;
+  const scaled = Math.round((correct / total) * 40);
+  if (kind === 'listening') return listeningRawToBand(scaled);
+  if (kind === 'academic-reading') return academicReadingRawToBand(scaled);
+  return gtReadingRawToBand(scaled);
 }
 
 /** Official IELTS Listening raw score (0-40) to Band score. */
@@ -297,7 +417,6 @@ export function ieltsToClb(skill: 'listening' | 'reading' | 'writing' | 'speakin
     if (band >= 3.5) return 4;
     return 3;
   }
-  // Writing & Speaking
   if (band >= 7.5) return 10;
   if (band >= 7.0) return 9;
   if (band >= 6.5) return 8;

@@ -11,15 +11,15 @@
           document.querySelector('meta[name="color-scheme"]').content = cs;
         }
         var hc = localStorage.getItem('mockcompass:high-contrast');
-        if (hc === 'yellow-black') {
-          document.documentElement.dataset.contrast = 'yellow-black';
+        if (hc === 'black-on-yellow' || hc === 'yellow-on-black' || hc === 'yellow-black') {
+          document.documentElement.dataset.contrast = hc === 'yellow-black' ? 'black-on-yellow' : hc;
         }
       } catch (e) {}
     </script>
     <title>MockCompass · IELTS — Free Distraction-Free Mock Tests, Band Calculator &amp; Guided Practice</title>
     <meta
       name="description"
-      content="MockCompass is an independent, distraction-free IELTS practice platform built for Bangladeshi, Indian, and Pakistani students with guided evidence highlighting, normalized grading, and official band calculators."
+      content="MockCompass is an independent, distraction-free IELTS practice platform built for Bangladeshi, Indian, and Pakistani students with guided evidence highlighting, normalized grading, exam mode, speaking cue cards, and official band calculators."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

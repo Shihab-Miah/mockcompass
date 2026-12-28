@@ -1,14 +1,15 @@
 {
   "name": "mockcompass",
   "private": true,
-  "version": "0.1.0",
-  "description": "MockCompass — Distraction-free IELTS practice platform with original content, token-GID annotation engine, deterministic grading normalizer, and pluggable R2 audio storage.",
+  "version": "0.2.0",
+  "description": "MockCompass — Distraction-free IELTS practice platform across all 4 skills with Practice/Exam modes, token-GID highlights, normalized grading, dynamic question palettes, review dashboard, and pluggable R2 audio/data adapters.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --test tests/normalizer-and-adapter.test.ts",
     "audio:demo": "python3 scripts/generate_demo_audio.py"
   },
   "dependencies": {
