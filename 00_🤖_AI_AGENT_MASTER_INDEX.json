@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-29T02:32:53.123738+00:00",
+  "project": "MockCompass — IELTS Listening Dataset (Academic 01–21)",
+  "root_path": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING",
+  "status": "READY_FOR_PRODUCTION_AND_SUBMISSION",
+  "quick_entry_points": {
+    "master_index": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/00_🤖_AI_AGENT_MASTER_INDEX.json",
+    "audio_mp3_root": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/01_🎵_Audio_MP3",
+    "audio_url_manifest": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/01_🎵_Audio_MP3/00_🔗_AUDIO_URLS_MANIFEST/🎵_MockCompass_Audio_Manifest_336.json",
+    "question_subtitle_root": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON",
+    "question_subtitle_index": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON/INDEX.json",
+    "question_images_dir": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON/images",
+    "docs_dir": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON/docs",
+    "audio_index_json": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON/audio_index.json",
+    "manifest_md": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/02_📑_Questions_Answers_Subtitles_JSON/MANIFEST.md"
+  },
+  "verified_totals": {
+    "series_count": 21,
+    "test_json_files": 84,
+    "listening_parts": 336,
+    "audio_mp3_files": 336,
+    "audio_total_mb": 1173.82,
+    "answer_keys_filled": 3366,
+    "subtitle_utterances": 21986,
+    "question_images": 49,
+    "doc_files": 3,
+    "external_jumpinto_audio_urls_in_jsons": 0,
+    "duplicate_subtitle_folders_removed": 1,
+    "image_format": "webp (49/49 HD vector/restored incl. a21t2l2.webp; originals in 05_🗄️_ORIGINAL_IMAGES_JPG_BACKUP/listening/)"
+  },
+  "folder_structure": {
+    "00_🤖_AI_AGENT_MASTER_INDEX.json": "THIS FILE — read first for complete listening layout, paths, schemas, and GitHub/R2 wiring.",
+    "01_🎵_Audio_MP3": {
+      "files": 337,
+      "contents": "00_🔗_AUDIO_URLS_MANIFEST/🎵_MockCompass_Audio_Manifest_336.json + Academic_IELTS_01..21/ (336 MP3s)."
+    },
+    "02_📑_Questions_Answers_Subtitles_JSON": {
+      "files": 138,
+      "contents": "series-1..21/ (84 JSONs: questions + 3,366 answers + 21,986 subtitles, all image refs updated to .webp), images/ (49/49 HD WebPs incl. a21t2l2.webp + images_index.json), docs/ (3), INDEX.json, audio_index.json, MANIFEST.md."
+    }
+  },
+  "schemas": {
+    "question_subtitle_json": {
+      "path_pattern": "02_📑_Questions_Answers_Subtitles_JSON/series-{1..21}/test-{01..04}.json",
+      "root_type": "array of 4 part objects (Part 1..4)",
+      "part_keys": [
+        "part",
+        "transcript",
+        "questions",
+        "answer_key"
+      ],
+      "transcript_path": "part.transcript.test_text -> { audio_src, title, audioscript, audioscript_blocks }",
+      "utterance_keys": [
+        "index",
+        "sentence_gid",
+        "speaker",
+        "start_time",
+        "end_time",
+        "text",
+        "items"
+      ],
+      "answer_key_item_keys": [
+        "question_id",
+        "correct_answer",
+        "user_answer",
+        "judgement"
+      ],
+      "sync_granularity": "Sentence/utterance-level start_time & end_time (seconds, float). Live highlight tracks active utterance."
+    },
+    "audio_manifest_json": {
+      "path": "01_🎵_Audio_MP3/00_🔗_AUDIO_URLS_MANIFEST/🎵_MockCompass_Audio_Manifest_336.json",
+      "entries": 336,
+      "entry_keys": [
+        "id",
+        "book",
+        "test",
+        "part",
+        "folder",
+        "filename",
+        "branch",
+        "audio_key",
+        "github_raw_url",
+        "github_blob_url",
+        "github_api_url",
+        "size_bytes",
+        "git_blob_sha",
+        "local_path",
+        "subtitle_json_path",
+        "subtitle_json_key"
+      ],
+      "join_key_example": "audio_key='Academic_IELTS_01/Academic IELTS 1 - Test 1 - Part 1.mp3' <-> subtitle_json_key='series-1/test-01.json' (part 1)"
+    }
+  },
+  "github_and_deployment": {
+    "repository": "Shihab-Miah/mockcompass",
+    "visibility": "PUBLIC (temporary for quick testing; migrate to Cloudflare R2 before full launch)",
+    "branches": {
+      "main": "Website code + src/config/buildMeta.ts + src/data/audioManifest.json",
+      "audio-part-1": "Orphan branch — Academic_IELTS_01 to Academic_IELTS_14 (224 MP3s)",
+      "audio-part-2": "Orphan branch — Academic_IELTS_15 to Academic_IELTS_21 (112 MP3s)"
+    },
+    "audio_mode_env_switch": {
+      "local_dev": "Leave VITE_AUDIO_SOURCE and VITE_AUDIO_CDN_BASE_URL blank -> /audio/<audio_key>",
+      "quick_github_testing": "VITE_AUDIO_SOURCE=github (rate limit: 60 req/hr/IP unauthenticated)",
+      "production_cloudflare_r2": "VITE_AUDIO_CDN_BASE_URL=https://audio.mockcompass.com (10 GB free, 10M Class B reads/mo, $0 egress)"
+    }
+  },
+  "rules_for_next_ai_agent": [
+    "This folder (00_🎧_IELTS_LISTENING) is the SOLE, complete source for all IELTS Listening data.",
+    "Do NOT look inside sibling folders (01_Web_Pages_and_Code, 02_Spreadsheets_and_Indexes, 04_Documents_and_PDFs, 05_Local_Exports_and_URLs) for listening data.",
+    "Use 01_🎵_Audio_MP3/00_🔗_AUDIO_URLS_MANIFEST/🎵_MockCompass_Audio_Manifest_336.json to map every MP3, GitHub URL, and subtitle JSON.",
+    "Use 02_📑_Questions_Answers_Subtitles_JSON/series-{1..21}/test-{01..04}.json for questions, answer keys, and subtitles.",
+    "Never rename Academic_IELTS_01..21 or series-1..21 — they are locked to GitHub branches and audio_key paths.",
+    "Never reference oss.jumpinto.com or mock_audio_src (already removed from all 84 JSONs).",
+    "Never expose any GitHub PAT or secret in frontend JS/HTML."
+  ],
+  "series": [
+    {
+      "series": 1,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_01",
+      "audio_count": 16,
+      "audio_bytes": 30773099,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-1",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 166,
+      "subtitles": 1074
+    },
+    {
+      "series": 2,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_02",
+      "audio_count": 16,
+      "audio_bytes": 40297216,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-2",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 942
+    },
+    {
+      "series": 3,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_03",
+      "audio_count": 16,
+      "audio_bytes": 87162976,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-3",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1043
+    },
+    {
+      "series": 4,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_04",
+      "audio_count": 16,
+      "audio_bytes": 99264465,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-4",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1104
+    },
+    {
+      "series": 5,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_05",
+      "audio_count": 16,
+      "audio_bytes": 23407645,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-5",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1079
+    },
+    {
+      "series": 6,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_06",
+      "audio_count": 16,
+      "audio_bytes": 21595415,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-6",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1025
+    },
+    {
+      "series": 7,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_07",
+      "audio_count": 16,
+      "audio_bytes": 23059461,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-7",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 989
+    },
+    {
+      "series": 8,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_08",
+      "audio_count": 16,
+      "audio_bytes": 23407496,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-8",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1041
+    },
+    {
+      "series": 9,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_09",
+      "audio_count": 16,
+      "audio_bytes": 23712465,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-9",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1084
+    },
+    {
+      "series": 10,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_10",
+      "audio_count": 16,
+      "audio_bytes": 23978067,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-10",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 996
+    },
+    {
+      "series": 11,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_11",
+      "audio_count": 16,
+      "audio_bytes": 26486223,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-11",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1111
+    },
+    {
+      "series": 12,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_12",
+      "audio_count": 16,
+      "audio_bytes": 26982096,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-12",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1071
+    },
+    {
+      "series": 13,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_13",
+      "audio_count": 16,
+      "audio_bytes": 25517501,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-13",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1072
+    },
+    {
+      "series": 14,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_14",
+      "audio_count": 16,
+      "audio_bytes": 38234609,
+      "github_branch": "audio-part-1",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-14",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1079
+    },
+    {
+      "series": 15,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_15",
+      "audio_count": 16,
+      "audio_bytes": 115178129,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-15",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1056
+    },
+    {
+      "series": 16,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_16",
+      "audio_count": 16,
+      "audio_bytes": 101668775,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-16",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1013
+    },
+    {
+      "series": 17,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_17",
+      "audio_count": 16,
+      "audio_bytes": 100770569,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-17",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1049
+    },
+    {
+      "series": 18,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_18",
+      "audio_count": 16,
+      "audio_bytes": 49638454,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-18",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1005
+    },
+    {
+      "series": 19,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_19",
+      "audio_count": 16,
+      "audio_bytes": 95590481,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-19",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1105
+    },
+    {
+      "series": 20,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_20",
+      "audio_count": 16,
+      "audio_bytes": 143729514,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-20",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1016
+    },
+    {
+      "series": 21,
+      "audio_folder": "01_🎵_Audio_MP3/Academic_IELTS_21",
+      "audio_count": 16,
+      "audio_bytes": 110380075,
+      "github_branch": "audio-part-2",
+      "json_folder": "02_📑_Questions_Answers_Subtitles_JSON/series-21",
+      "test_files": [
+        "test-01.json",
+        "test-02.json",
+        "test-03.json",
+        "test-04.json"
+      ],
+      "parts": 16,
+      "answers": 160,
+      "subtitles": 1032
+    }
+  ],
+  "parent_folder": "/sdcard/Download/IELTS buddy"
+}

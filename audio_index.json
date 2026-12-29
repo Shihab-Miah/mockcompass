@@ -1,0 +1,2233 @@
+{
+  "generated": "2026-12-28",
+  "description": "Audio file index — maps series/test/part to local MP3 paths",
+  "audio_base": "/sdcard/Download/IELTS buddy/00_🎧_IELTS_LISTENING/01_🎵_Audio_MP3/",
+  "mapping": {
+    "a01": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1566099
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t1l2.mp3",
+          "exists": true,
+          "size_bytes": 3033371
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1408946
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1694830
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1655751
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t2l2.mp3",
+          "exists": true,
+          "size_bytes": 2797595
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1393482
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1393691
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1547500
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1495046
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1174680
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t3l4.mp3",
+          "exists": true,
+          "size_bytes": 5551259
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1614373
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1450115
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1675604
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_01/Academic IELTS 1 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a01/a01t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1320757
+        }
+      }
+    },
+    "a02": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t1l1.mp3",
+          "exists": true,
+          "size_bytes": 2483493
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t1l2.mp3",
+          "exists": true,
+          "size_bytes": 2634586
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t1l3.mp3",
+          "exists": true,
+          "size_bytes": 2110465
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t1l4.mp3",
+          "exists": true,
+          "size_bytes": 3010958
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t2l1.mp3",
+          "exists": true,
+          "size_bytes": 3369776
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t2l2.mp3",
+          "exists": true,
+          "size_bytes": 2326341
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t2l3.mp3",
+          "exists": true,
+          "size_bytes": 2112764
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t2l4.mp3",
+          "exists": true,
+          "size_bytes": 2382556
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t3l1.mp3",
+          "exists": true,
+          "size_bytes": 2603239
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t3l2.mp3",
+          "exists": true,
+          "size_bytes": 2205342
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t3l3.mp3",
+          "exists": true,
+          "size_bytes": 2348284
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t3l4.mp3",
+          "exists": true,
+          "size_bytes": 2889332
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t4l1.mp3",
+          "exists": true,
+          "size_bytes": 2465521
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t4l2.mp3",
+          "exists": true,
+          "size_bytes": 2214537
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t4l3.mp3",
+          "exists": true,
+          "size_bytes": 2630197
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_02/Academic IELTS 2 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a02/a02t4l4.mp3",
+          "exists": true,
+          "size_bytes": 2509825
+        }
+      }
+    },
+    "a03": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t1l1.mp3",
+          "exists": true,
+          "size_bytes": 5464195
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t1l2.mp3",
+          "exists": true,
+          "size_bytes": 6861433
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t1l3.mp3",
+          "exists": true,
+          "size_bytes": 4599856
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t1l4.mp3",
+          "exists": true,
+          "size_bytes": 6775333
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t2l1.mp3",
+          "exists": true,
+          "size_bytes": 5653949
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t2l2.mp3",
+          "exists": true,
+          "size_bytes": 4444375
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t2l3.mp3",
+          "exists": true,
+          "size_bytes": 5776829
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t2l4.mp3",
+          "exists": true,
+          "size_bytes": 5611735
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t3l1.mp3",
+          "exists": true,
+          "size_bytes": 5961567
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t3l2.mp3",
+          "exists": true,
+          "size_bytes": 4863588
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t3l3.mp3",
+          "exists": true,
+          "size_bytes": 4417208
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t3l4.mp3",
+          "exists": true,
+          "size_bytes": 5931056
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t4l1.mp3",
+          "exists": true,
+          "size_bytes": 5210076
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t4l2.mp3",
+          "exists": true,
+          "size_bytes": 4612395
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t4l3.mp3",
+          "exists": true,
+          "size_bytes": 4512084
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_03/Academic IELTS 3 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a03/a03t4l4.mp3",
+          "exists": true,
+          "size_bytes": 6467297
+        }
+      }
+    },
+    "a04": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t1l1.mp3",
+          "exists": true,
+          "size_bytes": 6433839
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t1l2.mp3",
+          "exists": true,
+          "size_bytes": 5790190
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t1l3.mp3",
+          "exists": true,
+          "size_bytes": 6486928
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t1l4.mp3",
+          "exists": true,
+          "size_bytes": 5681103
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t2l1.mp3",
+          "exists": true,
+          "size_bytes": 6444288
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t2l2.mp3",
+          "exists": true,
+          "size_bytes": 5586226
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t2l3.mp3",
+          "exists": true,
+          "size_bytes": 4838497
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t2l4.mp3",
+          "exists": true,
+          "size_bytes": 7843624
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t3l1.mp3",
+          "exists": true,
+          "size_bytes": 6209395
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t3l2.mp3",
+          "exists": true,
+          "size_bytes": 5773775
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t3l3.mp3",
+          "exists": true,
+          "size_bytes": 6508547
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t3l4.mp3",
+          "exists": true,
+          "size_bytes": 5691855
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t4l1.mp3",
+          "exists": true,
+          "size_bytes": 7502142
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t4l2.mp3",
+          "exists": true,
+          "size_bytes": 5359577
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t4l3.mp3",
+          "exists": true,
+          "size_bytes": 7343212
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_04/Academic IELTS 4 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a04/a04t4l4.mp3",
+          "exists": true,
+          "size_bytes": 5771267
+        }
+      }
+    },
+    "a05": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1641825
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1017081
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1389900
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1404738
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1621867
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1506302
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1364300
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1707863
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1532320
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1855925
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1427517
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1526364
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1513093
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1120317
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1524274
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_05/Academic IELTS 5 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a05/a05t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1253959
+        }
+      }
+    },
+    "a06": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1623036
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1004352
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1215944
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1186047
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1483855
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1182716
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1366055
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1465570
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1479153
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1472780
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1216780
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1655114
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1231094
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1401100
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1333495
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_06/Academic IELTS 6 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a06/a06t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1278324
+        }
+      }
+    },
+    "a07": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1893442
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1483945
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1673489
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1453956
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1382276
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1117499
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1571507
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1614348
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1507988
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1400667
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1392307
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1427634
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1409025
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1396696
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1101930
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_07/Academic IELTS 7 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a07/a07t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1232752
+        }
+      }
+    },
+    "a08": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1353123
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1303909
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1847152
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1605885
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1625842
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1409130
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1489169
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1509963
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1467435
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1235155
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1441104
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1703478
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1286354
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1215511
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1443925
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_08/Academic IELTS 8 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a08/a08t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1470361
+        }
+      }
+    },
+    "a09": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1502910
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1222318
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1714778
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1409563
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1476332
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1373932
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1544773
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1318762
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t3l1.mp3",
+          "exists": true,
+          "size_bytes": 2089060
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1444776
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1437148
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1638500
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1449896
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1494722
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1382291
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_09/Academic IELTS 9 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a09/a09t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1212704
+        }
+      }
+    },
+    "a10": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1466720
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1382396
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1421178
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1431089
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1291490
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1308731
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1660130
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1478527
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1655324
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1456480
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1558148
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1792623
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1433805
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1424924
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1595660
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_10/Academic IELTS 10 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a10/a10t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1620842
+        }
+      }
+    },
+    "a11": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1919265
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1461913
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1832956
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1841629
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1719794
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1591689
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1694507
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1588764
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1548640
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1575180
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1458987
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1856885
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1662847
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1313224
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1613214
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_11/Academic IELTS 11 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a11/a11t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1806729
+        }
+      }
+    },
+    "a12": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1580801
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1495641
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1453219
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1947560
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1837950
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1736281
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1587801
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1904092
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1772017
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1600131
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1900226
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1800856
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1584249
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1334936
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1720817
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_12/Academic IELTS 12 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a12/a12t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1725519
+        }
+      }
+    },
+    "a13": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t1l1.mp3",
+          "exists": true,
+          "size_bytes": 1401414
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1481244
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1569642
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1507471
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t2l1.mp3",
+          "exists": true,
+          "size_bytes": 1780712
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1622618
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1579255
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t2l4.mp3",
+          "exists": true,
+          "size_bytes": 2016127
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1810178
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t3l2.mp3",
+          "exists": true,
+          "size_bytes": 1381456
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t3l3.mp3",
+          "exists": true,
+          "size_bytes": 1454076
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1423356
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1561283
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t4l2.mp3",
+          "exists": true,
+          "size_bytes": 1510919
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t4l3.mp3",
+          "exists": true,
+          "size_bytes": 1663683
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_13/Academic IELTS 13 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a13/a13t4l4.mp3",
+          "exists": true,
+          "size_bytes": 1754067
+        }
+      }
+    },
+    "a14": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t1l1.mp3",
+          "exists": true,
+          "size_bytes": 3468605
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t1l2.mp3",
+          "exists": true,
+          "size_bytes": 1482289
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t1l3.mp3",
+          "exists": true,
+          "size_bytes": 1595138
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t1l4.mp3",
+          "exists": true,
+          "size_bytes": 1788340
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t2l1.mp3",
+          "exists": true,
+          "size_bytes": 3046466
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t2l2.mp3",
+          "exists": true,
+          "size_bytes": 1632754
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t2l3.mp3",
+          "exists": true,
+          "size_bytes": 1715510
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t2l4.mp3",
+          "exists": true,
+          "size_bytes": 1895964
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t3l1.mp3",
+          "exists": true,
+          "size_bytes": 1729198
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t3l2.mp3",
+          "exists": true,
+          "size_bytes": 2911884
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t3l3.mp3",
+          "exists": true,
+          "size_bytes": 2775838
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t3l4.mp3",
+          "exists": true,
+          "size_bytes": 1787086
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t4l1.mp3",
+          "exists": true,
+          "size_bytes": 1652816
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t4l2.mp3",
+          "exists": true,
+          "size_bytes": 3182930
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t4l3.mp3",
+          "exists": true,
+          "size_bytes": 3438094
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_14/Academic IELTS 14 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a14/a14t4l4.mp3",
+          "exists": true,
+          "size_bytes": 4131697
+        }
+      }
+    },
+    "a15": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t1l1.mp3",
+          "exists": true,
+          "size_bytes": 6864011
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t1l2.mp3",
+          "exists": true,
+          "size_bytes": 7803282
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t1l3.mp3",
+          "exists": true,
+          "size_bytes": 8093588
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t1l4.mp3",
+          "exists": true,
+          "size_bytes": 9513669
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t2l1.mp3",
+          "exists": true,
+          "size_bytes": 7679251
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t2l2.mp3",
+          "exists": true,
+          "size_bytes": 7903719
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t2l3.mp3",
+          "exists": true,
+          "size_bytes": 8011529
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t2l4.mp3",
+          "exists": true,
+          "size_bytes": 9077788
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t3l1.mp3",
+          "exists": true,
+          "size_bytes": 7360694
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t3l2.mp3",
+          "exists": true,
+          "size_bytes": 2392659
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t3l3.mp3",
+          "exists": true,
+          "size_bytes": 2306796
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t3l4.mp3",
+          "exists": true,
+          "size_bytes": 7924943
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t4l1.mp3",
+          "exists": true,
+          "size_bytes": 7442668
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t4l2.mp3",
+          "exists": true,
+          "size_bytes": 7087379
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t4l3.mp3",
+          "exists": true,
+          "size_bytes": 7789051
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_15/Academic IELTS 15 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a15/a15t4l4.mp3",
+          "exists": true,
+          "size_bytes": 7927102
+        }
+      }
+    },
+    "a16": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t1l1.mp3",
+          "exists": true,
+          "size_bytes": 5473916
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t1l2.mp3",
+          "exists": true,
+          "size_bytes": 6206962
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t1l3.mp3",
+          "exists": true,
+          "size_bytes": 5988754
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t1l4.mp3",
+          "exists": true,
+          "size_bytes": 6926988
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t2l1.mp3",
+          "exists": true,
+          "size_bytes": 5274757
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t2l2.mp3",
+          "exists": true,
+          "size_bytes": 6996461
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t2l3.mp3",
+          "exists": true,
+          "size_bytes": 6225981
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t2l4.mp3",
+          "exists": true,
+          "size_bytes": 7266635
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t3l1.mp3",
+          "exists": true,
+          "size_bytes": 6791390
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t3l2.mp3",
+          "exists": true,
+          "size_bytes": 6078634
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t3l3.mp3",
+          "exists": true,
+          "size_bytes": 6139453
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t3l4.mp3",
+          "exists": true,
+          "size_bytes": 7094493
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t4l1.mp3",
+          "exists": true,
+          "size_bytes": 5726132
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t4l2.mp3",
+          "exists": true,
+          "size_bytes": 5692874
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t4l3.mp3",
+          "exists": true,
+          "size_bytes": 6078199
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_16/Academic IELTS 16 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a16/a16t4l4.mp3",
+          "exists": true,
+          "size_bytes": 7707146
+        }
+      }
+    },
+    "a17": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t1l1.mp3",
+          "exists": true,
+          "size_bytes": 5461827
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t1l2.mp3",
+          "exists": true,
+          "size_bytes": 6155779
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t1l3.mp3",
+          "exists": true,
+          "size_bytes": 6658497
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t1l4.mp3",
+          "exists": true,
+          "size_bytes": 6148700
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t2l1.mp3",
+          "exists": true,
+          "size_bytes": 6561420
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t2l2.mp3",
+          "exists": true,
+          "size_bytes": 6670154
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t2l3.mp3",
+          "exists": true,
+          "size_bytes": 6009108
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t2l4.mp3",
+          "exists": true,
+          "size_bytes": 5769306
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t3l1.mp3",
+          "exists": true,
+          "size_bytes": 5595303
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t3l2.mp3",
+          "exists": true,
+          "size_bytes": 6732211
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t3l3.mp3",
+          "exists": true,
+          "size_bytes": 6832064
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t3l4.mp3",
+          "exists": true,
+          "size_bytes": 6632958
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t4l1.mp3",
+          "exists": true,
+          "size_bytes": 5086976
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t4l2.mp3",
+          "exists": true,
+          "size_bytes": 7119647
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t4l3.mp3",
+          "exists": true,
+          "size_bytes": 6148376
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_17/Academic IELTS 17 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a17/a17t4l4.mp3",
+          "exists": true,
+          "size_bytes": 7188243
+        }
+      }
+    },
+    "a18": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t1l1.mp3",
+          "exists": true,
+          "size_bytes": 2641721
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t1l2.mp3",
+          "exists": true,
+          "size_bytes": 2972510
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t1l3.mp3",
+          "exists": true,
+          "size_bytes": 3002844
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t1l4.mp3",
+          "exists": true,
+          "size_bytes": 3662395
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t2l1.mp3",
+          "exists": true,
+          "size_bytes": 3022071
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t2l2.mp3",
+          "exists": true,
+          "size_bytes": 3284605
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t2l3.mp3",
+          "exists": true,
+          "size_bytes": 3219973
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t2l4.mp3",
+          "exists": true,
+          "size_bytes": 2829947
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t3l1.mp3",
+          "exists": true,
+          "size_bytes": 3030470
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t3l2.mp3",
+          "exists": true,
+          "size_bytes": 3546373
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t3l3.mp3",
+          "exists": true,
+          "size_bytes": 2649421
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t3l4.mp3",
+          "exists": true,
+          "size_bytes": 3107262
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t4l1.mp3",
+          "exists": true,
+          "size_bytes": 2808833
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t4l2.mp3",
+          "exists": true,
+          "size_bytes": 3288075
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t4l3.mp3",
+          "exists": true,
+          "size_bytes": 3148003
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_18/Academic IELTS 18 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a18/a18t4l4.mp3",
+          "exists": true,
+          "size_bytes": 3423951
+        }
+      }
+    },
+    "a19": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t1l1.mp3",
+          "exists": true,
+          "size_bytes": 10072533
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t1l2.mp3",
+          "exists": true,
+          "size_bytes": 10491710
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t1l3.mp3",
+          "exists": true,
+          "size_bytes": 10228129
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t1l4.mp3",
+          "exists": true,
+          "size_bytes": 10888441
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t2l1.mp3",
+          "exists": true,
+          "size_bytes": 4426797
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t2l2.mp3",
+          "exists": true,
+          "size_bytes": 4004468
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t2l3.mp3",
+          "exists": true,
+          "size_bytes": 4398635
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t2l4.mp3",
+          "exists": true,
+          "size_bytes": 4942143
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t3l1.mp3",
+          "exists": true,
+          "size_bytes": 4087809
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t3l2.mp3",
+          "exists": true,
+          "size_bytes": 3988351
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t3l3.mp3",
+          "exists": true,
+          "size_bytes": 4528668
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t3l4.mp3",
+          "exists": true,
+          "size_bytes": 4671692
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t4l1.mp3",
+          "exists": true,
+          "size_bytes": 4258800
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t4l2.mp3",
+          "exists": true,
+          "size_bytes": 4140831
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t4l3.mp3",
+          "exists": true,
+          "size_bytes": 4613003
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_19/Academic IELTS 19 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a19/a19t4l4.mp3",
+          "exists": true,
+          "size_bytes": 5848471
+        }
+      }
+    },
+    "a20": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t1l1.mp3",
+          "exists": true,
+          "size_bytes": 10488172
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t1l2.mp3",
+          "exists": true,
+          "size_bytes": 8211054
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t1l3.mp3",
+          "exists": true,
+          "size_bytes": 7689476
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t1l4.mp3",
+          "exists": true,
+          "size_bytes": 10885759
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t2l1.mp3",
+          "exists": true,
+          "size_bytes": 8486713
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t2l2.mp3",
+          "exists": true,
+          "size_bytes": 6841565
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t2l3.mp3",
+          "exists": true,
+          "size_bytes": 6306069
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t2l4.mp3",
+          "exists": true,
+          "size_bytes": 12722282
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t3l1.mp3",
+          "exists": true,
+          "size_bytes": 9776655
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t3l2.mp3",
+          "exists": true,
+          "size_bytes": 7501276
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t3l3.mp3",
+          "exists": true,
+          "size_bytes": 7183299
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t3l4.mp3",
+          "exists": true,
+          "size_bytes": 11528956
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t4l1.mp3",
+          "exists": true,
+          "size_bytes": 9620618
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t4l2.mp3",
+          "exists": true,
+          "size_bytes": 7661444
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t4l3.mp3",
+          "exists": true,
+          "size_bytes": 7707002
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_20/Academic IELTS 20 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a20/a20t4l4.mp3",
+          "exists": true,
+          "size_bytes": 11119174
+        }
+      }
+    },
+    "a21": {
+      "test_1": {
+        "part_1": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 1 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t1l1.mp3",
+          "exists": true,
+          "size_bytes": 6612114
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 1 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t1l2.mp3",
+          "exists": true,
+          "size_bytes": 7128293
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 1 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t1l3.mp3",
+          "exists": true,
+          "size_bytes": 6664777
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 1 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t1l4.mp3",
+          "exists": true,
+          "size_bytes": 8487123
+        }
+      },
+      "test_2": {
+        "part_1": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 2 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t2l1.mp3",
+          "exists": true,
+          "size_bytes": 7378651
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 2 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t2l2.mp3",
+          "exists": true,
+          "size_bytes": 5889044
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 2 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t2l3.mp3",
+          "exists": true,
+          "size_bytes": 7136235
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 2 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t2l4.mp3",
+          "exists": true,
+          "size_bytes": 7088213
+        }
+      },
+      "test_3": {
+        "part_1": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 3 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t3l1.mp3",
+          "exists": true,
+          "size_bytes": 6234279
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 3 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t3l2.mp3",
+          "exists": true,
+          "size_bytes": 6567810
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 3 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t3l3.mp3",
+          "exists": true,
+          "size_bytes": 6271059
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 3 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t3l4.mp3",
+          "exists": true,
+          "size_bytes": 8739152
+        }
+      },
+      "test_4": {
+        "part_1": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 4 - Part 1.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t4l1.mp3",
+          "exists": true,
+          "size_bytes": 6133551
+        },
+        "part_2": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 4 - Part 2.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t4l2.mp3",
+          "exists": true,
+          "size_bytes": 6928320
+        },
+        "part_3": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 4 - Part 3.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t4l3.mp3",
+          "exists": true,
+          "size_bytes": 6244728
+        },
+        "part_4": {
+          "local_file": "Academic_IELTS_21/Academic IELTS 21 - Test 4 - Part 4.mp3",
+          "audio_src": "/resource/exam/ielts/audio/a21/a21t4l4.mp3",
+          "exists": true,
+          "size_bytes": 6876726
+        }
+      }
+    }
+  }
+}

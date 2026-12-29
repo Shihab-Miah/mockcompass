@@ -1,0 +1,400 @@
+{
+  "generated_at": "2026-12-29T02:31:26.695733+00:00",
+  "format": "webp",
+  "total_images": 49,
+  "total_size_mb": 1.78,
+  "images": [
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t1l1-1.webp",
+      "local_file": "images/a1/a1t1l1-1.webp",
+      "width": 1200,
+      "height": 384,
+      "size_bytes": 31320,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t1l1-2.webp",
+      "local_file": "images/a1/a1t1l1-2.webp",
+      "width": 1200,
+      "height": 370,
+      "size_bytes": 16336,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t1l1-3.webp",
+      "local_file": "images/a1/a1t1l1-3.webp",
+      "width": 1200,
+      "height": 390,
+      "size_bytes": 40788,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t1l1-4.webp",
+      "local_file": "images/a1/a1t1l1-4.webp",
+      "width": 1200,
+      "height": 370,
+      "size_bytes": 36046,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t2l3-2.webp",
+      "local_file": "images/a1/a1t2l3-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "size_bytes": 21186,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t2l4.webp",
+      "local_file": "images/a1/a1t2l4.webp",
+      "width": 1160,
+      "height": 1134,
+      "size_bytes": 86674,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t3l1.webp",
+      "local_file": "images/a1/a1t3l1.webp",
+      "width": 1200,
+      "height": 830,
+      "size_bytes": 88292,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t3l4.webp",
+      "local_file": "images/a1/a1t3l4.webp",
+      "width": 1080,
+      "height": 1236,
+      "size_bytes": 46058,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t4l1-1.webp",
+      "local_file": "images/a1/a1t4l1-1.webp",
+      "width": 1200,
+      "height": 390,
+      "size_bytes": 29648,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t4l1-2.webp",
+      "local_file": "images/a1/a1t4l1-2.webp",
+      "width": 1200,
+      "height": 400,
+      "size_bytes": 55180,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t4l1-3.webp",
+      "local_file": "images/a1/a1t4l1-3.webp",
+      "width": 1200,
+      "height": 410,
+      "size_bytes": 37416,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t4l1-4.webp",
+      "local_file": "images/a1/a1t4l1-4.webp",
+      "width": 1200,
+      "height": 394,
+      "size_bytes": 55502,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a1/a1t4l3.webp",
+      "local_file": "images/a1/a1t4l3.webp",
+      "width": 1260,
+      "height": 690,
+      "size_bytes": 53978,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a11/a11t1l2.webp",
+      "local_file": "images/a11/a11t1l2.webp",
+      "width": 1100,
+      "height": 1110,
+      "size_bytes": 39502,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a11/a11t2l2.webp",
+      "local_file": "images/a11/a11t2l2.webp",
+      "width": 1160,
+      "height": 996,
+      "size_bytes": 26286,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a11/a11t4l2.webp",
+      "local_file": "images/a11/a11t4l2.webp",
+      "width": 1240,
+      "height": 764,
+      "size_bytes": 27386,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a12/a12t4l2.webp",
+      "local_file": "images/a12/a12t4l2.webp",
+      "width": 1200,
+      "height": 908,
+      "size_bytes": 33774,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a13/a13t1l2.webp",
+      "local_file": "images/a13/a13t1l2.webp",
+      "width": 1160,
+      "height": 1030,
+      "size_bytes": 43204,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a14/a14t2l2.webp",
+      "local_file": "images/a14/a14t2l2.webp",
+      "width": 1120,
+      "height": 1088,
+      "size_bytes": 57696,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a15/a15t2l2.webp",
+      "local_file": "images/a15/a15t2l2.webp",
+      "width": 1120,
+      "height": 1054,
+      "size_bytes": 51886,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a15/a15t4l2.webp",
+      "local_file": "images/a15/a15t4l2.webp",
+      "width": 1180,
+      "height": 856,
+      "size_bytes": 47914,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a16/a16t1l2.webp",
+      "local_file": "images/a16/a16t1l2.webp",
+      "width": 1120,
+      "height": 1148,
+      "size_bytes": 26744,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a16/a16t4l2.webp",
+      "local_file": "images/a16/a16t4l2.webp",
+      "width": 1180,
+      "height": 800,
+      "size_bytes": 25082,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a18/a18t2l2.webp",
+      "local_file": "images/a18/a18t2l2.webp",
+      "width": 1200,
+      "height": 902,
+      "size_bytes": 72452,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a19/a19t1l2.webp",
+      "local_file": "images/a19/a19t1l2.webp",
+      "width": 1180,
+      "height": 1070,
+      "size_bytes": 50400,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a2/a2t2l2.webp",
+      "local_file": "images/a2/a2t2l2.webp",
+      "width": 1160,
+      "height": 408,
+      "size_bytes": 15692,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a2/a2t4l4.webp",
+      "local_file": "images/a2/a2t4l4.webp",
+      "width": 1160,
+      "height": 326,
+      "size_bytes": 18064,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a20/a20t3l2.webp",
+      "local_file": "images/a20/a20t3l2.webp",
+      "width": 1200,
+      "height": 1158,
+      "size_bytes": 59890,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a21/a21t2l2.webp",
+      "local_file": "images/a21/a21t2l2.webp",
+      "width": 1200,
+      "height": 951,
+      "size_bytes": 25686,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t1l4.webp",
+      "local_file": "images/a3/a3t1l4.webp",
+      "width": 1080,
+      "height": 640,
+      "size_bytes": 15224,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t2l1.webp",
+      "local_file": "images/a3/a3t2l1.webp",
+      "width": 1160,
+      "height": 820,
+      "size_bytes": 21630,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t2l4-1.webp",
+      "local_file": "images/a3/a3t2l4-1.webp",
+      "width": 1180,
+      "height": 428,
+      "size_bytes": 18288,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t2l4-2.webp",
+      "local_file": "images/a3/a3t2l4-2.webp",
+      "width": 1220,
+      "height": 242,
+      "size_bytes": 9792,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t2l4-3.webp",
+      "local_file": "images/a3/a3t2l4-3.webp",
+      "width": 1080,
+      "height": 720,
+      "size_bytes": 25798,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t3l2.webp",
+      "local_file": "images/a3/a3t3l2.webp",
+      "width": 1200,
+      "height": 1000,
+      "size_bytes": 48192,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t4l1.webp",
+      "local_file": "images/a3/a3t4l1.webp",
+      "width": 1080,
+      "height": 600,
+      "size_bytes": 11504,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t4l4-1.webp",
+      "local_file": "images/a3/a3t4l4-1.webp",
+      "width": 1140,
+      "height": 876,
+      "size_bytes": 23196,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a3/a3t4l4-2.webp",
+      "local_file": "images/a3/a3t4l4-2.webp",
+      "width": 1200,
+      "height": 524,
+      "size_bytes": 17184,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a4/a4t1l2.webp",
+      "local_file": "images/a4/a4t1l2.webp",
+      "width": 1080,
+      "height": 1242,
+      "size_bytes": 46364,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a4/a4t1l3.webp",
+      "local_file": "images/a4/a4t1l3.webp",
+      "width": 1152,
+      "height": 970,
+      "size_bytes": 28492,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a6/a6t3l2.webp",
+      "local_file": "images/a6/a6t3l2.webp",
+      "width": 1200,
+      "height": 850,
+      "size_bytes": 21670,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a6/a6t3l4.webp",
+      "local_file": "images/a6/a6t3l4.webp",
+      "width": 1200,
+      "height": 716,
+      "size_bytes": 35272,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a7/a7t2l2.webp",
+      "local_file": "images/a7/a7t2l2.webp",
+      "width": 1222,
+      "height": 646,
+      "size_bytes": 29964,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a7/a7t3l3.webp",
+      "local_file": "images/a7/a7t3l3.webp",
+      "width": 1144,
+      "height": 1200,
+      "size_bytes": 66814,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a7/a7t4l2.webp",
+      "local_file": "images/a7/a7t4l2.webp",
+      "width": 1200,
+      "height": 888,
+      "size_bytes": 55296,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a8/a8t2l2.webp",
+      "local_file": "images/a8/a8t2l2.webp",
+      "width": 1140,
+      "height": 1004,
+      "size_bytes": 43132,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a8/a8t4l2.webp",
+      "local_file": "images/a8/a8t4l2.webp",
+      "width": 1200,
+      "height": 776,
+      "size_bytes": 54956,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a9/a9t2l2.webp",
+      "local_file": "images/a9/a9t2l2.webp",
+      "width": 1240,
+      "height": 673,
+      "size_bytes": 44042,
+      "format": "webp"
+    },
+    {
+      "ref_path": "/resource/exam/ielts/image/a9/a9t4l2.webp",
+      "local_file": "images/a9/a9t4l2.webp",
+      "width": 1140,
+      "height": 1064,
+      "size_bytes": 28212,
+      "format": "webp"
+    }
+  ]
+}
