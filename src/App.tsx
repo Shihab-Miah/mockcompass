@@ -3,7 +3,6 @@ import { AlertTriangle, ArrowLeft, RefreshCw } from 'lucide-react';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
-import { SeriesSwitcher } from './components/SeriesSwitcher';
 import type { StudyNote } from './components/NotesView';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
 import { DEFAULT_PALETTE_ID, type PaletteId } from './config/palettes';
@@ -326,11 +325,11 @@ export function App() {
 
   const skillToolbar =
     SKILL_VIEWS.has(activeView) && skillPageMode === 'player' ? (
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 pt-3 sm:flex-row sm:items-center sm:px-6">
+      <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
         <button
           type="button"
           onClick={() => navigate(activeView, 'library')}
-          className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition hover:opacity-90"
+          className="inline-flex w-fit items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition hover:opacity-90"
           style={{
             borderColor: 'var(--mc-border)',
             backgroundColor: 'var(--mc-surface)',
@@ -340,19 +339,6 @@ export function App() {
           <ArrowLeft className="h-3.5 w-3.5" />
           All Academic {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
         </button>
-        <div className="min-w-0 flex-1">
-          <SeriesSwitcher
-            compact
-            loading={skillLoading}
-            sourceMode={sourceMode}
-            onChangeSourceMode={setSourceMode}
-            series={selectedSeries}
-            test={selectedTest}
-            onChangeSeries={setSelectedSeries}
-            onChangeTest={setSelectedTest}
-            onRefresh={handleRefreshActive}
-          />
-        </div>
       </div>
     ) : null;
 

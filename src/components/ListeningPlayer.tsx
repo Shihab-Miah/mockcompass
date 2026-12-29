@@ -60,6 +60,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const [volume, setVolume] = useState(1);
   const [muted, setMuted] = useState(false);
   const [audioErr, setAudioErr] = useState<string | null>(null);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
 
   const [showTranscript, setShowTranscript] = useState(mode === 'practice');
@@ -127,21 +128,46 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     el.volume = muted ? 0 : volume;
   }, [speed, volume, muted, isExamLocked]);
 
-  // Pause audio cleanly on unmount or part switch
+  // Auto-start audio on open / part switch (handles browser autoplay policies gracefully)
   useEffect(() => {
     const el = audioRef.current;
-    if (el) {
-      el.pause();
-    }
     setPlaying(false);
     setCurrentTime(0);
     setDuration(part?.durationSec ?? 0);
     setAudioErr(null);
+    setAutoplayBlocked(false);
     setLoadingAudio(false);
-    return () => {
+
+    if (!el || !hasAudio || submitted) {
       el?.pause();
+      return;
+    }
+
+    let cancelled = false;
+    el.currentTime = 0;
+    setLoadingAudio(true);
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          if (!cancelled) {
+            setLoadingAudio(false);
+            setAutoplayBlocked(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setLoadingAudio(false);
+            setAutoplayBlocked(true);
+          }
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      el.pause();
     };
-  }, [activePartNum, part?.durationSec]);
+  }, [activePartNum, audioUrl, hasAudio, submitted, part?.durationSec]);
 
   const togglePlay = useCallback(() => {
     const el = audioRef.current;
@@ -219,19 +245,6 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     }
     return blocks;
   }, [part]);
-
-  // Give parts containing wide 3+ column tables full desktop width so users never scroll horizontally
-  const hasWideTable = useMemo(
-    () =>
-      Boolean(
-        part?.groups.some(
-          (g) =>
-            g.type === 'input-table' &&
-            Math.max(g.headers?.length ?? 0, ...(g.tableRows?.map((r) => r.length) ?? [0])) >= 3
-        )
-      ),
-    [part]
-  );
 
   // Auto-scroll active utterance (respects manual user scroll!)
   useEffect(() => {
@@ -386,10 +399,12 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         <audio
           ref={audioRef}
           src={audioUrl}
-          preload="metadata"
+          autoPlay={!submitted}
+          preload="auto"
           onPlay={() => {
             setPlaying(true);
             setLoadingAudio(false);
+            setAutoplayBlocked(false);
           }}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
@@ -469,7 +484,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       color: showTranscript ? 'var(--mc-listening)' : 'var(--mc-muted)',
                     }}
                   >
-                    Transcript {showTranscript ? 'ON' : 'OFF'}
+                    Subtitles {showTranscript ? 'ON' : 'OFF'}
                   </button>
                   <button
                     type="button"
@@ -618,6 +633,22 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             </div>
           )}
 
+          {autoplayBlocked && !playing && hasAudio && !audioErr && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
+              style={{
+                borderColor: 'var(--mc-listening)',
+                backgroundColor: 'var(--mc-listening-soft)',
+                color: 'var(--mc-listening)',
+              }}
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Tap to start audio (browser blocked autoplay)
+            </button>
+          )}
+
           {audioErr && (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-600">
               <span>{audioErr}</span>
@@ -639,13 +670,16 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         <div className="mt-4 flex gap-2 lg:hidden">
           {[
             { id: 'questions' as const, label: 'Questions' },
-            { id: 'transcript' as const, label: 'Transcript' },
+            { id: 'transcript' as const, label: 'Subtitles' },
           ].map((t) => (
             <button
               key={t.id}
               type="button"
               disabled={t.id === 'transcript' && isExamLocked}
-              onClick={() => setMobileTab(t.id)}
+              onClick={() => {
+                setMobileTab(t.id);
+                if (t.id === 'transcript') setShowTranscript(true);
+              }}
               className="flex-1 rounded-xl border py-2 text-xs font-bold disabled:opacity-50"
               style={{
                 borderColor: mobileTab === t.id ? 'var(--mc-listening)' : 'var(--mc-border)',
@@ -695,21 +729,18 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           </div>
         )}
 
-        {/* Main Layout: Full-width spacious Questions for wide tables, crisp 390px/1fr split otherwise */}
-        <div
-          className={`mt-5 grid gap-5 ${
-            !showTranscript && !isExamLocked
-              ? 'grid-cols-1'
-              : hasWideTable
-                ? 'grid-cols-1 2xl:grid-cols-[360px_1fr]'
-                : 'lg:grid-cols-[390px_1fr]'
-          }`}
-        >
-          {/* Transcript Panel (Jumpinto-style continuous dialogue with inline active background highlight) */}
+        {/* Always Side-by-Side (Jumpinto style): Subtitles LEFT slide away & vanish when OFF; Questions fill 100% */}
+        <div className="mt-5 flex flex-col gap-5 overflow-x-clip lg:flex-row lg:items-start">
+          {/* Transcript / Subtitles Panel (LEFT) */}
           <section
-            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} ${
-              !showTranscript && !isExamLocked ? 'lg:hidden' : 'lg:block'
-            } ${hasWideTable ? '2xl:order-1 order-2' : 'order-1'}`}
+            aria-label="Listening subtitles"
+            aria-hidden={!showTranscript && !isExamLocked}
+            data-subtitles-state={showTranscript ? 'visible' : 'hidden'}
+            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} lg:block ${
+              showTranscript || isExamLocked
+                ? 'lg:w-[370px] lg:shrink-0 lg:translate-x-0 lg:opacity-100'
+                : 'lg:pointer-events-none lg:-ml-5 lg:w-0 lg:min-w-0 lg:-translate-x-full lg:overflow-hidden lg:p-0 lg:opacity-0'
+            }`}
           >
             <div
               className="rounded-2xl border p-4 sm:p-5"
@@ -718,7 +749,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5" style={{ borderColor: 'var(--mc-border)' }}>
                 <div>
                   <h2 className="text-xs font-extrabold uppercase tracking-wide sm:text-sm" style={{ color: 'var(--mc-listening)' }}>
-                    Transcript
+                    Subtitles
                   </h2>
                   <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
                     Tap any sentence to jump audio · Spoken text highlights live
@@ -754,17 +785,16 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   Transcript is hidden during <strong>Exam Mode</strong>. Submit your test to unlock the synced audioscript and answer evidence.
                 </div>
               ) : (
-                showTranscript && (
-                  <div
-                    ref={transcriptBoxRef}
-                    data-transcript-style="continuous-highlight"
-                    onScroll={() => {
-                      if (!programScrollRef.current && autoFollow && playing) {
-                        setAutoFollow(false);
-                      }
-                    }}
-                    className={`mt-3.5 space-y-4 overflow-y-auto pr-2 ${hasWideTable ? 'max-h-[420px] 2xl:max-h-[620px]' : 'max-h-[600px]'}`}
-                  >
+                <div
+                  ref={transcriptBoxRef}
+                  data-transcript-style="continuous-highlight"
+                  onScroll={() => {
+                    if (!programScrollRef.current && autoFollow && playing) {
+                      setAutoFollow(false);
+                    }
+                  }}
+                  className="mt-3.5 max-h-[600px] space-y-4 overflow-y-auto pr-2"
+                >
                     {speakerBlocks.map((blk, bIdx) => {
                       if (blk.kind === 'break') {
                         return (
@@ -832,13 +862,15 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       );
                     })}
                   </div>
-                )
               )}
             </div>
           </section>
 
-          {/* Questions Panel */}
-          <section className={`space-y-4 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block ${hasWideTable ? 'order-1 2xl:order-2' : 'order-2'}`}>
+          {/* Questions Panel (expands to 100% width when Subtitles are OFF) */}
+          <section
+            aria-label="Listening questions"
+            className={`min-w-0 flex-1 space-y-4 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block`}
+          >
             {part.groups.map((grp) => (
               <QuestionGroupRenderer
                 key={grp.id}
