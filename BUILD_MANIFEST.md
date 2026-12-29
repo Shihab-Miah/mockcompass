@@ -1,13 +1,22 @@
-# Build Manifest — `MockCompass_V0.4.0_20261229_1200`
+# Build Manifest — `MockCompass_V0.4.0_20261229_2140`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
 - **Remote**: `https://github.com/Shihab-Miah/mockcompass` (currently `PUBLIC` on GitHub — local-only commit, **NOT pushed**)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
+- **Default Theme**: **Classic Citrus + Ocean Blue** (`data-palette="citrus-ocean"`, Light default, extensible `src/config/palettes.ts` registry ready for Settings switching later, both CD-IELTS high-contrast modes preserved).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
-- **Build Artifact Sizes** (`pnpm build`, exit `0`, built in `11.31s`):
-  - `dist/index.html`: `1.77 kB` (gzip `0.88 kB`)
-  - `dist/assets/index-BbKnl7jw.css`: `39.02 kB` (gzip `8.44 kB`)
-  - `dist/assets/index-CGVCGJp9.js`: `480.71 kB` (gzip `137.71 kB`)
+- **Optimized Code-Split Build** (`pnpm build`, exit `0`, built in `13.57s`):
+  - `dist/index.html`: `2.18 kB` (gzip `1.00 kB`)
+  - `dist/assets/index-D_6DPEjv.css`: `39.64 kB` (gzip `8.52 kB`)
+  - `dist/assets/index-Bufz6XjY.js`: `315.22 kB` (gzip `97.65 kB` — down from `482.27 kB`!)
+  - Lazy chunks: `ListeningPlayer` (`5.61 kB` gz), `ReadingPlayer` (`8.20 kB` gz), `WritingWorkspace` (`4.43 kB` gz), `SpeakingSimulator` (`5.55 kB` gz), `AiExaminerDrawer` (`3.79 kB` gz), `ProgressView` (`2.97 kB` gz), `ReviewDashboard` (`6.94 kB` gz), `BandCalculator` (`1.62 kB` gz), `VocabNotebook` (`1.60 kB` gz), `vendor-icons` (`7.92 kB` gz), `vendor-react` (`1.57 kB` gz).
+
+## Full 504-File Live GitHub Branch Audit (`2026-12-29`)
+- **Listening (`84/84`)**: **`0` missing questions** across all `3,366` answer keys (`s12t3` & `s19t3` have `42` slots vs `40` keys in upstream data, `missing=[]`). Fixed `<input[]>`, `<input[N]>` grouped tags, and inline `<input>` inside `prefix`/`title` + split multi-box UI in `QuestionRenderer.tsx`.
+- **Reading (`252/252`)**: **`0` issues** (`3,358 / 3,358` answer keys mapped, `0` crashes, `0` missing passages).
+- **Writing (`84/84`)**: **`0` issues** (all 84 Task 1 `.webp` refs resolve cleanly, all 84 Task 2 have `imageUrl: null`).
+- **Speaking (`84/84`)**: **`0` issues** (all 84 Part 2 cue cards keep `0` non-empty broken audio entries).
+- **Tests & Security**: `pnpm test:unit` **`20 / 20 PASS`**, `pnpm typecheck && pnpm build` exit `0`, `nvapi-` grep = **`0` matches**.
 
 ## What Changed in `v0.4.0`
 - **Env-Swappable Live Data & Audio Config** (`src/config/buildMeta.ts`, `.env.example`, gitignored `.env.local`):

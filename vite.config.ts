@@ -89,7 +89,17 @@ export default defineConfig(({ mode }) => {
     },
     preview: {
       port: 4173,
-      host: '127.0.0.1',
+      host: true,
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom'],
+            'vendor-icons': ['lucide-react'],
+          },
+        },
+      },
     },
   };
 });

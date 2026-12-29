@@ -1,17 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { AiExaminerDrawer } from './components/AiExaminerDrawer';
-import { BandCalculator } from './components/BandCalculator';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { ListeningPlayer } from './components/ListeningPlayer';
-import { ProgressView } from './components/ProgressView';
-import { ReadingPlayer } from './components/ReadingPlayer';
 import { SeriesSwitcher } from './components/SeriesSwitcher';
 import { ShortcutsModal } from './components/ShortcutsModal';
-import { SpeakingSimulator } from './components/SpeakingSimulator';
-import { VocabNotebook } from './components/VocabNotebook';
-import { WritingWorkspace } from './components/WritingWorkspace';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
 import { DEFAULT_PALETTE_ID, type PaletteId } from './config/palettes';
 import {
@@ -23,6 +15,16 @@ import {
 } from './data/contentAdapter';
 import { ORIGINAL_FULL_TEST } from './data/originalFullPack';
 import { scheduleVocabCard, usePersistentState, type VocabCard } from './hooks/usePersistentState';
+
+// Route-level code splitting so initial Home load over mobile hotspot is ultra-light
+const AiExaminerDrawer = lazy(() => import('./components/AiExaminerDrawer').then((m) => ({ default: m.AiExaminerDrawer })));
+const BandCalculator = lazy(() => import('./components/BandCalculator').then((m) => ({ default: m.BandCalculator })));
+const ListeningPlayer = lazy(() => import('./components/ListeningPlayer').then((m) => ({ default: m.ListeningPlayer })));
+const ProgressView = lazy(() => import('./components/ProgressView').then((m) => ({ default: m.ProgressView })));
+const ReadingPlayer = lazy(() => import('./components/ReadingPlayer').then((m) => ({ default: m.ReadingPlayer })));
+const SpeakingSimulator = lazy(() => import('./components/SpeakingSimulator').then((m) => ({ default: m.SpeakingSimulator })));
+const VocabNotebook = lazy(() => import('./components/VocabNotebook').then((m) => ({ default: m.VocabNotebook })));
+const WritingWorkspace = lazy(() => import('./components/WritingWorkspace').then((m) => ({ default: m.WritingWorkspace })));
 import type {
   ContrastMode,
   DataSourceMode,
@@ -358,6 +360,7 @@ export function App() {
       />
 
       <main>
+        <Suspense fallback={loadingSkeleton}>
         {activeView === 'home' && (
           <HomeView
             onNavigate={navigate}
@@ -512,6 +515,7 @@ export function App() {
           <VocabNotebook cards={vocabCards} onRate={handleRateCard} onDelete={handleDeleteCard} />
         )}
         {activeView === 'calculator' && <BandCalculator />}
+        </Suspense>
       </main>
 
       <MobileBottomNav activeView={activeView} onNavigate={navigate} />
@@ -519,17 +523,21 @@ export function App() {
       <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
       {/* Re-open saved AI Examiner reports directly from Progress History */}
-      <AiExaminerDrawer
-        open={Boolean(historyDrawerAttempt?.aiSummary)}
-        loading={false}
-        error={null}
-        result={historyDrawerAttempt?.aiSummary ?? null}
-        sourceLabel={historyDrawerAttempt?.title ?? 'Saved Report'}
-        starredWords={starredWords}
-        onClose={() => setHistoryDrawerAttempt(null)}
-        onRetry={() => setHistoryDrawerAttempt(null)}
-        onStarVocab={handleStarAiVocab}
-      />
+      {Boolean(historyDrawerAttempt?.aiSummary) && (
+        <Suspense fallback={null}>
+          <AiExaminerDrawer
+            open
+            loading={false}
+            error={null}
+            result={historyDrawerAttempt?.aiSummary ?? null}
+            sourceLabel={historyDrawerAttempt?.title ?? 'Saved Report'}
+            starredWords={starredWords}
+            onClose={() => setHistoryDrawerAttempt(null)}
+            onRetry={() => setHistoryDrawerAttempt(null)}
+            onStarVocab={handleStarAiVocab}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

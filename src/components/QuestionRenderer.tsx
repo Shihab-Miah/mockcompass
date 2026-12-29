@@ -47,6 +47,15 @@ export function QuestionGroupRenderer({
   }
 
   function renderInlineSegments(segments: InlineCellSegment[], keyPrefix: string) {
+    // Track occurrences of repeated question numbers (e.g. collapsed `<input[]> and <input[]>` or `<input[3]>`)
+    const totalByQ = new Map<number, number>();
+    for (const s of segments) {
+      if (s.kind === 'input' && s.questionNumber) {
+        totalByQ.set(s.questionNumber, (totalByQ.get(s.questionNumber) ?? 0) + 1);
+      }
+    }
+    const seenByQ = new Map<number, number>();
+
     return segments.map((seg, sIdx) => {
       if (seg.kind === 'text') return <span key={`${keyPrefix}-${sIdx}`}>{seg.text}</span>;
       if (seg.kind === 'example') {
@@ -66,9 +75,25 @@ export function QuestionGroupRenderer({
       }
       const qNum = seg.questionNumber;
       if (!qNum) return null;
+      const slotCount = totalByQ.get(qNum) ?? 1;
+      const slotIdx = seenByQ.get(qNum) ?? 0;
+      seenByQ.set(qNum, slotIdx + 1);
+      const isPrimarySlot = slotIdx === 0;
+      const isLastSlot = slotIdx === slotCount - 1;
+
       const q = qMap.get(qNum);
       const g = q ? gradeFor(q) : null;
-      const val = answers[qNum] ?? '';
+      const rawVal = answers[qNum] ?? '';
+      const slotParts = slotCount > 1 ? rawVal.split(' & ') : [rawVal];
+      const val = slotCount > 1 ? (slotParts[slotIdx] ?? '') : rawVal;
+      const updateSlot = (nextText: string) => {
+        if (slotCount <= 1) {
+          onChangeAnswer(qNum, nextText);
+          return;
+        }
+        const nextParts = Array.from({ length: slotCount }, (_, i) => (i === slotIdx ? nextText : (slotParts[i] ?? '')));
+        onChangeAnswer(qNum, nextParts.every((p) => !p.trim()) ? '' : nextParts.join(' & '));
+      };
       const isSelect = Boolean(
         q?.options &&
           q.options.length > 0 &&
@@ -79,26 +104,28 @@ export function QuestionGroupRenderer({
       return (
         <span
           key={`${keyPrefix}-${sIdx}`}
-          id={`mc-q-${qNum}`}
+          id={isPrimarySlot ? `mc-q-${qNum}` : undefined}
           data-question-number={qNum}
           onClick={() => onFocusQ(qNum)}
           className="mx-1 inline-flex flex-wrap items-center gap-1 align-middle"
         >
-          <span
-            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
-            style={{
-              backgroundColor: activeQ === qNum ? accentVar : 'var(--mc-surface-muted)',
-              color: activeQ === qNum ? '#fff' : 'var(--mc-text)',
-            }}
-          >
-            {qNum}
-          </span>
+          {isPrimarySlot && (
+            <span
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+              style={{
+                backgroundColor: activeQ === qNum ? accentVar : 'var(--mc-surface-muted)',
+                color: activeQ === qNum ? '#fff' : 'var(--mc-text)',
+              }}
+            >
+              {qNum}
+            </span>
+          )}
           {isSelect && q?.options ? (
             <select
               aria-label={`Select answer for question ${qNum}`}
               disabled={submitted}
               value={val}
-              onChange={(e) => onChangeAnswer(qNum, e.target.value)}
+              onChange={(e) => updateSlot(e.target.value)}
               className="rounded-md border px-2 py-1 text-xs font-semibold"
               style={{
                 borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
@@ -118,10 +145,10 @@ export function QuestionGroupRenderer({
               type="text"
               spellCheck={false}
               disabled={submitted}
-              aria-label={`Answer for question ${qNum}`}
-              placeholder={q?.maxWords ? `≤${q.maxWords}w` : 'Answer'}
+              aria-label={slotCount > 1 ? `Answer for question ${qNum} part ${slotIdx + 1}` : `Answer for question ${qNum}`}
+              placeholder={q?.maxWords ? `≤${q.maxWords}w` : slotCount > 1 ? `Part ${slotIdx + 1}` : 'Answer'}
               value={val}
-              onChange={(e) => onChangeAnswer(qNum, e.target.value)}
+              onChange={(e) => updateSlot(e.target.value)}
               className="w-28 rounded-md border px-2 py-1 text-xs sm:w-36 sm:text-sm"
               style={{
                 borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
@@ -130,20 +157,22 @@ export function QuestionGroupRenderer({
               }}
             />
           )}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleFlag(qNum);
-            }}
-            aria-label={`Flag question ${qNum}`}
-            aria-pressed={flagged.has(qNum)}
-            className="shrink-0 rounded p-0.5"
-            style={{ color: flagged.has(qNum) ? '#d97706' : 'var(--mc-muted)' }}
-          >
-            <Flag className="h-3 w-3" fill={flagged.has(qNum) ? 'currentColor' : 'none'} />
-          </button>
-          {g && q && (
+          {isLastSlot && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleFlag(qNum);
+              }}
+              aria-label={`Flag question ${qNum}`}
+              aria-pressed={flagged.has(qNum)}
+              className="shrink-0 rounded p-0.5"
+              style={{ color: flagged.has(qNum) ? '#d97706' : 'var(--mc-muted)' }}
+            >
+              <Flag className="h-3 w-3" fill={flagged.has(qNum) ? 'currentColor' : 'none'} />
+            </button>
+          )}
+          {isLastSlot && g && q && (
             <span className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
               {g.isCorrect ? '✓' : `Key: ${q.acceptedVariants.join(' | ')}`}
             </span>

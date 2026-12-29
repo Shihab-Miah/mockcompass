@@ -363,3 +363,54 @@ test('real-shape Series 1-21 adapters handle question_id, <input> vs <input=VAL>
     'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-2/Academic_IELTS_21/Academic%20IELTS%2021%20-%20Test%202%20-%20Part%202.mp3'
   );
 });
+
+test('real-shape adapters collapse <input[]> pairs & <input[3]> groups and parse <input> inside prefix', () => {
+  const parts = adaptListeningPayload(
+    [
+      {
+        part: 4,
+        transcript: { test_text: { title: 'Orientation', audioscript: [] } },
+        questions: {
+          test_question: [
+            {
+              start: 34,
+              end: 36,
+              type: 'input-note',
+              body: {
+                items: [
+                  {
+                    prefix: 'Focus on <input[]> and <input[]>.',
+                    items: ['Watch <input> closely.', 'Track <input> weekly.'],
+                  },
+                ],
+              },
+            },
+            {
+              start: 21,
+              end: 21,
+              type: 'input-form',
+              body: {
+                items: [['Dimensions:', 'Width <input[3]> & Length <input[3]> & Depth <input[3]>']],
+              },
+            },
+          ],
+        },
+        answer_key: [
+          { question_id: '34', correct_answer: 'history & economics' },
+          { question_id: '35', correct_answer: 'deadlines' },
+          { question_id: '36', correct_answer: 'attendance' },
+          { question_id: '21', correct_answer: '10 & 20 & 30' },
+        ],
+      },
+    ],
+    { series: 1, test: 1 }
+  );
+  const g1 = parts[0].groups[0];
+  assert.deepEqual(g1.questions.map((q) => q.number), [34, 35, 36]);
+  assert.equal(g1.questions[0].acceptedRaw, 'history & economics');
+  assert.equal(g1.questions[1].acceptedRaw, 'deadlines');
+  assert.equal(g1.questions[2].acceptedRaw, 'attendance');
+  const g2 = parts[0].groups[1];
+  assert.deepEqual(g2.questions.map((q) => q.number), [21]);
+  assert.equal(g2.questions[0].acceptedRaw, '10 & 20 & 30');
+});

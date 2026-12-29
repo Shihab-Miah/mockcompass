@@ -63,6 +63,8 @@ export interface InlineSegment {
   kind: 'text' | 'example' | 'input';
   value: string;
   questionNumber?: number;
+  unorderedPair?: boolean;
+  bracketTag?: string; // '[]', '[2]', '[3]', etc.
 }
 
 const ROMAN_NUMERALS = [
@@ -70,10 +72,10 @@ const ROMAN_NUMERALS = [
   'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx',
 ];
 
-/** Parses inline strings containing `<input=I (heavenly)>` examples, `<input=1>` markers, or bare `<input>`. */
+/** Parses inline strings containing `<input=I (heavenly)>`, `<input=1>`, `<input[]>`, `<input[3]>`, or bare `<input>`. */
 export function parseInlineTokens(raw: string): InlineSegment[] {
   const segments: InlineSegment[] = [];
-  const regex = /<input(?:=([^>]*))?>/gi;
+  const regex = /<input(\[\d*\])?(?:=([^>]*))?>/gi;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -81,11 +83,23 @@ export function parseInlineTokens(raw: string): InlineSegment[] {
     if (match.index > lastIndex) {
       segments.push({ kind: 'text', value: raw.slice(lastIndex, match.index) });
     }
-    const inner = (match[1] ?? '').trim();
+    const bracketTag = match[1] || undefined;
+    const inner = (match[2] ?? '').trim();
     if (!inner) {
-      segments.push({ kind: 'input', value: '' });
+      segments.push({
+        kind: 'input',
+        value: '',
+        unorderedPair: Boolean(bracketTag) || undefined,
+        bracketTag,
+      });
     } else if (/^\d+$/.test(inner)) {
-      segments.push({ kind: 'input', value: inner, questionNumber: Number(inner) });
+      segments.push({
+        kind: 'input',
+        value: inner,
+        questionNumber: Number(inner),
+        unorderedPair: Boolean(bracketTag) || undefined,
+        bracketTag,
+      });
     } else {
       segments.push({ kind: 'example', value: inner });
     }
@@ -103,11 +117,11 @@ export function extractInlineExample(raw: string): string | null {
   return m ? m[1].trim() : null;
 }
 
-/** Strips `<input>` markers into clean plain text for Review Dashboard prompts. */
+/** Strips `<input>` / `<input[]>` / `<input[N]>` markers into clean plain text for Review Dashboard prompts. */
 function cleanPromptText(raw: string): string {
   return raw
     .replace(/<input=[^>]*>/gi, '[example]')
-    .replace(/<input>/gi, '____')
+    .replace(/<input(?:\[\d*\])?>/gi, '____')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -297,23 +311,59 @@ function flattenToText(val: unknown): string {
   return '';
 }
 
-/** Converts a real string containing `<input>` / `<input=VAL>` into InlineCellSegments with sequential numbering. */
+/** Counts non-example `<input>` / `<input[]>` / `<input[N]>` slots inside a body tree. */
+function countRawInputSlots(node: unknown): number {
+  if (node === null || node === undefined) return 0;
+  if (typeof node === 'string') {
+    return parseInlineTokens(node).filter((s) => s.kind === 'input').length;
+  }
+  if (Array.isArray(node)) {
+    return node.reduce((sum: number, item) => sum + countRawInputSlots(item), 0);
+  }
+  if (typeof node === 'object') {
+    if (isExampleObj(node)) return 0;
+    const rec = node as { prefix?: unknown; title?: unknown; subtitle?: unknown; items?: unknown };
+    return (
+      countRawInputSlots(rec.prefix) +
+      countRawInputSlots(rec.title) +
+      countRawInputSlots(rec.subtitle) +
+      countRawInputSlots(rec.items)
+    );
+  }
+  return 0;
+}
+
+/** Converts a real string containing `<input>` / `<input[]>` / `<input[N]>` / `<input=VAL>` into InlineCellSegments. */
 function tokenizeBodyLine(
   raw: string,
   nextQ: () => number,
-  onQuestion: (qNum: number, contextPrompt: string) => void
+  onQuestion: (qNum: number, contextPrompt: string) => void,
+  collapseEmptyPairs = false
 ): InlineCellSegment[] {
   const segs = parseInlineTokens(raw);
   const out: InlineCellSegment[] = [];
   const promptCtx = cleanPromptText(raw);
+  const seenBracketQ = new Map<string, number>();
+
   for (const s of segs) {
     if (s.kind === 'text') {
       if (s.value) out.push({ kind: 'text', text: s.value });
     } else if (s.kind === 'example') {
       out.push({ kind: 'example', text: s.value });
     } else {
-      const qNum = s.questionNumber ?? nextQ();
-      onQuestion(qNum, promptCtx);
+      const isNumberedGroupTag = Boolean(s.bracketTag && /^\[\d+\]$/.test(s.bracketTag));
+      const shouldShare = Boolean(s.bracketTag && (isNumberedGroupTag || collapseEmptyPairs));
+      let qNum: number;
+      if (s.questionNumber) {
+        qNum = s.questionNumber;
+        onQuestion(qNum, promptCtx);
+      } else if (shouldShare && s.bracketTag && seenBracketQ.has(s.bracketTag)) {
+        qNum = seenBracketQ.get(s.bracketTag)!;
+      } else {
+        qNum = nextQ();
+        if (shouldShare && s.bracketTag) seenBracketQ.set(s.bracketTag, qNum);
+        onQuestion(qNum, promptCtx);
+      }
       out.push({ kind: 'input', questionNumber: qNum });
     }
   }
@@ -395,8 +445,17 @@ function parseRealQuestionGroup(
     cursor += 1;
     return q;
   };
-
   const questions: NormalizedQuestion[] = [];
+  const expectedCount = start > 0 && end >= start ? end - start + 1 : 0;
+  const rawSlots = countRawInputSlots(body.items);
+  const collapseEmptyPairs = expectedCount > 0 && rawSlots > expectedCount;
+  const seenQNums = new Set<number>();
+  const pushUniqueQuestion = (q: NormalizedQuestion) => {
+    if (!seenQNums.has(q.number)) {
+      seenQNums.add(q.number);
+      questions.push(q);
+    }
+  };
   const wordBank = buildListOptions(body.list, descObj?.optionRange ?? descObj?.sectionRange);
   let tableRows: TableCellModel[][] | undefined;
   let headers: string[] | undefined;
@@ -516,9 +575,14 @@ function parseRealQuestionGroup(
         if (typeof v === 'string') {
           if (v.trim() === '' && acc.length > 0) return;
           acc.push(
-            tokenizeBodyLine(v, nextQ, (qNum, promptCtx) => {
-              questions.push(makeQuestion(qNum, partNumber, 'input-table', promptCtx, rangeTitle, answerMap, explainByQ, { maxWords }));
-            })
+            tokenizeBodyLine(
+              v,
+              nextQ,
+              (qNum, promptCtx) => {
+                pushUniqueQuestion(makeQuestion(qNum, partNumber, 'input-table', promptCtx, rangeTitle, answerMap, explainByQ, { maxWords }));
+              },
+              collapseEmptyPairs
+            )
           );
         } else if (Array.isArray(v)) {
           for (const sub of v) collect(sub, acc);
@@ -528,8 +592,38 @@ function parseRealQuestionGroup(
             acc.push([{ kind: 'example', text: cleanPromptText(flattenToText(rec.items)) }]);
             return;
           }
-          if (rec.prefix) acc.push([{ kind: 'text', text: rec.prefix.trim() }]);
-          if (rec.title) acc.push([{ kind: 'text', text: rec.title.trim() }]);
+          if (rec.prefix) {
+            if (/<input(?:\[\d*\])?(?:=[^>]*)?>/i.test(rec.prefix)) {
+              acc.push(
+                tokenizeBodyLine(
+                  rec.prefix.trim(),
+                  nextQ,
+                  (qNum, promptCtx) => {
+                    pushUniqueQuestion(makeQuestion(qNum, partNumber, 'input-table', promptCtx, rangeTitle, answerMap, explainByQ, { maxWords }));
+                  },
+                  collapseEmptyPairs
+                )
+              );
+            } else {
+              acc.push([{ kind: 'text', text: rec.prefix.trim() }]);
+            }
+          }
+          if (rec.title) {
+            if (/<input(?:\[\d*\])?(?:=[^>]*)?>/i.test(rec.title)) {
+              acc.push(
+                tokenizeBodyLine(
+                  rec.title.trim(),
+                  nextQ,
+                  (qNum, promptCtx) => {
+                    pushUniqueQuestion(makeQuestion(qNum, partNumber, 'input-table', promptCtx, rangeTitle, answerMap, explainByQ, { maxWords }));
+                  },
+                  collapseEmptyPairs
+                )
+              );
+            } else {
+              acc.push([{ kind: 'text', text: rec.title.trim() }]);
+            }
+          }
           if (rec.items !== undefined) collect(rec.items, acc);
         }
       };
@@ -565,16 +659,21 @@ function parseRealQuestionGroup(
           builtLines.push({ kind: 'arrow', text: trimmed, indent });
           return;
         }
-        const hasInput = /<input(?:=[^>]*)?>/i.test(node);
+        const hasInput = /<input(?:\[\d*\])?(?:=[^>]*)?>/i.test(node);
         if (hasInput) {
-          const segs = tokenizeBodyLine(node, nextQ, (qNum, promptCtx) => {
-            questions.push(
-              makeQuestion(qNum, partNumber, gType, promptCtx, rangeTitle, answerMap, explainByQ, {
-                options: effectiveOptions,
-                maxWords: isSelect ? undefined : maxWords,
-              })
-            );
-          });
+          const segs = tokenizeBodyLine(
+            node,
+            nextQ,
+            (qNum, promptCtx) => {
+              pushUniqueQuestion(
+                makeQuestion(qNum, partNumber, gType, promptCtx, rangeTitle, answerMap, explainByQ, {
+                  options: effectiveOptions,
+                  maxWords: isSelect ? undefined : maxWords,
+                })
+              );
+            },
+            collapseEmptyPairs
+          );
           builtLines.push({ kind: 'line', segments: segs, indent });
         } else if (isSelect && end >= start && cursor <= end) {
           // Matching/heading stem without explicit `<input>` marker — each stem maps to next Q!
@@ -609,9 +708,31 @@ function parseRealQuestionGroup(
           return;
         }
         const rec = node as { title?: string; subtitle?: string; prefix?: string; items?: unknown };
-        if (rec.title) builtLines.push({ kind: 'heading', text: rec.title.trim(), indent });
-        if (rec.subtitle) builtLines.push({ kind: 'heading', text: rec.subtitle.trim(), indent: indent + 1 });
-        if (rec.prefix) builtLines.push({ kind: 'heading', text: rec.prefix.trim(), indent });
+        const pushHeaderOrInput = (rawText: string, ind: number) => {
+          const clean = rawText.trim();
+          if (!clean) return;
+          if (/<input(?:\[\d*\])?(?:=[^>]*)?>/i.test(clean)) {
+            const segs = tokenizeBodyLine(
+              clean,
+              nextQ,
+              (qNum, promptCtx) => {
+                pushUniqueQuestion(
+                  makeQuestion(qNum, partNumber, gType, promptCtx, rangeTitle, answerMap, explainByQ, {
+                    options: effectiveOptions,
+                    maxWords: isSelect ? undefined : maxWords,
+                  })
+                );
+              },
+              collapseEmptyPairs
+            );
+            builtLines.push({ kind: 'line', segments: segs, indent: ind });
+          } else {
+            builtLines.push({ kind: 'heading', text: clean, indent: ind });
+          }
+        };
+        if (rec.title) pushHeaderOrInput(rec.title, indent);
+        if (rec.subtitle) pushHeaderOrInput(rec.subtitle, indent + 1);
+        if (rec.prefix) pushHeaderOrInput(rec.prefix, indent);
         if (rec.items !== undefined) walk(rec.items, rec.title || rec.prefix ? indent + 1 : indent);
       }
     };
