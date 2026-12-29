@@ -529,6 +529,18 @@ textarea:user-invalid {
   }
 }
 
+/* Active-part proportional question navigator grid (zero orphan wrapping on every viewport) */
+.mc-part-qgrid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(var(--mc-part-cols-mobile, 5), minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .mc-part-qgrid {
+    grid-template-columns: repeat(var(--mc-part-cols, 10), minmax(0, 1fr));
+  }
+}
+
 /* Crossed racing checkered flags wave during Typing Skill 2s countdown */
 @keyframes mc-flag-wave-left {
   0%, 100% { transform: rotate(-16deg) scale(1); }

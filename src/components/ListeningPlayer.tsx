@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Clock,
   ClipboardCheck,
@@ -398,12 +399,19 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
 
   const partNums = parts.map((p) => p.partNumber);
   const currentIdx = partNums.indexOf(activePartNum);
+  const prevPartNum = currentIdx > 0 ? partNums[currentIdx - 1] : null;
   const nextPartNum = currentIdx >= 0 && currentIdx < partNums.length - 1 ? partNums[currentIdx + 1] : null;
   const isLastPart = nextPartNum === null;
 
-  const partQNums = (part?.questions ?? []).map((q) => q.number);
+  const activePartQs = part?.questions ?? [];
+  const partQNums = activePartQs.map((q) => q.number);
   const firstQ = partQNums.length > 0 ? Math.min(...partQNums) : 1;
   const lastQ = partQNums.length > 0 ? Math.max(...partQNums) : firstQ;
+  const partAnsweredCount = activePartQs.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
+  const totalAnsweredCount = allQuestions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
+  const overallPct = allQuestions.length > 0 ? Math.round((totalAnsweredCount / allQuestions.length) * 100) : 0;
+  const mobilePartCols = activePartQs.length <= 5 ? Math.max(1, activePartQs.length) : activePartQs.length <= 12 ? Math.ceil(activePartQs.length / 2) : 5;
+  const desktopPartCols = Math.min(Math.max(activePartQs.length, 1), 12);
 
   const totalCorrect = submitted ? reviewItems.filter((i) => i.isCorrect).length : 0;
   const totalBand = submitted ? scaledRawToBand(totalCorrect, allQuestions.length, 'listening') : 0;
@@ -934,143 +942,139 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             ))}
           </section>
         </div>
-        {/* Bottom 2×2 Parts Question Grid (Parts 1 | 2 over 3 | 4) + Circular Next Arrow / Part 4 Submit */}
+        {/* Slim Active-Part Question Navigator (ONLY current part's exact boxes + proportional grid) */}
         <section
           aria-label="Listening part and question navigation"
-          className="mt-6 rounded-2xl border p-4 sm:p-5"
+          className="mt-6 overflow-hidden rounded-2xl border"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
-          <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="grid gap-3 sm:grid-cols-2">
-              {parts.map((p) => {
-                const isActivePart = p.partNumber === activePartNum;
+          {/* Thin overall progress bar across all parts */}
+          <div className="h-1 w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
+            <div
+              className="h-full transition-all duration-300"
+              style={{ width: `${overallPct}%`, backgroundColor: '#16a34a' }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-3 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:gap-4">
+            {/* Active part title + count */}
+            <div className="flex shrink-0 items-center justify-between gap-2 lg:flex-col lg:items-start lg:gap-0.5 lg:min-w-[82px]">
+              <span className="text-sm font-extrabold" style={{ color: 'var(--mc-listening)' }}>
+                Part {activePartNum}
+              </span>
+              <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+                {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
+              </span>
+            </div>
+
+            {/* Active part's exact question boxes */}
+            <div
+              className="mc-part-qgrid min-w-0 flex-1"
+              style={{
+                ['--mc-part-cols-mobile' as string]: mobilePartCols,
+                ['--mc-part-cols' as string]: desktopPartCols,
+              }}
+            >
+              {activePartQs.map((q) => {
+                const answered = Boolean((answers[q.number] ?? '').trim());
+                const isCurrent = activeQ === q.number;
+                let bg = 'var(--mc-bg)';
+                let border = 'var(--mc-border)';
+                let color = 'var(--mc-muted)';
+
+                if (submitted) {
+                  const res = gradeAnswer(answers[q.number] ?? '', {
+                    accepted: q.acceptedVariants,
+                    maxWords: q.maxWords,
+                    isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
+                  });
+                  bg = res.isCorrect ? '#16a34a' : '#dc2626';
+                  border = res.isCorrect ? '#15803d' : '#b91c1c';
+                  color = '#ffffff';
+                } else if (answered) {
+                  bg = '#16a34a';
+                  border = '#15803d';
+                  color = '#ffffff';
+                }
+
                 return (
-                  <div
-                    key={p.partNumber}
-                    className="rounded-xl border p-3"
+                  <button
+                    key={q.number}
+                    type="button"
+                    onClick={() => handlePaletteSelect(activePartNum, q.number)}
+                    aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}`}
+                    aria-current={isCurrent ? 'step' : undefined}
+                    className="font-mono-num flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-9"
                     style={{
-                      backgroundColor: 'var(--mc-bg)',
-                      borderColor: isActivePart ? 'var(--mc-listening)' : 'var(--mc-border)',
+                      backgroundColor: bg,
+                      borderColor: border,
+                      color,
+                      boxShadow: isCurrent ? '0 0 0 2px var(--mc-listening)' : undefined,
                     }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => goToPart(p.partNumber)}
-                      className="mb-2 flex w-full items-center justify-between text-left"
-                    >
-                      <span
-                        className="text-xs font-extrabold uppercase tracking-wide"
-                        style={{ color: isActivePart ? 'var(--mc-listening)' : 'var(--mc-text)' }}
-                      >
-                        Part {p.partNumber}
-                      </span>
-                      <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
-                        {p.questions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length}/{p.questions.length}
-                      </span>
-                    </button>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.questions.map((q) => {
-                        const answered = Boolean((answers[q.number] ?? '').trim());
-                        const isCurrent = activeQ === q.number && activePartNum === p.partNumber;
-                        let bg = 'var(--mc-surface)';
-                        let border = 'var(--mc-border)';
-                        let color = 'var(--mc-muted)';
-
-                        if (submitted) {
-                          const res = gradeAnswer(answers[q.number] ?? '', {
-                            accepted: q.acceptedVariants,
-                            maxWords: q.maxWords,
-                            isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
-                          });
-                          bg = res.isCorrect ? '#16a34a' : '#dc2626';
-                          border = res.isCorrect ? '#15803d' : '#b91c1c';
-                          color = '#ffffff';
-                        } else if (answered) {
-                          bg = '#16a34a';
-                          border = '#15803d';
-                          color = '#ffffff';
-                        }
-
-                        return (
-                          <button
-                            key={q.number}
-                            type="button"
-                            data-touch-target="true"
-                            onClick={() => handlePaletteSelect(p.partNumber, q.number)}
-                            aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}`}
-                            aria-current={isCurrent ? 'step' : undefined}
-                            className="font-mono-num flex h-8 min-w-8 items-center justify-center rounded-md border px-1 text-xs font-bold transition hover:opacity-90"
-                            style={{
-                              backgroundColor: bg,
-                              borderColor: border,
-                              color,
-                              boxShadow: isCurrent ? '0 0 0 2px var(--mc-listening)' : undefined,
-                            }}
-                          >
-                            {q.number}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                    {q.number}
+                  </button>
                 );
               })}
             </div>
 
-            {/* Right-side Action Circle (next part arrow on Parts 1–3) OR Part 4 Submit Buttons */}
-            <div className="flex flex-col items-center justify-center gap-2.5 lg:min-w-[210px] lg:border-l lg:pl-5" style={{ borderColor: 'var(--mc-border)' }}>
+            {/* Clean Action Controls */}
+            <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+              {prevPartNum !== null && (
+                <button
+                  type="button"
+                  onClick={() => goToPart(prevPartNum)}
+                  className="inline-flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Part {prevPartNum}</span>
+                </button>
+              )}
+
               {!isLastPart ? (
                 <button
                   type="button"
                   onClick={() => goToPart(nextPartNum)}
-                  className="group flex flex-col items-center gap-2 rounded-2xl p-2 text-center transition hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-listening)' }}
                 >
-                  <span
-                    className="flex h-14 w-14 items-center justify-center rounded-full text-white shadow-md transition group-hover:scale-105"
-                    style={{ backgroundColor: 'var(--mc-listening)' }}
-                  >
-                    <ArrowRight className="h-6 w-6" strokeWidth={2.5} />
-                  </span>
-                  <span className="max-w-[160px] text-xs font-extrabold leading-snug" style={{ color: 'var(--mc-listening)' }}>
-                    Move onto next Part {nextPartNum}
+                  <span>Next · Part {nextPartNum}</span>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                   </span>
                 </button>
               ) : (
-                <div className="flex w-full flex-col gap-2">
-                  <button
-                    type="button"
-                    onClick={() => submitListening({ goReading: true })}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
-                    style={{ backgroundColor: 'var(--mc-reading)' }}
-                  >
-                    <span>Submit &amp; Go to Reading Section</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </button>
+                <>
                   <button
                     type="button"
                     onClick={() => (submitted ? setReviewOpen(true) : submitListening({ openReview: true }))}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-extrabold transition hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--mc-listening)',
-                      borderColor: 'var(--mc-listening)',
-                      color: '#ffffff',
-                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-listening)' }}
                   >
-                    <ClipboardCheck className="h-4 w-4 shrink-0" />
+                    <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
                     <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => submitListening({ goReading: true })}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-reading)' }}
+                  >
+                    <span>Submit &amp; Go to Reading Section</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
                   {submitted && (
                     <button
                       type="button"
                       onClick={resetAll}
-                      className="rounded-xl border px-4 py-1.5 text-xs font-bold"
+                      className="rounded-full border px-3 py-2 text-xs font-bold"
                       style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                     >
-                      Reset Test
+                      Reset
                     </button>
                   )}
-                </div>
+                </>
               )}
             </div>
           </div>
