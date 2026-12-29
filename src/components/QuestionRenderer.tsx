@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Flag, CheckCircle2, XCircle, MapPin } from 'lucide-react';
 import { parseInlineTokens } from '../data/contentAdapter';
 import type { InlineCellSegment, NormalizedQuestion, NormalizedQuestionGroup, PracticeMode } from '../types/ielts';
@@ -36,6 +37,20 @@ export function QuestionGroupRenderer({
 }: QuestionGroupRendererProps) {
   const showClueButton = (mode === 'practice' && guidedMode) || submitted;
   const qMap = new Map(group.questions.map((q) => [q.number, q]));
+  const [isMdUp, setIsMdUp] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMdUp(e.matches);
+    setIsMdUp(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   function gradeFor(q: NormalizedQuestion) {
     if (!submitted) return null;
@@ -149,7 +164,7 @@ export function QuestionGroupRenderer({
               placeholder={q?.maxWords ? `≤${q.maxWords}w` : slotCount > 1 ? `Part ${slotIdx + 1}` : 'Answer'}
               value={val}
               onChange={(e) => updateSlot(e.target.value)}
-              className="w-28 rounded-md border px-2 py-1 text-xs sm:w-36 sm:text-sm"
+              className="w-24 max-w-full rounded-md border px-2 py-1 text-xs sm:w-32 sm:text-sm"
               style={{
                 borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
                 backgroundColor: 'var(--mc-bg)',
@@ -350,123 +365,178 @@ export function QuestionGroupRenderer({
           );
         })()
       ) : group.type === 'input-table' && group.tableRows && group.tableRows.length > 0 ? (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[440px] border-collapse text-left text-xs sm:text-sm">
-            {group.headers && (
-              <thead>
-                <tr>
-                  {group.headers.map((h, hIdx) => (
-                    <th
-                      key={`${h}-${hIdx}`}
-                      className="border px-3 py-2 font-bold"
-                      style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
-                    >
-                      {h}
-                    </th>
+        (() => {
+          const rows = group.tableRows;
+          const headers = group.headers ?? [];
+          const colCount = Math.max(headers.length, ...rows.map((r) => r.length));
+          const useStackedMobile = !isMdUp && colCount >= 3;
+
+          const renderCell = (cell: (typeof rows)[number][number], rIdx: number, cIdx: number) => (
+            <>
+              {cell.kind === 'rich' && cell.lines && (
+                <div className="space-y-1.5 break-words leading-relaxed">
+                  {cell.lines.map((line, lIdx) => (
+                    <div key={lIdx}>{renderInlineSegments(line, `tbl-${rIdx}-${cIdx}-${lIdx}`)}</div>
                   ))}
-                </tr>
-              </thead>
-            )}
-            <tbody>
-              {group.tableRows.map((row, rIdx) => (
-                <tr key={rIdx}>
-                  {row.map((cell, cIdx) => (
-                    <td
-                      key={cIdx}
-                      className="border px-3 py-2.5 align-top"
-                      style={{ borderColor: 'var(--mc-border)' }}
-                    >
-                      {cell.kind === 'rich' && cell.lines && (
-                        <div className="space-y-1.5 leading-relaxed">
-                          {cell.lines.map((line, lIdx) => (
-                            <div key={lIdx}>{renderInlineSegments(line, `tbl-${rIdx}-${cIdx}-${lIdx}`)}</div>
-                          ))}
+                </div>
+              )}
+              {cell.kind === 'example' && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold italic"
+                  style={{
+                    borderColor: 'var(--mc-border)',
+                    backgroundColor: 'var(--mc-surface-muted)',
+                    color: 'var(--mc-muted)',
+                  }}
+                >
+                  Ex: {cell.text}
+                </span>
+              )}
+              {cell.kind === 'text' && <span className="break-words">{cell.text}</span>}
+              {cell.kind === 'input' && cell.questionNumber && (() => {
+                const q = qMap.get(cell.questionNumber);
+                const g = q ? gradeFor(q) : null;
+                return (
+                  <div
+                    id={`mc-q-${cell.questionNumber}`}
+                    data-question-number={cell.questionNumber}
+                    onClick={() => onFocusQ(cell.questionNumber!)}
+                    className="space-y-1"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+                        style={{
+                          backgroundColor:
+                            activeQ === cell.questionNumber ? accentVar : 'var(--mc-surface-muted)',
+                          color: activeQ === cell.questionNumber ? '#fff' : 'var(--mc-text)',
+                        }}
+                      >
+                        {cell.questionNumber}
+                      </span>
+                      <input
+                        type="text"
+                        spellCheck={false}
+                        disabled={submitted}
+                        aria-label={`Question ${cell.questionNumber}`}
+                        placeholder={cell.placeholder ?? 'Answer'}
+                        value={answers[cell.questionNumber] ?? ''}
+                        onChange={(e) => onChangeAnswer(cell.questionNumber!, e.target.value)}
+                        className="w-full min-w-[84px] rounded-md border px-2 py-1 text-xs sm:text-sm"
+                        style={{
+                          borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
+                          backgroundColor: 'var(--mc-bg)',
+                          color: 'var(--mc-text)',
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleFlag(cell.questionNumber!);
+                        }}
+                        aria-label={`Flag question ${cell.questionNumber}`}
+                        aria-pressed={flagged.has(cell.questionNumber!)}
+                        className="shrink-0 rounded p-1"
+                        style={{
+                          color: flagged.has(cell.questionNumber!) ? '#d97706' : 'var(--mc-muted)',
+                        }}
+                      >
+                        <Flag className="h-3.5 w-3.5" fill={flagged.has(cell.questionNumber!) ? 'currentColor' : 'none'} />
+                      </button>
+                    </div>
+                    {g && q && (
+                      <p className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
+                        {g.isCorrect ? 'Correct' : `Key: ${q.acceptedVariants.join(' | ')}`}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
+            </>
+          );
+
+          if (useStackedMobile) {
+            return (
+              <div className="space-y-3" data-table-mode="stacked-mobile">
+                {rows.map((row, rIdx) => (
+                  <div
+                    key={rIdx}
+                    className="space-y-2 rounded-xl border p-3"
+                    style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+                  >
+                    {row.map((cell, cIdx) => {
+                      const colLabel = headers[cIdx];
+                      return (
+                        <div
+                          key={cIdx}
+                          className={cIdx > 0 ? 'border-t pt-2' : ''}
+                          style={{ borderColor: 'var(--mc-border)' }}
+                        >
+                          {colLabel && (
+                            <p
+                              className="mb-1 text-[10px] font-extrabold uppercase tracking-wider"
+                              style={{ color: accentVar }}
+                            >
+                              {colLabel}
+                            </p>
+                          )}
+                          <div className="text-xs leading-relaxed">{renderCell(cell, rIdx, cIdx)}</div>
                         </div>
-                      )}
-                      {cell.kind === 'example' && (
-                        <span
-                          className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold italic"
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            );
+          }
+
+          return (
+            <div className="overflow-x-auto" data-table-mode="wide-table">
+              <table className="w-full table-auto border-collapse text-left text-xs sm:text-sm">
+                {headers.length > 0 && (
+                  <thead>
+                    <tr>
+                      {headers.map((h, hIdx) => (
+                        <th
+                          key={`${h}-${hIdx}`}
+                          className="border px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide"
                           style={{
-                            borderColor: 'var(--mc-border)',
                             backgroundColor: 'var(--mc-surface-muted)',
-                            color: 'var(--mc-muted)',
+                            borderColor: 'var(--mc-border)',
+                            color: 'var(--mc-text)',
                           }}
                         >
-                          Ex: {cell.text}
-                        </span>
-                      )}
-                      {cell.kind === 'text' && <span>{cell.text}</span>}
-                      {cell.kind === 'input' && cell.questionNumber && (() => {
-                        const q = qMap.get(cell.questionNumber);
-                        const g = q ? gradeFor(q) : null;
-                        return (
-                          <div
-                            id={`mc-q-${cell.questionNumber}`}
-                            data-question-number={cell.questionNumber}
-                            onClick={() => onFocusQ(cell.questionNumber!)}
-                            className="space-y-1"
-                          >
-                            <div className="flex items-center gap-1.5">
-                              <span
-                                className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
-                                style={{
-                                  backgroundColor:
-                                    activeQ === cell.questionNumber ? accentVar : 'var(--mc-surface-muted)',
-                                  color: activeQ === cell.questionNumber ? '#fff' : 'var(--mc-text)',
-                                }}
-                              >
-                                {cell.questionNumber}
-                              </span>
-                              <input
-                                type="text"
-                                spellCheck={false}
-                                disabled={submitted}
-                                aria-label={`Question ${cell.questionNumber}`}
-                                placeholder={cell.placeholder ?? 'Answer'}
-                                value={answers[cell.questionNumber] ?? ''}
-                                onChange={(e) => onChangeAnswer(cell.questionNumber!, e.target.value)}
-                                className="w-full rounded-md border px-2 py-1 text-xs sm:text-sm"
-                                style={{
-                                  borderColor: g
-                                    ? g.isCorrect
-                                      ? '#16a34a'
-                                      : '#dc2626'
-                                    : 'var(--mc-border)',
-                                  backgroundColor: 'var(--mc-bg)',
-                                  color: 'var(--mc-text)',
-                                }}
-                              />
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onToggleFlag(cell.questionNumber!);
-                                }}
-                                aria-label={`Flag question ${cell.questionNumber}`}
-                                aria-pressed={flagged.has(cell.questionNumber!)}
-                                className="shrink-0 rounded p-1"
-                                style={{
-                                  color: flagged.has(cell.questionNumber!) ? '#d97706' : 'var(--mc-muted)',
-                                }}
-                              >
-                                <Flag className="h-3.5 w-3.5" fill={flagged.has(cell.questionNumber!) ? 'currentColor' : 'none'} />
-                              </button>
-                            </div>
-                            {g && q && (
-                              <p className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
-                                {g.isCorrect ? 'Correct' : `Key: ${q.acceptedVariants.join(' | ')}`}
-                              </p>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </td>
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {rows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      style={{
+                        backgroundColor: rIdx % 2 === 1 ? 'color-mix(in srgb, var(--mc-surface-muted) 42%, transparent)' : 'transparent',
+                      }}
+                    >
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className="border px-3.5 py-3 align-top leading-relaxed"
+                          style={{ borderColor: 'var(--mc-border)' }}
+                        >
+                          {renderCell(cell, rIdx, cIdx)}
+                        </td>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                </tbody>
+              </table>
+            </div>
+          );
+        })()
       ) : group.bodyLines && group.bodyLines.length > 0 ? (
         <div
           className="space-y-2.5 rounded-xl border p-4 text-sm leading-relaxed"

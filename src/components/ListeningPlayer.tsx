@@ -200,6 +200,39 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     return part?.turns.find((t) => ms >= t.startMs && ms < t.endMs)?.id ?? null;
   }, [currentTime, part]);
 
+  // Group consecutive utterances by speaker for Jumpinto-style continuous flowing subtitles
+  const speakerBlocks = useMemo(() => {
+    type TurnItem = NonNullable<typeof part>['turns'][number];
+    const blocks: Array<{ kind: 'break'; turn: TurnItem } | { kind: 'dialogue'; speaker: string; startMs: number; turns: TurnItem[] }> = [];
+    for (const turn of part?.turns ?? []) {
+      if (turn.isReadingBreak) {
+        blocks.push({ kind: 'break', turn });
+        continue;
+      }
+      const spk = (turn.speaker || 'SPEAKER').trim().toUpperCase();
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === 'dialogue' && last.speaker === spk) {
+        last.turns.push(turn);
+      } else {
+        blocks.push({ kind: 'dialogue', speaker: spk, startMs: turn.startMs, turns: [turn] });
+      }
+    }
+    return blocks;
+  }, [part]);
+
+  // Give parts containing wide 3+ column tables full desktop width so users never scroll horizontally
+  const hasWideTable = useMemo(
+    () =>
+      Boolean(
+        part?.groups.some(
+          (g) =>
+            g.type === 'input-table' &&
+            Math.max(g.headers?.length ?? 0, ...(g.tableRows?.map((r) => r.length) ?? [0])) >= 3
+        )
+      ),
+    [part]
+  );
+
   // Auto-scroll active utterance (respects manual user scroll!)
   useEffect(() => {
     if (!activeTurnId || !autoFollow || !showTranscript) return;
@@ -424,20 +457,35 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               </span>
 
               {!isExamLocked ? (
-                <button
-                  type="button"
-                  aria-pressed={guidedMode}
-                  onClick={() => setGuidedMode((g) => !g)}
-                  className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
-                  style={{
-                    borderColor: guidedMode ? 'var(--mc-listening)' : 'var(--mc-border)',
-                    backgroundColor: guidedMode ? 'var(--mc-listening-soft)' : 'transparent',
-                    color: guidedMode ? 'var(--mc-listening)' : 'var(--mc-muted)',
-                  }}
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  Guided {guidedMode ? 'ON' : 'OFF'}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    aria-pressed={showTranscript}
+                    onClick={() => setShowTranscript((v) => !v)}
+                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                    style={{
+                      borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
+                      backgroundColor: showTranscript ? 'var(--mc-listening-soft)' : 'transparent',
+                      color: showTranscript ? 'var(--mc-listening)' : 'var(--mc-muted)',
+                    }}
+                  >
+                    Transcript {showTranscript ? 'ON' : 'OFF'}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={guidedMode}
+                    onClick={() => setGuidedMode((g) => !g)}
+                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                    style={{
+                      borderColor: guidedMode ? 'var(--mc-listening)' : 'var(--mc-border)',
+                      backgroundColor: guidedMode ? 'var(--mc-listening-soft)' : 'transparent',
+                      color: guidedMode ? 'var(--mc-listening)' : 'var(--mc-muted)',
+                    }}
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Guided {guidedMode ? 'ON' : 'OFF'}
+                  </button>
+                </>
               ) : (
                 <span className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
                   <Lock className="h-3.5 w-3.5" />
@@ -647,20 +695,35 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           </div>
         )}
 
-        {/* Main Split Grid */}
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {/* Transcript Panel */}
+        {/* Main Layout: Full-width spacious Questions for wide tables, crisp 390px/1fr split otherwise */}
+        <div
+          className={`mt-5 grid gap-5 ${
+            !showTranscript && !isExamLocked
+              ? 'grid-cols-1'
+              : hasWideTable
+                ? 'grid-cols-1 2xl:grid-cols-[360px_1fr]'
+                : 'lg:grid-cols-[390px_1fr]'
+          }`}
+        >
+          {/* Transcript Panel (Jumpinto-style continuous dialogue with inline active background highlight) */}
           <section
-            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} lg:block`}
+            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} ${
+              !showTranscript && !isExamLocked ? 'lg:hidden' : 'lg:block'
+            } ${hasWideTable ? '2xl:order-1 order-2' : 'order-1'}`}
           >
             <div
               className="rounded-2xl border p-4 sm:p-5"
               style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-extrabold uppercase tracking-wide sm:text-sm" style={{ color: 'var(--mc-listening)' }}>
-                  Synced Audioscript
-                </h2>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5" style={{ borderColor: 'var(--mc-border)' }}>
+                <div>
+                  <h2 className="text-xs font-extrabold uppercase tracking-wide sm:text-sm" style={{ color: 'var(--mc-listening)' }}>
+                    Transcript
+                  </h2>
+                  <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                    Tap any sentence to jump audio · Spoken text highlights live
+                  </p>
+                </div>
                 <div className="flex items-center gap-2">
                   {!autoFollow && showTranscript && !isExamLocked && (
                     <button
@@ -675,11 +738,11 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   {!isExamLocked && (
                     <button
                       type="button"
-                      onClick={() => setShowTranscript((v) => !v)}
+                      onClick={() => setShowTranscript(false)}
                       className="rounded-md border px-2 py-0.5 text-[11px] font-bold"
-                      style={{ borderColor: 'var(--mc-border)' }}
+                      style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                     >
-                      {showTranscript ? 'Hide' : 'Show'}
+                      Hide
                     </button>
                   )}
                 </div>
@@ -694,72 +757,78 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 showTranscript && (
                   <div
                     ref={transcriptBoxRef}
+                    data-transcript-style="continuous-highlight"
                     onScroll={() => {
                       if (!programScrollRef.current && autoFollow && playing) {
                         setAutoFollow(false);
                       }
                     }}
-                    className="mt-4 max-h-[540px] space-y-2.5 overflow-y-auto pr-1"
+                    className={`mt-3.5 space-y-4 overflow-y-auto pr-2 ${hasWideTable ? 'max-h-[420px] 2xl:max-h-[620px]' : 'max-h-[600px]'}`}
                   >
-                    {part.turns.map((turn) => {
-                      const isLive = activeTurnId === turn.id;
-                      const isEvidence = evidenceTurnId === turn.sentenceGid || evidenceTurnId === turn.id;
-                      if (turn.isReadingBreak) {
+                    {speakerBlocks.map((blk, bIdx) => {
+                      if (blk.kind === 'break') {
                         return (
                           <div
-                            key={turn.id}
-                            data-turn-id={turn.sentenceGid}
-                            className="rounded-xl border border-dashed p-3 text-center text-xs font-semibold italic"
-                            style={{
-                              borderColor: 'var(--mc-listening)',
-                              backgroundColor: 'var(--mc-surface-muted)',
-                              color: 'var(--mc-muted)',
-                            }}
+                            key={blk.turn.id}
+                            data-turn-id={blk.turn.sentenceGid}
+                            className="border-y border-dashed py-1.5 text-center text-[11px] font-semibold italic"
+                            style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                           >
-                            ⏸ {turn.text} ({fmtSec(turn.startMs / 1000)}–{fmtSec(turn.endMs / 1000)})
+                            ⏸ {blk.turn.text} ({fmtSec(blk.turn.startMs / 1000)}–{fmtSec(blk.turn.endMs / 1000)})
                           </div>
                         );
                       }
                       return (
-                        <button
-                          key={turn.id}
-                          type="button"
-                          data-turn-id={turn.sentenceGid}
-                          onClick={() => {
-                            if (hasAudio && !isExamLocked) seekToSec(turn.startMs / 1000);
-                          }}
-                          className="mc-turn block w-full rounded-xl border p-3 text-left text-sm"
-                          style={{
-                            borderColor: isEvidence
-                              ? 'var(--mc-reading)'
-                              : isLive
-                                ? 'var(--mc-listening)'
-                                : 'var(--mc-border)',
-                            backgroundColor: isEvidence
-                              ? 'var(--mc-hl-guide)'
-                              : isLive
-                                ? 'var(--mc-listening-soft)'
-                                : 'var(--mc-bg)',
-                          }}
-                        >
-                          <div className="mb-1 flex items-center justify-between gap-2 text-[10px] font-bold uppercase">
-                            <span style={{ color: 'var(--mc-brand)' }}>
-                              {turn.speaker}
-                              {turn.evidenceFor.length > 0 && (guidedMode || submitted) && (
-                                <span
-                                  className="ml-1.5 rounded px-1.5 py-0.5 text-white"
-                                  style={{ backgroundColor: 'var(--mc-reading)' }}
-                                >
-                                  Q{turn.evidenceFor.join(', ')}
-                                </span>
-                              )}
+                        <div key={`${blk.speaker}-${bIdx}`} className="mc-dialogue-block space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className="text-[11px] font-extrabold uppercase tracking-wider"
+                              style={{ color: 'var(--mc-brand)' }}
+                            >
+                              {blk.speaker}
                             </span>
-                            <span className="font-mono" style={{ color: 'var(--mc-muted)' }}>
-                              {fmtSec(turn.startMs / 1000)}
+                            <span className="font-mono-num text-[10px]" style={{ color: 'var(--mc-muted)' }}>
+                              {fmtSec(blk.startMs / 1000)}
                             </span>
                           </div>
-                          <p className="m-0 leading-relaxed">{turn.text}</p>
-                        </button>
+                          <p className="m-0 text-[15px] leading-[1.85]" style={{ color: 'var(--mc-text)' }}>
+                            {blk.turns.map((turn) => {
+                              const isLive = activeTurnId === turn.id;
+                              const isEvidence = evidenceTurnId === turn.sentenceGid || evidenceTurnId === turn.id;
+                              const handleJump = () => {
+                                if (hasAudio && !isExamLocked) seekToSec(turn.startMs / 1000);
+                              };
+                              return (
+                                <span
+                                  key={turn.id}
+                                  role="button"
+                                  tabIndex={0}
+                                  data-turn-id={turn.sentenceGid}
+                                  data-active={isLive ? 'true' : 'false'}
+                                  data-evidence={isEvidence ? 'true' : 'false'}
+                                  onClick={handleJump}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      handleJump();
+                                    }
+                                  }}
+                                  className="mc-sub-span"
+                                >
+                                  {turn.text.trim()}{' '}
+                                  {turn.evidenceFor.length > 0 && (guidedMode || submitted) && (
+                                    <span
+                                      className="mr-1 inline-block rounded px-1 py-0 align-middle text-[10px] font-bold text-white"
+                                      style={{ backgroundColor: 'var(--mc-reading)' }}
+                                    >
+                                      Q{turn.evidenceFor.join(',')}
+                                    </span>
+                                  )}
+                                </span>
+                              );
+                            })}
+                          </p>
+                        </div>
                       );
                     })}
                   </div>
@@ -769,7 +838,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           </section>
 
           {/* Questions Panel */}
-          <section className={`space-y-4 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block`}>
+          <section className={`space-y-4 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block ${hasWideTable ? 'order-1 2xl:order-2' : 'order-2'}`}>
             {part.groups.map((grp) => (
               <QuestionGroupRenderer
                 key={grp.id}
