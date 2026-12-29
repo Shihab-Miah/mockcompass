@@ -442,7 +442,9 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             el.currentTime = 0;
             setCurrentTime(0);
             setLoadingAudio(false);
-            transcriptBoxRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+            if (transcriptBoxRef.current) {
+              transcriptBoxRef.current.scrollTop = 0;
+            }
             if (!submitted) {
               el.play()
                 .then(() => setPlaying(true))

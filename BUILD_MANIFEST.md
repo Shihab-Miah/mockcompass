@@ -1,7 +1,7 @@
-# Build Manifest — `MockCompass_V0.6.5_20261230_0130`
+# Build Manifest — `MockCompass_V0.6.6_20261230_0133`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
-- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (Live GitHub Pages: `https://shihab-miah.github.io/mockcompass/?v=065`)
+- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (Live GitHub Pages: `https://shihab-miah.github.io/mockcompass/?v=066`)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
 - **Default Theme**: **Classic Citrus + Ocean Blue** (`data-palette="citrus-ocean"`, Light default, extensible `src/config/palettes.ts` registry ready for Settings switching later, both CD-IELTS high-contrast modes preserved).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
