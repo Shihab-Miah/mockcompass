@@ -62,6 +62,14 @@ export function WritingWorkspace({
 
   const chartSvgRef = useRef<SVGSVGElement>(null);
 
+  useEffect(() => {
+    setActiveTaskNum(1);
+    setAiResults({});
+    setAiError(null);
+    setDrawerOpen(false);
+    setShowSample(false);
+  }, [testId]);
+
   const task = tasks.find((t) => t.task === activeTaskNum) ?? tasks[0];
   const currentText = activeTaskNum === 1 ? draft1 : draft2;
   const setCurrentText = activeTaskNum === 1 ? setDraft1 : setDraft2;

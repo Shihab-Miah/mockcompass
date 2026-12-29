@@ -1,12 +1,12 @@
 /**
- * MockCompass v0.2.0 — Strict TypeScript schemas for all 4 IELTS skills.
+ * MockCompass v0.4.0 — Strict TypeScript schemas for all 4 IELTS skills.
  * Supports BOTH:
- *  - Original bundled demo packs (default, 100% copyright-free)
- *  - Optional externally hosted authorized JSON packs via VITE_DATA_BASE_URL
- *    matching the documented per-section schemas.
+ *  - Original bundled demo packs (offline / error fallback, 100% copyright-free)
+ *  - Lazy-loaded Series 1–21 Academic JSON packs via configurable env URLs (GitHub / Cloudflare R2)
  */
 
 export type SkillId = 'listening' | 'reading' | 'writing' | 'speaking';
+export type DataSourceMode = 'github' | 'demo';
 export type PracticeMode = 'practice' | 'exam';
 export type HighlightColor = 'yellow' | 'green' | 'blue';
 export type ContrastMode = 'off' | 'black-on-yellow' | 'yellow-on-black';
@@ -57,12 +57,15 @@ export interface RawListeningPart {
 /** Raw external Reading schema (single object per part file, questions NOT wrapped in test_question). */
 export interface RawReadingArticleItem {
   type?: string;
+  title?: string;
   text?: string;
   span?: string;
   sentence_gid?: string;
+  sentence_raw?: string;
   explain?: string;
   question_number?: number;
-  items?: RawReadingArticleItem[] | string;
+  src_items?: string[];
+  items?: Array<RawReadingArticleItem | string> | string;
 }
 
 export interface RawReadingPart {
@@ -70,6 +73,7 @@ export interface RawReadingPart {
   test_text?: {
     title?: string;
     subtitle?: string;
+    orphan_explain_map?: Record<string, string>;
     article?: {
       sections?: Array<{
         title?: string;
@@ -110,6 +114,7 @@ export interface RawSpeakingPart {
 }
 
 export interface RawAnswerEntry {
+  question_id?: string | number;
   question_number?: number;
   number?: number;
   id?: number | string;
@@ -148,6 +153,31 @@ export interface RawTableCell {
   placeholder?: string;
 }
 
+export interface RawQuestionDesc {
+  optionRange?: [string, string] | string[];
+  sectionRange?: [string, string] | string[];
+  sectionType?: string;
+  quantity?: number;
+  constraint?: string;
+  nb?: boolean;
+  text?: string[];
+  textReadable?: string[];
+  image?: string;
+}
+
+export interface RawQuestionBody {
+  title?: string;
+  subtitle?: string;
+  headline?: string;
+  instruction?: string;
+  listTitle?: string;
+  img?: string;
+  image?: string;
+  list?: string[];
+  options?: Array<string | { key?: string; value?: string; label?: string }>;
+  items?: unknown[];
+}
+
 export interface RawQuestionGroup {
   group_id?: string;
   title?: string;
@@ -158,7 +188,13 @@ export interface RawQuestionGroup {
   image_url?: string;
   local_image?: string;
   image?: string;
-  desc?: { image?: string } | string;
+  desc?: RawQuestionDesc | string;
+  body?: RawQuestionBody;
+  body_smart?: {
+    img?: string;
+    image?: string;
+    item_qids?: number[];
+  };
   word_bank?: Array<{ key: string; label: string }>;
   options?: Array<string | { key?: string; value?: string; label?: string }>;
   headers?: string[];
@@ -177,11 +213,25 @@ export interface OptionChoice {
   label: string;
 }
 
-export interface TableCellModel {
+export interface InlineCellSegment {
   kind: 'text' | 'input' | 'example';
   text?: string;
   questionNumber?: number;
+}
+
+export interface TableCellModel {
+  kind: 'text' | 'input' | 'example' | 'rich';
+  text?: string;
+  questionNumber?: number;
   placeholder?: string;
+  lines?: InlineCellSegment[][]; // For real cells containing multiple bullets / multiple <input> slots
+}
+
+export interface BodyLineModel {
+  kind: 'heading' | 'arrow' | 'example' | 'line';
+  text?: string;
+  segments?: InlineCellSegment[];
+  indent?: number;
 }
 
 export interface NormalizedQuestion {
@@ -193,6 +243,7 @@ export interface NormalizedQuestion {
   placeholder?: string;
   options?: OptionChoice[];
   chooseCount?: number; // For mcq-multi (e.g., 2 for "Choose TWO letters")
+  sharedGroupKey?: string; // Links checkbox Q11–12 sharing one multi-select widget & unordered key
   exampleValue?: string; // Read-only pre-filled example chip
   maxWords?: number;
   acceptedRaw: string; // e.g. "10 | ten" or "13 January | 13th January | 13.01"
@@ -206,14 +257,21 @@ export interface NormalizedQuestionGroup {
   id: string;
   partNumber: number;
   title: string;
+  subtitle?: string;
   instruction: string;
+  listTitle?: string;
   type: IeltsQuestionType;
+  rawType?: string;
   rangeStart: number;
   rangeEnd: number;
   wordBank?: OptionChoice[];
   headers?: string[];
   tableRows?: TableCellModel[][];
   summaryTemplate?: string[]; // Lines containing {{Q:num}} or <input=EXAMPLE>
+  bodyLines?: BodyLineModel[]; // Rich real-schema line layout (note/summary/flowchart/diagram)
+  isCheckboxGroup?: boolean;
+  checkboxQuantity?: number;
+  checkboxQNums?: number[];
   mapVariant?: 'harbour-camp' | 'custom-image';
   imageUrl?: string;
   mapLabels?: Array<{ label: string; x: number; y: number }>;
@@ -244,6 +302,8 @@ export interface NormalizedListeningPart {
 export interface NormalizedSentence {
   gid: string;
   text: string;
+  imageUrl?: string;
+  imageCaption?: string;
   evidenceFor?: number[];
   explain?: string;
 }

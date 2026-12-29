@@ -1,8 +1,12 @@
-# MockCompass · IELTS (`v0.3.0_20261229_0313`)
+# MockCompass · IELTS (`v0.4.0_20261229_1200`)
 
-**MockCompass** is an independent, distraction-free IELTS practice platform with a live **NVIDIA NIM AI Examiner** (`nvidia/nemotron-3.5-super-vl-120b-a12b`), designed for **Bangladeshi, Indian, and Pakistani students** (and scalable globally to PTE, TOEFL, and DET).
+**MockCompass** is an independent, distraction-free IELTS practice platform with lazy-loaded **Academic Series 1–21** data (R2-swappable via `.env`) and a live **NVIDIA NIM AI Examiner** (`nvidia/nemotron-3.5-super-vl-120b-a12b`), designed for **Bangladeshi, Indian, and Pakistani students**.
 
-> **Trademark notice**: Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment. Zero copyrighted Cambridge/Jumpinto test passages or third-party MP3s are included in `main`.
+> **Trademark notice**: Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment. Zero bulk MP3s, WebPs, or third-party JSON dumps are bundled inside `main`.
+
+## What's New in `v0.4.0`
+- **Live Series 1–21 Lazy Loader** (`src/components/SeriesSwitcher.tsx`, `src/data/contentAdapter.ts`): Fetches only the active test/part on demand from env-configured branch/R2 URLs (`VITE_LISTENING_DATA_BASE_URL`, `VITE_READING_DATA_BASE_URL`, `VITE_WRITING_DATA_BASE_URL`, `VITE_SPEAKING_DATA_BASE_URL`, `VITE_AUDIO_PART1_BASE_URL`, `VITE_AUDIO_PART2_BASE_URL`) with in-memory + Cache API (`mockcompass-data-v1`) caching and one-click **Demo Pack** fallback.
+- **Full Real-Schema Support**: `question_id` lookups, all 13 Listening & 18 Reading question types (incl. multi-select `checkbox` groups, rich tables, flowcharts, bare `.webp` diagram filenames, inline Reading passage images, `orphan_explain_map`), unconditional seconds→ms Listening timestamps, and deterministic `audio-part-1` (Books 1–14) / `audio-part-2` (Books 15–21) MP3 resolution.
 
 ## What's New in `v0.3.0`
 - **Editorial Academic Design System** (Stitch MCP + `modern-web-guidance` + `motion-director`): `Newsreader` serif display & Reading passages, `Plus Jakarta Sans` UI, `JetBrains Mono` tabular timers/scores, Light (`#FAF9F6`) / Dark (`#0D1014`) / System themes, plus **CD-IELTS Black-on-Yellow** and **Yellow-on-Black** high-contrast modes.

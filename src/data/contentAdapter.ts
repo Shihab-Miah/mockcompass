@@ -1,27 +1,46 @@
 /**
- * Lazy, schema-strict content adapter for MockCompass.
+ * Lazy, schema-strict content adapter for MockCompass v0.4.0.
  *
  * Key invariants enforced:
- *  - ZERO bulk JSON bundling: loads ONLY the single requested test/part file at runtime.
- *  - Listening schema: root is an ARRAY of 4 part objects; `questions` is wrapped in `{ test_question: [...] }`.
- *  - Reading schema: root is a single OBJECT per part; `questions` is DIRECTLY an array (NOT wrapped!).
- *  - Never hardcodes 1-13 / 14-27 / 28-40 Reading ranges — always computes ranges dynamically from actual items/answer_key.
- *  - Inline `<input=EXAMPLE>` tags are parsed as read-only examples, NEVER gradable inputs or palette items.
- *  - Speaking Part 2 intentionally blank audio strings ('') stay blank (no broken audio players).
- *  - External third-party hotlinks (oss.jumpinto.com / www.jumpinto.com) are stripped via resolveImageUrl/resolveAudioUrl.
+ *  - ZERO bulk JSON/MP3/WebP bundling: loads ONLY the single requested test/part at runtime.
+ *  - In-memory + optional browser Cache API ('mockcompass-data-v1') caching minimizes GitHub bandwidth.
+ *  - Listening schema: ARRAY of 4 part objects; `questions` wrapped in `{ test_question: [...] }`.
+ *    Audio timestamps are ALWAYS seconds (converted unconditionally via Math.round(val * 1000)).
+ *  - Reading schema: single OBJECT per part; `questions` DIRECTLY an array (NOT wrapped!).
+ *    Never hardcodes 1–13 / 14–27 / 28–40 splits; computes ranges dynamically.
+ *  - Supports BOTH real Academic Series 1–21 (`body`/`body_smart`/`desc`, `question_id`) AND legacy demo/fixture schemas.
+ *  - Inline `<input>` markers number sequentially across `start..end`; `<input=VALUE>` tags render as read-only examples.
+ *  - Speaking Part 2 intentionally blank audio strings ('') stay blank (zero broken audio players).
+ *  - External third-party hotlinks (oss.jumpinto.com / www.jumpinto.com) are blocked via resolveImageUrl/resolveAudioUrl.
  */
-import { DATA_BASE_URL, resolveAudioUrl, resolveImageUrl } from '../config/buildMeta.ts';
+import {
+  DATA_BASE_URL,
+  LISTENING_AUDIO_MANIFEST_PATH,
+  LISTENING_DATA_BASE_URL,
+  READING_DATA_BASE_URL,
+  SPEAKING_DATA_BASE_URL,
+  WRITING_DATA_BASE_URL,
+  pad2,
+  resolveAudioUrl,
+  resolveImageUrl,
+  resolveListeningAudioUrl,
+} from '../config/buildMeta.ts';
 import type {
+  BodyLineModel,
   IeltsQuestionType,
+  InlineCellSegment,
   NormalizedListeningPart,
   NormalizedQuestion,
   NormalizedQuestionGroup,
   NormalizedReadingPart,
+  NormalizedSentence,
   NormalizedSpeakingPart,
   NormalizedWritingTask,
   OptionChoice,
   RawAnswerEntry,
   RawListeningPart,
+  RawQuestionBody,
+  RawQuestionDesc,
   RawQuestionGroup,
   RawQuestionItem,
   RawReadingArticleItem,
@@ -32,16 +51,29 @@ import type {
 } from '../types/ielts';
 import { splitAcceptedVariants } from '../utils/answerNormalizer.ts';
 
+export interface AdaptContext {
+  series?: number;
+  test?: number;
+  imageBaseUrl?: string;
+  audioBaseUrl?: string;
+  audioManifestMap?: Map<string, string>;
+}
+
 export interface InlineSegment {
   kind: 'text' | 'example' | 'input';
   value: string;
   questionNumber?: number;
 }
 
-/** Parses inline strings containing `<input=I (heavenly)>` examples or `<input=1>` markers. */
+const ROMAN_NUMERALS = [
+  'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x',
+  'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx',
+];
+
+/** Parses inline strings containing `<input=I (heavenly)>` examples, `<input=1>` markers, or bare `<input>`. */
 export function parseInlineTokens(raw: string): InlineSegment[] {
   const segments: InlineSegment[] = [];
-  const regex = /<input=([^>]+)>/gi;
+  const regex = /<input(?:=([^>]*))?>/gi;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -49,8 +81,10 @@ export function parseInlineTokens(raw: string): InlineSegment[] {
     if (match.index > lastIndex) {
       segments.push({ kind: 'text', value: raw.slice(lastIndex, match.index) });
     }
-    const inner = match[1].trim();
-    if (/^\d+$/.test(inner)) {
+    const inner = (match[1] ?? '').trim();
+    if (!inner) {
+      segments.push({ kind: 'input', value: '' });
+    } else if (/^\d+$/.test(inner)) {
       segments.push({ kind: 'input', value: inner, questionNumber: Number(inner) });
     } else {
       segments.push({ kind: 'example', value: inner });
@@ -69,44 +103,71 @@ export function extractInlineExample(raw: string): string | null {
   return m ? m[1].trim() : null;
 }
 
-/** Maps arbitrary raw type strings to MockCompass's canonical IeltsQuestionType union. */
-export function inferQuestionType(rawType?: string, instruction?: string): IeltsQuestionType {
-  const t = (rawType ?? '').toLowerCase();
-  const inst = (instruction ?? '').toLowerCase();
+/** Strips `<input>` markers into clean plain text for Review Dashboard prompts. */
+function cleanPromptText(raw: string): string {
+  return raw
+    .replace(/<input=[^>]*>/gi, '[example]')
+    .replace(/<input>/gi, '____')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-  if (t.includes('map') || t.includes('diagram') || inst.includes('label the map') || inst.includes('label the plan')) {
-    return 'map-labeling';
-  }
-  if (t.includes('tfng') || t.includes('true') || inst.includes('true / false / not given') || inst.includes('true, false')) {
-    return 'tfng';
-  }
-  if (t.includes('ynng') || t.includes('yes') || inst.includes('yes / no / not given') || inst.includes('yes, no')) {
-    return 'ynng';
-  }
-  if (t.includes('multi') || inst.includes('choose two') || inst.includes('choose three')) {
+function toSafeString(v: unknown): string {
+  if (typeof v === 'string') return v.trim();
+  if (Array.isArray(v)) return v.map(toSafeString).filter(Boolean).join(' ');
+  if (v === null || v === undefined) return '';
+  return String(v).trim();
+}
+
+/** Maps all observed raw Listening (13) & Reading (18) question types into canonical UI types. */
+export function inferQuestionType(rawType?: unknown, instruction?: unknown): IeltsQuestionType {
+  const t = toSafeString(rawType).toLowerCase();
+  const inst = toSafeString(instruction).toLowerCase();
+
+  if (t === 'checkbox' || t.includes('multi') || inst.includes('choose two') || inst.includes('choose three')) {
     return 'mcq-multi';
   }
-  if (t.includes('mcq') || t.includes('choice') || inst.includes('correct letter')) {
+  if (t === 'option-true-false' || t.includes('tfng') || t.includes('true-false') || inst.includes('true / false / not given') || inst.includes('true, false')) {
+    return 'tfng';
+  }
+  if (t === 'option-yes-no' || t.includes('ynng') || t.includes('yes-no') || inst.includes('yes / no / not given') || inst.includes('yes, no')) {
+    return 'ynng';
+  }
+  if (t === 'option-abc' || t.includes('mcq') || t.includes('choice') || inst.includes('correct letter')) {
     return 'mcq-single';
   }
-  if (t.includes('table')) return 'input-table';
-  if (t.includes('summary-given-list') || t.includes('word-bank') || t.includes('word_bank')) {
+  if (t === 'select-given-diagram' || t === 'input-diagram' || t.includes('map') || t.includes('diagram') || inst.includes('label the map') || inst.includes('label the plan')) {
+    return 'map-labeling';
+  }
+  if (t === 'input-table' || t.includes('table')) {
+    return 'input-table';
+  }
+  if (t === 'select-summary-given-list' || t.includes('word-bank') || t.includes('word_bank')) {
     return 'select-summary-given-list';
   }
-  if (t.includes('select-given-list') || t.includes('matching') || t.includes('heading')) {
+  if (
+    t === 'select-given-list' ||
+    t === 'select-ending-given-list' ||
+    t === 'select-flowchart-given-list' ||
+    t === 'select-section' ||
+    t === 'select-section-given-list' ||
+    t.includes('matching') ||
+    t.includes('heading')
+  ) {
     return 'select-given-list';
   }
-  if (t.includes('summary')) return 'input-summary';
-  if (t.includes('sentence')) return 'input-sentence';
-  return 'input-note';
+  if (t === 'input-summary' || t.includes('summary')) return 'input-summary';
+  if (t === 'input-sentence' || t.includes('sentence')) return 'input-sentence';
+  return 'input-note'; // covers input-note, input-form, input-answer, input-flowchart
 }
 
 function normalizeOptions(opts?: Array<string | { key?: string; value?: string; label?: string; text?: string }>): OptionChoice[] {
   if (!opts) return [];
-  return opts.map((o) => {
+  return opts.map((o, idx) => {
     if (typeof o === 'string') {
-      const m = o.match(/^([A-Za-z0-9ivxIVX]+)[.)]\s+(.+)$/);
-      return m ? { value: m[1].trim(), label: o.trim() } : { value: o.trim(), label: o.trim() };
+      const trimmed = o.trim();
+      const m = trimmed.match(/^([A-Za-z0-9ivxIVX]+)[.)]\s+(.+)$/);
+      return m ? { value: m[1].trim(), label: trimmed } : { value: String.fromCharCode(65 + idx), label: `${String.fromCharCode(65 + idx)}. ${trimmed}` };
     }
     const label = (o.label ?? o.text ?? o.value ?? o.key ?? '').trim();
     const value = (o.value ?? o.key ?? label).trim();
@@ -114,18 +175,90 @@ function normalizeOptions(opts?: Array<string | { key?: string; value?: string; 
   });
 }
 
-function buildAnswerLookup(entries?: RawAnswerEntry[]): Map<number, RawAnswerEntry> {
+function parseMaxWordsFromConstraint(constraint?: string): number | undefined {
+  if (!constraint) return undefined;
+  const c = constraint.toUpperCase();
+  if (c.includes('ONE WORD')) return c.includes('NUMBER') ? 2 : 1;
+  if (c.includes('TWO WORDS')) return c.includes('NUMBER') ? 3 : 2;
+  if (c.includes('THREE WORDS')) return c.includes('NUMBER') ? 4 : 3;
+  if (c.includes('FOUR WORDS')) return 4;
+  return undefined;
+}
+
+function buildRangeOptions(range?: string[]): OptionChoice[] {
+  if (!range || range.length < 2) return [];
+  const [rawStart, rawEnd] = [range[0].trim(), range[1].trim()];
+  // Roman numeral range (e.g. ['i', 'ix'])
+  const sRom = ROMAN_NUMERALS.indexOf(rawStart.toLowerCase());
+  const eRom = ROMAN_NUMERALS.indexOf(rawEnd.toLowerCase());
+  if (sRom >= 0 && eRom >= sRom) {
+    return ROMAN_NUMERALS.slice(sRom, eRom + 1).map((r) => ({ value: r, label: r }));
+  }
+  // Alphabetic range (e.g. ['A', 'I'])
+  if (rawStart.length === 1 && rawEnd.length === 1) {
+    const startCode = rawStart.toUpperCase().charCodeAt(0);
+    const endCode = rawEnd.toUpperCase().charCodeAt(0);
+    if (endCode >= startCode && endCode - startCode <= 25) {
+      const out: OptionChoice[] = [];
+      for (let c = startCode; c <= endCode; c++) {
+        const ch = String.fromCharCode(c);
+        out.push({ value: ch, label: ch });
+      }
+      return out;
+    }
+  }
+  return [];
+}
+
+function buildListOptions(list: string[] | undefined, optionRange?: string[]): OptionChoice[] {
+  if (!list || list.length === 0) return buildRangeOptions(optionRange);
+  const useRoman = optionRange?.[0] ? ROMAN_NUMERALS.includes(optionRange[0].trim().toLowerCase()) && optionRange[0] === optionRange[0].toLowerCase() : false;
+  return list.map((raw, idx) => {
+    const cleaned = String(raw).trim();
+    const key = useRoman ? (ROMAN_NUMERALS[idx] ?? String(idx + 1)) : String.fromCharCode(65 + idx);
+    return { value: key, label: `${key}. ${cleaned}` };
+  });
+}
+
+function buildDescInstruction(desc: RawQuestionDesc | string | undefined, fallbackTitle: unknown, start: number, end: number): string {
+  const fallback = toSafeString(fallbackTitle);
+  if (!desc) return fallback;
+  if (typeof desc === 'string') return desc.trim();
+  const rangeStr = desc.optionRange && desc.optionRange.length >= 2 ? `${desc.optionRange[0]}–${desc.optionRange[1]}` : '';
+  const qRangeStr = start > 0 && end >= start ? (start === end ? `${start}` : `${start}–${end}`) : '';
+  const lines = desc.textReadable && desc.textReadable.length > 0 ? desc.textReadable : desc.text ?? [];
+  const resolved = lines
+    .map((l) =>
+      toSafeString(l)
+        .replace(/<option-range>/gi, rangeStr || 'A–Z')
+        .replace(/<question-range>/gi, qRangeStr)
+        .replace(/<section-range>/gi, desc.sectionRange?.join('–') ?? rangeStr)
+        .trim()
+    )
+    .filter(Boolean);
+  if (desc.constraint) {
+    resolved.push(`Write ${toSafeString(desc.constraint)}.`);
+  }
+  if (desc.quantity && desc.quantity > 1 && resolved.length === 0) {
+    resolved.push(`Choose ${desc.quantity} answers (${rangeStr || 'A–E'}).`);
+  }
+  return resolved.join(' ') || fallback;
+}
+
+/** Reads string `question_id` (real Series 1–21 schema) plus legacy numeric aliases. */
+export function buildAnswerLookup(entries?: RawAnswerEntry[]): Map<number, RawAnswerEntry> {
   const map = new Map<number, RawAnswerEntry>();
   for (const e of entries ?? []) {
-    const n = Number(e.question_number ?? e.number ?? e.id);
+    const rawId = e.question_id ?? e.question_number ?? e.number ?? e.id;
+    const n = Number(rawId);
     if (Number.isFinite(n) && n > 0) map.set(n, e);
   }
   return map;
 }
 
-function toMs(val: number): number {
-  // Handle seconds (typical small numbers like 14.5) vs milliseconds (> 1000 for multi-minute audio)
-  return val > 1000 ? Math.round(val) : Math.round(val * 1000);
+/** Listening audioscript timestamps are ALWAYS in seconds (floats like 1.89, 7.33, 1205.4). */
+function secondsToMs(val: number): number {
+  return Math.round((Number.isFinite(val) ? val : 0) * 1000);
 }
 
 /** Human-readable question range computed strictly from actual items, never hardcoded. */
@@ -137,7 +270,7 @@ export function computeRangeLabel(questions: NormalizedQuestion[]): string {
 
 /** Human-readable question-type label for ReviewDashboard analytics. */
 export const QUESTION_TYPE_LABELS: Record<IeltsQuestionType, string> = {
-  'input-note': 'Note Completion',
+  'input-note': 'Note / Form Completion',
   'input-table': 'Table Completion',
   'input-summary': 'Summary Completion',
   'input-sentence': 'Sentence Completion',
@@ -150,14 +283,410 @@ export const QUESTION_TYPE_LABELS: Record<IeltsQuestionType, string> = {
   'map-labeling': 'Map / Diagram Labeling',
 };
 
+function isExampleObj(item: unknown): item is { type: 'example'; items?: unknown } {
+  return Boolean(item && typeof item === 'object' && !Array.isArray(item) && (item as { type?: string }).type === 'example');
+}
+
+function flattenToText(val: unknown): string {
+  if (typeof val === 'string') return val;
+  if (Array.isArray(val)) return val.map(flattenToText).filter(Boolean).join(' ');
+  if (val && typeof val === 'object') {
+    const rec = val as Record<string, unknown>;
+    return [rec.prefix, rec.title, rec.items].map(flattenToText).filter(Boolean).join(' ');
+  }
+  return '';
+}
+
+/** Converts a real string containing `<input>` / `<input=VAL>` into InlineCellSegments with sequential numbering. */
+function tokenizeBodyLine(
+  raw: string,
+  nextQ: () => number,
+  onQuestion: (qNum: number, contextPrompt: string) => void
+): InlineCellSegment[] {
+  const segs = parseInlineTokens(raw);
+  const out: InlineCellSegment[] = [];
+  const promptCtx = cleanPromptText(raw);
+  for (const s of segs) {
+    if (s.kind === 'text') {
+      if (s.value) out.push({ kind: 'text', text: s.value });
+    } else if (s.kind === 'example') {
+      out.push({ kind: 'example', text: s.value });
+    } else {
+      const qNum = s.questionNumber ?? nextQ();
+      onQuestion(qNum, promptCtx);
+      out.push({ kind: 'input', questionNumber: qNum });
+    }
+  }
+  return out;
+}
+
+function isPlainArrow(s: string): boolean {
+  const t = s.trim();
+  return t === '↓' || t === '→' || t === '↑' || t === '<-' || t === '->' || t === '⬇';
+}
+
+function makeQuestion(
+  qNum: number,
+  partNumber: number,
+  gType: IeltsQuestionType,
+  prompt: string,
+  instructionGroup: string,
+  answerMap: Map<number, RawAnswerEntry>,
+  explainByQ: Map<number, { explain?: string; gid?: string }>,
+  opts?: {
+    options?: OptionChoice[];
+    maxWords?: number;
+    chooseCount?: number;
+    sharedGroupKey?: string;
+    acceptedOverride?: string;
+  }
+): NormalizedQuestion {
+  const ansEntry = answerMap.get(qNum);
+  const explainMeta = explainByQ.get(qNum);
+  const acceptedRaw = (opts?.acceptedOverride ?? ansEntry?.correct_answer ?? ansEntry?.answer ?? '').trim();
+  return {
+    number: qNum,
+    type: gType,
+    prompt: prompt || `Question ${qNum}`,
+    instructionGroup,
+    options: opts?.options && opts.options.length > 0 ? opts.options : undefined,
+    chooseCount: opts?.chooseCount,
+    sharedGroupKey: opts?.sharedGroupKey,
+    maxWords: opts?.maxWords ?? ansEntry?.max_words,
+    acceptedRaw,
+    acceptedVariants: splitAcceptedVariants(acceptedRaw),
+    evidenceGid: ansEntry?.evidence_sentence_gid ?? explainMeta?.gid,
+    explanation: ansEntry?.explanation ?? explainMeta?.explain ?? '',
+    partNumber,
+  };
+}
+
+/** Dedicated parser for REAL Academic Series 1–21 `body` / `body_smart` / `desc` question groups. */
+function parseRealQuestionGroup(
+  grp: RawQuestionGroup,
+  gIdx: number,
+  partNumber: number,
+  answerMap: Map<number, RawAnswerEntry>,
+  explainByQ: Map<number, { explain?: string; gid?: string }>,
+  ctx?: AdaptContext
+): NormalizedQuestionGroup {
+  const body = (grp.body ?? {}) as RawQuestionBody;
+  const descObj = grp.desc && typeof grp.desc === 'object' ? (grp.desc as RawQuestionDesc) : undefined;
+  const rawType = (grp.type ?? '').trim();
+  const start = Number(grp.start ?? 0);
+  const end = Number(grp.end ?? start);
+  const rangeTitle =
+    toSafeString(body.title) ||
+    toSafeString(body.headline) ||
+    toSafeString(grp.title) ||
+    (start > 0 ? (start === end ? `Question ${start}` : `Questions ${start}–${end}`) : `Part ${partNumber} · Group ${gIdx + 1}`);
+  const instruction = buildDescInstruction(grp.desc, body.instruction ?? grp.instruction ?? rangeTitle, start, end);
+  const gType = inferQuestionType(rawType, instruction);
+  const maxWords = parseMaxWordsFromConstraint(descObj?.constraint);
+
+  const descImage = descObj?.image;
+  const rawGroupImage =
+    body.img || body.image || grp.body_smart?.img || grp.body_smart?.image || grp.local_image || grp.image_url || grp.image || descImage;
+  const imageUrl = resolveImageUrl(rawGroupImage, { baseUrl: ctx?.imageBaseUrl, series: ctx?.series }) || undefined;
+
+  let cursor = start;
+  const nextQ = () => {
+    const q = cursor > 0 ? cursor : 1;
+    cursor += 1;
+    return q;
+  };
+
+  const questions: NormalizedQuestion[] = [];
+  const wordBank = buildListOptions(body.list, descObj?.optionRange ?? descObj?.sectionRange);
+  let tableRows: TableCellModel[][] | undefined;
+  let headers: string[] | undefined;
+  let bodyLines: BodyLineModel[] | undefined;
+  let isCheckboxGroup = false;
+  let checkboxQuantity: number | undefined;
+  let checkboxQNums: number[] | undefined;
+
+  // 1) CHECKBOX (multi-select sharing one answer set, e.g. start=11, end=12, quantity=2)
+  if (rawType === 'checkbox' || (gType === 'mcq-multi' && Array.isArray(body.options) && body.options.length > 0)) {
+    isCheckboxGroup = true;
+    const rawQty = descObj?.quantity ?? Math.max(1, end - start + 1);
+    checkboxQuantity = Math.max(1, rawQty);
+    const qNums: number[] = [];
+    for (let q = start; q <= end; q++) {
+      if (q > 0) qNums.push(q);
+    }
+    if (qNums.length === 0) qNums.push(1);
+    checkboxQNums = qNums;
+
+    const opts: OptionChoice[] = (body.options ?? []).map((o, idx) => {
+      const ch = String.fromCharCode(65 + idx);
+      const labelText = typeof o === 'string' ? o.trim() : (o.label ?? o.value ?? o.key ?? '').trim();
+      return { value: ch, label: `${ch}. ${labelText}` };
+    });
+
+    // Gather the shared unordered accepted set across all question_ids in start..end!
+    const sharedAnswers = Array.from(
+      new Set(
+        qNums
+          .flatMap((q) => splitAcceptedVariants(answerMap.get(q)?.correct_answer ?? answerMap.get(q)?.answer ?? ''))
+          .map((v) => v.trim())
+          .filter(Boolean)
+      )
+    );
+    const acceptedOverride = sharedAnswers.join(' | ');
+    const sharedKey = `${partNumber}-cb-${start}-${end}-${gIdx}`;
+    const stem = toSafeString(body.title) || instruction || `Choose ${checkboxQuantity} options.`;
+
+    for (const qNum of qNums) {
+      questions.push(
+        makeQuestion(qNum, partNumber, 'mcq-multi', stem, rangeTitle, answerMap, explainByQ, {
+          options: opts,
+          chooseCount: checkboxQuantity,
+          sharedGroupKey: sharedKey,
+          acceptedOverride: acceptedOverride || undefined,
+        })
+      );
+    }
+  }
+  // 2) OPTION-ABC (single MCQ items)
+  else if (rawType === 'option-abc' && Array.isArray(body.items)) {
+    for (const rawItem of body.items) {
+      if (isExampleObj(rawItem)) continue;
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const item = rawItem as { title?: string; prompt?: string; options?: Array<string | { key?: string; value?: string; label?: string }> };
+      const qNum = nextQ();
+      const opts: OptionChoice[] = (item.options ?? []).map((o, idx) => {
+        const ch = String.fromCharCode(65 + idx);
+        const text = typeof o === 'string' ? o.trim() : (o.label ?? o.value ?? o.key ?? '').trim();
+        const m = text.match(/^([A-H])[.)]\s+(.+)$/);
+        return m ? { value: m[1].toUpperCase(), label: `${m[1].toUpperCase()}. ${m[2]}` } : { value: ch, label: `${ch}. ${text}` };
+      });
+      questions.push(
+        makeQuestion(qNum, partNumber, 'mcq-single', (item.title ?? item.prompt ?? `Question ${qNum}`).trim(), rangeTitle, answerMap, explainByQ, {
+          options: opts,
+        })
+      );
+    }
+  }
+  // 3) TRUE/FALSE/NOT GIVEN and YES/NO/NOT GIVEN
+  else if ((rawType === 'option-true-false' || rawType === 'option-yes-no') && Array.isArray(body.items)) {
+    const isYN = rawType === 'option-yes-no';
+    const tfOpts: OptionChoice[] = isYN
+      ? [
+          { value: 'YES', label: 'YES' },
+          { value: 'NO', label: 'NO' },
+          { value: 'NOT GIVEN', label: 'NOT GIVEN' },
+        ]
+      : [
+          { value: 'TRUE', label: 'TRUE' },
+          { value: 'FALSE', label: 'FALSE' },
+          { value: 'NOT GIVEN', label: 'NOT GIVEN' },
+        ];
+    for (const rawItem of body.items) {
+      if (isExampleObj(rawItem)) continue;
+      const text = typeof rawItem === 'string' ? rawItem.trim() : flattenToText(rawItem).trim();
+      if (!text) continue;
+      const qNum = nextQ();
+      questions.push(
+        makeQuestion(qNum, partNumber, isYN ? 'ynng' : 'tfng', cleanPromptText(text), rangeTitle, answerMap, explainByQ, {
+          options: tfOpts,
+        })
+      );
+    }
+  }
+  // 4) INPUT-TABLE (2D array with rich multi-line / multi-<input> cells; also handles `{ type: 'td', items: [...] }` row wrappers!)
+  else if (rawType === 'input-table' && Array.isArray(body.items)) {
+    const normalizedRows = body.items
+      .map((r) => {
+        if (Array.isArray(r)) return r;
+        if (r && typeof r === 'object' && Array.isArray((r as { items?: unknown[] }).items)) {
+          return (r as { items: unknown[] }).items;
+        }
+        return null;
+      })
+      .filter((r): r is unknown[] => Boolean(r));
+    const isHeaderRow = (r: unknown[]) => !r.some((c) => flattenToText(c).includes('<input'));
+    let dataRows = normalizedRows;
+    if (normalizedRows.length > 1 && isHeaderRow(normalizedRows[0])) {
+      headers = normalizedRows[0].map((c) => flattenToText(c).trim());
+      dataRows = normalizedRows.slice(1);
+    }
+
+    const parseCellLines = (cell: unknown): InlineCellSegment[][] => {
+      const collect = (v: unknown, acc: InlineCellSegment[][]) => {
+        if (typeof v === 'string') {
+          if (v.trim() === '' && acc.length > 0) return;
+          acc.push(
+            tokenizeBodyLine(v, nextQ, (qNum, promptCtx) => {
+              questions.push(makeQuestion(qNum, partNumber, 'input-table', promptCtx, rangeTitle, answerMap, explainByQ, { maxWords }));
+            })
+          );
+        } else if (Array.isArray(v)) {
+          for (const sub of v) collect(sub, acc);
+        } else if (v && typeof v === 'object') {
+          const rec = v as { type?: string; prefix?: string; title?: string; items?: unknown };
+          if (rec.type === 'example') {
+            acc.push([{ kind: 'example', text: cleanPromptText(flattenToText(rec.items)) }]);
+            return;
+          }
+          if (rec.prefix) acc.push([{ kind: 'text', text: rec.prefix.trim() }]);
+          if (rec.title) acc.push([{ kind: 'text', text: rec.title.trim() }]);
+          if (rec.items !== undefined) collect(rec.items, acc);
+        }
+      };
+      const out: InlineCellSegment[][] = [];
+      collect(cell, out);
+      return out.length > 0 ? out : [[{ kind: 'text', text: '' }]];
+    };
+
+    tableRows = dataRows.map((row) =>
+      row.map((cell): TableCellModel => {
+        const lines = parseCellLines(cell);
+        const hasInput = lines.some((l) => l.some((s) => s.kind === 'input' || s.kind === 'example'));
+        if (!hasInput && lines.length === 1 && lines[0].length === 1 && lines[0][0].kind === 'text') {
+          return { kind: 'text', text: lines[0][0].text ?? '' };
+        }
+        return { kind: 'rich', lines };
+      })
+    );
+  }
+  // 5) ALL SELECT-* AND INPUT-* LINE/FLOWCHART/DIAGRAM GROUPS
+  else if (Array.isArray(body.items)) {
+    const isSelect = rawType.startsWith('select-');
+    const isDiagram = rawType === 'input-diagram' || rawType === 'select-given-diagram';
+    const effectiveOptions = wordBank.length > 0 ? wordBank : isSelect ? buildRangeOptions(descObj?.optionRange ?? descObj?.sectionRange) : undefined;
+    const builtLines: BodyLineModel[] = [];
+
+    const walk = (node: unknown, indent = 0) => {
+      if (node === null || node === undefined) return;
+      if (typeof node === 'string') {
+        const trimmed = node.trim();
+        if (!trimmed) return;
+        if (isPlainArrow(trimmed)) {
+          builtLines.push({ kind: 'arrow', text: trimmed, indent });
+          return;
+        }
+        const hasInput = /<input(?:=[^>]*)?>/i.test(node);
+        if (hasInput) {
+          const segs = tokenizeBodyLine(node, nextQ, (qNum, promptCtx) => {
+            questions.push(
+              makeQuestion(qNum, partNumber, gType, promptCtx, rangeTitle, answerMap, explainByQ, {
+                options: effectiveOptions,
+                maxWords: isSelect ? undefined : maxWords,
+              })
+            );
+          });
+          builtLines.push({ kind: 'line', segments: segs, indent });
+        } else if (isSelect && end >= start && cursor <= end) {
+          // Matching/heading stem without explicit `<input>` marker — each stem maps to next Q!
+          const qNum = nextQ();
+          questions.push(
+            makeQuestion(qNum, partNumber, gType, trimmed, rangeTitle, answerMap, explainByQ, {
+              options: effectiveOptions,
+            })
+          );
+          builtLines.push({
+            kind: 'line',
+            segments: [{ kind: 'text', text: `${trimmed} ` }, { kind: 'input', questionNumber: qNum }],
+            indent,
+          });
+        } else {
+          builtLines.push({ kind: 'line', segments: [{ kind: 'text', text: trimmed }], indent });
+        }
+        return;
+      }
+      if (Array.isArray(node)) {
+        for (const sub of node) walk(sub, indent);
+        return;
+      }
+      if (typeof node === 'object') {
+        if (isExampleObj(node)) {
+          builtLines.push({
+            kind: 'example',
+            text: flattenToText(node.items).trim(),
+            segments: tokenizeBodyLine(flattenToText(node.items), () => 0, () => {}),
+            indent,
+          });
+          return;
+        }
+        const rec = node as { title?: string; subtitle?: string; prefix?: string; items?: unknown };
+        if (rec.title) builtLines.push({ kind: 'heading', text: rec.title.trim(), indent });
+        if (rec.subtitle) builtLines.push({ kind: 'heading', text: rec.subtitle.trim(), indent: indent + 1 });
+        if (rec.prefix) builtLines.push({ kind: 'heading', text: rec.prefix.trim(), indent });
+        if (rec.items !== undefined) walk(rec.items, rec.title || rec.prefix ? indent + 1 : indent);
+      }
+    };
+
+    // For `input-diagram` with empty item rows (`[["<input>", "<input>", ...]]`), render cleanly labeled inputs
+    walk(body.items, 0);
+    // Keep bodyLines for structured note/summary/flowchart/diagram groups
+    if (builtLines.length > 0 && (rawType.startsWith('input-') || rawType.includes('flowchart') || isDiagram || builtLines.some((l) => l.kind === 'example' || l.kind === 'arrow' || l.kind === 'heading'))) {
+      bodyLines = builtLines;
+    }
+
+    // Safety net: if a diagram/matching group declared start..end and body.items yielded fewer Qs, fill missing Qs
+    if (start > 0 && end >= start && questions.length === 0) {
+      for (let q = start; q <= end; q++) {
+        questions.push(
+          makeQuestion(q, partNumber, gType, `${rangeTitle} · Item ${q}`, rangeTitle, answerMap, explainByQ, {
+            options: effectiveOptions,
+            maxWords: isSelect ? undefined : maxWords,
+          })
+        );
+      }
+    }
+  }
+  // 6) Fallback for groups without body.items (e.g. bare start..end diagram/matching)
+  else if (start > 0 && end >= start) {
+    const opts = wordBank.length > 0 ? wordBank : buildRangeOptions(descObj?.optionRange ?? descObj?.sectionRange);
+    for (let q = start; q <= end; q++) {
+      questions.push(
+        makeQuestion(q, partNumber, gType, `${rangeTitle} · Label ${q}`, rangeTitle, answerMap, explainByQ, {
+          options: opts.length > 0 ? opts : undefined,
+          maxWords: rawType.startsWith('select-') ? undefined : maxWords,
+        })
+      );
+    }
+  }
+
+  const nums = questions.map((q) => q.number);
+  return {
+    id: grp.group_id ?? `p${partNumber}-g${gIdx}`,
+    partNumber,
+    title: rangeTitle,
+    subtitle: toSafeString(body.subtitle) || undefined,
+    instruction,
+    listTitle: toSafeString(body.listTitle) || undefined,
+    type: gType,
+    rawType: rawType || undefined,
+    rangeStart: start > 0 ? start : (nums.length ? Math.min(...nums) : 0),
+    rangeEnd: end > 0 ? end : (nums.length ? Math.max(...nums) : 0),
+    wordBank: wordBank.length > 0 ? wordBank : undefined,
+    headers,
+    tableRows,
+    bodyLines,
+    isCheckboxGroup: isCheckboxGroup || undefined,
+    checkboxQuantity,
+    checkboxQNums,
+    imageUrl,
+    questions,
+  };
+}
+
 function normalizeQuestionGroups(
   rawGroups: RawQuestionGroup[],
   partNumber: number,
   answerMap: Map<number, RawAnswerEntry>,
-  explainByQ: Map<number, { explain?: string; gid?: string }>
+  explainByQ: Map<number, { explain?: string; gid?: string }>,
+  ctx?: AdaptContext
 ): NormalizedQuestionGroup[] {
   return rawGroups.map((grp, gIdx) => {
-    const instruction = grp.instruction ?? grp.title ?? '';
+    // Prefer dedicated real-schema parser whenever `body` or `desc` (object) is present
+    if (grp.body || (grp.desc && typeof grp.desc === 'object' && !grp.items && !grp.questions)) {
+      return parseRealQuestionGroup(grp, gIdx, partNumber, answerMap, explainByQ, ctx);
+    }
+
+    // Legacy v0.2.0 / fixture shape fallback
+    const instruction = (typeof grp.instruction === 'string' ? grp.instruction : typeof grp.desc === 'string' ? grp.desc : grp.title) ?? '';
     const gType = inferQuestionType(grp.type, instruction);
     const wordBank = grp.word_bank
       ? grp.word_bank.map((w) => ({ value: w.key, label: `${w.key}. ${w.label}` }))
@@ -166,7 +695,6 @@ function normalizeQuestionGroups(
 
     const questions: NormalizedQuestion[] = [];
     for (const item of rawItems) {
-      // Skip explicit read-only example rows from grading & Question Palette!
       if (item.type === 'example') continue;
       const qNum = Number(item.number ?? item.id);
       if (!Number.isFinite(qNum) || qNum <= 0) continue;
@@ -217,7 +745,7 @@ function normalizeQuestionGroups(
       })
     );
 
-    const descImage = grp.desc && typeof grp.desc === 'object' ? grp.desc.image : undefined;
+    const descImage = grp.desc && typeof grp.desc === 'object' ? (grp.desc as RawQuestionDesc).image : undefined;
     const rawGroupImage = grp.local_image || grp.image_url || grp.image || descImage;
     const nums = questions.map((q) => q.number);
     return {
@@ -232,14 +760,14 @@ function normalizeQuestionGroups(
       headers: grp.headers,
       tableRows,
       summaryTemplate: grp.summary_lines,
-      imageUrl: resolveImageUrl(rawGroupImage) || undefined,
+      imageUrl: resolveImageUrl(rawGroupImage, { baseUrl: ctx?.imageBaseUrl, series: ctx?.series }) || undefined,
       questions,
     };
   });
 }
 
-/** Adapts an external Listening JSON payload (ARRAY of 4 part objects). */
-export function adaptListeningPayload(rawParts: RawListeningPart[]): NormalizedListeningPart[] {
+/** Adapts a Listening JSON payload (ARRAY of 4 part objects). */
+export function adaptListeningPayload(rawParts: RawListeningPart[], ctx?: AdaptContext): NormalizedListeningPart[] {
   if (!Array.isArray(rawParts)) throw new Error('Listening payload must be an array of part objects.');
 
   return rawParts.map((rp) => {
@@ -249,23 +777,37 @@ export function adaptListeningPayload(rawParts: RawListeningPart[]): NormalizedL
       id: u.sentence_gid || `l-p${rp.part}-u${idx}`,
       sentenceGid: u.sentence_gid || `l-p${rp.part}-u${idx}`,
       speaker: u.speaker ?? 'SPEAKER',
-      startMs: toMs(u.start_time ?? 0),
-      endMs: toMs(u.end_time ?? (u.start_time ?? 0) + 4),
+      // Always seconds in real Listening JSON (even > 1000s!)
+      startMs: secondsToMs(u.start_time ?? 0),
+      endMs: secondsToMs(u.end_time ?? (u.start_time ?? 0) + 4),
       text: u.text ?? '',
       evidenceFor: u.evidence_for ?? [],
       isReadingBreak: u.is_reading_break,
     }));
 
-    // Listening questions ARE wrapped in { test_question: [...] }
     const rawGroups = rp.questions?.test_question ?? [];
-    const groups = normalizeQuestionGroups(rawGroups, rp.part, answerMap, new Map());
+    const groups = normalizeQuestionGroups(rawGroups, rp.part, answerMap, new Map(), ctx);
     const questions = groups.flatMap((g) => g.questions).sort((a, b) => a.number - b.number);
     const maxEndMs = turns.reduce((acc, t) => Math.max(acc, t.endMs), 0);
+
+    // Resolve Listening audio strictly by (series, test, part) via manifest or deterministic builder
+    let audioKey: string | undefined;
+    if (ctx?.series && ctx?.test) {
+      const mKey = `${ctx.series}-${ctx.test}-${rp.part}`;
+      audioKey =
+        ctx.audioManifestMap?.get(mKey) ||
+        resolveListeningAudioUrl(ctx.series, ctx.test, rp.part) ||
+        undefined;
+    } else if (tt?.audio_key) {
+      audioKey = tt.audio_key;
+    } else if (tt?.audio_src && !tt.audio_src.startsWith('/resource/exam/ielts/audio/')) {
+      audioKey = resolveAudioUrl(tt.audio_src);
+    }
 
     return {
       partNumber: rp.part,
       title: tt?.title ?? `Listening Part ${rp.part}`,
-      audioKey: tt?.audio_key ?? (tt?.audio_src ? resolveAudioUrl(tt.audio_src) : undefined),
+      audioKey,
       durationSec: Math.ceil(maxEndMs / 1000),
       turns,
       groups,
@@ -275,43 +817,90 @@ export function adaptListeningPayload(rawParts: RawListeningPart[]): NormalizedL
 }
 
 function collectArticleItems(
-  items: RawReadingArticleItem[] | undefined,
-  sentences: NormalizedReadingPart['paragraphs'][number]['sentences'],
+  items: Array<RawReadingArticleItem | string> | undefined,
+  sentences: NormalizedSentence[],
   explainByQ: Map<number, { explain?: string; gid?: string }>,
-  partNum: number
+  partNum: number,
+  ctx?: AdaptContext
 ) {
-  for (const item of items ?? []) {
-    const text = (item.text ?? item.span ?? (typeof item.items === 'string' ? item.items : '') ?? '').trim();
-    const gid = item.sentence_gid ?? `r-p${partNum}-s${sentences.length + 1}`;
-    if (text && item.type !== 'example') {
+  for (const rawItem of items ?? []) {
+    if (!rawItem || typeof rawItem === 'string') continue;
+
+    // Inline passage WebP/image item: `{ type: 'image', items: ['a1t2r2.webp'], src_items: ['/resource/exam/ielts/image/a1/a1t2r2.webp'] }`
+    if (rawItem.type === 'image') {
+      const firstFile =
+        (Array.isArray(rawItem.items) && typeof rawItem.items[0] === 'string' ? rawItem.items[0] : undefined) ||
+        (Array.isArray(rawItem.src_items) ? rawItem.src_items[0] : undefined);
+      const imageUrl = resolveImageUrl(firstFile, { baseUrl: ctx?.imageBaseUrl, series: ctx?.series });
+      if (imageUrl) {
+        sentences.push({
+          gid: rawItem.sentence_gid ?? `r-p${partNum}-img-${sentences.length + 1}`,
+          text: '',
+          imageUrl,
+          imageCaption: rawItem.title?.trim() || undefined,
+        });
+      }
+      continue;
+    }
+
+    // Sentence node (real schema carries `sentence_raw` + `sentence_gid` + optional `explain`)
+    const sentenceText = (rawItem.sentence_raw ?? rawItem.text ?? rawItem.span ?? '').trim();
+    if (sentenceText && rawItem.type !== 'example' && rawItem.type !== 'word') {
+      const gid = rawItem.sentence_gid ?? `r-p${partNum}-s${sentences.length + 1}`;
       sentences.push({
         gid,
-        text,
-        explain: item.explain,
-        evidenceFor: item.question_number ? [item.question_number] : undefined,
+        text: sentenceText,
+        explain: rawItem.explain,
+        evidenceFor: rawItem.question_number ? [rawItem.question_number] : undefined,
       });
+      if (rawItem.explain) {
+        const qMatches = Array.from(rawItem.explain.matchAll(/\bQ(\d{1,2})\b/gi));
+        for (const m of qMatches) {
+          const qn = Number(m[1]);
+          if (qn > 0 && !explainByQ.has(qn)) {
+            explainByQ.set(qn, { explain: rawItem.explain, gid });
+          }
+        }
+      }
+      if (rawItem.question_number && (rawItem.explain || gid)) {
+        explainByQ.set(rawItem.question_number, { explain: rawItem.explain, gid });
+      }
+      // Do NOT descend into word-level token arrays (`type: 'word'`)
+      continue;
     }
-    if (item.question_number && (item.explain || gid)) {
-      explainByQ.set(item.question_number, { explain: item.explain, gid });
+
+    if (rawItem.question_number && rawItem.explain) {
+      explainByQ.set(rawItem.question_number, { explain: rawItem.explain, gid: rawItem.sentence_gid });
     }
-    if (Array.isArray(item.items)) {
-      collectArticleItems(item.items, sentences, explainByQ, partNum);
+    if (Array.isArray(rawItem.items)) {
+      collectArticleItems(rawItem.items, sentences, explainByQ, partNum, ctx);
     }
   }
 }
 
-/** Adapts an external Reading part JSON payload (OBJECT; `questions` is DIRECTLY a list!). */
-export function adaptReadingPartPayload(rawPart: RawReadingPart): NormalizedReadingPart {
+/** Adapts a Reading part JSON payload (OBJECT; `questions` is DIRECTLY a list!). */
+export function adaptReadingPartPayload(rawPart: RawReadingPart, ctx?: AdaptContext): NormalizedReadingPart {
   if (!rawPart || Array.isArray(rawPart)) {
     throw new Error('Reading part payload must be an object, not an array.');
   }
   const answerMap = buildAnswerLookup(rawPart.answer_key);
   const explainByQ = new Map<number, { explain?: string; gid?: string }>();
-  const paragraphs: NormalizedReadingPart['paragraphs'] = [];
 
+  // Merge orphan_explain_map entries (`{ "35": "Q35: ..." }`) into explanation lookup
+  const orphanMap = rawPart.test_text?.orphan_explain_map;
+  if (orphanMap && typeof orphanMap === 'object') {
+    for (const [k, v] of Object.entries(orphanMap)) {
+      const qn = Number(k);
+      if (Number.isFinite(qn) && qn > 0 && typeof v === 'string' && v.trim()) {
+        explainByQ.set(qn, { explain: v.trim() });
+      }
+    }
+  }
+
+  const paragraphs: NormalizedReadingPart['paragraphs'] = [];
   for (const sec of rawPart.test_text?.article?.sections ?? []) {
-    const sentences: NormalizedReadingPart['paragraphs'][number]['sentences'] = [];
-    collectArticleItems(sec.items, sentences, explainByQ, rawPart.part);
+    const sentences: NormalizedSentence[] = [];
+    collectArticleItems(sec.items, sentences, explainByQ, rawPart.part, ctx);
     if (sentences.length > 0) {
       paragraphs.push({ label: sec.label ?? sec.title, sentences });
     }
@@ -319,7 +908,7 @@ export function adaptReadingPartPayload(rawPart: RawReadingPart): NormalizedRead
 
   // Reading `questions` is DIRECTLY a list of question group objects (NOT wrapped in test_question).
   const rawGroups = Array.isArray(rawPart.questions) ? rawPart.questions : [];
-  const groups = normalizeQuestionGroups(rawGroups, rawPart.part, answerMap, explainByQ);
+  const groups = normalizeQuestionGroups(rawGroups, rawPart.part, answerMap, explainByQ, ctx);
   const questions = groups.flatMap((g) => g.questions).sort((a, b) => a.number - b.number);
 
   return {
@@ -334,8 +923,8 @@ export function adaptReadingPartPayload(rawPart: RawReadingPart): NormalizedRead
   };
 }
 
-/** Adapts an external Writing JSON payload (ARRAY of 2 tasks). */
-export function adaptWritingPayload(rawTasks: RawWritingTask[], testId: string): NormalizedWritingTask[] {
+/** Adapts a Writing JSON payload (ARRAY of 2 tasks). */
+export function adaptWritingPayload(rawTasks: RawWritingTask[], testId: string, ctx?: AdaptContext): NormalizedWritingTask[] {
   if (!Array.isArray(rawTasks)) throw new Error('Writing payload must be an array of task objects.');
   return rawTasks.map((t) => ({
     task: t.task,
@@ -344,14 +933,14 @@ export function adaptWritingPayload(rawTasks: RawWritingTask[], testId: string):
     title: t.title ?? `Writing Task ${t.task}`,
     minutes: t.minutes ?? (t.task === 1 ? 20 : 40),
     minWords: t.min_words ?? (t.task === 1 ? 150 : 250),
-    requirements: t.requirement ?? [],
-    imageUrl: t.task === 1 ? resolveImageUrl(t.local_image ?? t.image_ref) || null : null,
-    sampleParagraphs: t.sample ?? [],
+    requirements: Array.isArray(t.requirement) ? t.requirement : t.requirement ? [String(t.requirement)] : [],
+    imageUrl: t.task === 1 ? resolveImageUrl(t.local_image ?? t.image_ref, { baseUrl: ctx?.imageBaseUrl, series: ctx?.series }) || null : null,
+    sampleParagraphs: Array.isArray(t.sample) ? t.sample : [],
   }));
 }
 
-/** Adapts an external Speaking JSON payload (ARRAY of 3 parts). Part 2 blank audio stays blank! */
-export function adaptSpeakingPayload(rawParts: RawSpeakingPart[]): NormalizedSpeakingPart[] {
+/** Adapts a Speaking JSON payload (ARRAY of 3 parts). Part 2 blank audio stays blank! */
+export function adaptSpeakingPayload(rawParts: RawSpeakingPart[], ctx?: AdaptContext): NormalizedSpeakingPart[] {
   if (!Array.isArray(rawParts)) throw new Error('Speaking payload must be an array of part objects.');
   return rawParts.map((p) => ({
     partNumber: p.part,
@@ -369,38 +958,136 @@ export function adaptSpeakingPayload(rawParts: RawSpeakingPart[]): NormalizedSpe
         title: t.title,
         items: t.items ?? [],
         // Preserve '' intentionally so Part 2 cue cards never render broken audio elements
-        audioKeys: audioList.map((k) => (k && k.trim() ? resolveAudioUrl(k) : '')),
+        audioKeys: audioList.map((k) => (k && k.trim() ? resolveAudioUrl(k, ctx?.audioBaseUrl) : '')),
         isCueCard: p.part === 2,
       };
     }),
   }));
 }
 
-// Runtime in-memory cache so navigating between tabs never re-fetches already-loaded JSON
+/* ============================================================
+ * Runtime Lazy-Loader with In-Memory + Cache API Persistence
+ * ============================================================ */
+
 const fetchCache = new Map<string, Promise<unknown>>();
+const CACHE_NAME = 'mockcompass-data-v1';
+
+async function readCachedOrFetch<T>(url: string, signal?: AbortSignal): Promise<T> {
+  // Try browser Cache API first to keep GitHub bandwidth minimal across reloads
+  if (typeof caches !== 'undefined') {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const hit = await cache.match(url);
+      if (hit && hit.ok) {
+        return (await hit.json()) as T;
+      }
+      const res = await fetch(url, { signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+      // Store clone safely in Cache API
+      cache.put(url, res.clone()).catch(() => {});
+      return (await res.json()) as T;
+    } catch (e) {
+      if (e instanceof Error && e.name === 'AbortError') throw e;
+      // Fall through to plain fetch if Cache API fails (e.g. restricted WebView)
+    }
+  }
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+  return (await res.json()) as T;
+}
 
 export function hasExternalDataSource(): boolean {
-  return Boolean(DATA_BASE_URL);
+  return Boolean(DATA_BASE_URL || LISTENING_DATA_BASE_URL || READING_DATA_BASE_URL || WRITING_DATA_BASE_URL || SPEAKING_DATA_BASE_URL);
 }
 
 /**
- * Lazy-fetches ONE authorized test/part JSON from VITE_DATA_BASE_URL with AbortController support.
- * Returns null if VITE_DATA_BASE_URL is not configured (caller uses bundled original demo pack).
+ * Lazy-fetches ONE JSON from a base URL (or VITE_DATA_BASE_URL) with in-memory + Cache API caching.
  */
-export async function fetchAuthorizedJson<T>(relativePath: string, signal?: AbortSignal): Promise<T | null> {
-  if (!DATA_BASE_URL) return null;
+export async function fetchAuthorizedJson<T>(
+  relativePath: string,
+  signal?: AbortSignal,
+  baseOverride?: string
+): Promise<T | null> {
+  const base = (baseOverride ?? DATA_BASE_URL).replace(/\/+$/, '');
+  if (!base) return null;
   const clean = relativePath.replace(/^\/+/, '');
-  const url = `${DATA_BASE_URL.replace(/\/+$/, '')}/${clean}`;
+  const url = `${base}/${clean}`;
 
   if (!fetchCache.has(url)) {
-    const p = fetch(url, { signal }).then(async (res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${clean}`);
-      return (await res.json()) as unknown;
-    });
+    const p = readCachedOrFetch<unknown>(url, signal);
     fetchCache.set(url, p);
     p.catch(() => fetchCache.delete(url));
   }
   return (await fetchCache.get(url)) as T;
+}
+
+interface ManifestFileEntry {
+  book?: number;
+  test?: number;
+  part?: number;
+  github_raw_url?: string;
+}
+
+/** Optionally loads the 336-file audio manifest (cached once); returns empty map on failure. */
+export async function loadListeningAudioManifest(signal?: AbortSignal): Promise<Map<string, string>> {
+  const map = new Map<string, string>();
+  if (!LISTENING_DATA_BASE_URL) return map;
+  try {
+    const manifest = await fetchAuthorizedJson<{ files?: ManifestFileEntry[] }>(
+      LISTENING_AUDIO_MANIFEST_PATH,
+      signal,
+      LISTENING_DATA_BASE_URL
+    );
+    for (const f of manifest?.files ?? []) {
+      if (f.book && f.test && f.part && f.github_raw_url) {
+        map.set(`${f.book}-${f.test}-${f.part}`, f.github_raw_url);
+      }
+    }
+  } catch {
+    // Deterministic URL builder covers all 336 files even if manifest fails
+  }
+  return map;
+}
+
+export async function loadListeningTest(series: number, test: number, signal?: AbortSignal): Promise<NormalizedListeningPart[]> {
+  const base = LISTENING_DATA_BASE_URL || DATA_BASE_URL;
+  if (!base) throw new Error('Listening data base URL is not configured.');
+  const raw = await fetchAuthorizedJson<RawListeningPart[]>(
+    `series-${series}/test-${pad2(test)}.json`,
+    signal,
+    base
+  );
+  if (!raw) throw new Error('Listening data base URL is empty.');
+  const audioManifestMap = await loadListeningAudioManifest(signal);
+  return adaptListeningPayload(raw, { series, test, imageBaseUrl: base, audioManifestMap });
+}
+
+export async function loadReadingTest(series: number, test: number, signal?: AbortSignal): Promise<NormalizedReadingPart[]> {
+  const base = READING_DATA_BASE_URL || DATA_BASE_URL;
+  if (!base) throw new Error('Reading data base URL is not configured.');
+  const tt = pad2(test);
+  const rawParts = await Promise.all(
+    [1, 2, 3].map((p) => fetchAuthorizedJson<RawReadingPart>(`series-${series}/test-${tt}/part-${p}.json`, signal, base))
+  );
+  return rawParts
+    .filter((rp): rp is RawReadingPart => Boolean(rp))
+    .map((rp) => adaptReadingPartPayload(rp, { series, test, imageBaseUrl: base }));
+}
+
+export async function loadWritingTest(series: number, test: number, signal?: AbortSignal): Promise<NormalizedWritingTask[]> {
+  const base = WRITING_DATA_BASE_URL || DATA_BASE_URL;
+  if (!base) throw new Error('Writing data base URL is not configured.');
+  const raw = await fetchAuthorizedJson<RawWritingTask[]>(`series-${series}/test-${pad2(test)}.json`, signal, base);
+  if (!raw) throw new Error('Writing data base URL is empty.');
+  return adaptWritingPayload(raw, `ac-s${series}-t${test}`, { series, test, imageBaseUrl: base });
+}
+
+export async function loadSpeakingTest(series: number, test: number, signal?: AbortSignal): Promise<NormalizedSpeakingPart[]> {
+  const base = SPEAKING_DATA_BASE_URL || DATA_BASE_URL;
+  if (!base) throw new Error('Speaking data base URL is not configured.');
+  const raw = await fetchAuthorizedJson<RawSpeakingPart[]>(`series-${series}/test-${pad2(test)}.json`, signal, base);
+  if (!raw) throw new Error('Speaking data base URL is empty.');
+  return adaptSpeakingPayload(raw, { series, test, audioBaseUrl: base });
 }
 
 export function clearDataCache(): void {

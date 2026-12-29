@@ -79,6 +79,11 @@ export function ReadingPlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
 
+  useEffect(() => {
+    setActivePartNum(parts[0]?.partNumber ?? 1);
+    setActiveQ(parts[0]?.questions[0]?.number ?? 1);
+  }, [testId, parts]);
+
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const allQuestions = useMemo(() => parts.flatMap((p) => p.questions), [parts]);
   const flagged = useMemo(() => new Set(flaggedList), [flaggedList]);
@@ -119,7 +124,7 @@ export function ReadingPlayer({
       const res = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
-        isMultiSelect: q.type === 'mcq-multi',
+        isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
       return {
         number: q.number,
@@ -256,7 +261,7 @@ export function ReadingPlayer({
       const r = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
-        isMultiSelect: q.type === 'mcq-multi',
+        isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
       return { type: q.type, isCorrect: r.isCorrect };
     });
@@ -576,6 +581,27 @@ export function ReadingPlayer({
                   </strong>
                 )}
                 {para.sentences.map((sent) => {
+                  if (sent.imageUrl) {
+                    return (
+                      <figure
+                        key={sent.gid}
+                        className="my-4 rounded-xl border p-2.5 text-center"
+                        style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+                      >
+                        <img
+                          src={sent.imageUrl}
+                          alt={sent.imageCaption || `${part.title} diagram`}
+                          loading="lazy"
+                          className="mx-auto max-h-96 w-auto max-w-full rounded-lg object-contain"
+                        />
+                        {sent.imageCaption && (
+                          <figcaption className="mt-1.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
+                            {sent.imageCaption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  }
                   const isGuided = activeEvidenceGid === sent.gid;
                   const words = sent.text.split(' ');
                   return (

@@ -64,6 +64,11 @@ export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAtt
   const [activeQ, setActiveQ] = useState(1);
   const [mobileTab, setMobileTab] = useState<'questions' | 'transcript'>('questions');
 
+  useEffect(() => {
+    setActivePartNum(parts[0]?.partNumber ?? 1);
+    setActiveQ(parts[0]?.questions[0]?.number ?? 1);
+  }, [testId, parts]);
+
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const audioUrl = resolveAudioUrl(part?.audioKey);
   const hasAudio = Boolean(audioUrl);
@@ -209,7 +214,7 @@ export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAtt
       const res = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
-        isMultiSelect: q.type === 'mcq-multi',
+        isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
       return {
         number: q.number,
@@ -265,7 +270,7 @@ export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAtt
       const r = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
-        isMultiSelect: q.type === 'mcq-multi',
+        isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
       return { type: q.type, isCorrect: r.isCorrect };
     });

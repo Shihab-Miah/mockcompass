@@ -1,6 +1,6 @@
 import { Flag, CheckCircle2, XCircle, MapPin } from 'lucide-react';
 import { parseInlineTokens } from '../data/contentAdapter';
-import type { NormalizedQuestion, NormalizedQuestionGroup, PracticeMode } from '../types/ielts';
+import type { InlineCellSegment, NormalizedQuestion, NormalizedQuestionGroup, PracticeMode } from '../types/ielts';
 import { gradeAnswer, normalizeMultiSelect } from '../utils/answerNormalizer';
 
 interface QuestionGroupRendererProps {
@@ -42,7 +42,114 @@ export function QuestionGroupRenderer({
     return gradeAnswer(answers[q.number] ?? '', {
       accepted: q.acceptedVariants,
       maxWords: q.maxWords,
-      isMultiSelect: q.type === 'mcq-multi',
+      isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
+    });
+  }
+
+  function renderInlineSegments(segments: InlineCellSegment[], keyPrefix: string) {
+    return segments.map((seg, sIdx) => {
+      if (seg.kind === 'text') return <span key={`${keyPrefix}-${sIdx}`}>{seg.text}</span>;
+      if (seg.kind === 'example') {
+        return (
+          <span
+            key={`${keyPrefix}-${sIdx}`}
+            className="mx-1 inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-semibold italic"
+            style={{
+              borderColor: 'var(--mc-border)',
+              backgroundColor: 'var(--mc-surface-muted)',
+              color: 'var(--mc-muted)',
+            }}
+          >
+            {seg.text}
+          </span>
+        );
+      }
+      const qNum = seg.questionNumber;
+      if (!qNum) return null;
+      const q = qMap.get(qNum);
+      const g = q ? gradeFor(q) : null;
+      const val = answers[qNum] ?? '';
+      const isSelect = Boolean(
+        q?.options &&
+          q.options.length > 0 &&
+          (q.type === 'select-given-list' ||
+            q.type === 'select-summary-given-list' ||
+            (group.rawType?.startsWith('select-') ?? false))
+      );
+      return (
+        <span
+          key={`${keyPrefix}-${sIdx}`}
+          id={`mc-q-${qNum}`}
+          data-question-number={qNum}
+          onClick={() => onFocusQ(qNum)}
+          className="mx-1 inline-flex flex-wrap items-center gap-1 align-middle"
+        >
+          <span
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+            style={{
+              backgroundColor: activeQ === qNum ? accentVar : 'var(--mc-surface-muted)',
+              color: activeQ === qNum ? '#fff' : 'var(--mc-text)',
+            }}
+          >
+            {qNum}
+          </span>
+          {isSelect && q?.options ? (
+            <select
+              aria-label={`Select answer for question ${qNum}`}
+              disabled={submitted}
+              value={val}
+              onChange={(e) => onChangeAnswer(qNum, e.target.value)}
+              className="rounded-md border px-2 py-1 text-xs font-semibold"
+              style={{
+                borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-text)',
+              }}
+            >
+              <option value="">Choose…</option>
+              {q.options.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type="text"
+              spellCheck={false}
+              disabled={submitted}
+              aria-label={`Answer for question ${qNum}`}
+              placeholder={q?.maxWords ? `≤${q.maxWords}w` : 'Answer'}
+              value={val}
+              onChange={(e) => onChangeAnswer(qNum, e.target.value)}
+              className="w-28 rounded-md border px-2 py-1 text-xs sm:w-36 sm:text-sm"
+              style={{
+                borderColor: g ? (g.isCorrect ? '#16a34a' : '#dc2626') : 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-text)',
+              }}
+            />
+          )}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleFlag(qNum);
+            }}
+            aria-label={`Flag question ${qNum}`}
+            aria-pressed={flagged.has(qNum)}
+            className="shrink-0 rounded p-0.5"
+            style={{ color: flagged.has(qNum) ? '#d97706' : 'var(--mc-muted)' }}
+          >
+            <Flag className="h-3 w-3" fill={flagged.has(qNum) ? 'currentColor' : 'none'} />
+          </button>
+          {g && q && (
+            <span className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
+              {g.isCorrect ? '✓' : `Key: ${q.acceptedVariants.join(' | ')}`}
+            </span>
+          )}
+        </span>
+      );
     });
   }
 
@@ -55,6 +162,9 @@ export function QuestionGroupRenderer({
         <h2 className="text-xs font-extrabold uppercase tracking-wide sm:text-sm" style={{ color: accentVar }}>
           {group.title}
         </h2>
+        {group.subtitle && (
+          <p className="mt-0.5 text-xs font-semibold">{group.subtitle}</p>
+        )}
         {group.instruction && (
           <p className="mt-0.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
             {group.instruction}
@@ -62,16 +172,16 @@ export function QuestionGroupRenderer({
         )}
       </div>
 
-      {/* Optional Word Bank (Matching / Summary Given List) */}
-      {group.wordBank && group.wordBank.length > 0 && group.type !== 'map-labeling' && (
+      {/* Optional Word Bank (Matching / Summary / Headings) */}
+      {group.wordBank && group.wordBank.length > 0 && group.rawType !== 'select-given-diagram' && (
         <div
           className="mb-4 rounded-xl border p-3 text-xs"
           style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
         >
           <p className="mb-1.5 font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-            Options List
+            {group.listTitle || 'Options List'}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-1.5 sm:grid-cols-2">
             {group.wordBank.map((opt) => (
               <span
                 key={opt.value}
@@ -95,7 +205,8 @@ export function QuestionGroupRenderer({
             <img
               src={group.imageUrl}
               alt={group.title}
-              className="mx-auto max-h-72 w-auto rounded-lg object-contain"
+              loading="lazy"
+              className="mx-auto max-h-80 w-auto max-w-full rounded-lg object-contain"
             />
           ) : (
             <HarbourMapSvg />
@@ -103,16 +214,121 @@ export function QuestionGroupRenderer({
         </div>
       )}
 
-      {/* Specialized Table Completion Grid */}
-      {group.type === 'input-table' && group.tableRows && group.tableRows.length > 0 ? (
+      {/* REAL CHECKBOX MULTI-SELECT GROUP (e.g. Q11–12 choose TWO sharing one unordered answer set) */}
+      {group.isCheckboxGroup && group.checkboxQNums && group.checkboxQNums.length > 0 && group.questions[0]?.options ? (
+        (() => {
+          const qNums = group.checkboxQNums;
+          const limit = group.checkboxQuantity ?? qNums.length;
+          const opts = group.questions[0].options ?? [];
+          const picked = qNums
+            .map((qn) => (answers[qn] ?? '').trim().toUpperCase())
+            .filter(Boolean);
+          const pickedSet = new Set(picked);
+          const acceptedSet = new Set(group.questions[0].acceptedVariants.map((v) => v.trim().toUpperCase()));
+
+          function toggleCheckbox(letter: string) {
+            if (submitted) return;
+            const next = new Set(pickedSet);
+            if (next.has(letter)) {
+              next.delete(letter);
+            } else {
+              if (next.size >= limit) {
+                const first = next.values().next().value;
+                if (first) next.delete(first);
+              }
+              next.add(letter);
+            }
+            const sorted = Array.from(next).sort();
+            qNums.forEach((qn, idx) => {
+              onChangeAnswer(qn, sorted[idx] ?? '');
+            });
+          }
+
+          return (
+            <div
+              id={`mc-q-${qNums[0]}`}
+              data-question-number={qNums[0]}
+              className="space-y-2 rounded-xl border p-3.5"
+              style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold">
+                  Questions {qNums[0]}–{qNums[qNums.length - 1]} · Choose {limit} ({pickedSet.size}/{limit} selected)
+                </span>
+                <div className="flex items-center gap-1">
+                  {qNums.map((qn) => (
+                    <span
+                      key={qn}
+                      id={qn !== qNums[0] ? `mc-q-${qn}` : undefined}
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold"
+                      style={{
+                        backgroundColor: answers[qn] ? accentVar : 'var(--mc-surface-muted)',
+                        color: answers[qn] ? '#fff' : 'var(--mc-muted)',
+                      }}
+                    >
+                      {qn}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-1.5" role="group" aria-label={`Questions ${qNums[0]} to ${qNums[qNums.length - 1]}`}>
+                {opts.map((opt) => {
+                  const letter = opt.value.toUpperCase();
+                  const checked = pickedSet.has(letter);
+                  const isKey = acceptedSet.has(letter);
+                  return (
+                    <label
+                      key={letter}
+                      className="flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium transition sm:text-sm"
+                      style={{
+                        borderColor: submitted
+                          ? isKey
+                            ? '#16a34a'
+                            : checked
+                              ? '#dc2626'
+                              : 'var(--mc-border)'
+                          : checked
+                            ? accentVar
+                            : 'var(--mc-border)',
+                        backgroundColor: checked ? softVar : 'var(--mc-surface)',
+                        color: checked ? accentVar : 'var(--mc-text)',
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        disabled={submitted}
+                        checked={checked}
+                        onChange={() => {
+                          onFocusQ(qNums[0]);
+                          toggleCheckbox(letter);
+                        }}
+                      />
+                      <span className="flex-1">{opt.label}</span>
+                      {submitted && isKey && (
+                        <span className="text-[11px] font-bold text-emerald-600">Key</span>
+                      )}
+                    </label>
+                  );
+                })}
+              </div>
+              {submitted && (
+                <p className="text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                  Accepted answers (any order):{' '}
+                  <strong style={{ color: 'var(--mc-text)' }}>{Array.from(acceptedSet).sort().join(', ')}</strong>
+                </p>
+              )}
+            </div>
+          );
+        })()
+      ) : group.type === 'input-table' && group.tableRows && group.tableRows.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[440px] border-collapse text-left text-xs sm:text-sm">
             {group.headers && (
               <thead>
                 <tr>
-                  {group.headers.map((h) => (
+                  {group.headers.map((h, hIdx) => (
                     <th
-                      key={h}
+                      key={`${h}-${hIdx}`}
                       className="border px-3 py-2 font-bold"
                       style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
                     >
@@ -128,9 +344,16 @@ export function QuestionGroupRenderer({
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
-                      className="border px-3 py-2.5 align-middle"
+                      className="border px-3 py-2.5 align-top"
                       style={{ borderColor: 'var(--mc-border)' }}
                     >
+                      {cell.kind === 'rich' && cell.lines && (
+                        <div className="space-y-1.5 leading-relaxed">
+                          {cell.lines.map((line, lIdx) => (
+                            <div key={lIdx}>{renderInlineSegments(line, `tbl-${rIdx}-${cIdx}-${lIdx}`)}</div>
+                          ))}
+                        </div>
+                      )}
                       {cell.kind === 'example' && (
                         <span
                           className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold italic"
@@ -214,6 +437,46 @@ export function QuestionGroupRenderer({
               ))}
             </tbody>
           </table>
+        </div>
+      ) : group.bodyLines && group.bodyLines.length > 0 ? (
+        <div
+          className="space-y-2.5 rounded-xl border p-4 text-sm leading-relaxed"
+          style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+        >
+          {group.bodyLines.map((line, lIdx) => {
+            const padStyle = { paddingLeft: line.indent ? `${line.indent * 16}px` : undefined };
+            if (line.kind === 'heading') {
+              return (
+                <p key={lIdx} style={padStyle} className="m-0 pt-1 text-xs font-extrabold uppercase tracking-wide opacity-80">
+                  {line.text}
+                </p>
+              );
+            }
+            if (line.kind === 'arrow') {
+              return (
+                <div key={lIdx} className="py-0.5 text-center text-base font-bold opacity-50" aria-hidden="true">
+                  {line.text}
+                </div>
+              );
+            }
+            if (line.kind === 'example') {
+              return (
+                <div
+                  key={lIdx}
+                  style={{ ...padStyle, borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface-muted)' }}
+                  className="rounded-lg border px-3 py-2 text-xs italic"
+                >
+                  <strong className="mr-1.5 not-italic uppercase">Example:</strong>
+                  {line.segments ? renderInlineSegments(line.segments, `ex-${lIdx}`) : line.text}
+                </div>
+              );
+            }
+            return (
+              <div key={lIdx} style={padStyle} className="flex flex-wrap items-center gap-y-1">
+                {line.segments && renderInlineSegments(line.segments, `ln-${lIdx}`)}
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="space-y-3">

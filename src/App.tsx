@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { AiExaminerDrawer } from './components/AiExaminerDrawer';
 import { BandCalculator } from './components/BandCalculator';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
@@ -6,19 +7,38 @@ import { HomeView } from './components/HomeView';
 import { ListeningPlayer } from './components/ListeningPlayer';
 import { ProgressView } from './components/ProgressView';
 import { ReadingPlayer } from './components/ReadingPlayer';
+import { SeriesSwitcher } from './components/SeriesSwitcher';
 import { ShortcutsModal } from './components/ShortcutsModal';
 import { SpeakingSimulator } from './components/SpeakingSimulator';
 import { VocabNotebook } from './components/VocabNotebook';
 import { WritingWorkspace } from './components/WritingWorkspace';
+import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
+import {
+  clearDataCache,
+  loadListeningTest,
+  loadReadingTest,
+  loadSpeakingTest,
+  loadWritingTest,
+} from './data/contentAdapter';
 import { ORIGINAL_FULL_TEST } from './data/originalFullPack';
 import { scheduleVocabCard, usePersistentState, type VocabCard } from './hooks/usePersistentState';
-import type { ContrastMode, LastSessionRecord, PracticeMode, SkillId } from './types/ielts';
+import type {
+  ContrastMode,
+  DataSourceMode,
+  LastSessionRecord,
+  NormalizedListeningPart,
+  NormalizedReadingPart,
+  NormalizedSpeakingPart,
+  NormalizedWritingTask,
+  PracticeMode,
+  SkillId,
+} from './types/ielts';
 import type { SuggestedVocabItem } from './utils/aiParser';
 import type { AttemptRecord } from './utils/historyStore';
 
-export function App() {
-  const test = ORIGINAL_FULL_TEST;
+const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaking']);
 
+export function App() {
   const [activeView, setActiveView] = useState<AppView>('home');
   const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'system');
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
@@ -28,8 +48,74 @@ export function App() {
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
   const [attempts, setAttempts] = usePersistentState<AttemptRecord[]>('mockcompass:v2:attempts', []);
   const [lastSession, setLastSession] = usePersistentState<LastSessionRecord | null>('mockcompass:v2:last-session', null);
+
+  // Lazy Series 1–21 live data state (persisted in localStorage v2)
+  const [sourceMode, setSourceMode] = usePersistentState<DataSourceMode>('mockcompass:v2:source-mode', DEFAULT_DATA_SOURCE_MODE);
+  const [selectedSeries, setSelectedSeries] = usePersistentState<number>('mockcompass:v2:series', 1);
+  const [selectedTest, setSelectedTest] = usePersistentState<number>('mockcompass:v2:test', 1);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  const [liveListening, setLiveListening] = useState<NormalizedListeningPart[] | null>(null);
+  const [liveReading, setLiveReading] = useState<NormalizedReadingPart[] | null>(null);
+  const [liveWriting, setLiveWriting] = useState<NormalizedWritingTask[] | null>(null);
+  const [liveSpeaking, setLiveSpeaking] = useState<NormalizedSpeakingPart[] | null>(null);
+  const [skillLoading, setSkillLoading] = useState(false);
+  const [skillError, setSkillError] = useState<string | null>(null);
+
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
+
+  const useLiveGithub = sourceMode === 'github' && HAS_LIVE_DATA_BRANCHES;
+  const activeTestId = useLiveGithub ? `ac-s${selectedSeries}-t${selectedTest}` : ORIGINAL_FULL_TEST.id;
+  const activeTestLabel = useLiveGithub ? `Academic ${selectedSeries} Test ${selectedTest}` : 'Demo Pack';
+
+  // Fetch ONLY the single active skill's JSON when viewing that skill in Live GitHub mode
+  useEffect(() => {
+    if (!useLiveGithub || !SKILL_VIEWS.has(activeView)) {
+      setSkillError(null);
+      setSkillLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    let cancelled = false;
+    setSkillLoading(true);
+    setSkillError(null);
+
+    const run = async () => {
+      try {
+        if (activeView === 'listening') {
+          setLiveListening(null);
+          const data = await loadListeningTest(selectedSeries, selectedTest, controller.signal);
+          if (!cancelled) setLiveListening(data);
+        } else if (activeView === 'reading') {
+          setLiveReading(null);
+          const data = await loadReadingTest(selectedSeries, selectedTest, controller.signal);
+          if (!cancelled) setLiveReading(data);
+        } else if (activeView === 'writing') {
+          setLiveWriting(null);
+          const data = await loadWritingTest(selectedSeries, selectedTest, controller.signal);
+          if (!cancelled) setLiveWriting(data);
+        } else if (activeView === 'speaking') {
+          setLiveSpeaking(null);
+          const data = await loadSpeakingTest(selectedSeries, selectedTest, controller.signal);
+          if (!cancelled) setLiveSpeaking(data);
+        }
+      } catch (err) {
+        if (!cancelled && !(err instanceof Error && err.name === 'AbortError')) {
+          setSkillError(err instanceof Error ? err.message : 'Failed to load test data.');
+        }
+      } finally {
+        if (!cancelled) setSkillLoading(false);
+      }
+    };
+
+    run();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [activeView, useLiveGithub, selectedSeries, selectedTest, reloadTick]);
 
   // Smooth SPA View Transitions API with progressive enhancement fallback
   const navigate = useCallback((view: AppView) => {
@@ -104,7 +190,7 @@ export function App() {
       setLastSession({
         version: 2,
         skill,
-        testId: test.id,
+        testId: activeTestId,
         part,
         mode: practiceMode,
         answeredCount,
@@ -113,7 +199,7 @@ export function App() {
         label,
       });
     },
-    [practiceMode, setLastSession, test.id]
+    [practiceMode, setLastSession, activeTestId]
   );
 
   const handleAddVocab = useCallback(
@@ -159,21 +245,92 @@ export function App() {
   );
 
   const handleListeningUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('listening', 'Listening Demo', p, a, t),
-    [updateSession]
+    (p: number, a: number, t: number) => updateSession('listening', `Listening · ${activeTestLabel}`, p, a, t),
+    [updateSession, activeTestLabel]
   );
   const handleReadingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('reading', 'Reading Demo', p, a, t),
-    [updateSession]
+    (p: number, a: number, t: number) => updateSession('reading', `Reading · ${activeTestLabel}`, p, a, t),
+    [updateSession, activeTestLabel]
   );
   const handleWritingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('writing', 'Writing Demo', p, a, t),
-    [updateSession]
+    (p: number, a: number, t: number) => updateSession('writing', `Writing · ${activeTestLabel}`, p, a, t),
+    [updateSession, activeTestLabel]
   );
   const handleSpeakingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('speaking', 'Speaking Demo', p, a, t),
-    [updateSession]
+    (p: number, a: number, t: number) => updateSession('speaking', `Speaking · ${activeTestLabel}`, p, a, t),
+    [updateSession, activeTestLabel]
   );
+
+  const handleRefreshActive = useCallback(() => {
+    clearDataCache();
+    setReloadTick((n) => n + 1);
+  }, []);
+
+  const skillToolbar = SKILL_VIEWS.has(activeView) ? (
+    <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
+      <SeriesSwitcher
+        compact
+        loading={skillLoading}
+        sourceMode={sourceMode}
+        onChangeSourceMode={setSourceMode}
+        series={selectedSeries}
+        test={selectedTest}
+        onChangeSeries={setSelectedSeries}
+        onChangeTest={setSelectedTest}
+        onRefresh={handleRefreshActive}
+      />
+    </div>
+  ) : null;
+
+  const loadingSkeleton = (
+    <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6" aria-live="polite" aria-busy="true">
+      <div className="mc-skeleton h-12 rounded-2xl" />
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="mc-skeleton h-64 rounded-2xl" />
+        <div className="mc-skeleton h-64 rounded-2xl" />
+      </div>
+      <p className="text-center font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
+        Loading {activeTestLabel} ({activeView})…
+      </p>
+    </div>
+  );
+
+  const errorCard = skillError ? (
+    <div className="mx-auto max-w-2xl px-4 py-10">
+      <div className="rounded-2xl border p-6" style={{ borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.06)' }}>
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+          <div>
+            <h2 className="text-base font-bold text-rose-700 dark:text-rose-400">
+              Could not load {activeTestLabel} ({activeView})
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
+              {skillError}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleRefreshActive}
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
+                style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Retry
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceMode('demo')}
+                className="rounded-lg px-3 py-1.5 text-xs font-bold text-white"
+                style={{ backgroundColor: 'var(--mc-brass)' }}
+              >
+                Switch to Demo Pack
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="min-h-screen pb-14 md:pb-0">
@@ -203,53 +360,137 @@ export function App() {
             attempts={attempts}
             targetBand={targetBand}
             onChangeTargetBand={setTargetBand}
+            sourceMode={sourceMode}
+            onChangeSourceMode={setSourceMode}
+            selectedSeries={selectedSeries}
+            selectedTest={selectedTest}
+            onChangeSeries={setSelectedSeries}
+            onChangeTest={setSelectedTest}
           />
         )}
-        {activeView === 'listening' && (
-          <ListeningPlayer
-            parts={test.listening}
-            testId={test.id}
-            mode={practiceMode}
-            soundEnabled={soundEnabled}
-            onRecordAttempt={handleRecordAttempt}
-            onSessionUpdate={handleListeningUpdate}
-          />
-        )}
-        {activeView === 'reading' && (
-          <ReadingPlayer
-            parts={test.reading}
-            testId={test.id}
-            mode={practiceMode}
-            soundEnabled={soundEnabled}
-            onAddVocab={handleAddVocab}
-            starredWords={starredWords}
-            onRecordAttempt={handleRecordAttempt}
-            onSessionUpdate={handleReadingUpdate}
-          />
-        )}
-        {activeView === 'writing' && (
-          <WritingWorkspace
-            tasks={test.writing}
-            testId={test.id}
-            mode={practiceMode}
-            soundEnabled={soundEnabled}
-            starredWords={starredWords}
-            onStarVocab={handleStarAiVocab}
-            onRecordAttempt={handleRecordAttempt}
-            onSessionUpdate={handleWritingUpdate}
-          />
-        )}
-        {activeView === 'speaking' && (
-          <SpeakingSimulator
-            parts={test.speaking}
-            mode={practiceMode}
-            soundEnabled={soundEnabled}
-            starredWords={starredWords}
-            onStarVocab={handleStarAiVocab}
-            onRecordAttempt={handleRecordAttempt}
-            onSessionUpdate={handleSpeakingUpdate}
-          />
-        )}
+
+        {skillToolbar}
+
+        {activeView === 'listening' &&
+          (useLiveGithub
+            ? skillLoading || (!liveListening && !skillError)
+              ? loadingSkeleton
+              : errorCard ?? (
+                  <ListeningPlayer
+                    key={activeTestId}
+                    parts={liveListening ?? []}
+                    testId={activeTestId}
+                    mode={practiceMode}
+                    soundEnabled={soundEnabled}
+                    onRecordAttempt={handleRecordAttempt}
+                    onSessionUpdate={handleListeningUpdate}
+                  />
+                )
+            : (
+                <ListeningPlayer
+                  key={activeTestId}
+                  parts={ORIGINAL_FULL_TEST.listening}
+                  testId={activeTestId}
+                  mode={practiceMode}
+                  soundEnabled={soundEnabled}
+                  onRecordAttempt={handleRecordAttempt}
+                  onSessionUpdate={handleListeningUpdate}
+                />
+              ))}
+
+        {activeView === 'reading' &&
+          (useLiveGithub
+            ? skillLoading || (!liveReading && !skillError)
+              ? loadingSkeleton
+              : errorCard ?? (
+                  <ReadingPlayer
+                    key={activeTestId}
+                    parts={liveReading ?? []}
+                    testId={activeTestId}
+                    mode={practiceMode}
+                    soundEnabled={soundEnabled}
+                    onAddVocab={handleAddVocab}
+                    starredWords={starredWords}
+                    onRecordAttempt={handleRecordAttempt}
+                    onSessionUpdate={handleReadingUpdate}
+                  />
+                )
+            : (
+                <ReadingPlayer
+                  key={activeTestId}
+                  parts={ORIGINAL_FULL_TEST.reading}
+                  testId={activeTestId}
+                  mode={practiceMode}
+                  soundEnabled={soundEnabled}
+                  onAddVocab={handleAddVocab}
+                  starredWords={starredWords}
+                  onRecordAttempt={handleRecordAttempt}
+                  onSessionUpdate={handleReadingUpdate}
+                />
+              ))}
+
+        {activeView === 'writing' &&
+          (useLiveGithub
+            ? skillLoading || (!liveWriting && !skillError)
+              ? loadingSkeleton
+              : errorCard ?? (
+                  <WritingWorkspace
+                    key={activeTestId}
+                    tasks={liveWriting ?? []}
+                    testId={activeTestId}
+                    mode={practiceMode}
+                    soundEnabled={soundEnabled}
+                    starredWords={starredWords}
+                    onStarVocab={handleStarAiVocab}
+                    onRecordAttempt={handleRecordAttempt}
+                    onSessionUpdate={handleWritingUpdate}
+                  />
+                )
+            : (
+                <WritingWorkspace
+                  key={activeTestId}
+                  tasks={ORIGINAL_FULL_TEST.writing}
+                  testId={activeTestId}
+                  mode={practiceMode}
+                  soundEnabled={soundEnabled}
+                  starredWords={starredWords}
+                  onStarVocab={handleStarAiVocab}
+                  onRecordAttempt={handleRecordAttempt}
+                  onSessionUpdate={handleWritingUpdate}
+                />
+              ))}
+
+        {activeView === 'speaking' &&
+          (useLiveGithub
+            ? skillLoading || (!liveSpeaking && !skillError)
+              ? loadingSkeleton
+              : errorCard ?? (
+                  <SpeakingSimulator
+                    key={activeTestId}
+                    parts={liveSpeaking ?? []}
+                    testId={activeTestId}
+                    mode={practiceMode}
+                    soundEnabled={soundEnabled}
+                    starredWords={starredWords}
+                    onStarVocab={handleStarAiVocab}
+                    onRecordAttempt={handleRecordAttempt}
+                    onSessionUpdate={handleSpeakingUpdate}
+                  />
+                )
+            : (
+                <SpeakingSimulator
+                  key={activeTestId}
+                  parts={ORIGINAL_FULL_TEST.speaking}
+                  testId={activeTestId}
+                  mode={practiceMode}
+                  soundEnabled={soundEnabled}
+                  starredWords={starredWords}
+                  onStarVocab={handleStarAiVocab}
+                  onRecordAttempt={handleRecordAttempt}
+                  onSessionUpdate={handleSpeakingUpdate}
+                />
+              ))}
+
         {activeView === 'progress' && (
           <ProgressView
             attempts={attempts}

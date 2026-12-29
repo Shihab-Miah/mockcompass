@@ -51,13 +51,14 @@ function fmtSec(sec: number): string {
 
 export function SpeakingSimulator({
   parts,
+  testId,
   mode,
   soundEnabled,
   starredWords,
   onStarVocab,
   onRecordAttempt,
   onSessionUpdate,
-}: SpeakingSimulatorProps) {
+}: SpeakingSimulatorProps & { testId?: string }) {
   const [activePartNum, setActivePartNum] = useState<1 | 2 | 3>(1);
   const [notes, setNotes] = usePersistentState<Record<string, string>>('mc:v2:speaking-notes', {});
   const [transcript, setTranscript] = usePersistentState<string>('mc:v2:speaking-transcript', '');
@@ -90,6 +91,13 @@ export function SpeakingSimulator({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<{ code: string; message: string } | null>(null);
   const [aiResult, setAiResult] = useState<SpeakingEvaluationResult | null>(null);
+
+  useEffect(() => {
+    setActivePartNum(1);
+    setAiResult(null);
+    setAiError(null);
+    setCustomFollowUp(null);
+  }, [testId]);
 
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const liveMetrics = useMemo(
@@ -402,7 +410,7 @@ export function SpeakingSimulator({
                     {topic.isCueCard ? `Cue Card: ${topic.title}` : topic.title}
                   </h2>
 
-                  {topic.isCueCard && (
+                  {topic.isCueCard && topic.items.length > 0 && (
                     <p className="mt-1 text-xs font-bold uppercase" style={{ color: 'var(--mc-muted)' }}>
                       You should say:
                     </p>

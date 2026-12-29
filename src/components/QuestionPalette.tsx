@@ -69,7 +69,7 @@ export function QuestionPalette({
                   const res = gradeAnswer(answers[q.number] ?? '', {
                     accepted: q.acceptedVariants,
                     maxWords: q.maxWords,
-                    isMultiSelect: q.type === 'mcq-multi',
+                    isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
                   });
                   bg = res.isCorrect ? 'rgba(22,163,74,0.18)' : 'rgba(220,38,38,0.18)';
                   border = res.isCorrect ? '#16a34a' : '#dc2626';

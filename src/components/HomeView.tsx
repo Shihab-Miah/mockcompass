@@ -14,9 +14,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AUDIO_STORAGE_MODE, BUILD_META, DATA_STORAGE_MODE } from '../config/buildMeta';
-import type { LastSessionRecord, PracticeMode } from '../types/ielts';
+import type { DataSourceMode, LastSessionRecord, PracticeMode } from '../types/ielts';
 import { computeDashboardSummary, type AttemptRecord } from '../utils/historyStore';
 import type { AppView } from './Header';
+import { SeriesSwitcher } from './SeriesSwitcher';
 
 interface HomeViewProps {
   onNavigate: (view: AppView) => void;
@@ -27,6 +28,12 @@ interface HomeViewProps {
   attempts: AttemptRecord[];
   targetBand: number;
   onChangeTargetBand: (b: number) => void;
+  sourceMode: DataSourceMode;
+  onChangeSourceMode: (m: DataSourceMode) => void;
+  selectedSeries: number;
+  selectedTest: number;
+  onChangeSeries: (s: number) => void;
+  onChangeTest: (t: number) => void;
 }
 
 export function HomeView({
@@ -38,6 +45,12 @@ export function HomeView({
   attempts,
   targetBand,
   onChangeTargetBand,
+  sourceMode,
+  onChangeSourceMode,
+  selectedSeries,
+  selectedTest,
+  onChangeSeries,
+  onChangeTest,
 }: HomeViewProps) {
   const [track, setTrack] = useState<'academic' | 'general'>('academic');
   const summary = useMemo(() => computeDashboardSummary(attempts), [attempts]);
@@ -172,6 +185,18 @@ export function HomeView({
             </select>
           </label>
         </div>
+      </section>
+
+      {/* Live Series 1–21 Selector & Source Toggle */}
+      <section className="mt-4">
+        <SeriesSwitcher
+          sourceMode={sourceMode}
+          onChangeSourceMode={onChangeSourceMode}
+          series={selectedSeries}
+          test={selectedTest}
+          onChangeSeries={onChangeSeries}
+          onChangeTest={onChangeTest}
+        />
       </section>
 
       {/* Resume Last Practice Strip */}

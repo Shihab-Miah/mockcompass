@@ -13,9 +13,11 @@ import {
   adaptReadingPartPayload,
   adaptSpeakingPayload,
   adaptWritingPayload,
+  buildAnswerLookup,
   computeRangeLabel,
   parseInlineTokens,
 } from '../src/data/contentAdapter.ts';
+import { resolveListeningAudioUrl } from '../src/config/buildMeta.ts';
 
 test('splitAcceptedVariants handles pipe-separated answers', () => {
   assert.deepEqual(splitAcceptedVariants('10 | ten'), ['10', 'ten']);
@@ -195,4 +197,169 @@ test('normalizeQuestionGroups resolves grp.image and grp.desc.image .webp diagra
   // Without VITE_IMAGE_CDN_BASE_URL / VITE_DATA_BASE_URL, /resource/exam/ielts/image/... safely resolves empty (no local 404)
   assert.equal(parts[0].groups[2].imageUrl, undefined);
   assert.equal(parts[0].groups[3].imageUrl, undefined);
+});
+
+test('real-shape Series 1-21 adapters handle question_id, <input> vs <input=VAL>, checkbox qty=2, Reading inline image, bare body.img, >1000s timestamps & audio branches', () => {
+  // 1. question_id string answer_key lookup
+  const lk = buildAnswerLookup([
+    { question_id: '11', correct_answer: 'B' },
+    { question_id: '12', correct_answer: 'E' },
+    { question_id: '15', correct_answer: 'F' },
+  ]);
+  assert.equal(lk.get(11)?.correct_answer, 'B');
+  assert.equal(lk.get(15)?.correct_answer, 'F');
+
+  // 2. Listening real shape: >1000s seconds timestamp, checkbox qty=2, bare body.img -> images/a21/a21t2l2.webp
+  const lParts = adaptListeningPayload(
+    [
+      {
+        part: 2,
+        transcript: {
+          test_text: {
+            audio_src: '/resource/exam/ielts/audio/a21/a21t2l2.mp3',
+            title: 'Coastal Walks',
+            audioscript: [
+              { sentence_gid: 's1', speaker: 'GUIDE', start_time: 1025.4, end_time: 1031.9, text: 'Welcome.' },
+            ],
+          },
+        },
+        questions: {
+          test_question: [
+            {
+              start: 11,
+              end: 12,
+              type: 'checkbox',
+              desc: { optionRange: ['A', 'E'], quantity: 2 },
+              body: {
+                title: 'Which TWO pieces of advice?',
+                options: ['A opt', 'B opt', 'C opt', 'D opt', 'E opt'],
+              },
+            },
+            {
+              start: 15,
+              end: 16,
+              type: 'select-given-diagram',
+              desc: { text: ['Label the map below.'], optionRange: ['A', 'I'] },
+              body: {
+                img: 'a21t2l2.webp',
+                headline: 'Melby Coal Mine',
+                items: ['Exhibition <input>', 'Baths <input>'],
+              },
+            },
+          ],
+        },
+        answer_key: [
+          { question_id: '11', correct_answer: 'B' },
+          { question_id: '12', correct_answer: 'E' },
+          { question_id: '15', correct_answer: 'F' },
+          { question_id: '16', correct_answer: 'B' },
+        ],
+      },
+    ],
+    {
+      series: 21,
+      test: 2,
+      imageBaseUrl: 'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-listening',
+    }
+  );
+  assert.equal(lParts[0].turns[0].startMs, 1_025_400); // NOT misread as ms!
+  assert.equal(lParts[0].turns[0].endMs, 1_031_900);
+  assert.equal(lParts[0].groups[0].isCheckboxGroup, true);
+  assert.equal(lParts[0].groups[0].checkboxQuantity, 2);
+  assert.deepEqual(lParts[0].groups[0].checkboxQNums, [11, 12]);
+  assert.deepEqual(lParts[0].groups[0].questions[0].acceptedVariants, ['B', 'E']);
+  assert.equal(
+    lParts[0].groups[1].imageUrl,
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-listening/images/a21/a21t2l2.webp'
+  );
+  assert.equal(lParts[0].groups[1].questions[0].number, 15);
+  assert.equal(lParts[0].groups[1].questions[1].number, 16);
+
+  // 3. Reading real shape: inline type='image', sequential <input> vs <input=J> example skip, orphan_explain_map
+  const rPart = adaptReadingPartPayload(
+    {
+      part: 2,
+      test_text: {
+        title: 'Migrating Bees',
+        orphan_explain_map: { '13': 'Q13: Set off means depart.' },
+        article: {
+          sections: [
+            {
+              items: [
+                { type: 'image', items: ['a1t2r2.webp'], title: '', src_items: ['/resource/exam/ielts/image/a1/a1t2r2.webp'] },
+                {
+                  type: 'introduction',
+                  items: [
+                    {
+                      items: [
+                        { sentence_gid: 'a1t2r2_0-1-0-0', sentence_raw: 'Commercial beekeepers migrate each spring.' },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      },
+      questions: [
+        {
+          start: 13,
+          end: 15,
+          type: 'select-flowchart-given-list',
+          desc: { optionRange: ['A', 'D'] },
+          body: {
+            list: ['smoke  ', 'set off', 'full   ', 'pollinate'],
+            items: [
+              { type: 'example', items: 'In February, bees help <input=D> almond trees.' },
+              '↓',
+              'In March, beekeepers <input> at night when hives are <input>.',
+              '↓',
+              'A little <input> keeps them calm.',
+            ],
+          },
+        },
+      ],
+      answer_key: [
+        { question_id: '13', correct_answer: 'B' },
+        { question_id: '14', correct_answer: 'C' },
+        { question_id: '15', correct_answer: 'A' },
+      ],
+    },
+    {
+      series: 1,
+      test: 2,
+      imageBaseUrl: 'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-reading',
+    }
+  );
+  assert.equal(
+    rPart.paragraphs[0].sentences[0].imageUrl,
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-reading/images/a1/a1t2r2.webp'
+  );
+  assert.equal(rPart.paragraphs[0].sentences[1].text, 'Commercial beekeepers migrate each spring.');
+  assert.deepEqual(rPart.questions.map((q) => q.number), [13, 14, 15]); // <input=D> skipped!
+  assert.equal(rPart.questions[0].acceptedRaw, 'B');
+  assert.equal(rPart.questions[0].explanation, 'Q13: Set off means depart.');
+
+  // 4. Deterministic audio branch routing: Books 1–14 -> part-1, Books 15–21 -> part-2
+  const bases = {
+    part1: 'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-1',
+    part2: 'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-2',
+  };
+  assert.equal(
+    resolveListeningAudioUrl(1, 1, 1, bases),
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-1/Academic_IELTS_01/Academic%20IELTS%201%20-%20Test%201%20-%20Part%201.mp3'
+  );
+  assert.equal(
+    resolveListeningAudioUrl(14, 4, 4, bases),
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-1/Academic_IELTS_14/Academic%20IELTS%2014%20-%20Test%204%20-%20Part%204.mp3'
+  );
+  assert.equal(
+    resolveListeningAudioUrl(15, 1, 1, bases),
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-2/Academic_IELTS_15/Academic%20IELTS%2015%20-%20Test%201%20-%20Part%201.mp3'
+  );
+  assert.equal(
+    resolveListeningAudioUrl(21, 2, 2, bases),
+    'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-2/Academic_IELTS_21/Academic%20IELTS%2021%20-%20Test%202%20-%20Part%202.mp3'
+  );
 });
