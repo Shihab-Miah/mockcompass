@@ -97,3 +97,66 @@ export function playTypewriterKey(kind: 'key' | 'space' | 'error' = 'key', enabl
     osc.stop(now + 0.028);
   }
 }
+
+/**
+ * Pre-warms and resumes the Web Audio context on user gesture so the first
+ * whistle and keystroke cues play with zero cold-start delay.
+ */
+export function warmupAudio(enabled = true): void {
+  if (!enabled) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state === 'suspended') {
+    ac.resume().catch(() => {});
+  }
+  // Emit a silent 1-sample buffer to unlock output hardware cleanly on mobile WebViews
+  try {
+    const buf = ac.createBuffer(1, 1, 22050);
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    src.connect(ac.destination);
+    src.start(0);
+  } catch {
+    // Ignore hardware unlock edge cases
+  }
+}
+
+/** Short, playful synthesized pea-whistle burst for the 2-second typing race start. */
+export function playRaceWhistle(enabled = true): void {
+  if (!enabled) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state === 'suspended') {
+    ac.resume().catch(() => {});
+  }
+  const now = ac.currentTime;
+  const osc = ac.createOscillator();
+  const lfo = ac.createOscillator();
+  const lfoGain = ac.createGain();
+  const gain = ac.createGain();
+
+  // Gentle sports pea-whistle flutter around 2320Hz
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(2280, now);
+  osc.frequency.exponentialRampToValueAtTime(2440, now + 0.08);
+  osc.frequency.setValueAtTime(2360, now + 0.3);
+
+  lfo.type = 'sine';
+  lfo.frequency.setValueAtTime(30, now);
+  lfoGain.gain.setValueAtTime(65, now);
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc.frequency);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.03);
+  gain.gain.setValueAtTime(0.04, now + 0.27);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.39);
+
+  osc.connect(gain);
+  gain.connect(ac.destination);
+
+  lfo.start(now);
+  osc.start(now);
+  lfo.stop(now + 0.41);
+  osc.stop(now + 0.41);
+}

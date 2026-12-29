@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Keyboard, RotateCcw, Trophy, X } from 'lucide-react';
-import { playTypewriterKey } from '../utils/soundCue';
+import { playRaceWhistle, playTypewriterKey, warmupAudio } from '../utils/soundCue';
 import {
   fetchRandomReadingDeck,
   getInstantFallbackDeck,
@@ -15,14 +15,6 @@ interface TypingTestModalProps {
 
 type DurationOption = 15 | 30 | 60;
 
-const SHORTCUTS = [
-  { keys: 'Space', desc: 'Play / Pause Listening audio (when not typing)' },
-  { keys: '← / →', desc: 'Rewind / Forward Listening audio by 10 seconds' },
-  { keys: '← / → (Splitter)', desc: 'Resize Reading split pane when divider is focused' },
-  { keys: 'Esc', desc: 'Close popovers, glossary modals, or this typing lab' },
-  { keys: 'Ctrl / Cmd + F', desc: 'Native browser search remains safe' },
-];
-
 const BEST_WPM_KEY = 'mockcompass:v2:typing-best-wpm';
 
 function readBestWpm(): number {
@@ -35,16 +27,49 @@ function readBestWpm(): number {
   }
 }
 
+/** Crisp two crossed checkered racing flags SVG (shown at 2s & 1s during the race countdown). */
+function RacingFlagsSvg() {
+  return (
+    <div className="flex items-center justify-center gap-1" aria-hidden="true">
+      <svg className="mc-flag-left h-11 w-11 sm:h-12 sm:w-12" viewBox="0 0 48 48">
+        <line x1="12" y1="42" x2="12" y2="8" stroke="#3a2c22" strokeWidth="3" strokeLinecap="round" />
+        <g transform="translate(13,9)">
+          <rect width="26" height="18" rx="2" fill="#ffffff" stroke="#1f1812" strokeWidth="1.5" />
+          <rect x="0" y="0" width="6.5" height="6" fill="#1f1812" />
+          <rect x="13" y="0" width="6.5" height="6" fill="#1f1812" />
+          <rect x="6.5" y="6" width="6.5" height="6" fill="#1f1812" />
+          <rect x="19.5" y="6" width="6.5" height="6" fill="#1f1812" />
+          <rect x="0" y="12" width="6.5" height="6" fill="#1f1812" />
+          <rect x="13" y="12" width="6.5" height="6" fill="#1f1812" />
+        </g>
+      </svg>
+      <svg className="mc-flag-right h-11 w-11 sm:h-12 sm:w-12" viewBox="0 0 48 48">
+        <line x1="36" y1="42" x2="36" y2="8" stroke="#3a2c22" strokeWidth="3" strokeLinecap="round" />
+        <g transform="translate(9,9)">
+          <rect width="26" height="18" rx="2" fill="#ffffff" stroke="#1f1812" strokeWidth="1.5" />
+          <rect x="0" y="0" width="6.5" height="6" fill="#1f1812" />
+          <rect x="13" y="0" width="6.5" height="6" fill="#1f1812" />
+          <rect x="6.5" y="6" width="6.5" height="6" fill="#1f1812" />
+          <rect x="19.5" y="6" width="6.5" height="6" fill="#1f1812" />
+          <rect x="0" y="12" width="6.5" height="6" fill="#1f1812" />
+          <rect x="13" y="12" width="6.5" height="6" fill="#1f1812" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModalProps) {
   const [duration, setDuration] = useState<DurationOption>(30);
   const [deck, setDeck] = useState<TypingDeck>(() => getInstantFallbackDeck());
   const [chunkIdx, setChunkIdx] = useState(0);
+  const [paraCount, setParaCount] = useState(1);
   const [typed, setTyped] = useState('');
+  const [countdown, setCountdown] = useState<number>(3);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(30);
   const [finished, setFinished] = useState(false);
   const [bestWpm, setBestWpm] = useState<number>(() => readBestWpm());
-  const [showShortcuts, setShowShortcuts] = useState(false);
   const [cumulative, setCumulative] = useState({ correct: 0, errors: 0, total: 0 });
   const [tick, setTick] = useState(0);
 
@@ -53,44 +78,76 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
   const startedAtRef = useRef<number | null>(null);
   const cumulativeRef = useRef({ correct: 0, errors: 0, total: 0 });
   const queuedLiveDeckRef = useRef<TypingDeck | null>(null);
+  const preloadingRef = useRef(false);
   const deckRef = useRef<TypingDeck>(deck);
   const chunkIdxRef = useRef(0);
+  const whistlePlayedRef = useRef(false);
 
   deckRef.current = deck;
   chunkIdxRef.current = chunkIdx;
 
   const prompt = deck.chunks[chunkIdx % deck.chunks.length] ?? 'soft rain falls on the quiet road';
+  const isCountingDown = countdown > 0 && !finished;
+
+  const queueNextRandomDeck = useCallback(() => {
+    if (preloadingRef.current) return;
+    preloadingRef.current = true;
+    fetchRandomReadingDeck()
+      .then((live) => {
+        if (!live) return;
+        if (!startedAtRef.current) {
+          setDeck(live);
+          deckRef.current = live;
+          setChunkIdx(0);
+          chunkIdxRef.current = 0;
+        } else {
+          queuedLiveDeckRef.current = live;
+        }
+      })
+      .finally(() => {
+        preloadingRef.current = false;
+      });
+  }, []);
 
   const resetRun = useCallback(
-    (nextDuration?: DurationOption, freshDeck?: TypingDeck) => {
+    (nextDuration?: DurationOption, freshDeck?: TypingDeck, withCountdown = true) => {
       const d = nextDuration ?? duration;
       setDuration(d);
       setTimeLeft(d);
       setTyped('');
       typedRef.current = '';
+      if (inputRef.current) inputRef.current.value = '';
       setStartedAt(null);
       startedAtRef.current = null;
       setFinished(false);
+      setParaCount(1);
       setCumulative({ correct: 0, errors: 0, total: 0 });
       cumulativeRef.current = { correct: 0, errors: 0, total: 0 };
+      whistlePlayedRef.current = false;
+      setCountdown(withCountdown ? 3 : 0);
       if (freshDeck) {
         setDeck(freshDeck);
         deckRef.current = freshDeck;
         setChunkIdx(0);
         chunkIdxRef.current = 0;
       }
-      requestAnimationFrame(() => inputRef.current?.focus());
+      if (!withCountdown) {
+        requestAnimationFrame(() => inputRef.current?.focus());
+      }
     },
     [duration]
   );
 
-  // Every open picks a brand-new local chunk instantly AND fetches a random real IELTS BOOK Reading passage
+  // Every open: pre-warm audio, load a fresh fallback immediately, fetch a live random Reading passage
+  // behind the 3s blur countdown so there is zero animation/sound/network lag when typing begins!
   useEffect(() => {
     if (!open) return;
 
+    warmupAudio(soundEnabled);
     const controller = new AbortController();
     queuedLiveDeckRef.current = null;
-    resetRun(duration, getInstantFallbackDeck());
+    preloadingRef.current = false;
+    resetRun(duration, getInstantFallbackDeck(), true);
 
     fetchRandomReadingDeck(controller.signal).then((live) => {
       if (!live || controller.signal.aborted) return;
@@ -115,7 +172,26 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Countdown tick once typing starts
+  // 3s → 2s (racing flags + whistle) → 1s → 0s (unblur & focus!)
+  useEffect(() => {
+    if (!open || finished || countdown <= 0) return;
+
+    if (countdown === 2 && !whistlePlayedRef.current) {
+      whistlePlayedRef.current = true;
+      playRaceWhistle(soundEnabled);
+    }
+
+    const timer = window.setTimeout(() => {
+      const next = countdown - 1;
+      setCountdown(next);
+      if (next === 0) {
+        requestAnimationFrame(() => inputRef.current?.focus());
+      }
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [open, finished, countdown, soundEnabled]);
+
+  // Typing countdown tick once user presses their first key
   useEffect(() => {
     if (!open || !startedAt || finished) return;
     const id = window.setInterval(() => {
@@ -164,47 +240,58 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
     }
   }, [finished, stats.wpm, bestWpm]);
 
-  const advanceToNextChunk = useCallback((completedTyped: string, completedPrompt: string) => {
-    let c = 0;
-    let e = 0;
-    for (let i = 0; i < completedTyped.length; i += 1) {
-      if (completedTyped[i] === completedPrompt[i]) c += 1;
-      else e += 1;
-    }
-    const nextCum = {
-      correct: cumulativeRef.current.correct + c,
-      errors: cumulativeRef.current.errors + e,
-      total: cumulativeRef.current.total + completedTyped.length,
-    };
-    cumulativeRef.current = nextCum;
-    setCumulative(nextCum);
+  const advanceToNextChunk = useCallback(
+    (completedTyped: string, completedPrompt: string) => {
+      let c = 0;
+      let e = 0;
+      for (let i = 0; i < completedTyped.length; i += 1) {
+        if (completedTyped[i] === completedPrompt[i]) c += 1;
+        else e += 1;
+      }
+      const nextCum = {
+        correct: cumulativeRef.current.correct + c,
+        errors: cumulativeRef.current.errors + e,
+        total: cumulativeRef.current.total + completedTyped.length,
+      };
+      cumulativeRef.current = nextCum;
+      setCumulative(nextCum);
 
-    if (queuedLiveDeckRef.current) {
-      const queued = queuedLiveDeckRef.current;
-      queuedLiveDeckRef.current = null;
-      setDeck(queued);
-      deckRef.current = queued;
-      setChunkIdx(0);
-      chunkIdxRef.current = 0;
-    } else {
-      const nextIdx = (chunkIdxRef.current + 1) % deckRef.current.chunks.length;
-      setChunkIdx(nextIdx);
-      chunkIdxRef.current = nextIdx;
-    }
-    typedRef.current = '';
-    setTyped('');
-  }, []);
+      if (queuedLiveDeckRef.current) {
+        const queued = queuedLiveDeckRef.current;
+        queuedLiveDeckRef.current = null;
+        setDeck(queued);
+        deckRef.current = queued;
+        setChunkIdx(0);
+        chunkIdxRef.current = 0;
+      } else {
+        const nextIdx = (chunkIdxRef.current + 1) % deckRef.current.chunks.length;
+        setChunkIdx(nextIdx);
+        chunkIdxRef.current = nextIdx;
+        // Preload another random Reading book when nearing the end so text never repeats
+        if (nextIdx >= deckRef.current.chunks.length - 1) {
+          queueNextRandomDeck();
+        }
+      }
+
+      setParaCount((n) => n + 1);
+      typedRef.current = '';
+      setTyped('');
+      if (inputRef.current) inputRef.current.value = '';
+    },
+    [queueNextRandomDeck]
+  );
 
   const applyNextText = useCallback(
     (nextVal: string) => {
-      if (finished) return;
+      if (finished || countdown > 0) return;
       const prev = typedRef.current;
       const activePrompt = deckRef.current.chunks[chunkIdxRef.current % deckRef.current.chunks.length] ?? '';
-      // Keep lowercase letters & spaces strictly so mobile autocapitalize never causes unfair errors
-      const normalized = nextVal.toLowerCase().slice(0, activePrompt.length);
-      if (normalized.length > prev.length) {
-        const added = normalized[normalized.length - 1];
-        const isCorrect = added === activePrompt[normalized.length - 1];
+      const normalized = nextVal.toLowerCase();
+      const clamped = normalized.slice(0, activePrompt.length);
+
+      if (clamped.length > prev.length) {
+        const added = clamped[clamped.length - 1];
+        const isCorrect = added === activePrompt[clamped.length - 1];
         playTypewriterKey(!isCorrect ? 'error' : added === ' ' ? 'space' : 'key', soundEnabled);
         if (!startedAtRef.current) {
           const now = Date.now();
@@ -212,35 +299,26 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           setStartedAt(now);
         }
       }
-      if (normalized.length === activePrompt.length && activePrompt.length > 0) {
-        advanceToNextChunk(normalized, activePrompt);
+
+      if (normalized.length >= activePrompt.length && activePrompt.length > 0) {
+        advanceToNextChunk(clamped, activePrompt);
       } else {
-        typedRef.current = normalized;
-        setTyped(normalized);
+        typedRef.current = clamped;
+        setTyped(clamped);
       }
     },
-    [finished, soundEnabled, advanceToNextChunk]
+    [finished, countdown, soundEnabled, advanceToNextChunk]
   );
 
   const handleRetryFresh = () => {
+    warmupAudio(soundEnabled);
     const fresh = queuedLiveDeckRef.current ?? {
       ...deckRef.current,
       chunks: [...deckRef.current.chunks.slice(1), deckRef.current.chunks[0]].filter(Boolean),
     };
     queuedLiveDeckRef.current = null;
-    resetRun(duration, fresh);
-    fetchRandomReadingDeck().then((live) => {
-      if (live) {
-        if (!startedAtRef.current) {
-          setDeck(live);
-          deckRef.current = live;
-          setChunkIdx(0);
-          chunkIdxRef.current = 0;
-        } else {
-          queuedLiveDeckRef.current = live;
-        }
-      }
-    });
+    resetRun(duration, fresh, true);
+    queueNextRandomDeck();
   };
 
   if (!open) return null;
@@ -254,7 +332,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 backdrop-blur-[2px] sm:p-5"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -268,7 +346,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
       >
         {/* Clean Header */}
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
               style={{ backgroundColor: 'var(--mc-brand)' }}
@@ -309,7 +387,10 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 <button
                   key={sec}
                   type="button"
-                  onClick={() => resetRun(sec)}
+                  onClick={() => {
+                    warmupAudio(soundEnabled);
+                    resetRun(sec, undefined, false);
+                  }}
                   className="font-mono-num rounded-lg border px-3 py-1 text-xs font-bold transition"
                   style={{
                     borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
@@ -321,6 +402,12 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 </button>
               );
             })}
+            <span
+              className="font-mono-num ml-1 rounded-md px-2 py-0.5 text-[11px] font-bold"
+              style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}
+            >
+              Para {paraCount}
+            </span>
           </div>
 
           <div className="font-mono-num flex flex-wrap items-center gap-3 text-xs font-bold sm:text-sm">
@@ -340,11 +427,13 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           </div>
         </div>
 
-        {/* Spacious Minimal Text-Only Typing Canvas */}
+        {/* Spacious Minimal Text-Only Typing Canvas with 3s Blurred Race Start Overlay */}
         {!finished ? (
           <div
-            onClick={() => inputRef.current?.focus()}
-            className="relative mt-4 cursor-text rounded-2xl border px-5 py-7 sm:px-8 sm:py-10"
+            onClick={() => {
+              if (!isCountingDown) inputRef.current?.focus();
+            }}
+            className="relative mt-4 cursor-text overflow-hidden rounded-2xl border px-5 py-8 sm:px-8 sm:py-11"
             style={{
               backgroundColor: 'var(--mc-bg)',
               borderColor: 'var(--mc-border)',
@@ -354,6 +443,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               ref={inputRef}
               type="text"
               value={typed}
+              readOnly={isCountingDown}
               onChange={(e) => applyNextText(e.target.value)}
               autoComplete="off"
               autoCorrect="off"
@@ -363,50 +453,78 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               className="sr-only"
             />
 
-            <p className="font-mono select-none break-words text-xl leading-[2.35rem] tracking-[0.01em] sm:text-2xl sm:leading-[2.9rem]">
-              {prompt.split('').map((ch, idx) => {
-                const isCurrent = idx === typed.length;
-                const isTyped = idx < typed.length;
-                const ok = isTyped && typed[idx] === ch;
-                let color = 'var(--mc-muted)';
-                let bg = 'transparent';
-                let textDeco = 'none';
-                if (isTyped) {
-                  if (ok) {
-                    color = 'var(--mc-text)';
-                  } else {
-                    color = '#dc2626';
-                    bg = 'rgba(220,38,38,0.16)';
-                    textDeco = 'underline';
+            <div
+              style={{
+                filter: isCountingDown ? 'blur(7px)' : 'none',
+                opacity: isCountingDown ? 0.45 : 1,
+                userSelect: 'none',
+              }}
+            >
+              <p className="font-mono select-none break-words text-xl leading-[2.35rem] tracking-[0.01em] sm:text-2xl sm:leading-[2.9rem]">
+                {prompt.split('').map((ch, idx) => {
+                  const isCurrent = !isCountingDown && idx === typed.length;
+                  const isTyped = idx < typed.length;
+                  const ok = isTyped && typed[idx] === ch;
+                  let color = 'var(--mc-muted)';
+                  let bg = 'transparent';
+                  let textDeco = 'none';
+                  if (isTyped) {
+                    if (ok) {
+                      color = 'var(--mc-text)';
+                    } else {
+                      color = '#dc2626';
+                      bg = 'rgba(220,38,38,0.16)';
+                      textDeco = 'underline';
+                    }
                   }
-                }
-                return (
-                  <span
-                    key={idx}
-                    style={{
-                      color,
-                      backgroundColor: bg,
-                      textDecoration: textDeco,
-                      borderRadius: '3px',
-                      position: 'relative',
-                    }}
-                  >
-                    {isCurrent && (
-                      <span
-                        className="mc-caret pointer-events-none absolute -left-[1px] top-0.5 h-6 w-[2.5px] rounded-full sm:h-7"
-                        style={{ backgroundColor: 'var(--mc-brand)' }}
-                      />
-                    )}
-                    {ch}
-                  </span>
-                );
-              })}
-            </p>
-
-            {!startedAt && (
-              <p className="mt-5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
-                Tap here and start typing lowercase words — {duration}s starts on your first key and new text loads automatically.
+                  return (
+                    <span
+                      key={idx}
+                      style={{
+                        color,
+                        backgroundColor: bg,
+                        textDecoration: textDeco,
+                        borderRadius: '3px',
+                        position: 'relative',
+                      }}
+                    >
+                      {isCurrent && (
+                        <span
+                          className="mc-caret pointer-events-none absolute -left-[1px] top-0.5 h-6 w-[2.5px] rounded-full sm:h-7"
+                          style={{ backgroundColor: 'var(--mc-brand)' }}
+                        />
+                      )}
+                      {ch}
+                    </span>
+                  );
+                })}
               </p>
+
+              {!startedAt && (
+                <p className="mt-5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                  Start typing lowercase words — paragraphs advance automatically while the timer runs.
+                </p>
+              )}
+            </div>
+
+            {/* 3s → 2s (Two Racing Flags + Whistle) → 1s Overlay */}
+            {isCountingDown && (
+              <div
+                aria-live="polite"
+                aria-label={`Starting in ${countdown} seconds`}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-[color-mix(in_srgb,var(--mc-surface)_58%,transparent)] backdrop-blur-[2px]"
+              >
+                {countdown <= 2 && <RacingFlagsSvg />}
+                <span
+                  className="font-mono-num text-5xl font-extrabold leading-none sm:text-6xl"
+                  style={{ color: 'var(--mc-brand)' }}
+                >
+                  {countdown}
+                </span>
+                <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-text)' }}>
+                  {countdown === 3 ? 'Loading passage…' : countdown === 2 ? 'On your marks!' : 'Fingers ready!'}
+                </span>
+              </div>
             )}
           </div>
         ) : (
@@ -418,7 +536,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               {stats.wpm} WPM · {stats.accuracy}% Accuracy
             </p>
             <p className="mt-2 text-sm font-semibold" style={{ color: 'var(--mc-text)' }}>
-              {cdVerdict} ({stats.correct} right · {stats.errors} mistyped)
+              {cdVerdict} ({stats.correct} right · {stats.errors} mistyped · {paraCount} para)
             </p>
             <div className="mt-5 flex justify-center">
               <button
@@ -433,34 +551,6 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
             </div>
           </div>
         )}
-
-        {/* Collapsible Exam Shortcuts Reference Footer */}
-        <div className="mt-4 border-t pt-2.5" style={{ borderColor: 'var(--mc-border)' }}>
-          <button
-            type="button"
-            aria-expanded={showShortcuts}
-            onClick={() => setShowShortcuts((v) => !v)}
-            className="text-[11px] font-bold transition hover:opacity-80"
-            style={{ color: 'var(--mc-muted)' }}
-          >
-            {showShortcuts ? 'Hide exam keyboard shortcuts ▴' : 'View exam keyboard shortcuts ▾'}
-          </button>
-          {showShortcuts && (
-            <ul className="mt-2 space-y-1.5 text-xs">
-              {SHORTCUTS.map((s) => (
-                <li key={s.keys} className="flex items-start justify-between gap-2">
-                  <span style={{ color: 'var(--mc-muted)' }}>{s.desc}</span>
-                  <kbd
-                    className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold"
-                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
-                  >
-                    {s.keys}
-                  </kbd>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </div>
     </div>
   );

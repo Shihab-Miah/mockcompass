@@ -498,13 +498,33 @@ textarea:user-invalid {
   animation: mc-caret-blink 1s step-end infinite;
 }
 
+/* Crossed racing checkered flags wave during Typing Skill 2s countdown */
+@keyframes mc-flag-wave-left {
+  0%, 100% { transform: rotate(-16deg) scale(1); }
+  50% { transform: rotate(-28deg) scale(1.06); }
+}
+@keyframes mc-flag-wave-right {
+  0%, 100% { transform: rotate(16deg) scale(1); }
+  50% { transform: rotate(28deg) scale(1.06); }
+}
+.mc-flag-left {
+  transform-origin: 25% 88%;
+  animation: mc-flag-wave-left 480ms ease-in-out infinite;
+}
+.mc-flag-right {
+  transform-origin: 75% 88%;
+  animation: mc-flag-wave-right 480ms ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
   .mc-fire-fill,
   .mc-tools-fab,
   .mc-scroll-hint-arrow,
   .mc-kbd-wiggle,
-  .mc-caret {
+  .mc-caret,
+  .mc-flag-left,
+  .mc-flag-right {
     animation: none;
   }
   .mc-nav-pill,

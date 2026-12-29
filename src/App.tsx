@@ -314,6 +314,11 @@ export function App() {
     [updateSession, activeTestLabel]
   );
 
+  const handleOpenTypingTest = useCallback(() => {
+    import('./utils/soundCue').then((m) => m.warmupAudio(soundEnabled)).catch(() => {});
+    setTypingTestOpen(true);
+  }, [soundEnabled]);
+
   const handleRefreshActive = useCallback(() => {
     clearDataCache();
     setReloadTick((n) => n + 1);
@@ -414,14 +419,14 @@ export function App() {
         onChangeContrastMode={setContrastMode}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((s) => !s)}
-        onOpenTypingTest={() => setTypingTestOpen(true)}
+        onOpenTypingTest={handleOpenTypingTest}
         isInTest={SKILL_VIEWS.has(activeView) && skillPageMode === 'player'}
       />
 
       <RightToolRail
         activeView={activeView}
         onNavigate={navigate}
-        onOpenTypingTest={() => setTypingTestOpen(true)}
+        onOpenTypingTest={handleOpenTypingTest}
         notesCount={notes.length}
         vocabCount={vocabCards.length}
       />
