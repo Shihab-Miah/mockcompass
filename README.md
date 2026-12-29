@@ -1,35 +1,34 @@
-# MockCompass · IELTS (`v0.1.0_20261228_1840`)
+# MockCompass · IELTS (`v0.3.0_20261229_0313`)
 
-**MockCompass** is an independent, distraction-free IELTS practice platform built for **Bangladeshi, Indian, and Pakistani students** (and scalable globally to PTE, TOEFL, and DET).
+**MockCompass** is an independent, distraction-free IELTS practice platform with a live **NVIDIA NIM AI Examiner** (`nvidia/nemotron-3.5-super-vl-120b-a12b`), designed for **Bangladeshi, Indian, and Pakistani students** (and scalable globally to PTE, TOEFL, and DET).
 
-> **Trademark notice**: Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment. Zero copyrighted Cambridge/Jumpinto test passages or third-party MP3s are included in this repository.
+> **Trademark notice**: Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment. Zero copyrighted Cambridge/Jumpinto test passages or third-party MP3s are included in `main`.
 
-## What's Inside Phase 1 (`v0.1.0`)
-- **Listening Player** (`/listening` view): Plays our **100% original** 2m20s multi-accent Part 1 dialogue (`en-GB-RyanNeural` + `en-GB-SoniaNeural` + `en-IN-PrabhatNeural`) with `±10s` seek, `0.75×–2×` speed, synced timestamped transcript click-to-seek, Guided Evidence highlighting, and normalized scoring.
-- **Reading Player** (`/reading` view): Accessible pointer + keyboard resizable split pane, **token-level `GID` engine** (`data-word-gid`, `data-sentence-gid`), persistent highlights, inline notes, **Bangla / Hindi / Urdu quick glossary**, word starring, and Guided Evidence Mode.
-- **Writing Workspace** (`/writing` view): Real CD-IELTS **spellcheck-OFF default toggle**, crisp inline **SVG** data chart for Task 1, `60-min` timer, word count target meter, and local autosave.
-- **Band Score & CLB Calculator** (`/calculator` view): Academic & General Training raw→band converters, official `.25/.75` overall rounding rules, and Target Band gap planner.
-- **Spaced-Repetition Vocab Notebook** (`/vocab` view): SM-2 flashcard scheduler fed by starred words from Reading passages.
-- **Themes & Accessibility**: System / Light / Dark (`<meta name="color-scheme">` + `light-dark()`) **plus official CD-IELTS Yellow-on-Black High Contrast** mode.
+## What's New in `v0.3.0`
+- **Editorial Academic Design System** (Stitch MCP + `modern-web-guidance` + `motion-director`): `Newsreader` serif display & Reading passages, `Plus Jakarta Sans` UI, `JetBrains Mono` tabular timers/scores, Light (`#FAF9F6`) / Dark (`#0D1014`) / System themes, plus **CD-IELTS Black-on-Yellow** and **Yellow-on-Black** high-contrast modes.
+- **Home Command Center**: Target Band gap ring (`6.0–9.0`), Resume Last Practice strip, 4 live skill mastery cards, Daily Streak widget, and AI Examiner quick-launch card.
+- **Multimodal AI Writing Examiner**: Word-count SVG ring, paragraph count, calm → amber → crimson timer urgency, Task 1 chart zoom lightbox, spellcheck OFF default, Exam-locked Band 8 model sample, and live `/api/ai/evaluate` proxy grading (Task 1 PNG base64 `image_url` + Task 2 text-only) with side-by-side line corrections, upgraded paragraph, and one-click `+ Star` to SM-2 Vocab Notebook.
+- **Speaking Simulator & AI Coach**: Part 1 → Part 2 (`1:00` prep → `2:00` speak cue card, blank-audio safe) → Part 3 stepper, live `AnalyserNode` mic RMS pulse, Web Speech API live transcription + editable textarea fallback, live WPM / filler / repeat chips, honest transcript-based pronunciation disclaimer, AI Examiner drawer, and follow-up question practice.
+- **Reading & Listening Upgrades**: `sm/md/lg/xl` font sizing, `Serif/Sans` & `LH` line-height toggles, persistent highlights/notes & BN/HI/UR glossary, Listening buffered seek bar + Follow Live + reading-break markers.
+- **Progress & Attempt History** (`ProgressView`): Private local attempt log (`localStorage` v2), 7-day streak dots, SVG band-trend sparkline, per-skill mastery cards, weakest question-type breakdown, and saved AI Examiner report drawer.
+- **Portable Server Security**: Server-only `NVIDIA_API_KEY` read inside Vite dev/preview middleware (`vite.config.ts`) and Edge handler (`api/ai-evaluate.ts`) sharing `server/nimProxy.ts`. Zero keys exposed to client JS.
 
-## Quick Start (uses `pnpm`)
+## 3-Step Morning Quick Start (uses `pnpm`)
+1. Open `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass` and ensure `.env.local` has your `NVIDIA_API_KEY=...` (already configured locally, mode `600`, gitignored).
+2. Run:
+   ```bash
+   pnpm dev
+   ```
+   (Or run the built preview server with the live AI proxy: `pnpm build && pnpm preview`.)
+3. Open `http://127.0.0.1:5173/` (or `:4173` for preview), try **Writing → Evaluate with AI Examiner**, **Speaking → Part 2 cue card + transcript → Evaluate**, and inspect **Progress** & **CD-IELTS contrast themes** under the Display menu.
+
+## Checks & Tests
 ```bash
-pnpm install
-pnpm dev
-```
-Production build & type check:
-```bash
+pnpm test:unit
 pnpm typecheck && pnpm build
 ```
-Regenerate the original demo Listening MP3 + timestamp manifest:
-```bash
-pnpm audio:demo
-```
-
-## Audio Hosting Strategy (Why Audio Doesn't Live on a Git Branch)
-Read [AUDIO_STORAGE_GUIDE.md](./AUDIO_STORAGE_GUIDE.md) before uploading audio files. Set `VITE_AUDIO_CDN_BASE_URL` in `.env` (see `.env.example`) to stream **original/authorized** audio from **Cloudflare R2** (`$0` egress fees!).
 
 ## Documentation & Handoff
-- [SERIES_CONTEXT.md](./SERIES_CONTEXT.md) — Architecture, brand decisions, SEO strategy, and competitor gap findings.
-- [BUILD_MANIFEST.md](./BUILD_MANIFEST.md) — Exact file tree, component/schema inventory, build ID, and Phase 2 roadmap.
-- [AUDIO_STORAGE_GUIDE.md](./AUDIO_STORAGE_GUIDE.md) — Cloudflare R2 setup, immutable caching, and why 1 GB+ of MP3s or third-party dumps should never be pushed to GitHub.
+- [SERIES_CONTEXT.md](./SERIES_CONTEXT.md) — Brand tokens, Stitch IDs, live AI architecture, parity matrix, and repo visibility notice.
+- [BUILD_MANIFEST.md](./BUILD_MANIFEST.md) — Complete file inventory, test/build verification results, live NIM metrics, and known caveats.
+- [AUDIO_STORAGE_GUIDE.md](./AUDIO_STORAGE_GUIDE.md) — Cloudflare R2 audio streaming guide (`$0` egress).

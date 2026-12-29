@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   Calculator,
   Compass,
@@ -14,11 +15,21 @@ import {
   ShieldAlert,
   SlidersHorizontal,
   Sun,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { BUILD_META } from '../config/buildMeta';
 import type { ContrastMode, PracticeMode } from '../types/ielts';
 
-export type AppView = 'home' | 'listening' | 'reading' | 'writing' | 'speaking' | 'vocab' | 'calculator';
+export type AppView =
+  | 'home'
+  | 'listening'
+  | 'reading'
+  | 'writing'
+  | 'speaking'
+  | 'progress'
+  | 'vocab'
+  | 'calculator';
 export type ColorSchemePref = 'system' | 'light' | 'dark';
 
 interface HeaderProps {
@@ -30,6 +41,8 @@ interface HeaderProps {
   onChangeContrastMode: (mode: ContrastMode) => void;
   practiceMode: PracticeMode;
   onChangePracticeMode: (mode: PracticeMode) => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
   onOpenShortcuts: () => void;
   vocabCount: number;
 }
@@ -40,6 +53,7 @@ const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?:
   { id: 'reading', label: 'Reading', icon: BookOpen, accent: 'var(--mc-reading)' },
   { id: 'writing', label: 'Writing', icon: PenLine, accent: 'var(--mc-writing)' },
   { id: 'speaking', label: 'Speaking', icon: Mic, accent: 'var(--mc-speaking)' },
+  { id: 'progress', label: 'Progress', icon: BarChart3 },
   { id: 'vocab', label: 'Vocab', icon: Layers },
   { id: 'calculator', label: 'Calc', icon: Calculator },
 ];
@@ -53,6 +67,8 @@ export function Header({
   onChangeContrastMode,
   practiceMode,
   onChangePracticeMode,
+  soundEnabled,
+  onToggleSound,
   onOpenShortcuts,
   vocabCount,
 }: HeaderProps) {
@@ -73,9 +89,9 @@ export function Header({
 
   return (
     <header
-      className="sticky top-0 z-40 border-b px-2.5 sm:px-5"
+      className="sticky top-0 z-40 border-b px-2.5 backdrop-blur-md sm:px-5"
       style={{
-        backgroundColor: 'var(--mc-surface)',
+        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
         borderColor: 'var(--mc-border)',
       }}
     >
@@ -92,16 +108,17 @@ export function Header({
             <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
           </span>
           <span className="hidden leading-tight md:block">
-            <span className="font-display block text-sm font-extrabold tracking-tight">
+            <span className="font-display block text-base font-bold tracking-tight">
               {BUILD_META.appName}
             </span>
-            <span className="block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
               IELTS · v{BUILD_META.version}
             </span>
           </span>
         </button>
 
-        <nav aria-label="Primary" className="flex min-w-0 items-center gap-0.5 overflow-x-auto py-1 sm:gap-1">
+        {/* Desktop Single-Row Nav */}
+        <nav aria-label="Primary" className="hidden min-w-0 items-center gap-0.5 md:flex lg:gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
@@ -109,11 +126,10 @@ export function Header({
               <button
                 key={item.id}
                 type="button"
-                data-touch-target="true"
                 onClick={() => onNavigate(item.id)}
                 aria-current={active ? 'page' : undefined}
                 title={item.label}
-                className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition lg:px-2.5 lg:text-sm"
+                className="flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition lg:px-2.5 lg:text-sm"
                 style={{
                   backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
                   color: active ? 'var(--mc-brand)' : 'var(--mc-muted)',
@@ -123,10 +139,10 @@ export function Header({
                   className="h-4 w-4"
                   style={{ color: item.accent && active ? item.accent : undefined }}
                 />
-                <span className="hidden lg:inline">{item.label}</span>
+                <span className="hidden xl:inline">{item.label}</span>
                 {item.id === 'vocab' && vocabCount > 0 && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] font-bold text-white"
+                    className="font-mono-num rounded-full px-1.5 py-0.5 text-[10px] font-bold text-white"
                     style={{ backgroundColor: 'var(--mc-brand)' }}
                   >
                     {vocabCount}
@@ -137,8 +153,13 @@ export function Header({
           })}
         </nav>
 
+        {/* Mobile Compact Title Pill */}
+        <span className="font-display truncate text-base font-bold md:hidden">
+          {NAV_ITEMS.find((n) => n.id === activeView)?.label ?? BUILD_META.appName}
+        </span>
+
         <div className="flex shrink-0 items-center gap-1.5">
-          {/* Global Practice vs Simulation (Exam) Toggle */}
+          {/* Practice / Exam Toggle */}
           <div
             role="group"
             aria-label="Test mode"
@@ -165,6 +186,21 @@ export function Header({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? 'Mute UI cues' : 'Enable subtle UI sound cues'}
+            title={soundEnabled ? 'UI sound cues ON' : 'UI sound cues OFF (muted)'}
+            className="hidden h-9 w-9 items-center justify-center rounded-lg border transition sm:flex"
+            style={{
+              borderColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-border)',
+              color: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-muted)',
+            }}
+          >
+            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </button>
 
           <button
             type="button"
@@ -197,34 +233,45 @@ export function Header({
               <div
                 role="dialog"
                 aria-label="Display preferences"
-                className="absolute right-0 mt-2 w-72 rounded-xl border p-3.5 shadow-xl"
+                className="mc-sheet absolute right-0 mt-2 w-72 rounded-xl border p-3.5 shadow-xl"
                 style={{
                   backgroundColor: 'var(--mc-surface)',
                   borderColor: 'var(--mc-border)',
                 }}
               >
-                {/* Mobile Mode Toggle inside menu */}
                 <div className="mb-3 sm:hidden">
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-                    Test Mode
+                    Test Mode &amp; Sound
                   </p>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-3 gap-1.5">
                     {(['practice', 'exam'] as const).map((m) => (
                       <button
                         key={m}
                         type="button"
                         aria-pressed={practiceMode === m}
                         onClick={() => onChangePracticeMode(m)}
-                        className="rounded-lg border py-1.5 text-xs font-bold capitalize"
+                        className="rounded-lg border py-1.5 text-[11px] font-bold capitalize"
                         style={{
                           borderColor: practiceMode === m ? 'var(--mc-brand)' : 'var(--mc-border)',
                           backgroundColor: practiceMode === m ? 'var(--mc-brand-soft)' : 'transparent',
                           color: practiceMode === m ? 'var(--mc-brand)' : 'var(--mc-text)',
                         }}
                       >
-                        {m} Mode
+                        {m}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      aria-pressed={soundEnabled}
+                      onClick={onToggleSound}
+                      className="rounded-lg border py-1.5 text-[11px] font-bold"
+                      style={{
+                        borderColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-border)',
+                        color: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-muted)',
+                      }}
+                    >
+                      {soundEnabled ? 'SFX On' : 'Muted'}
+                    </button>
                   </div>
                 </div>
 
@@ -297,11 +344,80 @@ export function Header({
                     <span>{contrastMode === 'yellow-on-black' ? 'ON' : 'OFF'}</span>
                   </button>
                 </div>
+
+                {/* Mobile secondary nav links */}
+                <div className="mt-3 border-t pt-3 md:hidden" style={{ borderColor: 'var(--mc-border)' }}>
+                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+                    More Tools
+                  </p>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(['progress', 'vocab', 'calculator'] as AppView[]).map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          onNavigate(id);
+                          setSettingsOpen(false);
+                        }}
+                        className="rounded-lg border px-2 py-1.5 text-xs font-semibold capitalize"
+                        style={{
+                          borderColor: activeView === id ? 'var(--mc-brand)' : 'var(--mc-border)',
+                          color: activeView === id ? 'var(--mc-brand)' : 'var(--mc-text)',
+                        }}
+                      >
+                        {id === 'calculator' ? 'Calc' : id}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
           </div>
         </div>
       </div>
     </header>
+  );
+}
+
+/** Crisp mobile bottom tab bar for thumb-friendly navigation across primary exam views. */
+export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppView; onNavigate: (view: AppView) => void }) {
+  const items: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
+    { id: 'home', label: 'Home', icon: Home },
+    { id: 'listening', label: 'Listen', icon: Headphones, accent: 'var(--mc-listening)' },
+    { id: 'reading', label: 'Read', icon: BookOpen, accent: 'var(--mc-reading)' },
+    { id: 'writing', label: 'Write', icon: PenLine, accent: 'var(--mc-writing)' },
+    { id: 'speaking', label: 'Speak', icon: Mic, accent: 'var(--mc-speaking)' },
+  ];
+
+  return (
+    <nav
+      aria-label="Mobile quick navigation"
+      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t px-1 py-1 backdrop-blur-md md:hidden"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
+        borderColor: 'var(--mc-border)',
+      }}
+    >
+      {items.map((item) => {
+        const Icon = item.icon;
+        const active = activeView === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onNavigate(item.id)}
+            aria-current={active ? 'page' : undefined}
+            className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-bold"
+            style={{
+              color: active ? item.accent ?? 'var(--mc-brand)' : 'var(--mc-muted)',
+              backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
+            }}
+          >
+            <Icon className="h-4 w-4" />
+            <span>{item.label}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 }

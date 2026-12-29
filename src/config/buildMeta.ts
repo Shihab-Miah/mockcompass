@@ -2,17 +2,16 @@
  * Build metadata & pluggable media/data configuration.
  *
  * Security & IP rules:
- *  - NEVER store GitHub Personal Access Tokens, API keys, or secrets here.
+ *  - NEVER store GitHub Personal Access Tokens, NVIDIA API keys, or secrets here.
+ *  - NVIDIA_API_KEY lives strictly server-side in .env.local (proxied via /api/ai/evaluate).
  *  - NEVER hardcode external third-party hotlinks (e.g., oss.jumpinto.com or www.jumpinto.com).
- *  - Only resolve assets against user-configured environment URLs (e.g. Cloudflare R2)
- *    or local /public assets.
  */
 export const BUILD_META = {
   appName: 'MockCompass',
-  tagline: 'IELTS · Guided Practice & Mock Diagnostics',
-  version: '0.2.0',
-  buildTimestamp: '20261228_2320',
-  buildId: 'MockCompass_V0.2.0_20261228_2320',
+  tagline: 'IELTS · Calm Precision Practice & AI Examiner',
+  version: '0.3.0',
+  buildTimestamp: '20261229_0300',
+  buildId: 'MockCompass_V0.3.0_20261229_0300',
   storageSchemaVersion: 2,
   disclaimer:
     'Independent practice platform. Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment.',
@@ -42,14 +41,6 @@ export const AUDIO_CDN_BASE = getEnvVar('VITE_AUDIO_CDN_BASE_URL');
 export const DATA_BASE_URL = getEnvVar('VITE_DATA_BASE_URL');
 export const IMAGE_CDN_BASE = getEnvVar('VITE_IMAGE_CDN_BASE_URL');
 
-/**
- * Resolves relative audio keys (e.g. "original-demo/mc-demo-01-p1.mp3")
- * against VITE_AUDIO_CDN_BASE_URL (e.g. Cloudflare R2 custom domain with $0 egress)
- * when configured, falling back to local /audio/<audioKey> assets during development.
- *
- * Intentionally returns '' for blank keys (e.g. Speaking Part 2 cue cards) and
- * blocks external third-party hotlinks.
- */
 export function resolveAudioUrl(audioKey: string | null | undefined): string {
   const raw = (audioKey ?? '').trim();
   if (!raw) return '';
@@ -63,10 +54,6 @@ export function resolveAudioUrl(audioKey: string | null | undefined): string {
   return `/audio/${cleanKey}`;
 }
 
-/**
- * Resolves relative image keys (e.g. "images/sample-task1.svg") against
- * VITE_IMAGE_CDN_BASE_URL or VITE_DATA_BASE_URL, blocking disallowed hotlinks.
- */
 export function resolveImageUrl(imageKey: string | null | undefined): string {
   const raw = (imageKey ?? '').trim();
   if (!raw) return '';

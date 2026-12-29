@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  clampHalfBand,
+  computeSpeakingMetrics,
+  extractJsonObject,
+  parseSpeakingEvaluation,
+  parseWritingEvaluation,
+  roundOfficialBandAverage,
+  validateAiRequest,
+} from '../src/utils/aiParser.ts';
+import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
+
+test('clampHalfBand and roundOfficialBandAverage enforce official 0.5 IELTS increments', () => {
+  assert.equal(clampHalfBand(11), 9.0);
+  assert.equal(clampHalfBand(-2), 0.0);
+  assert.equal(clampHalfBand(6.26), 6.5);
+  assert.equal(clampHalfBand(6.74), 6.5);
+  assert.equal(clampHalfBand(6.75), 7.0);
+  assert.equal(roundOfficialBandAverage([6.5, 6.5, 6.0, 6.0]), 6.5); // 6.25 -> 6.5
+  assert.equal(roundOfficialBandAverage([7.0, 7.0, 6.5, 6.5]), 7.0); // 6.75 -> 7.0
+});
+
+test('extractJsonObject strips Nemotron <think> tags and ```json markdown fences', () => {
+  const raw = `<think>Let me evaluate task response carefully... {fake: 1}</think>\n\`\`\`json\n{"overall_band": 7.0, "ok": true}\n\`\`\``;
+  const obj = extractJsonObject(raw);
+  assert.equal(obj.overall_band, 7.0);
+  assert.equal(obj.ok, true);
+});
+
+test('parseWritingEvaluation validates schema and clamps out-of-range criterion bands', () => {
+  const raw = JSON.stringify({
+    overall_band: 9.8,
+    criteria: {
+      task_achievement_or_response: { band: 7.2, feedback: 'Strong overview.', evidence: ['India led at 44%'] },
+      coherence_and_cohesion: { band: 6.8, feedback: 'Clear progression.' },
+      lexical_resource: { band: 6.3, feedback: 'Accurate vocabulary.' },
+      grammatical_range_and_accuracy: { band: 6.1, feedback: 'Minor article slips.' },
+    },
+    word_count_penalty_note: 'Under 150 words.',
+    top_strengths: ['Clear ranking', 'Good data comparison'],
+    priority_improvements: ['Expand body paragraph'],
+    line_by_line_corrections: [{ original: 'It go up', improved: 'It rose steadily', reason: 'Tense', category: 'grammar' }],
+    upgraded_paragraph_example: 'Overall, India accounted for the largest share at 44%.',
+    suggested_vocab_to_star: [{ word: 'accounted for', meaning: 'made up a share of', example: 'CS accounted for 44%.' }],
+  });
+  const parsed = parseWritingEvaluation(raw);
+  assert.equal(parsed.skill, 'writing');
+  assert.equal(parsed.overall_band, 9.0);
+  assert.equal(parsed.criteria.task_achievement_or_response.band, 7.0);
+  assert.equal(parsed.line_by_line_corrections[0].category, 'grammar');
+  assert.equal(parsed.suggested_vocab_to_star[0].word, 'accounted for');
+});
+
+test('computeSpeakingMetrics calculates WPM, fillers, repeat rate, and pause estimate', () => {
+  const transcript = 'Um, well, like I basically studied video editing for for two years... actually it helped me a lot.';
+  const m = computeSpeakingMetrics(transcript, 30);
+  assert.ok(m.wordCount >= 16);
+  assert.ok(m.wordsPerMinute >= 30);
+  assert.ok(m.fillerWordCount >= 4); // um, like, basically, actually
+  assert.ok(m.repeatedWordRate > 0); // "for for"
+  assert.ok(m.longPauseEstimate >= 1); // "..."
+});
+
+test('parseSpeakingEvaluation preserves honest pronunciation disclaimer', () => {
+  const m = computeSpeakingMetrics('Today I want to describe a useful skill I learned during summer break.', 20);
+  const parsed = parseSpeakingEvaluation(
+    JSON.stringify({
+      overall_band: 6.5,
+      criteria: {
+        fluency_and_coherence: { band: 6.5, feedback: 'Smooth flow.' },
+        lexical_resource: { band: 6.5, feedback: 'Natural idioms.' },
+        grammatical_range_and_accuracy: { band: 6.0, feedback: 'Some tense slips.' },
+        pronunciation_estimated: { band: 6.5, feedback: 'Good pacing cues.' },
+      },
+      strengths: ['Clear structure'],
+      fixes: [{ original_phrase: 'very good', more_natural_band8: 'really worthwhile', why: 'More idiomatic' }],
+      follow_up_questions: ['How might AI change self-study?'],
+      model_upgraded_answer: 'Honestly, picking up video editing was a game changer.',
+      suggested_vocab_to_star: [{ word: 'game changer', meaning: 'major turning point', example: 'That course was a game changer.' }],
+    }),
+    m
+  );
+  assert.equal(parsed.skill, 'speaking');
+  assert.ok(parsed.criteria.pronunciation_estimated.disclaimer?.includes('not acoustic'));
+  assert.equal(parsed.delivery_metrics.wpm, m.wordsPerMinute);
+});
+
+test('validateAiRequest rejects tiny essays and accepts valid payloads', () => {
+  assert.equal(validateAiRequest({ skill: 'writing', taskType: 'task2', prompt: 'p', essay: 'too short' }).ok, false);
+  assert.equal(
+    validateAiRequest({
+      skill: 'writing',
+      taskType: 'task2',
+      prompt: 'Discuss both views.',
+      essay: 'This is a clear test essay containing well over ten words for validation checks.',
+      wordCount: 14,
+    }).ok,
+    true
+  );
+  assert.equal(validateAiRequest({ skill: 'unknown' }).ok, false);
+});
+
+test('computeDashboardSummary aggregates streak, per-skill bands, and weakest question types', () => {
+  const now = new Date('2026-12-29T03:00:00Z').getTime();
+  const day = 86_400_000;
+  const attempts: AttemptRecord[] = [
+    {
+      id: '1',
+      skill: 'reading',
+      title: 'R1',
+      mode: 'practice',
+      timestamp: now,
+      band: 7.0,
+      durationSec: 1200,
+      questionTypes: [
+        { type: 'tfng', correct: 1, total: 4 },
+        { type: 'input-note', correct: 4, total: 4 },
+      ],
+    },
+    {
+      id: '2',
+      skill: 'listening',
+      title: 'L1',
+      mode: 'exam',
+      timestamp: now - day,
+      band: 6.5,
+      durationSec: 1800,
+    },
+  ];
+  const s = computeDashboardSummary(attempts, now);
+  assert.equal(s.totalAttempts, 2);
+  assert.equal(s.streakDays, 2);
+  assert.equal(s.todayMinutes, 20);
+  assert.equal(s.overallBandEstimate, 7.0); // avg(7.0, 6.5) = 6.75 -> 7.0!
+  assert.equal(s.weakQuestionTypes[0].type, 'tfng');
+  assert.equal(s.weakQuestionTypes[0].pct, 25);
+});

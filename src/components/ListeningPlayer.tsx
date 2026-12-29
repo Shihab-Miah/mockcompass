@@ -15,7 +15,9 @@ import {
 import { resolveAudioUrl } from '../config/buildMeta';
 import { usePersistentState } from '../hooks/usePersistentState';
 import type { NormalizedListeningPart, PracticeMode, ReviewItem } from '../types/ielts';
-import { gradeAnswer } from '../utils/answerNormalizer';
+import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
+import type { AttemptRecord } from '../utils/historyStore';
+import { playSoftCue } from '../utils/soundCue';
 import { QuestionPalette } from './QuestionPalette';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 import { ReviewDashboard } from './ReviewDashboard';
@@ -24,6 +26,8 @@ interface ListeningPlayerProps {
   parts: NormalizedListeningPart[];
   testId: string;
   mode: PracticeMode;
+  soundEnabled: boolean;
+  onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
 }
 
@@ -32,7 +36,7 @@ function fmtSec(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: ListeningPlayerProps) {
+export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAttempt, onSessionUpdate }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const programScrollRef = useRef(false);
@@ -46,6 +50,7 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
   const [playing, setPlaying] = useState(false);
   const [loadingAudio, setLoadingAudio] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [bufferedPct, setBufferedPct] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [volume, setVolume] = useState(1);
@@ -252,6 +257,40 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
     }, 60);
   }
 
+  function submitListening() {
+    setConfirmSubmit(false);
+    setSubmitted(true);
+    playSoftCue('submit', soundEnabled);
+    const results = allQuestions.map((q) => {
+      const r = gradeAnswer(answers[q.number] ?? '', {
+        accepted: q.acceptedVariants,
+        maxWords: q.maxWords,
+        isMultiSelect: q.type === 'mcq-multi',
+      });
+      return { type: q.type, isCorrect: r.isCorrect };
+    });
+    const correct = results.filter((r) => r.isCorrect).length;
+    const typeMap = new Map<string, { type: (typeof results)[number]['type']; correct: number; total: number }>();
+    for (const r of results) {
+      const e = typeMap.get(r.type) ?? { type: r.type, correct: 0, total: 0 };
+      e.total += 1;
+      if (r.isCorrect) e.correct += 1;
+      typeMap.set(r.type, e);
+    }
+    onRecordAttempt({
+      id: `att-l-${Date.now()}`,
+      skill: 'listening',
+      title: `Academic Listening (${parts.length} Parts)`,
+      mode,
+      timestamp: Date.now(),
+      band: scaledRawToBand(correct, allQuestions.length, 'listening'),
+      rawCorrect: correct,
+      rawTotal: allQuestions.length,
+      durationSec: Math.max(60, 30 * 60 - secondsLeft),
+      questionTypes: Array.from(typeMap.values()),
+    });
+  }
+
   function resetAll() {
     setAnswers({});
     setFlaggedList([]);
@@ -263,7 +302,8 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const ss = String(secondsLeft % 60).padStart(2, '0');
-  const lowTime = secondsLeft < 300 && !submitted;
+  const lowTime = secondsLeft < 120 && !submitted;
+  const warnTime = secondsLeft < 600 && !lowTime && !submitted;
 
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col">
@@ -280,7 +320,19 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
           onEnded={() => setPlaying(false)}
           onWaiting={() => setLoadingAudio(true)}
           onCanPlay={() => setLoadingAudio(false)}
-          onTimeUpdate={(e) => setCurrentTime((e.target as HTMLAudioElement).currentTime)}
+          onTimeUpdate={(e) => {
+            const el = e.target as HTMLAudioElement;
+            setCurrentTime(el.currentTime);
+            if (el.buffered.length > 0 && el.duration > 0) {
+              setBufferedPct(Math.min(100, Math.round((el.buffered.end(el.buffered.length - 1) / el.duration) * 100)));
+            }
+          }}
+          onProgress={(e) => {
+            const el = e.target as HTMLAudioElement;
+            if (el.buffered.length > 0 && el.duration > 0) {
+              setBufferedPct(Math.min(100, Math.round((el.buffered.end(el.buffered.length - 1) / el.duration) * 100)));
+            }
+          }}
           onLoadedMetadata={(e) => {
             const d = (e.target as HTMLAudioElement).duration;
             if (Number.isFinite(d) && d > 0) setDuration(d);
@@ -333,10 +385,10 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
 
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs font-bold tabular-nums"
+                className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
                 style={{
-                  borderColor: lowTime ? '#dc2626' : 'var(--mc-border)',
-                  color: lowTime ? '#dc2626' : 'var(--mc-text)',
+                  borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
+                  color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
                 }}
               >
                 <Clock className="h-3.5 w-3.5" />
@@ -416,24 +468,31 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
                 </>
               )}
 
-              <div className="flex min-w-[150px] flex-1 items-center gap-2">
-                <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--mc-muted)' }}>
-                  {fmtSec(currentTime)}
-                </span>
-                <input
-                  type="range"
-                  aria-label="Audio seek position"
-                  disabled={isExamLocked}
-                  min={0}
-                  max={duration || part.durationSec || 1}
-                  step={0.1}
-                  value={Math.min(currentTime, duration || part.durationSec || 1)}
-                  onChange={(e) => seekToSec(Number(e.target.value))}
-                  className="flex-1"
-                />
-                <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--mc-muted)' }}>
-                  {fmtSec(duration || part.durationSec)}
-                </span>
+              <div className="flex min-w-[150px] flex-1 flex-col gap-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
+                    {fmtSec(currentTime)}
+                  </span>
+                  <div className="relative flex flex-1 items-center">
+                    <div className="pointer-events-none absolute inset-x-0 h-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }}>
+                      <div className="h-full rounded-full" style={{ width: `${bufferedPct}%`, backgroundColor: 'color-mix(in srgb, var(--mc-listening) 32%, transparent)' }} />
+                    </div>
+                    <input
+                      type="range"
+                      aria-label="Audio seek position"
+                      disabled={isExamLocked}
+                      min={0}
+                      max={duration || part.durationSec || 1}
+                      step={0.1}
+                      value={Math.min(currentTime, duration || part.durationSec || 1)}
+                      onChange={(e) => seekToSec(Number(e.target.value))}
+                      className="relative z-10 w-full"
+                    />
+                  </div>
+                  <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
+                    {fmtSec(duration || part.durationSec)}
+                  </span>
+                </div>
               </div>
 
               {!isExamLocked && (
@@ -713,7 +772,7 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
           ) : (
             <button
               type="button"
-              onClick={() => (isExamLocked ? setConfirmSubmit(true) : setSubmitted(true))}
+              onClick={() => (isExamLocked ? setConfirmSubmit(true) : submitListening())}
               className="rounded-xl px-4 py-1.5 text-xs font-bold text-white sm:text-sm"
               style={{ backgroundColor: 'var(--mc-listening)' }}
             >
@@ -748,10 +807,7 @@ export function ListeningPlayer({ parts, testId, mode, onSessionUpdate }: Listen
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setConfirmSubmit(false);
-                  setSubmitted(true);
-                }}
+                onClick={submitListening}
                 className="rounded-lg px-4 py-1.5 text-xs font-bold text-white"
                 style={{ backgroundColor: 'var(--mc-listening)' }}
               >

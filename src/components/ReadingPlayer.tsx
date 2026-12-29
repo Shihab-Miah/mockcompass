@@ -17,7 +17,9 @@ import type {
   PracticeMode,
   ReviewItem,
 } from '../types/ielts';
-import { gradeAnswer } from '../utils/answerNormalizer';
+import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
+import type { AttemptRecord } from '../utils/historyStore';
+import { playSoftCue } from '../utils/soundCue';
 import { QuestionPalette } from './QuestionPalette';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 import { ReviewDashboard } from './ReviewDashboard';
@@ -26,8 +28,10 @@ interface ReadingPlayerProps {
   parts: NormalizedReadingPart[];
   testId: string;
   mode: PracticeMode;
+  soundEnabled: boolean;
   onAddVocab: (card: Omit<VocabCard, 'intervalDays' | 'ease' | 'reps' | 'dueAt'>) => void;
   starredWords: Set<string>;
+  onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
 }
 
@@ -42,8 +46,10 @@ export function ReadingPlayer({
   parts,
   testId,
   mode,
+  soundEnabled,
   onAddVocab,
   starredWords,
+  onRecordAttempt,
   onSessionUpdate,
 }: ReadingPlayerProps) {
   const [activePartNum, setActivePartNum] = useState(parts[0]?.partNumber ?? 1);
@@ -59,6 +65,9 @@ export function ReadingPlayer({
   const [toolMode, setToolMode] = useState<'dict' | 'highlight' | 'note'>('dict');
   const [guidedMode, setGuidedMode] = useState(mode === 'practice');
   const [glossaryLang, setGlossaryLang] = useState<'bn' | 'hi' | 'ur'>('bn');
+  const [fontSize, setFontSize] = usePersistentState<'sm' | 'md' | 'lg' | 'xl'>('mc:v2:reading-size', 'md');
+  const [fontFamily, setFontFamily] = usePersistentState<'serif' | 'sans'>('mc:v2:reading-font', 'serif');
+  const [relaxedLeading, setRelaxedLeading] = usePersistentState<boolean>('mc:v2:reading-leading', true);
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
   const [mobileTab, setMobileTab] = useState<'passage' | 'questions'>('passage');
   const [confirmSubmit, setConfirmSubmit] = useState(false);
@@ -239,6 +248,40 @@ export function ReadingPlayer({
     }, 60);
   }
 
+  function submitReading() {
+    setConfirmSubmit(false);
+    setSubmitted(true);
+    playSoftCue('submit', soundEnabled);
+    const results = allQuestions.map((q) => {
+      const r = gradeAnswer(answers[q.number] ?? '', {
+        accepted: q.acceptedVariants,
+        maxWords: q.maxWords,
+        isMultiSelect: q.type === 'mcq-multi',
+      });
+      return { type: q.type, isCorrect: r.isCorrect };
+    });
+    const correct = results.filter((r) => r.isCorrect).length;
+    const typeMap = new Map<string, { type: (typeof results)[number]['type']; correct: number; total: number }>();
+    for (const r of results) {
+      const e = typeMap.get(r.type) ?? { type: r.type, correct: 0, total: 0 };
+      e.total += 1;
+      if (r.isCorrect) e.correct += 1;
+      typeMap.set(r.type, e);
+    }
+    onRecordAttempt({
+      id: `att-r-${Date.now()}`,
+      skill: 'reading',
+      title: `Academic Reading (${parts.length} Passages)`,
+      mode,
+      timestamp: Date.now(),
+      band: scaledRawToBand(correct, allQuestions.length, 'academic-reading'),
+      rawCorrect: correct,
+      rawTotal: allQuestions.length,
+      durationSec: Math.max(60, 60 * 60 - secondsLeft),
+      questionTypes: Array.from(typeMap.values()),
+    });
+  }
+
   function resetAll() {
     setAnswers({});
     setFlaggedList([]);
@@ -249,7 +292,10 @@ export function ReadingPlayer({
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const ss = String(secondsLeft % 60).padStart(2, '0');
-  const lowTime = secondsLeft < 300 && !submitted;
+  const lowTime = secondsLeft < 120 && !submitted;
+  const warnTime = secondsLeft < 600 && !lowTime && !submitted;
+  const sizeClass = fontSize === 'sm' ? 'text-[14px]' : fontSize === 'lg' ? 'text-[17px]' : fontSize === 'xl' ? 'text-[19px]' : 'text-[15.5px]';
+  const leadingClass = relaxedLeading ? 'leading-8' : 'leading-6';
 
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col md:h-[calc(100vh-3.5rem)]">
@@ -281,15 +327,51 @@ export function ReadingPlayer({
             );
           })}
           <span
-            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs font-bold tabular-nums"
+            className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
             style={{
-              borderColor: lowTime ? '#dc2626' : 'var(--mc-border)',
-              color: lowTime ? '#dc2626' : 'var(--mc-text)',
+              borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
+              color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
             }}
           >
             <Clock className="h-3.5 w-3.5" />
             {mm}:{ss}
           </span>
+          <div className="hidden items-center gap-1 rounded-lg border px-1 py-0.5 lg:inline-flex" style={{ borderColor: 'var(--mc-border)' }} role="group" aria-label="Reading typography">
+            {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                aria-pressed={fontSize === sz}
+                onClick={() => setFontSize(sz)}
+                className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                style={{
+                  backgroundColor: fontSize === sz ? 'var(--mc-reading-soft)' : 'transparent',
+                  color: fontSize === sz ? 'var(--mc-reading)' : 'var(--mc-muted)',
+                }}
+              >
+                {sz}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setFontFamily((f) => (f === 'serif' ? 'sans' : 'serif'))}
+              className="rounded border-l px-1.5 py-0.5 text-[10px] font-bold"
+              style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
+              title="Toggle Serif / Sans reading font"
+            >
+              {fontFamily === 'serif' ? 'Serif' : 'Sans'}
+            </button>
+            <button
+              type="button"
+              aria-pressed={relaxedLeading}
+              onClick={() => setRelaxedLeading((l) => !l)}
+              className="rounded px-1.5 py-0.5 text-[10px] font-bold"
+              style={{ color: relaxedLeading ? 'var(--mc-reading)' : 'var(--mc-muted)' }}
+              title="Toggle line height"
+            >
+              LH
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Annotation tools">
@@ -485,7 +567,7 @@ export function ReadingPlayer({
             </div>
           )}
 
-          <div className="mt-6 space-y-5 text-[15px] leading-7">
+          <div className={`mt-6 space-y-5 ${sizeClass} ${leadingClass} ${fontFamily === 'serif' ? 'font-reading-serif' : ''}`}>
             {part.paragraphs.map((para, pIdx) => (
               <p key={pIdx} className="m-0">
                 {para.label && (
@@ -629,7 +711,7 @@ export function ReadingPlayer({
           ) : (
             <button
               type="button"
-              onClick={() => (isExamLocked ? setConfirmSubmit(true) : setSubmitted(true))}
+              onClick={() => (isExamLocked ? setConfirmSubmit(true) : submitReading())}
               className="rounded-xl px-4 py-1.5 text-xs font-bold text-white sm:text-sm"
               style={{ backgroundColor: 'var(--mc-reading)' }}
             >
@@ -779,10 +861,7 @@ export function ReadingPlayer({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setConfirmSubmit(false);
-                  setSubmitted(true);
-                }}
+                onClick={submitReading}
                 className="rounded-lg px-4 py-1.5 text-xs font-bold text-white"
                 style={{ backgroundColor: 'var(--mc-reading)' }}
               >
