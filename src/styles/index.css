@@ -1,65 +1,73 @@
 @import "tailwindcss";
 
 /*
- * MockCompass v0.3.0 — Editorial Academic Design System
- * Crafted with Stitch MCP (assets/12587856341236342629) + modern-web-guidance + motion-director
+ * MockCompass v0.4.0 — Classic Citrus + Ocean Blue (Joyful Light Default)
+ * Extensible palette architecture via `data-palette` (testing phase: citrus-ocean active).
  *
- * Palette:
- *  - Light: Warm alabaster paper (#FAF9F6), crisp white cards, hairline #E6E3DC
- *  - Dark: Calm carbon obsidian (#0D1014), elevated #151921, hairline #262D3A
- *  - Primary: Deep Mariner Teal-Navy (#0F4C5C)
- *  - Brass Accent: Compass Saffron-Ochre (#C27D0E)
- *  - Official CD-IELTS High Contrast modes preserved: black-on-yellow & yellow-on-black
+ * Default Palette ("Classic Citrus + Ocean Blue", WCAG AA verified):
+ *  - Light Canvas: Warm peach-cream (#FFF9F3), crisp white cards, hairline #F2D8BF
+ *  - Ink: Warm charcoal (#2B2118), muted (#665242)
+ *  - Primary Citrus CTA: #C84B0E (4.70:1 w/ white), soft tint #FFE8D6
+ *  - Ocean Blue Pop: #1C64D6 (5.46:1 on white), soft tint #E5F0FF
+ *  - Sunshine Reward: #F2B705, soft #FFF4CC, ink #7A5200
+ *  - Warm dark-mode companion & both official CD-IELTS High Contrast modes preserved.
  */
-:root {
-  color-scheme: light dark;
+:root,
+:root[data-palette="citrus-ocean"] {
+  color-scheme: light;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    color-scheme: light dark;
   }
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
   }
 
   /* Surfaces & Ink */
-  --mc-bg: light-dark(#faf9f6, #0d1014);
-  --mc-surface: light-dark(#ffffff, #151921);
-  --mc-surface-muted: light-dark(#f2efe9, #1d222d);
-  --mc-border: light-dark(#e6e3dc, #262d3a);
-  --mc-text: light-dark(#111827, #eef2f6);
-  --mc-muted: light-dark(#525866, #9aa5b5);
+  --mc-bg: light-dark(#fff9f3, #17120e);
+  --mc-surface: light-dark(#ffffff, #221b15);
+  --mc-surface-muted: light-dark(#fff0e2, #2d241c);
+  --mc-border: light-dark(#f2d8bf, #3e3126);
+  --mc-text: light-dark(#2b2118, #faf3eb);
+  --mc-muted: light-dark(#665242, #c2af9b);
 
-  /* Brand & Brass Accent */
-  --mc-brand: light-dark(#0f4c5c, #5cc2d9);
-  --mc-brand-strong: light-dark(#093540, #3aa5be);
-  --mc-brand-soft: light-dark(#e6f1f4, #122a32);
-  --mc-brass: light-dark(#c27d0e, #f0ad42);
-  --mc-brass-soft: light-dark(#fdf3df, #2e210a);
+  /* Brand Citrus CTA, Ocean Pop & Sunshine Reward */
+  --mc-brand: light-dark(#c84b0e, #ff8a4c);
+  --mc-brand-strong: light-dark(#a33b0a, #ff7129);
+  --mc-brand-soft: light-dark(#ffe8d6, #3b2011);
+  --mc-pop: light-dark(#1c64d6, #6ea8ff);
+  --mc-pop-soft: light-dark(#e5f0ff, #142642);
+  --mc-brass: light-dark(#7a5200, #f5c43d);
+  --mc-brass-soft: light-dark(#fff4cc, #362908);
+  --mc-reward: light-dark(#f2b705, #f5c43d);
 
-  /* Skill Accents (restrained, high-contrast) */
-  --mc-listening: light-dark(#0e7490, #38bdf8);
-  --mc-listening-soft: light-dark(#e4f4f8, #0c2934);
-  --mc-reading: light-dark(#1b6e4a, #4ade80);
-  --mc-reading-soft: light-dark(#e7f4ed, #0d271b);
-  --mc-writing: light-dark(#b45309, #fbbf24);
-  --mc-writing-soft: light-dark(#fcf0e1, #2e1e09);
-  --mc-speaking: light-dark(#a43d56, #fb7185);
-  --mc-speaking-soft: light-dark(#fae9ed, #2f131b);
+  /* Skill Accents (joyful, high-contrast) */
+  --mc-listening: light-dark(#1c64d6, #6ea8ff);
+  --mc-listening-soft: light-dark(#e5f0ff, #132540);
+  --mc-reading: light-dark(#168053, #4ade80);
+  --mc-reading-soft: light-dark(#dff5ea, #0f2c1f);
+  --mc-writing: light-dark(#c84b0e, #ff8a4c);
+  --mc-writing-soft: light-dark(#ffe8d6, #381e10);
+  --mc-speaking: light-dark(#be2568, #fb71a5);
+  --mc-speaking-soft: light-dark(#fce7f1, #341323);
 
   /* Token GID Highlights */
-  --mc-hl-user: light-dark(#fde68a, #6e4e0d);
+  --mc-hl-user: light-dark(#ffe896, #6b4f08);
   --mc-hl-green: light-dark(#bbf7d0, #165134);
   --mc-hl-blue: light-dark(#bae6fd, #104060);
   --mc-hl-guide: light-dark(#bbf7d0, #164e32);
-  --mc-hl-active-ring: light-dark(#1b6e4a, #4ade80);
+  --mc-hl-active-ring: light-dark(#168053, #4ade80);
 
   /* Single Top-Left Key Light Elevation */
   --mc-shadow-sm: light-dark(
-    0 2px 8px -2px rgba(15, 76, 92, 0.08),
+    0 2px 10px -2px rgba(200, 75, 14, 0.08),
     0 2px 10px -2px rgba(0, 0, 0, 0.35)
   );
   --mc-shadow-md: light-dark(
-    0 10px 28px -8px rgba(15, 76, 92, 0.14),
+    0 12px 28px -8px rgba(200, 75, 14, 0.16),
     0 12px 32px -8px rgba(0, 0, 0, 0.5)
   );
 

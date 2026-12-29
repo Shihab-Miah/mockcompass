@@ -19,6 +19,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BUILD_META } from '../config/buildMeta';
+import { PALETTES, type PaletteId } from '../config/palettes';
 import type { ContrastMode, PracticeMode } from '../types/ielts';
 
 export type AppView =
@@ -37,6 +38,8 @@ interface HeaderProps {
   onNavigate: (view: AppView) => void;
   colorScheme: ColorSchemePref;
   onChangeColorScheme: (pref: ColorSchemePref) => void;
+  paletteId: PaletteId;
+  onChangePalette: (palette: PaletteId) => void;
   contrastMode: ContrastMode;
   onChangeContrastMode: (mode: ContrastMode) => void;
   practiceMode: PracticeMode;
@@ -63,6 +66,8 @@ export function Header({
   onNavigate,
   colorScheme,
   onChangeColorScheme,
+  paletteId,
+  onChangePalette,
   contrastMode,
   onChangeContrastMode,
   practiceMode,
@@ -305,6 +310,50 @@ export function Header({
                       </button>
                     );
                   })}
+                </div>
+
+                <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--mc-border)' }}>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+                    Color Palette
+                  </p>
+                  <div className="space-y-1.5">
+                    {PALETTES.map((pal) => {
+                      const active = paletteId === pal.id;
+                      return (
+                        <button
+                          key={pal.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => onChangePalette(pal.id)}
+                          className="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition"
+                          style={{
+                            borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
+                            backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
+                            color: 'var(--mc-text)',
+                          }}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="inline-flex gap-1" aria-hidden="true">
+                              {pal.swatches.slice(1).map((hex) => (
+                                <span
+                                  key={hex}
+                                  className="h-3 w-3 rounded-full border border-black/15"
+                                  style={{ backgroundColor: hex }}
+                                />
+                              ))}
+                            </span>
+                            <span>{pal.name}</span>
+                          </span>
+                          <span className="text-[10px] font-bold uppercase" style={{ color: 'var(--mc-brand)' }}>
+                            {active ? 'Active' : 'Use'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-1.5 text-[10px]" style={{ color: 'var(--mc-muted)' }}>
+                    Testing phase: additional palettes unlock here later without code changes.
+                  </p>
                 </div>
 
                 <div className="mt-3 space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--mc-border)' }}>

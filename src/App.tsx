@@ -13,6 +13,7 @@ import { SpeakingSimulator } from './components/SpeakingSimulator';
 import { VocabNotebook } from './components/VocabNotebook';
 import { WritingWorkspace } from './components/WritingWorkspace';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
+import { DEFAULT_PALETTE_ID, type PaletteId } from './config/palettes';
 import {
   clearDataCache,
   loadListeningTest,
@@ -40,7 +41,8 @@ const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaki
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('home');
-  const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'system');
+  const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'light');
+  const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
   const [practiceMode, setPracticeMode] = usePersistentState<PracticeMode>('mockcompass:v2:practice-mode', 'practice');
   const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', false);
@@ -150,12 +152,16 @@ export function App() {
     const content = colorScheme === 'system' ? 'light dark' : colorScheme;
     if (meta) meta.setAttribute('content', content);
     try {
-      if (colorScheme === 'system') window.localStorage.removeItem('mockcompass:color-scheme');
-      else window.localStorage.setItem('mockcompass:color-scheme', colorScheme);
+      window.localStorage.setItem('mockcompass:color-scheme', colorScheme);
     } catch {
       // Ignore
     }
   }, [colorScheme]);
+
+  // Sync active color palette token hook (`data-palette`)
+  useEffect(() => {
+    document.documentElement.dataset.palette = paletteId;
+  }, [paletteId]);
 
   // Sync CD-IELTS high-contrast accessibility modes
   useEffect(() => {
@@ -339,6 +345,8 @@ export function App() {
         onNavigate={navigate}
         colorScheme={colorScheme}
         onChangeColorScheme={setColorScheme}
+        paletteId={paletteId}
+        onChangePalette={setPaletteId}
         contrastMode={contrastMode}
         onChangeContrastMode={setContrastMode}
         practiceMode={practiceMode}
