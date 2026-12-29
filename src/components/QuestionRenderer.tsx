@@ -161,7 +161,7 @@ export function QuestionGroupRenderer({
               spellCheck={false}
               disabled={submitted}
               aria-label={slotCount > 1 ? `Answer for question ${qNum} part ${slotIdx + 1}` : `Answer for question ${qNum}`}
-              placeholder={q?.maxWords ? `≤${q.maxWords}w` : slotCount > 1 ? `Part ${slotIdx + 1}` : 'Answer'}
+              placeholder=""
               value={val}
               onChange={(e) => updateSlot(e.target.value)}
               className="w-24 max-w-full rounded-md border px-2 py-1 text-xs sm:w-32 sm:text-sm"
@@ -419,7 +419,7 @@ export function QuestionGroupRenderer({
                         spellCheck={false}
                         disabled={submitted}
                         aria-label={`Question ${cell.questionNumber}`}
-                        placeholder={cell.placeholder ?? 'Answer'}
+                        placeholder=""
                         value={answers[cell.questionNumber] ?? ''}
                         onChange={(e) => onChangeAnswer(cell.questionNumber!, e.target.value)}
                         className="w-full min-w-[84px] rounded-md border px-2 py-1 text-xs sm:text-sm"
@@ -686,7 +686,7 @@ export function QuestionGroupRenderer({
                     spellCheck={false}
                     disabled={submitted}
                     aria-label={`Answer for question ${q.number}`}
-                    placeholder={q.placeholder ?? (q.maxWords ? `Max ${q.maxWords} word(s)` : 'Type your answer')}
+                    placeholder=""
                     value={val}
                     onChange={(e) => onChangeAnswer(q.number, e.target.value)}
                     className="mt-2.5 w-full rounded-lg border px-3 py-2 text-sm"

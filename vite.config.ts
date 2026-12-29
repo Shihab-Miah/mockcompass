@@ -70,6 +70,7 @@ export default defineConfig(({ mode }) => {
   const getKey = () => serverEnv.NVIDIA_API_KEY || process.env.NVIDIA_API_KEY;
 
   return {
+    base: process.env.VITE_BASE_PATH || '/',
     plugins: [
       react(),
       tailwindcss(),

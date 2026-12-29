@@ -44,6 +44,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const programScrollRef = useRef(false);
+  const lastAutoStartKeyRef = useRef<string>('');
 
   const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:l-answers`, {});
@@ -128,35 +129,41 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     el.volume = muted ? 0 : volume;
   }, [speed, volume, muted, isExamLocked]);
 
-  // Auto-start audio on open / part switch (handles browser autoplay policies gracefully)
+  // Auto-start audio ONCE per part open/switch (no HTML autoPlay race, never interferes with pause/resume)
   useEffect(() => {
     const el = audioRef.current;
+    const key = `${testId}:p${activePartNum}:${audioUrl}`;
+    if (!el || !hasAudio || submitted) {
+      el?.pause();
+      setPlaying(false);
+      setLoadingAudio(false);
+      return;
+    }
+    if (lastAutoStartKeyRef.current === key) return;
+    lastAutoStartKeyRef.current = key;
+
     setPlaying(false);
     setCurrentTime(0);
     setDuration(part?.durationSec ?? 0);
     setAudioErr(null);
     setAutoplayBlocked(false);
-    setLoadingAudio(false);
-
-    if (!el || !hasAudio || submitted) {
-      el?.pause();
-      return;
-    }
+    setLoadingAudio(true);
 
     let cancelled = false;
     el.currentTime = 0;
-    setLoadingAudio(true);
     const playPromise = el.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
           if (!cancelled) {
+            setPlaying(!el.paused);
             setLoadingAudio(false);
             setAutoplayBlocked(false);
           }
         })
-        .catch(() => {
-          if (!cancelled) {
+        .catch((err) => {
+          if (!cancelled && err?.name !== 'AbortError') {
+            setPlaying(false);
             setLoadingAudio(false);
             setAutoplayBlocked(true);
           }
@@ -165,9 +172,16 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
 
     return () => {
       cancelled = true;
-      el.pause();
     };
-  }, [activePartNum, audioUrl, hasAudio, submitted, part?.durationSec]);
+  }, [testId, activePartNum, audioUrl, hasAudio, submitted, part?.durationSec]);
+
+  // Pause audio cleanly on unmount
+  useEffect(() => {
+    const el = audioRef.current;
+    return () => {
+      el?.pause();
+    };
+  }, []);
 
   const togglePlay = useCallback(() => {
     const el = audioRef.current;
@@ -175,15 +189,26 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     if (!el.paused) {
       if (isExamLocked) return; // Exam mode simulates continuous playback
       el.pause();
+      setPlaying(false);
+      setLoadingAudio(false);
+      setAutoplayBlocked(false);
     } else {
       setAudioErr(null);
+      setAutoplayBlocked(false);
       setLoadingAudio(true);
-      el.play()
-        .then(() => setLoadingAudio(false))
-        .catch((err) => {
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          setPlaying(!el.paused);
           setLoadingAudio(false);
-          setAudioErr(String(err?.message ?? 'Tap play again to start audio.'));
+        }).catch((err) => {
+          setPlaying(false);
+          setLoadingAudio(false);
+          if (err?.name !== 'AbortError') {
+            setAudioErr(String(err?.message ?? 'Tap play again to start audio.'));
+          }
         });
+      }
     }
   }, [hasAudio, isExamLocked]);
 
@@ -399,15 +424,25 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         <audio
           ref={audioRef}
           src={audioUrl}
-          autoPlay={!submitted}
           preload="auto"
           onPlay={() => {
             setPlaying(true);
             setLoadingAudio(false);
             setAutoplayBlocked(false);
           }}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
+          onPlaying={() => {
+            setPlaying(true);
+            setLoadingAudio(false);
+            setAutoplayBlocked(false);
+          }}
+          onPause={() => {
+            setPlaying(false);
+            setLoadingAudio(false);
+          }}
+          onEnded={() => {
+            setPlaying(false);
+            setLoadingAudio(false);
+          }}
           onWaiting={() => setLoadingAudio(true)}
           onCanPlay={() => setLoadingAudio(false)}
           onTimeUpdate={(e) => {
@@ -1046,6 +1081,23 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         onGoToReading={onGoToReading}
         onRetry={resetAll}
       />
+
+      {/* Upright right-edge SUBTITLE restore pill (appears below TOOLS when subtitles are hidden on desktop) */}
+      {!showTranscript && !isExamLocked && (
+        <button
+          type="button"
+          aria-label="Show subtitles panel"
+          onClick={() => setShowTranscript(true)}
+          className="fixed right-1.5 top-[calc(50%+68px)] z-40 hidden flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-2.5 text-[10px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95 lg:flex"
+          style={{ backgroundColor: 'var(--mc-listening)' }}
+        >
+          <span aria-hidden="true" className="flex flex-col items-center gap-[2.5px]">
+            {'SUBTITLE'.split('').map((ch, i) => (
+              <span key={i}>{ch}</span>
+            ))}
+          </span>
+        </button>
+      )}
 
       {/* Exam Mode Submit Confirmation */}
       {confirmSubmit && (
