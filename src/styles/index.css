@@ -394,3 +394,59 @@ input:not(input[type="range"]):user-invalid,
 textarea:user-invalid {
   border-color: #dc2626;
 }
+
+/* Animated Fire Streak Bar (deep ember -> bright gold) */
+@keyframes mc-flame-flicker {
+  0%, 100% { transform: scale(1) rotate(-1.5deg); filter: brightness(1); }
+  35% { transform: scale(1.07, 1.12) rotate(1.5deg); filter: brightness(1.12); }
+  70% { transform: scale(0.97, 1.03) rotate(-1deg); filter: brightness(1.05); }
+}
+@keyframes mc-fire-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.mc-flame-svg {
+  animation: mc-flame-flicker 1.35s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.mc-fire-fill {
+  background: linear-gradient(90deg, #8a2400, #c84b0e, #f77f00, #ffd166, #f77f00, #c84b0e);
+  background-size: 200% 100%;
+  animation: mc-fire-shimmer 2.4s linear infinite;
+  box-shadow: 0 0 12px rgba(255, 190, 11, 0.55);
+}
+
+/* macOS Dock magnification item */
+.mc-dock-item {
+  transform-origin: center bottom;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+  will-change: transform;
+}
+
+/* Right-edge auto-hiding study tools rail */
+.mc-right-rail {
+  transition: opacity 520ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mc-right-rail[data-state="faded"] {
+  opacity: 0.36;
+}
+.mc-right-rail[data-state="collapsed"] {
+  opacity: 0;
+  transform: translate(120%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-flame-svg,
+  .mc-fire-fill {
+    animation: none;
+  }
+  .mc-dock-item,
+  .mc-right-rail {
+    transition: none;
+  }
+}

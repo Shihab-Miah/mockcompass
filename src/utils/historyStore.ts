@@ -14,6 +14,7 @@ export interface QuestionTypeResult {
 export interface AttemptRecord {
   id: string;
   skill: SkillId;
+  testId?: string;
   title: string;
   mode: 'practice' | 'exam';
   timestamp: number;

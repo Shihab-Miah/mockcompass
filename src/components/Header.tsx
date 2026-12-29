@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BarChart3,
   BookOpen,
-  Calculator,
   Compass,
   Headphones,
   Home,
   Keyboard,
-  Layers,
   Mic,
   Monitor,
   Moon,
@@ -29,6 +26,7 @@ export type AppView =
   | 'writing'
   | 'speaking'
   | 'progress'
+  | 'notes'
   | 'vocab'
   | 'calculator';
 export type ColorSchemePref = 'system' | 'light' | 'dark';
@@ -47,19 +45,27 @@ interface HeaderProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenShortcuts: () => void;
-  vocabCount: number;
 }
 
-const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
+const CORE_DOCK_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'listening', label: 'Listening', icon: Headphones, accent: 'var(--mc-listening)' },
   { id: 'reading', label: 'Reading', icon: BookOpen, accent: 'var(--mc-reading)' },
   { id: 'writing', label: 'Writing', icon: PenLine, accent: 'var(--mc-writing)' },
   { id: 'speaking', label: 'Speaking', icon: Mic, accent: 'var(--mc-speaking)' },
-  { id: 'progress', label: 'Progress', icon: BarChart3 },
-  { id: 'vocab', label: 'Vocab', icon: Layers },
-  { id: 'calculator', label: 'Calc', icon: Calculator },
 ];
+
+const VIEW_TITLES: Record<AppView, string> = {
+  home: 'MockCompass',
+  listening: 'Listening',
+  reading: 'Reading',
+  writing: 'Writing',
+  speaking: 'Speaking',
+  progress: 'Progress',
+  notes: 'Study Notes',
+  vocab: 'Vocab',
+  calculator: 'BandCalc',
+};
 
 export function Header({
   activeView,
@@ -75,10 +81,31 @@ export function Header({
   soundEnabled,
   onToggleSound,
   onOpenShortcuts,
-  vocabCount,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dockScales, setDockScales] = useState<number[]>(() => CORE_DOCK_ITEMS.map(() => 1));
   const menuRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  function handleDockMove(e: React.MouseEvent<HTMLElement>) {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const maxDist = 140;
+    const next = CORE_DOCK_ITEMS.map((_, idx) => {
+      const el = itemRefs.current[idx];
+      if (!el) return 1;
+      const r = el.getBoundingClientRect();
+      const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+      if (dist >= maxDist) return 1;
+      const falloff = Math.cos((dist / maxDist) * (Math.PI / 2));
+      return Number((1 + falloff * 0.26).toFixed(3));
+    });
+    setDockScales(next);
+  }
+
+  function resetDock() {
+    setDockScales(CORE_DOCK_ITEMS.map(() => 1));
+  }
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -122,37 +149,44 @@ export function Header({
           </span>
         </button>
 
-        {/* Desktop Single-Row Nav */}
-        <nav aria-label="Primary" className="hidden min-w-0 items-center gap-0.5 md:flex lg:gap-1">
-          {NAV_ITEMS.map((item) => {
+        {/* Desktop Minimal Dock Nav (5 Core Views · macOS Cosine-Falloff Magnification) */}
+        <nav
+          ref={dockRef}
+          aria-label="Primary"
+          onMouseMove={handleDockMove}
+          onMouseLeave={resetDock}
+          className="hidden min-w-0 items-end gap-1 rounded-full border px-2 py-1 md:flex"
+          style={{
+            backgroundColor: 'var(--mc-surface-muted)',
+            borderColor: 'var(--mc-border)',
+          }}
+        >
+          {CORE_DOCK_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             const active = activeView === item.id;
+            const scale = dockScales[idx] ?? 1;
+            const lift = (scale - 1) * -14;
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={active ? 'page' : undefined}
                 title={item.label}
-                className="flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition lg:px-2.5 lg:text-sm"
+                className="mc-dock-item flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold lg:text-sm"
                 style={{
-                  backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
-                  color: active ? 'var(--mc-brand)' : 'var(--mc-muted)',
+                  transform: `translateY(${lift.toFixed(1)}px) scale(${scale})`,
+                  backgroundColor: active ? 'var(--mc-brand)' : scale > 1.05 ? 'var(--mc-surface)' : 'transparent',
+                  color: active ? '#fff' : item.accent && scale > 1.05 ? item.accent : 'var(--mc-muted)',
+                  boxShadow: scale > 1.05 && !active ? 'var(--mc-shadow-sm)' : undefined,
+                  zIndex: Math.round(scale * 10),
                 }}
               >
-                <Icon
-                  className="h-4 w-4"
-                  style={{ color: item.accent && active ? item.accent : undefined }}
-                />
-                <span className="hidden xl:inline">{item.label}</span>
-                {item.id === 'vocab' && vocabCount > 0 && (
-                  <span
-                    className="font-mono-num rounded-full px-1.5 py-0.5 text-[10px] font-bold text-white"
-                    style={{ backgroundColor: 'var(--mc-brand)' }}
-                  >
-                    {vocabCount}
-                  </span>
-                )}
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="hidden lg:inline">{item.label}</span>
               </button>
             );
           })}
@@ -160,7 +194,7 @@ export function Header({
 
         {/* Mobile Compact Title Pill */}
         <span className="font-display truncate text-base font-bold md:hidden">
-          {NAV_ITEMS.find((n) => n.id === activeView)?.label ?? BUILD_META.appName}
+          {VIEW_TITLES[activeView] ?? BUILD_META.appName}
         </span>
 
         <div className="flex shrink-0 items-center gap-1.5">
@@ -399,8 +433,13 @@ export function Header({
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
                     More Tools
                   </p>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {(['progress', 'vocab', 'calculator'] as AppView[]).map((id) => (
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {([
+                      { id: 'progress', label: 'Progress' },
+                      { id: 'notes', label: 'Notes' },
+                      { id: 'vocab', label: 'Vocab' },
+                      { id: 'calculator', label: 'BandCalc' },
+                    ] as Array<{ id: AppView; label: string }>).map(({ id, label }) => (
                       <button
                         key={id}
                         type="button"
@@ -408,13 +447,14 @@ export function Header({
                           onNavigate(id);
                           setSettingsOpen(false);
                         }}
-                        className="rounded-lg border px-2 py-1.5 text-xs font-semibold capitalize"
+                        className="rounded-lg border px-2 py-1.5 text-xs font-semibold"
                         style={{
                           borderColor: activeView === id ? 'var(--mc-brand)' : 'var(--mc-border)',
+                          backgroundColor: activeView === id ? 'var(--mc-brand-soft)' : 'transparent',
                           color: activeView === id ? 'var(--mc-brand)' : 'var(--mc-text)',
                         }}
                       >
-                        {id === 'calculator' ? 'Calc' : id}
+                        {label}
                       </button>
                     ))}
                   </div>

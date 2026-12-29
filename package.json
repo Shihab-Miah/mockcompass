@@ -1,7 +1,7 @@
 {
   "name": "mockcompass",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.5.0",
   "description": "MockCompass — Editorial-academic IELTS practice & multimodal AI Examiner platform (Nemotron 3.5 Super VL) across all 4 skills.",
   "type": "module",
   "scripts": {

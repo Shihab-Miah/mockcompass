@@ -1,15 +1,20 @@
-# Build Manifest — `MockCompass_V0.4.0_20261229_2140`
+# Build Manifest — `MockCompass_V0.5.0_20261229_2235`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
 - **Remote**: `https://github.com/Shihab-Miah/mockcompass` (currently `PUBLIC` on GitHub — local-only commit, **NOT pushed**)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
 - **Default Theme**: **Classic Citrus + Ocean Blue** (`data-palette="citrus-ocean"`, Light default, extensible `src/config/palettes.ts` registry ready for Settings switching later, both CD-IELTS high-contrast modes preserved).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
-- **Optimized Code-Split Build** (`pnpm build`, exit `0`, built in `13.57s`):
+- **v0.5.0 UX Redesign**:
+  - **Top Bar (`Header.tsx`)**: Minimal 5-item pill dock (`Home`, `Listening`, `Reading`, `Writing`, `Speaking`) with GPU-composited **macOS cosine-falloff magnification hover** (`scale 1.0 → 1.26` + upward lift, icons-only on `md` tablet, full labels on `lg+`).
+  - **Right-Edge Auto-Hide Study Rail (`RightToolRail.tsx`)**: Desktop/laptop only, exact order **`Progress → Notes → Vocab → BandCalc`**. Verified live timing: **`active → faded (3s) → collapsed (5s)`** with minimal edge `TOOLS` handle; mobile keeps all 4 in Header Settings → **More Tools**.
+  - **Student Study Notes (`NotesView.tsx`)**: New local workspace (`mockcompass:v2:notes`, `2.44 kB` gzip lazy chunk) with create/edit/pin/delete, skill tags (`General/L/R/W/S`), search, word count, and autosave.
+  - **Home Screen (`HomeView.tsx`)**: Removed General Training toggle (Academic IELTS only), removed redundant AI/Vocab/Calc bottom clutter cards, rewrote Goal Ring to honest encouraging states (`Day 1 · Target X.X` / `1/4 skills unlocked` / `XX% toward Band X.X` — zero fake `+3.0` deficit!), added animated **deep-ember → orange → gold Fire Streak Bar**, and added **Academic IELTS Series Library (21 → 1)** with `All / Latest / Classic / In Progress` filters, search, `6 + Show all 21`, per-book live progress bar, `T1–T4` selectors, and 1-click `L / R / W / S` launchers.
+- **Optimized Code-Split Build** (`pnpm build`, exit `0`, built in `9.07s`):
   - `dist/index.html`: `2.18 kB` (gzip `1.00 kB`)
-  - `dist/assets/index-D_6DPEjv.css`: `39.64 kB` (gzip `8.52 kB`)
-  - `dist/assets/index-Bufz6XjY.js`: `315.22 kB` (gzip `97.65 kB` — down from `482.27 kB`!)
-  - Lazy chunks: `ListeningPlayer` (`5.61 kB` gz), `ReadingPlayer` (`8.20 kB` gz), `WritingWorkspace` (`4.43 kB` gz), `SpeakingSimulator` (`5.55 kB` gz), `AiExaminerDrawer` (`3.79 kB` gz), `ProgressView` (`2.97 kB` gz), `ReviewDashboard` (`6.94 kB` gz), `BandCalculator` (`1.62 kB` gz), `VocabNotebook` (`1.60 kB` gz), `vendor-icons` (`7.92 kB` gz), `vendor-react` (`1.57 kB` gz).
+  - `dist/assets/index-DFS1DFYj.css`: `42.82 kB` (gzip `9.15 kB`)
+  - `dist/assets/index-BBqV73et.js`: `322.48 kB` (gzip `99.97 kB`)
+  - Lazy chunks include `NotesView` (`2.44 kB` gz), `ListeningPlayer` (`5.61 kB` gz), `ReadingPlayer` (`8.20 kB` gz), `WritingWorkspace` (`4.43 kB` gz), `SpeakingSimulator` (`5.55 kB` gz), `AiExaminerDrawer` (`3.79 kB` gz), `ProgressView` (`2.97 kB` gz), `ReviewDashboard` (`6.94 kB` gz), `BandCalculator` (`1.62 kB` gz), `VocabNotebook` (`1.60 kB` gz).
 
 ## Full 504-File Live GitHub Branch Audit (`2026-12-29`)
 - **Listening (`84/84`)**: **`0` missing questions** across all `3,366` answer keys (`s12t3` & `s19t3` have `42` slots vs `40` keys in upstream data, `missing=[]`). Fixed `<input[]>`, `<input[N]>` grouped tags, and inline `<input>` inside `prefix`/`title` + split multi-box UI in `QuestionRenderer.tsx`.

@@ -2,8 +2,10 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { RightToolRail } from './components/RightToolRail';
 import { SeriesSwitcher } from './components/SeriesSwitcher';
 import { ShortcutsModal } from './components/ShortcutsModal';
+import type { StudyNote } from './components/NotesView';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
 import { DEFAULT_PALETTE_ID, type PaletteId } from './config/palettes';
 import {
@@ -20,6 +22,7 @@ import { scheduleVocabCard, usePersistentState, type VocabCard } from './hooks/u
 const AiExaminerDrawer = lazy(() => import('./components/AiExaminerDrawer').then((m) => ({ default: m.AiExaminerDrawer })));
 const BandCalculator = lazy(() => import('./components/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const ListeningPlayer = lazy(() => import('./components/ListeningPlayer').then((m) => ({ default: m.ListeningPlayer })));
+const NotesView = lazy(() => import('./components/NotesView').then((m) => ({ default: m.NotesView })));
 const ProgressView = lazy(() => import('./components/ProgressView').then((m) => ({ default: m.ProgressView })));
 const ReadingPlayer = lazy(() => import('./components/ReadingPlayer').then((m) => ({ default: m.ReadingPlayer })));
 const SpeakingSimulator = lazy(() => import('./components/SpeakingSimulator').then((m) => ({ default: m.SpeakingSimulator })));
@@ -50,6 +53,7 @@ export function App() {
   const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', false);
   const [targetBand, setTargetBand] = usePersistentState<number>('mockcompass:v2:target-band', 7.5);
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
+  const [notes, setNotes] = usePersistentState<StudyNote[]>('mockcompass:v2:notes', []);
   const [attempts, setAttempts] = usePersistentState<AttemptRecord[]>('mockcompass:v2:attempts', []);
   const [lastSession, setLastSession] = usePersistentState<LastSessionRecord | null>('mockcompass:v2:last-session', null);
 
@@ -188,9 +192,23 @@ export function App() {
 
   const handleRecordAttempt = useCallback(
     (attempt: AttemptRecord) => {
-      setAttempts((prev) => [attempt, ...prev].slice(0, 100));
+      const enriched: AttemptRecord = {
+        ...attempt,
+        testId: attempt.testId ?? activeTestId,
+      };
+      setAttempts((prev) => [enriched, ...prev].slice(0, 100));
     },
-    [setAttempts]
+    [setAttempts, activeTestId]
+  );
+
+  const handleLaunchSeriesTest = useCallback(
+    (series: number, test: number, skill: SkillId) => {
+      setSourceMode(HAS_LIVE_DATA_BRANCHES ? 'github' : 'demo');
+      setSelectedSeries(series);
+      setSelectedTest(test);
+      navigate(skill);
+    },
+    [navigate, setSelectedSeries, setSelectedTest, setSourceMode]
   );
 
   const updateSession = useCallback(
@@ -356,6 +374,12 @@ export function App() {
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((s) => !s)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
+      />
+
+      <RightToolRail
+        activeView={activeView}
+        onNavigate={navigate}
+        notesCount={notes.length}
         vocabCount={vocabCards.length}
       />
 
@@ -364,7 +388,6 @@ export function App() {
         {activeView === 'home' && (
           <HomeView
             onNavigate={navigate}
-            vocabCount={vocabCards.length}
             practiceMode={practiceMode}
             onChangePracticeMode={setPracticeMode}
             lastSession={lastSession}
@@ -375,8 +398,7 @@ export function App() {
             onChangeSourceMode={setSourceMode}
             selectedSeries={selectedSeries}
             selectedTest={selectedTest}
-            onChangeSeries={setSelectedSeries}
-            onChangeTest={setSelectedTest}
+            onLaunchSeriesTest={handleLaunchSeriesTest}
           />
         )}
 
@@ -511,6 +533,7 @@ export function App() {
             onViewAiReport={(att) => setHistoryDrawerAttempt(att)}
           />
         )}
+        {activeView === 'notes' && <NotesView notes={notes} onChangeNotes={setNotes} />}
         {activeView === 'vocab' && (
           <VocabNotebook cards={vocabCards} onRate={handleRateCard} onDelete={handleDeleteCard} />
         )}
