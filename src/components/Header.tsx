@@ -9,7 +9,6 @@ import {
   Monitor,
   Moon,
   PenLine,
-  ShieldAlert,
   SlidersHorizontal,
   Sun,
   Volume2,
@@ -17,7 +16,7 @@ import {
 } from 'lucide-react';
 import { BUILD_META } from '../config/buildMeta';
 import { PALETTES, type PaletteId } from '../config/palettes';
-import type { ContrastMode, PracticeMode } from '../types/ielts';
+import type { ContrastMode } from '../types/ielts';
 
 export type AppView =
   | 'home'
@@ -40,11 +39,10 @@ interface HeaderProps {
   onChangePalette: (palette: PaletteId) => void;
   contrastMode: ContrastMode;
   onChangeContrastMode: (mode: ContrastMode) => void;
-  practiceMode: PracticeMode;
-  onChangePracticeMode: (mode: PracticeMode) => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
-  onOpenShortcuts: () => void;
+  onOpenTypingTest: () => void;
+  isInTest?: boolean;
 }
 
 const CORE_DOCK_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
@@ -76,11 +74,10 @@ export function Header({
   onChangePalette,
   contrastMode,
   onChangeContrastMode,
-  practiceMode,
-  onChangePracticeMode,
   soundEnabled,
   onToggleSound,
-  onOpenShortcuts,
+  onOpenTypingTest,
+  isInTest = false,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -162,41 +159,17 @@ export function Header({
         </span>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          {/* Practice / Exam Toggle */}
-          <div
-            role="group"
-            aria-label="Test mode"
-            className="hidden items-center rounded-lg border p-0.5 sm:inline-flex"
-            style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
-          >
-            {(['practice', 'exam'] as const).map((m) => {
-              const active = practiceMode === m;
-              return (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onChangePracticeMode(m)}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold capitalize transition"
-                  style={{
-                    backgroundColor: active ? (m === 'exam' ? '#b45309' : 'var(--mc-brand)') : 'transparent',
-                    color: active ? '#fff' : 'var(--mc-muted)',
-                  }}
-                >
-                  {m === 'exam' && <ShieldAlert className="h-3 w-3" />}
-                  {m}
-                </button>
-              );
-            })}
-          </div>
-
           <button
             type="button"
-            onClick={onOpenShortcuts}
-            aria-label="Keyboard shortcuts"
-            title="Keyboard shortcuts"
-            className="hidden h-9 w-9 items-center justify-center rounded-lg border transition sm:flex"
-            style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
+            onClick={onOpenTypingTest}
+            aria-label="Open typing speed test"
+            title="Typing Speed Lab (Typewriter / Monkeytype)"
+            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-85 ${isInTest ? '' : 'mc-kbd-wiggle'}`}
+            style={{
+              borderColor: 'var(--mc-border)',
+              color: isInTest ? 'var(--mc-text)' : 'var(--mc-brand)',
+              backgroundColor: isInTest ? 'transparent' : 'var(--mc-brand-soft)',
+            }}
           >
             <Keyboard className="h-4 w-4" />
           </button>
@@ -206,7 +179,7 @@ export function Header({
               type="button"
               onClick={() => setSettingsOpen((prev) => !prev)}
               aria-expanded={settingsOpen}
-              aria-label="Display, exam mode, and accessibility settings"
+              aria-label="Display, sound, and accessibility settings"
               className="flex h-9 w-9 items-center justify-center rounded-lg border transition"
               style={{
                 borderColor: 'var(--mc-border)',
@@ -227,30 +200,6 @@ export function Header({
                   borderColor: 'var(--mc-border)',
                 }}
               >
-                <div className="mb-3 sm:hidden">
-                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-                    Test Mode
-                  </p>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {(['practice', 'exam'] as const).map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        aria-pressed={practiceMode === m}
-                        onClick={() => onChangePracticeMode(m)}
-                        className="rounded-lg border py-1.5 text-[11px] font-bold capitalize"
-                        style={{
-                          borderColor: practiceMode === m ? 'var(--mc-brand)' : 'var(--mc-border)',
-                          backgroundColor: practiceMode === m ? 'var(--mc-brand-soft)' : 'transparent',
-                          color: practiceMode === m ? 'var(--mc-brand)' : 'var(--mc-text)',
-                        }}
-                      >
-                        {m}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
                   Color Theme
                 </p>

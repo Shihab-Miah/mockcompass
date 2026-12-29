@@ -4,7 +4,6 @@ import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './c
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
 import { SeriesSwitcher } from './components/SeriesSwitcher';
-import { ShortcutsModal } from './components/ShortcutsModal';
 import type { StudyNote } from './components/NotesView';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
 import { DEFAULT_PALETTE_ID, type PaletteId } from './config/palettes';
@@ -27,6 +26,7 @@ const ProgressView = lazy(() => import('./components/ProgressView').then((m) => 
 const ReadingPlayer = lazy(() => import('./components/ReadingPlayer').then((m) => ({ default: m.ReadingPlayer })));
 const SkillLibraryView = lazy(() => import('./components/SkillLibraryView').then((m) => ({ default: m.SkillLibraryView })));
 const SpeakingSimulator = lazy(() => import('./components/SpeakingSimulator').then((m) => ({ default: m.SpeakingSimulator })));
+const TypingTestModal = lazy(() => import('./components/TypingTestModal').then((m) => ({ default: m.TypingTestModal })));
 const VocabNotebook = lazy(() => import('./components/VocabNotebook').then((m) => ({ default: m.VocabNotebook })));
 const WritingWorkspace = lazy(() => import('./components/WritingWorkspace').then((m) => ({ default: m.WritingWorkspace })));
 import type {
@@ -51,7 +51,7 @@ export function App() {
   const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'light');
   const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
-  const [practiceMode, setPracticeMode] = usePersistentState<PracticeMode>('mockcompass:v2:practice-mode', 'practice');
+  const practiceMode: PracticeMode = 'practice';
   const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', true);
   const [targetBand, setTargetBand] = usePersistentState<number>('mockcompass:v2:target-band', 7.5);
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
@@ -74,12 +74,12 @@ export function App() {
   const [skillLoading, setSkillLoading] = useState(false);
   const [skillError, setSkillError] = useState<string | null>(null);
 
-  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [typingTestOpen, setTypingTestOpen] = useState(false);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
 
   const useLiveGithub = sourceMode === 'github' && HAS_LIVE_DATA_BRANCHES;
   const activeTestId = useLiveGithub ? `ac-s${selectedSeries}-t${selectedTest}` : ORIGINAL_FULL_TEST.id;
-  const activeTestLabel = useLiveGithub ? `Academic ${selectedSeries} Test ${selectedTest}` : 'Demo Pack';
+  const activeTestLabel = useLiveGithub ? `IELTS BOOK ${selectedSeries} Test ${selectedTest}` : 'Demo Pack';
 
   // Fetch ONLY the single active skill's JSON when viewing the actual player in Live GitHub mode
   useEffect(() => {
@@ -412,11 +412,10 @@ export function App() {
         onChangePalette={setPaletteId}
         contrastMode={contrastMode}
         onChangeContrastMode={setContrastMode}
-        practiceMode={practiceMode}
-        onChangePracticeMode={setPracticeMode}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((s) => !s)}
-        onOpenShortcuts={() => setShortcutsOpen(true)}
+        onOpenTypingTest={() => setTypingTestOpen(true)}
+        isInTest={SKILL_VIEWS.has(activeView) && skillPageMode === 'player'}
       />
 
       <RightToolRail
@@ -607,7 +606,15 @@ export function App() {
 
       <MobileBottomNav activeView={activeView} onNavigate={navigate} />
 
-      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      {typingTestOpen && (
+        <Suspense fallback={null}>
+          <TypingTestModal
+            open
+            onClose={() => setTypingTestOpen(false)}
+            soundEnabled={soundEnabled}
+          />
+        </Suspense>
+      )}
 
       {/* Re-open saved AI Examiner reports directly from Progress History */}
       {Boolean(historyDrawerAttempt?.aiSummary) && (

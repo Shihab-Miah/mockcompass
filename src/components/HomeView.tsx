@@ -158,7 +158,16 @@ export function HomeView({
     return ALL_SERIES_DESC.filter((s) => {
       if (libraryFilter === 'latest' && s < 17) return false;
       if (libraryFilter === 'classic' && s >= 17) return false;
-      if (q && !`academic ${s}`.includes(q) && !`ielts ${s}`.includes(q) && !String(s).includes(q)) return false;
+      if (
+        q &&
+        !`ielts book ${s}`.includes(q) &&
+        !`book ${s}`.includes(q) &&
+        !`academic ${s}`.includes(q) &&
+        !`ielts ${s}`.includes(q) &&
+        !String(s).includes(q)
+      ) {
+        return false;
+      }
       return true;
     });
   }, [libraryFilter, searchQuery]);
@@ -426,10 +435,10 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Academic IELTS Series Library (2×2 Test 1–4 Grid with Part Tiles & Visited Highlight) */}
+      {/* IELTS BOOK Library (2×2 Test 1–4 Grid with 4-Skill Tiles & Visited Highlight) */}
       <section ref={libraryRef} id="mc-series-library" className="mt-7">
         <div>
-          <h2 className="font-display text-2xl font-bold">Academic IELTS Series Library</h2>
+          <h2 className="font-display text-2xl font-bold">IELTS BOOK Library</h2>
           <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
             All 4 tests visible per book — open Listening, Reading, Writing, or Speaking in one tap.
           </p>
@@ -444,10 +453,10 @@ export function HomeView({
             />
             <input
               type="search"
-              aria-label="Search Academic IELTS series"
+              aria-label="Search IELTS BOOK"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Academic IELTS series (e.g. 21, 18, 1)…"
+              placeholder="Search IELTS BOOK (e.g. 21, 18, 1)…"
               className="h-11 w-full rounded-full border pl-10 pr-4 text-sm font-semibold shadow-sm outline-none transition focus:ring-2"
               style={{
                 borderColor: 'var(--mc-border)',
@@ -486,14 +495,14 @@ export function HomeView({
         {/* Series Cards: 2×2 Test Grid (Test 1 | Test 2 / Test 3 | Test 4) with 4-Skill Part Tiles inside */}
         {filteredBooks.length === 0 ? (
           <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
-            No Academic series matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+            No IELTS BOOK matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
           </div>
         ) : (
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             {visibleBooks.map((seriesNum) => (
               <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-xl font-bold">Academic {seriesNum}</h3>
+                  <h3 className="font-display text-xl font-bold">IELTS BOOK {seriesNum}</h3>
                   {seriesNum >= 20 ? (
                     <span
                       className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
@@ -543,7 +552,7 @@ export function HomeView({
                               <button
                                 key={sk.id}
                                 type="button"
-                                aria-label={`Open Academic ${seriesNum} Test ${tNum} ${sk.label}${visited ? ' (visited)' : ''}`}
+                                aria-label={`Open IELTS BOOK ${seriesNum} Test ${tNum} ${sk.label}${visited ? ' (visited)' : ''}`}
                                 onClick={() => onLaunchSeriesPart(seriesNum, tNum, sk.id, 1)}
                                 className="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
                                 style={
@@ -587,7 +596,7 @@ export function HomeView({
               className="inline-flex items-center gap-1.5 rounded-xl border px-5 py-2 text-xs font-bold transition hover:opacity-90"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-brand)' }}
             >
-              {showAllBooks ? 'Show fewer series' : `Show all ${filteredBooks.length} Academic series`}
+              {showAllBooks ? 'Show fewer books' : `Show all ${filteredBooks.length} IELTS books`}
             </button>
           </div>
         )}
@@ -604,7 +613,7 @@ export function HomeView({
       {showScrollHint && (
         <button
           type="button"
-          aria-label="Scroll down to view Academic IELTS series"
+          aria-label="Scroll down to view IELTS books"
           onClick={() => {
             setShowScrollHint(false);
             libraryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });

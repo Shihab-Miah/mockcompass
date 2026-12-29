@@ -42,7 +42,7 @@ const SKILL_CONFIG: Record<
     parts: [1, 2, 3, 4],
     gridCols: 'grid-cols-2',
     badge: '4 Parts / Test',
-    subtitle: 'Multi-accent audio, synced transcripts, and HD map diagrams across Academic IELTS 1–21.',
+    subtitle: 'Multi-accent audio, synced transcripts, and HD map diagrams across IELTS BOOK 1–21.',
     icon: Headphones,
     color: 'var(--mc-listening)',
     soft: 'var(--mc-listening-soft)',
@@ -53,7 +53,7 @@ const SKILL_CONFIG: Record<
     parts: [1, 2, 3],
     gridCols: 'grid-cols-3',
     badge: '3 Passages / Test',
-    subtitle: 'Split-pane serif passages, evidence highlights, and BN/HI/UR glossary across Academic IELTS 1–21.',
+    subtitle: 'Split-pane serif passages, evidence highlights, and BN/HI/UR glossary across IELTS BOOK 1–21.',
     icon: BookOpen,
     color: 'var(--mc-reading)',
     soft: 'var(--mc-reading-soft)',
@@ -64,7 +64,7 @@ const SKILL_CONFIG: Record<
     parts: [1, 2],
     gridCols: 'grid-cols-2',
     badge: '2 Tasks / Test',
-    subtitle: 'Spellcheck-off exam editor, Task 1 HD charts, model essays, and AI rubric grading across Academic 1–21.',
+    subtitle: 'Spellcheck-off exam editor, Task 1 HD charts, model essays, and AI rubric grading across IELTS BOOK 1–21.',
     icon: PenLine,
     color: 'var(--mc-writing)',
     soft: 'var(--mc-writing-soft)',
@@ -75,7 +75,7 @@ const SKILL_CONFIG: Record<
     parts: [1, 2, 3],
     gridCols: 'grid-cols-3',
     badge: '3 Parts / Test',
-    subtitle: 'Examiner audio, Part 2 cue cards (1m prep → 2m speak), live transcript & Band 8 coaching across Academic 1–21.',
+    subtitle: 'Examiner audio, Part 2 cue cards (1m prep → 2m speak), live transcript & Band 8 coaching across IELTS BOOK 1–21.',
     icon: Mic,
     color: 'var(--mc-speaking)',
     soft: 'var(--mc-speaking-soft)',
@@ -114,9 +114,11 @@ export function SkillLibraryView({
       if (libraryFilter === 'classic' && s >= 17) return false;
       if (
         q &&
+        !`ielts book ${s}`.includes(q) &&
+        !`book ${s}`.includes(q) &&
         !`academic ${s}`.includes(q) &&
         !`ielts ${s}`.includes(q) &&
-        !`academic ${s} ${cfg.label.toLowerCase()}`.includes(q) &&
+        !`ielts book ${s} ${cfg.label.toLowerCase()}`.includes(q) &&
         !String(s).includes(q)
       ) {
         return false;
@@ -187,10 +189,10 @@ export function SkillLibraryView({
           />
           <input
             type="search"
-            aria-label={`Search Academic ${cfg.label} series`}
+            aria-label={`Search IELTS BOOK ${cfg.label}`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`Search Academic ${cfg.label} series (e.g. 21, 18, 1)…`}
+            placeholder={`Search IELTS BOOK ${cfg.label} (e.g. 21, 18, 1)…`}
             className="h-11 w-full rounded-full border pl-10 pr-4 text-sm font-semibold shadow-sm outline-none transition focus:ring-2"
             style={{
               borderColor: 'var(--mc-border)',
@@ -229,7 +231,7 @@ export function SkillLibraryView({
       {/* Skill-Only Series Cards (2×2 Test 1–4 Grid with ONLY this skill's Parts/Tasks) */}
       {filteredBooks.length === 0 ? (
         <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
-          No Academic {cfg.label} series matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+          No IELTS BOOK {cfg.label} matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
         </div>
       ) : (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -238,7 +240,7 @@ export function SkillLibraryView({
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display flex items-center gap-2 text-lg font-bold sm:text-xl">
                   <span>
-                    Academic {seriesNum} <span style={{ color: cfg.color }}>{cfg.label}</span>
+                    IELTS BOOK {seriesNum} <span style={{ color: cfg.color }}>{cfg.label}</span>
                   </span>
                 </h2>
                 {seriesNum >= 20 ? (
@@ -288,7 +290,7 @@ export function SkillLibraryView({
                             <button
                               key={pNum}
                               type="button"
-                              aria-label={`Open Academic ${seriesNum} Test ${tNum} ${cfg.label} ${cfg.partLabel} ${pNum}${visited ? ' (visited)' : ''}`}
+                              aria-label={`Open IELTS BOOK ${seriesNum} Test ${tNum} ${cfg.label} ${cfg.partLabel} ${pNum}${visited ? ' (visited)' : ''}`}
                               onClick={() => onLaunchPart(seriesNum, tNum, skill, pNum)}
                               className="flex items-center justify-center gap-1 rounded-lg border px-1.5 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
                               style={
@@ -330,7 +332,7 @@ export function SkillLibraryView({
             className="inline-flex items-center gap-1.5 rounded-xl border px-5 py-2 text-xs font-bold transition hover:opacity-90"
             style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: cfg.color }}
           >
-            {showAllBooks ? 'Show fewer series' : `Show all ${filteredBooks.length} Academic ${cfg.label} series`}
+            {showAllBooks ? 'Show fewer books' : `Show all ${filteredBooks.length} IELTS BOOK ${cfg.label}`}
           </button>
         </div>
       )}

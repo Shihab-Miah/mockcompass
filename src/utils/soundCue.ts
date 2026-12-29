@@ -56,3 +56,44 @@ export function playSoftCue(kind: 'submit' | 'timer-end' | 'tick', enabled: bool
     osc.stop(now + 0.58);
   }
 }
+
+/** Crisp, ultra-light synthesized mechanical typewriter key clack (zero MP3 downloads). */
+export function playTypewriterKey(kind: 'key' | 'space' | 'error' = 'key', enabled = true): void {
+  if (!enabled) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state === 'suspended') {
+    ac.resume().catch(() => {});
+  }
+  const now = ac.currentTime;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.connect(gain);
+  gain.connect(ac.destination);
+
+  if (kind === 'error') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+    gain.gain.setValueAtTime(0.028, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  } else if (kind === 'space') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.04);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  } else {
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(340 + Math.random() * 60, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.022);
+    gain.gain.setValueAtTime(0.026, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+    osc.start(now);
+    osc.stop(now + 0.028);
+  }
+}

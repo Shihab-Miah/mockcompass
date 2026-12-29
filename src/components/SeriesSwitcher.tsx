@@ -44,7 +44,7 @@ export function SeriesSwitcher({
           }}
         >
           {isLive ? <Cloud className="h-3.5 w-3.5" /> : <Database className="h-3.5 w-3.5" />}
-          {isLive ? `Live GitHub · Academic ${series} Test ${test}` : 'Demo Fallback · Original Pack'}
+          {isLive ? `Live GitHub · IELTS BOOK ${series} Test ${test}` : 'Demo Fallback · Original Pack'}
         </span>
 
         {HAS_LIVE_DATA_BRANCHES && (
@@ -62,7 +62,7 @@ export function SeriesSwitcher({
                 color: sourceMode === 'github' ? '#fff' : 'var(--mc-muted)',
               }}
             >
-              Series 1–21
+              Books 1–21
             </button>
             <button
               type="button"
@@ -83,9 +83,9 @@ export function SeriesSwitcher({
       {isLive && (
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
-            <span>Series</span>
+            <span>Book</span>
             <select
-              aria-label="Select Academic IELTS series"
+              aria-label="Select IELTS BOOK"
               value={series}
               onChange={(e) => onChangeSeries(Number(e.target.value))}
               className="font-mono-num rounded-lg border px-2 py-1 text-xs font-bold"
@@ -93,7 +93,7 @@ export function SeriesSwitcher({
             >
               {SERIES_LIST.map((s) => (
                 <option key={s} value={s}>
-                  Academic {s}
+                  IELTS BOOK {s}
                 </option>
               ))}
             </select>
