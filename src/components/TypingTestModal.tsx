@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, RotateCcw, Sparkles, Trophy, X, Zap } from 'lucide-react';
+import { BookOpen, Keyboard, RotateCcw, Sparkles, Trophy, X, Zap } from 'lucide-react';
 import { playTypewriterKey } from '../utils/soundCue';
+import {
+  fetchRandomReadingDeck,
+  getInstantFallbackDeck,
+  getKeyFingerMeta,
+  type TypingDeck,
+} from '../utils/typingPassages';
+import { TypingHandsSvg } from './TypingHandsSvg';
 
 interface TypingTestModalProps {
   open: boolean;
@@ -8,29 +15,21 @@ interface TypingTestModalProps {
   soundEnabled: boolean;
 }
 
-type TypingMode = 'typewriter' | 'monkeytype';
+type TypingMode = 'typewriter' | 'minimal';
 type DurationOption = 15 | 30 | 60;
 
-const PASSAGES: string[] = [
-  'Overall, urban public transport expanded steadily between 2010 and 2025, while private car ownership declined across major coastal cities. Governments invested heavily in electric rail networks to reduce traffic congestion and lower carbon emissions over the long term.',
-  'Many educators argue that learning a foreign language at an early age strengthens memory, empathy, and creative problem solving. Although some parents worry about extra homework, balanced daily practice builds lasting fluency without creating unnecessary stress.',
-  'In conclusion, renewable energy projects require significant initial funding, yet falling solar and wind costs make them far more economical than fossil fuels. Countries that modernize their power grids early will enjoy cleaner air and stronger energy security.',
-  'The bar chart compares weekly household spending on food, housing, and leisure across four Asian economies. While accommodation accounted for the largest share in every country, families allocated noticeably more income to education than to entertainment.',
-  'Remote working has reshaped modern office culture by giving employees flexible schedules and shorter commutes. Nevertheless, face-to-face collaboration remains essential for mentoring younger staff, sparking spontaneous ideas, and maintaining a healthy team spirit.',
-  'Public libraries continue to play a vital role in the digital era by offering quiet study spaces, reliable internet access, and free community workshops. Even as e-books grow popular, millions of readers value shared neighborhood centers for lifelong learning.',
-];
-
-const QWERTY_ROWS = [
-  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-  ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
+// Staggered ergonomic QWERTY rows with lowercase letters & everyday punctuation
+const KEYBOARD_ROWS: string[][] = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'"],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '?'],
 ];
 
 const SHORTCUTS = [
   { keys: 'Space', desc: 'Play / Pause Listening audio (when not typing)' },
   { keys: '← / →', desc: 'Rewind / Forward Listening audio by 10 seconds' },
   { keys: '← / → (Splitter)', desc: 'Resize Reading split pane when divider is focused' },
-  { keys: 'Esc', desc: 'Close popovers, glossary modals, or this typing test' },
+  { keys: 'Esc', desc: 'Close popovers, glossary modals, or this typing lab' },
   { keys: 'Ctrl / Cmd + F', desc: 'Native browser search remains safe' },
 ];
 
@@ -49,7 +48,8 @@ function readBestWpm(): number {
 export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModalProps) {
   const [mode, setMode] = useState<TypingMode>('typewriter');
   const [duration, setDuration] = useState<DurationOption>(30);
-  const [passageIdx, setPassageIdx] = useState(0);
+  const [deck, setDeck] = useState<TypingDeck>(() => getInstantFallbackDeck());
+  const [chunkIdx, setChunkIdx] = useState(0);
   const [typed, setTyped] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(30);
@@ -57,16 +57,25 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
   const [bestWpm, setBestWpm] = useState<number>(() => readBestWpm());
   const [activeKey, setActiveKey] = useState<string>('');
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [cumulative, setCumulative] = useState({ correct: 0, errors: 0, total: 0 });
+  const [tick, setTick] = useState(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const activeKeyTimer = useRef<number | null>(null);
   const typedRef = useRef('');
   const startedAtRef = useRef<number | null>(null);
+  const cumulativeRef = useRef({ correct: 0, errors: 0, total: 0 });
+  const queuedLiveDeckRef = useRef<TypingDeck | null>(null);
+  const deckRef = useRef<TypingDeck>(deck);
+  const chunkIdxRef = useRef(0);
 
-  const prompt = PASSAGES[passageIdx % PASSAGES.length];
+  deckRef.current = deck;
+  chunkIdxRef.current = chunkIdx;
 
-  const resetTest = useCallback(
-    (nextDuration?: DurationOption, nextPassage?: boolean) => {
+  const prompt = deck.chunks[chunkIdx % deck.chunks.length] ?? 'soft rain falls on the quiet road.';
+
+  const resetRun = useCallback(
+    (nextDuration?: DurationOption, freshDeck?: TypingDeck) => {
       const d = nextDuration ?? duration;
       setDuration(d);
       setTimeLeft(d);
@@ -75,57 +84,90 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
       setStartedAt(null);
       startedAtRef.current = null;
       setFinished(false);
-      if (nextPassage) {
-        setPassageIdx((i) => (i + 1) % PASSAGES.length);
+      setCumulative({ correct: 0, errors: 0, total: 0 });
+      cumulativeRef.current = { correct: 0, errors: 0, total: 0 };
+      if (freshDeck) {
+        setDeck(freshDeck);
+        deckRef.current = freshDeck;
+        setChunkIdx(0);
+        chunkIdxRef.current = 0;
       }
       requestAnimationFrame(() => inputRef.current?.focus());
     },
     [duration]
   );
 
-  // Focus input on open & handle Escape
+  // Every time the modal opens: pick a brand-new fallback chunk immediately AND fetch a random real Reading passage!
   useEffect(() => {
     if (!open) return;
-    resetTest(duration, false);
+
+    const controller = new AbortController();
+    queuedLiveDeckRef.current = null;
+    const instant = getInstantFallbackDeck();
+    resetRun(duration, instant);
+
+    fetchRandomReadingDeck(controller.signal).then((live) => {
+      if (!live || controller.signal.aborted) return;
+      if (!startedAtRef.current) {
+        // Swap immediately before user starts typing
+        setDeck(live);
+        deckRef.current = live;
+        setChunkIdx(0);
+        chunkIdxRef.current = 0;
+      } else {
+        // Queue seamlessly for the next auto-chunk if user already started
+        queuedLiveDeckRef.current = live;
+      }
+    });
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      controller.abort();
       window.removeEventListener('keydown', onKey);
       if (activeKeyTimer.current !== null) window.clearTimeout(activeKeyTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Countdown tick once typing starts
+  // Countdown tick once typing starts (also updates live WPM smoothly)
   useEffect(() => {
     if (!open || !startedAt || finished) return;
     const id = window.setInterval(() => {
       const elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
       const remaining = Math.max(0, duration - elapsedSec);
       setTimeLeft(remaining);
+      setTick((n) => n + 1);
       if (remaining === 0) {
         setFinished(true);
       }
-    }, 200);
+    }, 250);
     return () => window.clearInterval(id);
   }, [open, startedAt, finished, duration]);
 
   const stats = useMemo(() => {
-    let correct = 0;
-    let errors = 0;
+    let curCorrect = 0;
+    let curErrors = 0;
     for (let i = 0; i < typed.length; i += 1) {
-      if (typed[i] === prompt[i]) correct += 1;
-      else errors += 1;
+      if (typed[i] === prompt[i]) curCorrect += 1;
+      else curErrors += 1;
     }
-    const elapsedMin = startedAt
-      ? Math.max(1 / 60, (finished ? Math.max(1, duration - timeLeft) : (Date.now() - startedAt) / 1000) / 60)
+    const totalCorrect = cumulative.correct + curCorrect;
+    const totalErrors = cumulative.errors + curErrors;
+    const totalChars = cumulative.total + typed.length;
+
+    const elapsedSec = startedAt
+      ? finished
+        ? Math.max(1, duration - timeLeft)
+        : Math.max(1, (Date.now() - startedAt) / 1000)
       : 0;
-    const wpm = elapsedMin > 0 ? Math.round((correct / 5) / elapsedMin) : 0;
-    const accuracy = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
-    return { correct, errors, wpm, accuracy };
-  }, [typed, prompt, startedAt, finished, duration, timeLeft]);
+    const wpm = elapsedSec > 0 ? Math.round((totalCorrect / 5) / (elapsedSec / 60)) : 0;
+    const accuracy = totalChars > 0 ? Math.round((totalCorrect / totalChars) * 100) : 100;
+    return { correct: totalCorrect, errors: totalErrors, wpm, accuracy };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typed, prompt, cumulative, startedAt, finished, duration, timeLeft, tick]);
 
   // Persist personal best WPM on completion
   useEffect(() => {
@@ -143,67 +185,120 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
   const flashKey = useCallback((label: string) => {
     setActiveKey(label);
     if (activeKeyTimer.current !== null) window.clearTimeout(activeKeyTimer.current);
-    activeKeyTimer.current = window.setTimeout(() => setActiveKey(''), 115);
+    activeKeyTimer.current = window.setTimeout(() => setActiveKey(''), 120);
+  }, []);
+
+  const advanceToNextChunk = useCallback((completedTyped: string, completedPrompt: string) => {
+    let c = 0;
+    let e = 0;
+    for (let i = 0; i < completedTyped.length; i += 1) {
+      if (completedTyped[i] === completedPrompt[i]) c += 1;
+      else e += 1;
+    }
+    const nextCum = {
+      correct: cumulativeRef.current.correct + c,
+      errors: cumulativeRef.current.errors + e,
+      total: cumulativeRef.current.total + completedTyped.length,
+    };
+    cumulativeRef.current = nextCum;
+    setCumulative(nextCum);
+
+    if (queuedLiveDeckRef.current) {
+      const queued = queuedLiveDeckRef.current;
+      queuedLiveDeckRef.current = null;
+      setDeck(queued);
+      deckRef.current = queued;
+      setChunkIdx(0);
+      chunkIdxRef.current = 0;
+    } else {
+      const nextIdx = (chunkIdxRef.current + 1) % deckRef.current.chunks.length;
+      setChunkIdx(nextIdx);
+      chunkIdxRef.current = nextIdx;
+    }
+    typedRef.current = '';
+    setTyped('');
   }, []);
 
   const applyNextText = useCallback(
     (nextVal: string) => {
       if (finished) return;
       const prev = typedRef.current;
-      const clamped = nextVal.slice(0, prompt.length);
+      const activePrompt = deckRef.current.chunks[chunkIdxRef.current % deckRef.current.chunks.length] ?? '';
+      const clamped = nextVal.slice(0, activePrompt.length);
       if (clamped.length > prev.length) {
         const added = clamped[clamped.length - 1];
-        const isCorrect = added === prompt[clamped.length - 1];
-        flashKey(added === ' ' ? 'SPACE' : added.toUpperCase());
-        playTypewriterKey(
-          !isCorrect ? 'error' : added === ' ' ? 'space' : 'key',
-          soundEnabled
-        );
+        const isCorrect = added === activePrompt[clamped.length - 1];
+        flashKey(added === ' ' ? 'SPACE' : added.toLowerCase());
+        playTypewriterKey(!isCorrect ? 'error' : added === ' ' ? 'space' : 'key', soundEnabled);
         if (!startedAtRef.current) {
           const now = Date.now();
           startedAtRef.current = now;
           setStartedAt(now);
         }
       }
-      typedRef.current = clamped;
-      setTyped(clamped);
-      if (clamped.length === prompt.length) {
-        setFinished(true);
+      if (clamped.length === activePrompt.length && activePrompt.length > 0) {
+        advanceToNextChunk(clamped, activePrompt);
+      } else {
+        typedRef.current = clamped;
+        setTyped(clamped);
       }
     },
-    [finished, prompt, flashKey, soundEnabled]
+    [finished, flashKey, soundEnabled, advanceToNextChunk]
   );
 
   const handleVirtualKey = (keyVal: string) => {
     if (finished) return;
     const prev = typedRef.current;
     if (keyVal === 'BACK') {
+      flashKey('BACK');
       applyNextText(prev.slice(0, -1));
     } else if (keyVal === 'SPACE') {
       applyNextText(`${prev} `);
     } else {
-      // Match expected character case if letter matches case-insensitively on touch keyboard
-      const expected = prompt[prev.length] ?? '';
-      const ch = expected.toLowerCase() === keyVal.toLowerCase() ? expected : keyVal.toLowerCase();
-      applyNextText(`${prev}${ch}`);
+      applyNextText(`${prev}${keyVal}`);
     }
     inputRef.current?.focus();
   };
 
+  const handleRetryFresh = () => {
+    const fresh = queuedLiveDeckRef.current ?? {
+      ...deckRef.current,
+      chunks: [...deckRef.current.chunks.slice(1), deckRef.current.chunks[0]].filter(Boolean),
+    };
+    queuedLiveDeckRef.current = null;
+    resetRun(duration, fresh);
+    // Also queue a fresh live Reading book in the background
+    fetchRandomReadingDeck().then((live) => {
+      if (live) {
+        if (!startedAtRef.current) {
+          setDeck(live);
+          deckRef.current = live;
+          setChunkIdx(0);
+          chunkIdxRef.current = 0;
+        } else {
+          queuedLiveDeckRef.current = live;
+        }
+      }
+    });
+  };
+
   if (!open) return null;
 
-  const expectedChar = (prompt[typed.length] ?? '').toUpperCase();
-  const nextExpectedKey = expectedChar === ' ' ? 'SPACE' : expectedChar;
+  const expectedChar = prompt[typed.length] ?? ' ';
+  const nextKeyId = expectedChar === ' ' ? 'SPACE' : expectedChar.toLowerCase();
+  const nextDisplayKey = expectedChar === ' ' ? 'SPACE' : expectedChar.toLowerCase();
+  const nextFingerMeta = getKeyFingerMeta(nextKeyId);
+
   const cdVerdict =
     stats.wpm >= 45
       ? 'CD-IELTS ready — 250 words in ~5.5 min!'
       : stats.wpm >= 32
         ? 'Solid pace — plenty of time to plan & edit.'
-        : 'Warm up daily — steady accuracy builds speed fast.';
+        : 'Steady accuracy builds real speed quickly.';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2.5 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -212,11 +307,11 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
         role="dialog"
         aria-modal="true"
         aria-labelledby="mc-typing-title"
-        className="mc-sheet flex max-h-[92vh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border p-4 shadow-2xl sm:p-5"
+        className="mc-sheet flex max-h-[94vh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border p-3 shadow-2xl sm:p-5"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
-        {/* Top Bar: Title + Typewriter/Monkeytype Toggle + Close */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+        {/* Top Bar: Title + Typewriter / Minimal Toggle + Close */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span
               className="flex h-8 w-8 items-center justify-center rounded-xl text-white"
@@ -228,13 +323,14 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               <h2 id="mc-typing-title" className="font-display text-lg font-extrabold leading-tight">
                 Typing Speed Lab
               </h2>
-              <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
-                Train CD-IELTS Writing speed &amp; accuracy
+              <p className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                <BookOpen className="h-3 w-3 shrink-0" />
+                <span className="truncate">{deck.sourceLabel}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <div
               role="group"
               aria-label="Typing interface style"
@@ -259,26 +355,26 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               </button>
               <button
                 type="button"
-                aria-pressed={mode === 'monkeytype'}
+                aria-pressed={mode === 'minimal'}
                 onClick={() => {
-                  setMode('monkeytype');
+                  setMode('minimal');
                   inputRef.current?.focus();
                 }}
                 className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition"
                 style={{
-                  backgroundColor: mode === 'monkeytype' ? 'var(--mc-pop)' : 'transparent',
-                  color: mode === 'monkeytype' ? '#fff' : 'var(--mc-muted)',
+                  backgroundColor: mode === 'minimal' ? 'var(--mc-pop)' : 'transparent',
+                  color: mode === 'minimal' ? '#fff' : 'var(--mc-muted)',
                 }}
               >
                 <Zap className="h-3 w-3" />
-                Monkeytype
+                Minimal
               </button>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close typing test"
+              aria-label="Close typing lab"
               className="flex h-8 w-8 items-center justify-center rounded-lg border transition hover:opacity-80"
               style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
             >
@@ -287,8 +383,11 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           </div>
         </div>
 
-        {/* Timer Selector + Live Stats Strip */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}>
+        {/* Timer Selector + Live Stats Strip (No manual "New Text" button — text auto-rotates!) */}
+        <div
+          className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2"
+          style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
+        >
           <div className="flex items-center gap-1.5">
             {([15, 30, 60] as DurationOption[]).map((sec) => {
               const active = duration === sec;
@@ -296,7 +395,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 <button
                   key={sec}
                   type="button"
-                  onClick={() => resetTest(sec, false)}
+                  onClick={() => resetRun(sec)}
                   className="font-mono-num rounded-lg border px-2.5 py-1 text-xs font-bold transition"
                   style={{
                     borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
@@ -308,18 +407,12 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => resetTest(duration, true)}
-              className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition hover:opacity-85"
-              style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
-            >
-              <RotateCcw className="h-3 w-3" />
-              New Text
-            </button>
+            <span className="ml-1 hidden text-[10px] font-semibold sm:inline" style={{ color: 'var(--mc-muted)' }}>
+              Auto-advances from Reading
+            </span>
           </div>
 
-          <div className="font-mono-num flex flex-wrap items-center gap-3 text-xs font-bold">
+          <div className="font-mono-num flex flex-wrap items-center gap-2.5 text-xs font-bold sm:gap-3">
             <span style={{ color: 'var(--mc-brand)' }}>{stats.wpm} WPM</span>
             <span style={{ color: stats.accuracy >= 95 ? 'var(--mc-reading)' : 'var(--mc-muted)' }}>
               {stats.accuracy}% ACC
@@ -336,10 +429,10 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           </div>
         </div>
 
-        {/* Prompt Paper Area (Typewriter archival sheet OR clean Monkeytype minimal surface) */}
+        {/* Prompt Paper Area */}
         <div
           onClick={() => inputRef.current?.focus()}
-          className="relative mt-3.5 cursor-text rounded-2xl border p-4 sm:p-5"
+          className="relative mt-3 cursor-text rounded-2xl border px-3.5 py-3.5 sm:px-5 sm:py-4"
           style={
             mode === 'typewriter'
               ? {
@@ -355,7 +448,6 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 }
           }
         >
-          {/* Hidden accessible input synced for physical + mobile keyboards */}
           <input
             ref={inputRef}
             type="text"
@@ -370,10 +462,11 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           />
 
           <p
-            className={`font-mono select-none break-words leading-7 ${
-              mode === 'typewriter' ? 'text-sm sm:text-[15px]' : 'text-base sm:text-lg sm:leading-8'
+            className={`font-mono select-none break-words ${
+              mode === 'typewriter'
+                ? 'text-[15px] leading-7 sm:text-base'
+                : 'text-base leading-8 sm:text-xl sm:leading-9'
             }`}
-            aria-live="off"
           >
             {prompt.split('').map((ch, idx) => {
               const isCurrent = idx === typed.length && !finished;
@@ -387,7 +480,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                   color = mode === 'typewriter' ? '#1f1812' : 'var(--mc-text)';
                 } else {
                   color = '#dc2626';
-                  bg = 'rgba(220,38,38,0.14)';
+                  bg = 'rgba(220,38,38,0.16)';
                   textDeco = 'underline';
                 }
               }
@@ -404,8 +497,8 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 >
                   {isCurrent && (
                     <span
-                      className="mc-caret pointer-events-none absolute -left-[1px] top-0.5 h-5 w-[2px]"
-                      style={{ backgroundColor: mode === 'typewriter' ? '#c84b0e' : 'var(--mc-pop)' }}
+                      className="mc-caret pointer-events-none absolute -left-[1px] top-0.5 h-5 w-[2.5px]"
+                      style={{ backgroundColor: mode === 'typewriter' ? nextFingerMeta.color : 'var(--mc-pop)' }}
                     />
                   )}
                   {ch}
@@ -415,85 +508,99 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           </p>
 
           {!startedAt && !finished && (
-            <p className="mt-2.5 text-[11px] font-semibold" style={{ color: mode === 'typewriter' ? '#7b6852' : 'var(--mc-muted)' }}>
-              Tap here and start typing — the {duration}s timer starts automatically on your first key.
+            <p className="mt-2 text-[11px] font-semibold" style={{ color: mode === 'typewriter' ? '#7b6852' : 'var(--mc-muted)' }}>
+              Start typing (or tap the keys below) — the {duration}s timer starts on your first key.
             </p>
           )}
         </div>
 
-        {/* Classic Round Brass-Ringed Typewriter Keycap Deck (Typewriter mode only — zero lag CSS!) */}
+        {/* Ergonomic Color-Zoned Typewriter Keyboard + Dual-Hand Finger Guide */}
         {mode === 'typewriter' && !finished && (
-          <div
-            aria-label="Typewriter round QWERTY keys"
-            className="mt-3.5 rounded-2xl border px-2 py-3 sm:px-4"
-            style={{
-              background: 'linear-gradient(180deg, #2d231c 0%, #1d1612 100%)',
-              borderColor: '#5c4632',
-            }}
-          >
-            <div className="space-y-2">
-              {QWERTY_ROWS.map((row, rowIdx) => (
-                <div
-                  key={rowIdx}
-                  className="flex items-center justify-center gap-1 sm:gap-2"
-                >
-                  {row.map((letter) => {
-                    const isPressed = activeKey === letter;
-                    const isNext = nextExpectedKey === letter;
-                    return (
-                      <button
-                        key={letter}
-                        type="button"
-                        data-pressed={isPressed ? 'true' : 'false'}
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          handleVirtualKey(letter);
-                        }}
-                        className="mc-tw-key flex h-[26px] w-[26px] items-center justify-center rounded-full font-mono text-[10px] font-extrabold sm:h-9 sm:w-9 sm:text-xs"
-                        style={
-                          isNext && !isPressed
-                            ? { borderColor: '#6ea8ff', color: '#ffe680' }
-                            : undefined
-                        }
-                      >
-                        {letter}
-                      </button>
-                    );
-                  })}
-                  {rowIdx === 2 && (
-                    <button
-                      type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        handleVirtualKey('BACK');
-                      }}
-                      className="mc-tw-key flex h-[26px] items-center justify-center rounded-full px-2 font-mono text-[10px] font-extrabold sm:h-9 sm:px-3"
-                    >
-                      ⌫
-                    </button>
-                  )}
+          <>
+            <div
+              aria-label="Touch-typing QWERTY keyboard"
+              className="mt-3 rounded-2xl border px-1.5 py-2.5 sm:px-3.5 sm:py-3"
+              style={{
+                background: 'linear-gradient(180deg, #2b211a 0%, #19130f 100%)',
+                borderColor: '#5b4633',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
+              }}
+            >
+              <div className="space-y-1.5 sm:space-y-2">
+                {KEYBOARD_ROWS.map((row, rowIdx) => (
+                  <div
+                    key={rowIdx}
+                    className={`flex items-center justify-center gap-[3px] sm:gap-1.5 ${
+                      rowIdx === 0 ? 'px-1 sm:px-3' : rowIdx === 2 ? 'pl-2 pr-1 sm:pl-6 sm:pr-2' : ''
+                    }`}
+                  >
+                    {row.map((letter) => {
+                      const kMeta = getKeyFingerMeta(letter);
+                      const isPressed = activeKey === letter;
+                      const isNext = nextKeyId === letter;
+                      const isHomeBump = letter === 'f' || letter === 'j';
+                      return (
+                        <button
+                          key={letter}
+                          type="button"
+                          data-pressed={isPressed ? 'true' : 'false'}
+                          data-next={isNext ? 'true' : 'false'}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            handleVirtualKey(letter);
+                          }}
+                          className="mc-tw-key relative flex aspect-square min-w-0 max-w-[38px] flex-1 items-center justify-center rounded-full font-mono text-[11px] font-extrabold sm:text-xs"
+                          style={{ ['--mc-zone-color' as string]: kMeta.color }}
+                          aria-label={`${letter} (${kMeta.fingerName})`}
+                        >
+                          {letter}
+                          {isHomeBump && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute bottom-[3px] h-[2px] w-2.5 rounded-full bg-amber-300/80"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+
+                {/* Row 4: Sleek Spacebar (Thumbs) + Backspace */}
+                <div className="flex items-center justify-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    data-pressed={activeKey === 'SPACE' ? 'true' : 'false'}
+                    data-next={nextKeyId === 'SPACE' ? 'true' : 'false'}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      handleVirtualKey('SPACE');
+                    }}
+                    className="mc-tw-key h-8 w-44 rounded-full font-mono text-[10px] font-extrabold tracking-widest sm:h-9 sm:w-64"
+                    style={{ ['--mc-zone-color' as string]: '#0891b2' }}
+                  >
+                    space
+                  </button>
+                  <button
+                    type="button"
+                    data-pressed={activeKey === 'BACK' ? 'true' : 'false'}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      handleVirtualKey('BACK');
+                    }}
+                    aria-label="Backspace"
+                    className="mc-tw-key flex h-8 items-center justify-center rounded-full px-3 font-mono text-[11px] font-extrabold sm:h-9 sm:px-3.5"
+                    style={{ ['--mc-zone-color' as string]: '#e11d48' }}
+                  >
+                    ⌫
+                  </button>
                 </div>
-              ))}
-              <div className="flex justify-center pt-0.5">
-                <button
-                  type="button"
-                  data-pressed={activeKey === 'SPACE' ? 'true' : 'false'}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    handleVirtualKey('SPACE');
-                  }}
-                  className="mc-tw-key h-7 w-44 rounded-full font-mono text-[10px] font-bold tracking-widest sm:h-8 sm:w-64"
-                  style={
-                    nextExpectedKey === 'SPACE' && activeKey !== 'SPACE'
-                      ? { borderColor: '#6ea8ff', color: '#ffe680' }
-                      : undefined
-                  }
-                >
-                  SPACE
-                </button>
               </div>
             </div>
-          </div>
+
+            {/* Dual-Hand Touch-Typing Finger Guide SVG */}
+            <TypingHandsSvg meta={nextFingerMeta} nextDisplayKey={nextDisplayKey} />
+          </>
         )}
 
         {/* Finish Result Card */}
@@ -511,27 +618,27 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <button
                 type="button"
-                onClick={() => resetTest(duration, true)}
+                onClick={handleRetryFresh}
                 className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white"
                 style={{ backgroundColor: 'var(--mc-brand)' }}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Try Next Passage
+                Run Again
               </button>
               <button
                 type="button"
-                onClick={() => setMode((m) => (m === 'typewriter' ? 'monkeytype' : 'typewriter'))}
+                onClick={() => setMode((m) => (m === 'typewriter' ? 'minimal' : 'typewriter'))}
                 className="rounded-xl border px-4 py-2 text-xs font-bold"
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
               >
-                Switch to {mode === 'typewriter' ? 'Monkeytype' : 'Typewriter'} Mode
+                Switch to {mode === 'typewriter' ? 'Minimal' : 'Typewriter'} Mode
               </button>
             </div>
           </div>
         )}
 
         {/* Collapsible Exam Shortcuts Reference Footer */}
-        <div className="mt-3 border-t pt-2.5" style={{ borderColor: 'var(--mc-border)' }}>
+        <div className="mt-3 border-t pt-2" style={{ borderColor: 'var(--mc-border)' }}>
           <button
             type="button"
             aria-expanded={showShortcuts}

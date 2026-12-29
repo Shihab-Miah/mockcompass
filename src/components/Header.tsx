@@ -163,7 +163,7 @@ export function Header({
             type="button"
             onClick={onOpenTypingTest}
             aria-label="Open typing speed test"
-            title="Typing Speed Lab (Typewriter / Monkeytype)"
+            title="Typing Speed Lab"
             className={`flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-85 ${isInTest ? '' : 'mc-kbd-wiggle'}`}
             style={{
               borderColor: 'var(--mc-border)',
