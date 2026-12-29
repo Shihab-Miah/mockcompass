@@ -7,6 +7,7 @@ import {
   Headphones,
   Loader2,
   Lock,
+  PanelLeftOpen,
   Pause,
   Play,
   RotateCcw,
@@ -45,6 +46,8 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const programScrollRef = useRef(false);
   const lastAutoStartKeyRef = useRef<string>('');
+  const hideBtnRef = useRef<HTMLButtonElement>(null);
+  const [restoreTopPx, setRestoreTopPx] = useState<number>(280);
 
   const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:l-answers`, {});
@@ -511,7 +514,13 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   <button
                     type="button"
                     aria-pressed={showTranscript}
-                    onClick={() => setShowTranscript((v) => !v)}
+                    onClick={() => {
+                      if (showTranscript && hideBtnRef.current) {
+                        const t = hideBtnRef.current.getBoundingClientRect().top;
+                        if (t > 0) setRestoreTopPx(Math.max(72, Math.min(window.innerHeight - 190, Math.round(t))));
+                      }
+                      setShowTranscript((v) => !v);
+                    }}
                     className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                     style={{
                       borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
@@ -803,8 +812,13 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   )}
                   {!isExamLocked && (
                     <button
+                      ref={hideBtnRef}
                       type="button"
-                      onClick={() => setShowTranscript(false)}
+                      onClick={() => {
+                        const t = hideBtnRef.current?.getBoundingClientRect().top ?? 0;
+                        if (t > 0) setRestoreTopPx(Math.max(72, Math.min(window.innerHeight - 190, Math.round(t))));
+                        setShowTranscript(false);
+                      }}
                       className="rounded-md border px-2 py-0.5 text-[11px] font-bold"
                       style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                     >
@@ -1082,15 +1096,16 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         onRetry={resetAll}
       />
 
-      {/* Upright right-edge SUBTITLE restore pill (appears below TOOLS when subtitles are hidden on desktop) */}
+      {/* Upright LEFT-edge SUBTITLE restore pill aligned at eye level with the Hide button */}
       {!showTranscript && !isExamLocked && (
         <button
           type="button"
           aria-label="Show subtitles panel"
           onClick={() => setShowTranscript(true)}
-          className="fixed right-1.5 top-[calc(50%+68px)] z-40 hidden flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-2.5 text-[10px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95 lg:flex"
-          style={{ backgroundColor: 'var(--mc-listening)' }}
+          className="fixed left-0.5 z-40 hidden flex-col items-center gap-1 rounded-r-xl border border-l-0 border-white/35 px-1.5 py-2.5 text-[9px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95 lg:flex"
+          style={{ top: `${restoreTopPx}px`, backgroundColor: 'var(--mc-listening)' }}
         >
+          <PanelLeftOpen className="h-3.5 w-3.5 shrink-0" />
           <span aria-hidden="true" className="flex flex-col items-center gap-[2.5px]">
             {'SUBTITLE'.split('').map((ch, i) => (
               <span key={i}>{ch}</span>
