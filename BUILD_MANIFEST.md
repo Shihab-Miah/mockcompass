@@ -1,10 +1,11 @@
-# Build Manifest — `MockCompass_V0.6.4_20261230_0123`
+# Build Manifest — `MockCompass_V0.6.5_20261230_0130`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
-- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (Live GitHub Pages: `https://shihab-miah.github.io/mockcompass/`)
+- **Remote**: `https://github.com/Shihab-Miah/mockcompass` (Live GitHub Pages: `https://shihab-miah.github.io/mockcompass/?v=065`)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
 - **Default Theme**: **Classic Citrus + Ocean Blue** (`data-palette="citrus-ocean"`, Light default, extensible `src/config/palettes.ts` registry ready for Settings switching later, both CD-IELTS high-contrast modes preserved).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
+- **v0.6.5 Always-On Auto-Follow Subtitles & Loop-to-Top (`ListeningPlayer.tsx`)**: Removed the `Follow Live` button and `autoFollow` pause state; added `relative` on the subtitle scroll container for accurate `offsetTop` centering; when playback reaches the end (`onEnded`), smoothly scrolls subtitles back to `top: 0`, resets audio to `0:00`, and automatically restarts playback from the top (unless submitted).
 - **v0.6.4 Left-Edge `SUBTITLE` Restore Pill Alignment (`ListeningPlayer.tsx`)**: Moved the upright `SUBTITLE` restore pill from the right edge to the **left edge (`left-0.5`, flush inside the `24px` gutter)** with a `PanelLeftOpen` icon, aligned at the exact eye level (`restoreTopPx`) captured from the `Hide` button when closing subtitles.
 - **v0.6.3 Pause/Resume Fix, `SUBTITLE` Edge Pill, Blank Answer Boxes & GitHub Pages Deploy**:
   - **Audio Pause/Resume Fix (`ListeningPlayer.tsx`)**: Removed the competing HTML `autoPlay` attribute and added `lastAutoStartKeyRef` so audio auto-starts **exactly once** per part open/switch. `togglePlay()` immediately sets `playing` / clears `loadingAudio` with `onPlaying`, `onPause`, and `onEnded` handlers keeping button state 100% accurate.

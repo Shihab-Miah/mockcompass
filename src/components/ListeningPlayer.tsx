@@ -44,7 +44,6 @@ function fmtSec(sec: number): string {
 export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
-  const programScrollRef = useRef(false);
   const lastAutoStartKeyRef = useRef<string>('');
   const hideBtnRef = useRef<HTMLButtonElement>(null);
   const [restoreTopPx, setRestoreTopPx] = useState<number>(280);
@@ -69,7 +68,6 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
 
   const [showTranscript, setShowTranscript] = useState(mode === 'practice');
   const [guidedMode, setGuidedMode] = useState(mode === 'practice');
-  const [autoFollow, setAutoFollow] = useState(true);
   const [activeQ, setActiveQ] = useState(1);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'questions' | 'transcript'>('questions');
@@ -148,6 +146,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     setPlaying(false);
     setCurrentTime(0);
     setDuration(part?.durationSec ?? 0);
+    transcriptBoxRef.current?.scrollTo({ top: 0 });
     setAudioErr(null);
     setAutoplayBlocked(false);
     setLoadingAudio(true);
@@ -274,19 +273,15 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     return blocks;
   }, [part]);
 
-  // Auto-scroll active utterance (respects manual user scroll!)
+  // Always auto-follow the live spoken sentence (no Follow Live toggle needed)
   useEffect(() => {
-    if (!activeTurnId || !autoFollow || !showTranscript) return;
+    if (!activeTurnId || !showTranscript) return;
     const container = transcriptBoxRef.current;
     const el = container?.querySelector(`[data-turn-id="${activeTurnId}"]`) as HTMLElement | null;
     if (!container || !el) return;
-    programScrollRef.current = true;
     const top = el.offsetTop - container.clientHeight / 2 + el.clientHeight / 2;
     container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    window.setTimeout(() => {
-      programScrollRef.current = false;
-    }, 350);
-  }, [activeTurnId, autoFollow, showTranscript]);
+  }, [activeTurnId, showTranscript]);
 
   const evidenceTurnId = useMemo(() => {
     if (!guidedMode && !submitted) return null;
@@ -442,9 +437,19 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             setPlaying(false);
             setLoadingAudio(false);
           }}
-          onEnded={() => {
-            setPlaying(false);
+          onEnded={(e) => {
+            const el = e.currentTarget;
+            el.currentTime = 0;
+            setCurrentTime(0);
             setLoadingAudio(false);
+            transcriptBoxRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!submitted) {
+              el.play()
+                .then(() => setPlaying(true))
+                .catch(() => setPlaying(false));
+            } else {
+              setPlaying(false);
+            }
           }}
           onWaiting={() => setLoadingAudio(true)}
           onCanPlay={() => setLoadingAudio(false)}
@@ -800,16 +805,6 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {!autoFollow && showTranscript && !isExamLocked && (
-                    <button
-                      type="button"
-                      onClick={() => setAutoFollow(true)}
-                      className="rounded-md px-2 py-0.5 text-[11px] font-bold text-white"
-                      style={{ backgroundColor: 'var(--mc-listening)' }}
-                    >
-                      Follow Live
-                    </button>
-                  )}
                   {!isExamLocked && (
                     <button
                       ref={hideBtnRef}
@@ -837,12 +832,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <div
                   ref={transcriptBoxRef}
                   data-transcript-style="continuous-highlight"
-                  onScroll={() => {
-                    if (!programScrollRef.current && autoFollow && playing) {
-                      setAutoFollow(false);
-                    }
-                  }}
-                  className="mt-3.5 max-h-[600px] space-y-4 overflow-y-auto pr-2"
+                  className="relative mt-3.5 max-h-[600px] space-y-4 overflow-y-auto pr-2"
                 >
                     {speakerBlocks.map((blk, bIdx) => {
                       if (blk.kind === 'break') {
