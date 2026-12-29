@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-29T02:32:53.142410+00:00",
+  "project": "MockCompass — IELTS Reading Dataset (Academic 01–21)",
+  "root_path": "/sdcard/Download/IELTS buddy/01_📖_IELTS_READING",
+  "parent_folder": "/sdcard/Download/IELTS buddy",
+  "status": "COMPLETE",
+  "quick_entry_points": {
+    "master_index": "/sdcard/Download/IELTS buddy/01_📖_IELTS_READING/00_🤖_AI_AGENT_MASTER_INDEX.json",
+    "images_dir": "/sdcard/Download/IELTS buddy/01_📖_IELTS_READING/images",
+    "images_index": "/sdcard/Download/IELTS buddy/01_📖_IELTS_READING/images/images_index.json"
+  },
+  "verified_totals": {
+    "series_count": 21,
+    "tests_count": 84,
+    "part_json_files": 252,
+    "question_groups": 721,
+    "answer_keys_filled": 3358,
+    "answer_keys_blank": 0,
+    "explanations_count": 3173,
+    "images_referenced": 40,
+    "images_downloaded": 40,
+    "images_failed": 0,
+    "json_size_mb": 104.59,
+    "images_size_mb": 1.25,
+    "image_format": "webp (27 HD vector/diagram redraws + 13 authentic enhanced photos; originals in 05_🗄️_ORIGINAL_IMAGES_JPG_BACKUP/reading/)"
+  },
+  "folder_structure": {
+    "00_🤖_AI_AGENT_MASTER_INDEX.json": "THIS FILE — read first for complete Reading layout, counts, schemas, and image mapping.",
+    "series-1 .. series-21": "21 series folders -> test-01..04/ -> part-1..3.json (252 files total).",
+    "images/": "40/40 HD WebPs mirrored by aXX/filename.webp + images_index.json."
+  },
+  "schema": {
+    "path_pattern": "series-{1..21}/test-{01..04}/part-{1..3}.json",
+    "root_keys": [
+      "part",
+      "test_text",
+      "questions",
+      "answer_key"
+    ],
+    "test_text_keys": [
+      "title",
+      "article",
+      "answer_key_range",
+      "orphan_explain_map"
+    ],
+    "questions_type": "list of question group objects (NOT wrapped in test_question)",
+    "answer_key_source": "Official Jumpinto backend API (POST submit-answer-by-task) — exact real question_id ranges per part (note: NOT always fixed 1-13/14-27/28-40).",
+    "answer_key_item_keys": [
+      "question_id",
+      "judgement",
+      "correct_answer",
+      "user_answer"
+    ],
+    "image_path_mapping": "Replace '/resource/exam/ielts/image/<aXX>/<file>' with local 'images/<aXX>/<file>' (or your R2/CDN URL)."
+  },
+  "rules_for_next_ai_agent": [
+    "This folder (01_📖_IELTS_READING) is the SOLE, complete source for all IELTS Reading data.",
+    "Do NOT assume fixed 1-13 / 14-27 / 28-40 splits — always read each file's exact answer_key array.",
+    "Use images/images_index.json to map every '/resource/exam/ielts/image/...' ref to its local image file.",
+    "In production web apps, keep answer_key server-side if preventing DevTools answer inspection."
+  ],
+  "series": [
+    {
+      "series": 1,
+      "folder": "series-1",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 158,
+      "explanations": 154,
+      "referenced_images": 5,
+      "size_mb": 4.28
+    },
+    {
+      "series": 2,
+      "folder": "series-2",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 32,
+      "answers": 160,
+      "explanations": 148,
+      "referenced_images": 3,
+      "size_mb": 4.46
+    },
+    {
+      "series": 3,
+      "folder": "series-3",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 42,
+      "answers": 160,
+      "explanations": 147,
+      "referenced_images": 9,
+      "size_mb": 5.03
+    },
+    {
+      "series": 4,
+      "folder": "series-4",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 38,
+      "answers": 160,
+      "explanations": 151,
+      "referenced_images": 6,
+      "size_mb": 4.96
+    },
+    {
+      "series": 5,
+      "folder": "series-5",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 36,
+      "answers": 160,
+      "explanations": 157,
+      "referenced_images": 3,
+      "size_mb": 5.01
+    },
+    {
+      "series": 6,
+      "folder": "series-6",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 33,
+      "answers": 160,
+      "explanations": 159,
+      "referenced_images": 0,
+      "size_mb": 4.78
+    },
+    {
+      "series": 7,
+      "folder": "series-7",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 142,
+      "referenced_images": 4,
+      "size_mb": 5.18
+    },
+    {
+      "series": 8,
+      "folder": "series-8",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 33,
+      "answers": 160,
+      "explanations": 157,
+      "referenced_images": 3,
+      "size_mb": 4.8
+    },
+    {
+      "series": 9,
+      "folder": "series-9",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 36,
+      "answers": 160,
+      "explanations": 140,
+      "referenced_images": 2,
+      "size_mb": 4.99
+    },
+    {
+      "series": 10,
+      "folder": "series-10",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 151,
+      "referenced_images": 2,
+      "size_mb": 5.11
+    },
+    {
+      "series": 11,
+      "folder": "series-11",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 33,
+      "answers": 160,
+      "explanations": 154,
+      "referenced_images": 2,
+      "size_mb": 4.9
+    },
+    {
+      "series": 12,
+      "folder": "series-12",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 32,
+      "answers": 160,
+      "explanations": 145,
+      "referenced_images": 0,
+      "size_mb": 4.68
+    },
+    {
+      "series": 13,
+      "folder": "series-13",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 32,
+      "answers": 160,
+      "explanations": 152,
+      "referenced_images": 0,
+      "size_mb": 5.13
+    },
+    {
+      "series": 14,
+      "folder": "series-14",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 146,
+      "referenced_images": 0,
+      "size_mb": 4.9
+    },
+    {
+      "series": 15,
+      "folder": "series-15",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 142,
+      "referenced_images": 0,
+      "size_mb": 5.13
+    },
+    {
+      "series": 16,
+      "folder": "series-16",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 144,
+      "referenced_images": 1,
+      "size_mb": 5.15
+    },
+    {
+      "series": 17,
+      "folder": "series-17",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 150,
+      "referenced_images": 0,
+      "size_mb": 5.26
+    },
+    {
+      "series": 18,
+      "folder": "series-18",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 35,
+      "answers": 160,
+      "explanations": 166,
+      "referenced_images": 0,
+      "size_mb": 5.21
+    },
+    {
+      "series": 19,
+      "folder": "series-19",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 138,
+      "referenced_images": 0,
+      "size_mb": 5.22
+    },
+    {
+      "series": 20,
+      "folder": "series-20",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 34,
+      "answers": 160,
+      "explanations": 187,
+      "referenced_images": 0,
+      "size_mb": 5.25
+    },
+    {
+      "series": 21,
+      "folder": "series-21",
+      "tests": 4,
+      "parts": 12,
+      "question_groups": 33,
+      "answers": 160,
+      "explanations": 143,
+      "referenced_images": 0,
+      "size_mb": 5.18
+    }
+  ]
+}
