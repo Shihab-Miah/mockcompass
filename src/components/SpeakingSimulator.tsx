@@ -24,12 +24,14 @@ import { AiExaminerDrawer } from './AiExaminerDrawer';
 
 interface SpeakingSimulatorProps {
   parts: NormalizedSpeakingPart[];
+  initialPart?: 1 | 2 | 3;
   mode: PracticeMode;
   soundEnabled: boolean;
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, count: number, total: number) => void;
+  onPartVisit?: (part: number) => void;
 }
 
 type CueStage = 'idle' | 'prep' | 'speak' | 'done';
@@ -52,14 +54,16 @@ function fmtSec(sec: number): string {
 export function SpeakingSimulator({
   parts,
   testId,
+  initialPart,
   mode,
   soundEnabled,
   starredWords,
   onStarVocab,
   onRecordAttempt,
   onSessionUpdate,
+  onPartVisit,
 }: SpeakingSimulatorProps & { testId?: string }) {
-  const [activePartNum, setActivePartNum] = useState<1 | 2 | 3>(1);
+  const [activePartNum, setActivePartNum] = useState<1 | 2 | 3>(initialPart ?? 1);
   const [notes, setNotes] = usePersistentState<Record<string, string>>('mc:v2:speaking-notes', {});
   const [transcript, setTranscript] = usePersistentState<string>('mc:v2:speaking-transcript', '');
   const [customFollowUp, setCustomFollowUp] = useState<string | null>(null);
@@ -93,11 +97,15 @@ export function SpeakingSimulator({
   const [aiResult, setAiResult] = useState<SpeakingEvaluationResult | null>(null);
 
   useEffect(() => {
-    setActivePartNum(1);
+    setActivePartNum(initialPart ?? 1);
     setAiResult(null);
     setAiError(null);
     setCustomFollowUp(null);
-  }, [testId]);
+  }, [testId, initialPart]);
+
+  useEffect(() => {
+    onPartVisit?.(activePartNum);
+  }, [activePartNum, onPartVisit]);
 
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const liveMetrics = useMemo(

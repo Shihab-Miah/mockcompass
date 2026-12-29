@@ -34,7 +34,7 @@
   --mc-text: light-dark(#2b2118, #faf3eb);
   --mc-muted: light-dark(#665242, #c2af9b);
 
-  /* Brand Citrus CTA, Ocean Pop & Sunshine Reward */
+  /* Brand Citrus CTA, Ocean Pop, Sunshine Reward & Visited Part Token */
   --mc-brand: light-dark(#c84b0e, #ff8a4c);
   --mc-brand-strong: light-dark(#a33b0a, #ff7129);
   --mc-brand-soft: light-dark(#ffe8d6, #3b2011);
@@ -43,6 +43,9 @@
   --mc-brass: light-dark(#7a5200, #f5c43d);
   --mc-brass-soft: light-dark(#fff4cc, #362908);
   --mc-reward: light-dark(#f2b705, #f5c43d);
+  --mc-visited-bg: light-dark(#fff1b8, #3d3006);
+  --mc-visited-border: light-dark(#d99a00, #f5c43d);
+  --mc-visited-ink: light-dark(#5c3b00, #ffe680);
 
   /* Skill Accents (joyful, high-contrast) */
   --mc-listening: light-dark(#1c64d6, #6ea8ff);
@@ -102,6 +105,9 @@
   --mc-brand-soft: #ead653;
   --mc-brass: #5c3a00;
   --mc-brass-soft: #eed760;
+  --mc-visited-bg: #ffcf33;
+  --mc-visited-border: #3a3200;
+  --mc-visited-ink: #080808;
   --mc-listening: #004252;
   --mc-listening-soft: #ede06b;
   --mc-reading: #0d4b26;
@@ -131,6 +137,9 @@
   --mc-brand-soft: #302a00;
   --mc-brass: #ffd166;
   --mc-brass-soft: #302600;
+  --mc-visited-bg: #3b3000;
+  --mc-visited-border: #ffe600;
+  --mc-visited-ink: #ffe600;
   --mc-listening: #7de2ff;
   --mc-listening-soft: #0f2930;
   --mc-reading: #86efac;
@@ -440,9 +449,19 @@ textarea:user-invalid {
   pointer-events: none;
 }
 
+/* Subtle ~3x per minute breathing pulse on collapsed Tools pill */
+@keyframes mc-tools-breathe {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.58; transform: translateY(-50%) scale(0.97); }
+}
+.mc-tools-fab {
+  animation: mc-tools-breathe 20s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
-  .mc-fire-fill {
+  .mc-fire-fill,
+  .mc-tools-fab {
     animation: none;
   }
   .mc-dock-item,

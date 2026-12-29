@@ -24,25 +24,29 @@ import { AiExaminerDrawer } from './AiExaminerDrawer';
 interface WritingWorkspaceProps {
   tasks: NormalizedWritingTask[];
   testId: string;
+  initialTask?: 1 | 2;
   mode: PracticeMode;
   soundEnabled: boolean;
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (task: number, words: number, minWords: number) => void;
+  onPartVisit?: (part: number) => void;
 }
 
 export function WritingWorkspace({
   tasks,
   testId,
+  initialTask,
   mode,
   soundEnabled,
   starredWords,
   onStarVocab,
   onRecordAttempt,
   onSessionUpdate,
+  onPartVisit,
 }: WritingWorkspaceProps) {
-  const [activeTaskNum, setActiveTaskNum] = useState<1 | 2>(1);
+  const [activeTaskNum, setActiveTaskNum] = useState<1 | 2>(initialTask ?? 1);
   const [draft1, setDraft1] = usePersistentState<string>(`mc:v2:${testId}:w1-draft`, '');
   const [draft2, setDraft2] = usePersistentState<string>(`mc:v2:${testId}:w2-draft`, '');
   const [submitted, setSubmitted] = usePersistentState<boolean>(`mc:v2:${testId}:w-submitted`, false);
@@ -63,12 +67,16 @@ export function WritingWorkspace({
   const chartSvgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    setActiveTaskNum(1);
+    setActiveTaskNum(initialTask ?? 1);
     setAiResults({});
     setAiError(null);
     setDrawerOpen(false);
     setShowSample(false);
-  }, [testId]);
+  }, [testId, initialTask]);
+
+  useEffect(() => {
+    onPartVisit?.(activeTaskNum);
+  }, [activeTaskNum, onPartVisit]);
 
   const task = tasks.find((t) => t.task === activeTaskNum) ?? tasks[0];
   const currentText = activeTaskNum === 1 ? draft1 : draft2;

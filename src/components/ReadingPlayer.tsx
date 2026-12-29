@@ -27,12 +27,14 @@ import { ReviewDashboard } from './ReviewDashboard';
 interface ReadingPlayerProps {
   parts: NormalizedReadingPart[];
   testId: string;
+  initialPart?: number;
   mode: PracticeMode;
   soundEnabled: boolean;
   onAddVocab: (card: Omit<VocabCard, 'intervalDays' | 'ease' | 'reps' | 'dueAt'>) => void;
   starredWords: Set<string>;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
+  onPartVisit?: (part: number) => void;
 }
 
 interface WordPopupState {
@@ -45,14 +47,16 @@ interface WordPopupState {
 export function ReadingPlayer({
   parts,
   testId,
+  initialPart,
   mode,
   soundEnabled,
   onAddVocab,
   starredWords,
   onRecordAttempt,
   onSessionUpdate,
+  onPartVisit,
 }: ReadingPlayerProps) {
-  const [activePartNum, setActivePartNum] = useState(parts[0]?.partNumber ?? 1);
+  const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:r-answers`, {});
   const [flaggedList, setFlaggedList] = usePersistentState<number[]>(`mc:v2:${testId}:r-flags`, []);
   const [highlights, setHighlights] = usePersistentState<Record<string, HighlightColor>>(`mc:v2:${testId}:r-highlights`, {});
@@ -80,9 +84,15 @@ export function ReadingPlayer({
   const draggingRef = useRef(false);
 
   useEffect(() => {
-    setActivePartNum(parts[0]?.partNumber ?? 1);
-    setActiveQ(parts[0]?.questions[0]?.number ?? 1);
-  }, [testId, parts]);
+    const nextPart = initialPart && parts.some((p) => p.partNumber === initialPart) ? initialPart : (parts[0]?.partNumber ?? 1);
+    setActivePartNum(nextPart);
+    const pObj = parts.find((p) => p.partNumber === nextPart) ?? parts[0];
+    setActiveQ(pObj?.questions[0]?.number ?? 1);
+  }, [testId, parts, initialPart]);
+
+  useEffect(() => {
+    onPartVisit?.(activePartNum);
+  }, [activePartNum, onPartVisit]);
 
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const allQuestions = useMemo(() => parts.flatMap((p) => p.questions), [parts]);

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
-import { HomeView } from './components/HomeView';
+import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
 import { SeriesSwitcher } from './components/SeriesSwitcher';
 import { ShortcutsModal } from './components/ShortcutsModal';
@@ -54,6 +54,7 @@ export function App() {
   const [targetBand, setTargetBand] = usePersistentState<number>('mockcompass:v2:target-band', 7.5);
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
   const [notes, setNotes] = usePersistentState<StudyNote[]>('mockcompass:v2:notes', []);
+  const [visitedList, setVisitedList] = usePersistentState<string[]>('mockcompass:v2:visited-parts', []);
   const [attempts, setAttempts] = usePersistentState<AttemptRecord[]>('mockcompass:v2:attempts', []);
   const [lastSession, setLastSession] = usePersistentState<LastSessionRecord | null>('mockcompass:v2:last-session', null);
 
@@ -61,6 +62,7 @@ export function App() {
   const [sourceMode, setSourceMode] = usePersistentState<DataSourceMode>('mockcompass:v2:source-mode', DEFAULT_DATA_SOURCE_MODE);
   const [selectedSeries, setSelectedSeries] = usePersistentState<number>('mockcompass:v2:series', 1);
   const [selectedTest, setSelectedTest] = usePersistentState<number>('mockcompass:v2:test', 1);
+  const [launchPart, setLaunchPart] = useState<number>(1);
   const [reloadTick, setReloadTick] = useState(0);
 
   const [liveListening, setLiveListening] = useState<NormalizedListeningPart[] | null>(null);
@@ -189,6 +191,15 @@ export function App() {
   }, [contrastMode]);
 
   const starredWords = useMemo(() => new Set(vocabCards.map((c) => c.word.toLowerCase())), [vocabCards]);
+  const visitedPartsSet = useMemo(() => new Set(visitedList), [visitedList]);
+
+  const markPartVisited = useCallback(
+    (series: number, test: number, skill: SkillId, part: number) => {
+      const k = makeVisitedKey(series, test, skill, part);
+      setVisitedList((prev) => (prev.includes(k) ? prev : [...prev, k]));
+    },
+    [setVisitedList]
+  );
 
   const handleRecordAttempt = useCallback(
     (attempt: AttemptRecord) => {
@@ -201,14 +212,33 @@ export function App() {
     [setAttempts, activeTestId]
   );
 
-  const handleLaunchSeriesTest = useCallback(
-    (series: number, test: number, skill: SkillId) => {
+  const handleLaunchSeriesPart = useCallback(
+    (series: number, test: number, skill: SkillId, part: number) => {
       setSourceMode(HAS_LIVE_DATA_BRANCHES ? 'github' : 'demo');
       setSelectedSeries(series);
       setSelectedTest(test);
+      setLaunchPart(part);
+      markPartVisited(series, test, skill, part);
       navigate(skill);
     },
-    [navigate, setSelectedSeries, setSelectedTest, setSourceMode]
+    [navigate, setSelectedSeries, setSelectedTest, setSourceMode, markPartVisited]
+  );
+
+  const handleListeningVisit = useCallback(
+    (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'listening', p); },
+    [useLiveGithub, markPartVisited, selectedSeries, selectedTest]
+  );
+  const handleReadingVisit = useCallback(
+    (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'reading', p); },
+    [useLiveGithub, markPartVisited, selectedSeries, selectedTest]
+  );
+  const handleWritingVisit = useCallback(
+    (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'writing', p); },
+    [useLiveGithub, markPartVisited, selectedSeries, selectedTest]
+  );
+  const handleSpeakingVisit = useCallback(
+    (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'speaking', p); },
+    [useLiveGithub, markPartVisited, selectedSeries, selectedTest]
   );
 
   const updateSession = useCallback(
@@ -388,17 +418,14 @@ export function App() {
         {activeView === 'home' && (
           <HomeView
             onNavigate={navigate}
-            practiceMode={practiceMode}
-            onChangePracticeMode={setPracticeMode}
             lastSession={lastSession}
             attempts={attempts}
             targetBand={targetBand}
             onChangeTargetBand={setTargetBand}
-            sourceMode={sourceMode}
-            onChangeSourceMode={setSourceMode}
             selectedSeries={selectedSeries}
             selectedTest={selectedTest}
-            onLaunchSeriesTest={handleLaunchSeriesTest}
+            visitedParts={visitedPartsSet}
+            onLaunchSeriesPart={handleLaunchSeriesPart}
           />
         )}
 
@@ -413,10 +440,12 @@ export function App() {
                     key={activeTestId}
                     parts={liveListening ?? []}
                     testId={activeTestId}
+                    initialPart={launchPart}
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleListeningUpdate}
+                    onPartVisit={handleListeningVisit}
                   />
                 )
             : (
@@ -440,12 +469,14 @@ export function App() {
                     key={activeTestId}
                     parts={liveReading ?? []}
                     testId={activeTestId}
+                    initialPart={launchPart}
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     onAddVocab={handleAddVocab}
                     starredWords={starredWords}
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleReadingUpdate}
+                    onPartVisit={handleReadingVisit}
                   />
                 )
             : (
@@ -471,12 +502,14 @@ export function App() {
                     key={activeTestId}
                     tasks={liveWriting ?? []}
                     testId={activeTestId}
+                    initialTask={launchPart === 2 ? 2 : 1}
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     starredWords={starredWords}
                     onStarVocab={handleStarAiVocab}
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleWritingUpdate}
+                    onPartVisit={handleWritingVisit}
                   />
                 )
             : (
@@ -502,12 +535,14 @@ export function App() {
                     key={activeTestId}
                     parts={liveSpeaking ?? []}
                     testId={activeTestId}
+                    initialPart={launchPart === 2 || launchPart === 3 ? launchPart : 1}
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     starredWords={starredWords}
                     onStarVocab={handleStarAiVocab}
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleSpeakingUpdate}
+                    onPartVisit={handleSpeakingVisit}
                   />
                 )
             : (

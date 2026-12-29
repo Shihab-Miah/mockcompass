@@ -25,10 +25,12 @@ import { ReviewDashboard } from './ReviewDashboard';
 interface ListeningPlayerProps {
   parts: NormalizedListeningPart[];
   testId: string;
+  initialPart?: number;
   mode: PracticeMode;
   soundEnabled: boolean;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
+  onPartVisit?: (part: number) => void;
 }
 
 function fmtSec(sec: number): string {
@@ -36,12 +38,12 @@ function fmtSec(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAttempt, onSessionUpdate }: ListeningPlayerProps) {
+export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onSessionUpdate, onPartVisit }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const programScrollRef = useRef(false);
 
-  const [activePartNum, setActivePartNum] = useState(parts[0]?.partNumber ?? 1);
+  const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:l-answers`, {});
   const [flaggedList, setFlaggedList] = usePersistentState<number[]>(`mc:v2:${testId}:l-flags`, []);
   const [submitted, setSubmitted] = usePersistentState<boolean>(`mc:v2:${testId}:l-submitted`, false);
@@ -65,9 +67,15 @@ export function ListeningPlayer({ parts, testId, mode, soundEnabled, onRecordAtt
   const [mobileTab, setMobileTab] = useState<'questions' | 'transcript'>('questions');
 
   useEffect(() => {
-    setActivePartNum(parts[0]?.partNumber ?? 1);
-    setActiveQ(parts[0]?.questions[0]?.number ?? 1);
-  }, [testId, parts]);
+    const nextPart = initialPart && parts.some((p) => p.partNumber === initialPart) ? initialPart : (parts[0]?.partNumber ?? 1);
+    setActivePartNum(nextPart);
+    const pObj = parts.find((p) => p.partNumber === nextPart) ?? parts[0];
+    setActiveQ(pObj?.questions[0]?.number ?? 1);
+  }, [testId, parts, initialPart]);
+
+  useEffect(() => {
+    onPartVisit?.(activePartNum);
+  }, [activePartNum, onPartVisit]);
 
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const audioUrl = resolveAudioUrl(part?.audioKey);
