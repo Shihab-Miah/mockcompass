@@ -313,7 +313,7 @@ export interface NormalizedReadingPart {
   label: string;
   title: string;
   subtitle?: string;
-  paragraphs: Array<{ label?: string; sentences: NormalizedSentence[] }>;
+  paragraphs: Array<{ label?: string; heading?: string; sentences: NormalizedSentence[] }>;
   groups: NormalizedQuestionGroup[];
   questions: NormalizedQuestion[];
   rangeLabel: string; // Dynamically computed, never hardcoded 1-13 / 14-27 / 28-40

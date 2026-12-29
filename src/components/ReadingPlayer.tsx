@@ -514,7 +514,7 @@ export function ReadingPlayer({
         <article
           onMouseUp={handleSelectionEnd}
           onTouchEnd={() => window.setTimeout(handleSelectionEnd, 120)}
-          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full`}
+          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full`}
           style={{ flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 }}
         >
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
@@ -582,76 +582,116 @@ export function ReadingPlayer({
             </div>
           )}
 
-          <div className={`mt-6 space-y-5 ${sizeClass} ${leadingClass} ${fontFamily === 'serif' ? 'font-reading-serif' : ''}`}>
-            {part.paragraphs.map((para, pIdx) => (
-              <p key={pIdx} className="m-0">
-                {para.label && (
-                  <strong className="mr-2 rounded px-1.5 py-0.5 text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-reading)' }}>
-                    {para.label}
-                  </strong>
-                )}
-                {para.sentences.map((sent) => {
-                  if (sent.imageUrl) {
-                    return (
-                      <figure
-                        key={sent.gid}
-                        className="my-4 rounded-xl border p-2.5 text-center"
-                        style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
-                      >
-                        <img
-                          src={sent.imageUrl}
-                          alt={sent.imageCaption || `${part.title} diagram`}
-                          loading="lazy"
-                          className="mx-auto max-h-96 w-auto max-w-full rounded-lg object-contain"
-                        />
-                        {sent.imageCaption && (
-                          <figcaption className="mt-1.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
-                            {sent.imageCaption}
-                          </figcaption>
-                        )}
-                      </figure>
-                    );
+          <div className={`mt-6 space-y-5 break-words ${sizeClass} ${leadingClass} ${fontFamily === 'serif' ? 'font-reading-serif' : ''}`}>
+            {part.paragraphs.map((para, pIdx) => {
+              // Partition paragraph sentences into text runs (<p>) and standalone image blocks (<figure>)
+              // so <figure> is NEVER illegally nested inside <p>.
+              const blocks: Array<{ kind: 'text'; sentences: typeof para.sentences } | { kind: 'image'; sentence: (typeof para.sentences)[number] }> = [];
+              let currentText: typeof para.sentences = [];
+              for (const sent of para.sentences) {
+                if (sent.imageUrl) {
+                  if (currentText.length > 0) {
+                    blocks.push({ kind: 'text', sentences: currentText });
+                    currentText = [];
                   }
-                  const isGuided = activeEvidenceGid === sent.gid;
-                  const words = sent.text.split(' ');
-                  return (
-                    <span
-                      key={sent.gid}
-                      data-sentence-gid={sent.gid}
-                      data-guided={isGuided ? 'true' : 'false'}
-                      className="mc-sentence mr-1.5"
-                    >
-                      {words.map((w, wIdx) => {
-                        const wordGid = `${sent.gid}-w${wIdx}`;
-                        const color = highlights[wordGid];
-                        const hasNote = Boolean(notes[wordGid]);
-                        return (
-                          <span
-                            key={wordGid}
-                            data-word-gid={wordGid}
-                            data-hl-color={color}
-                            data-noted={hasNote ? 'true' : 'false'}
-                            className="mc-word"
-                            title={hasNote ? `Note: ${notes[wordGid]}` : undefined}
-                            onClick={() => handleWordClick(w, wordGid, sent.text)}
-                          >
-                            {w}
-                          </span>
-                        );
-                      })}{' '}
-                      {isGuided && (
-                        <span
-                          className="ml-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-white align-middle"
-                          style={{ backgroundColor: 'var(--mc-reading)' }}
+                  blocks.push({ kind: 'image', sentence: sent });
+                } else {
+                  currentText.push(sent);
+                }
+              }
+              if (currentText.length > 0) {
+                blocks.push({ kind: 'text', sentences: currentText });
+              }
+
+              let labelRendered = false;
+              return (
+                <div key={pIdx} className="space-y-3">
+                  {para.heading && (
+                    <h2 className="font-display m-0 text-base font-bold sm:text-lg" style={{ color: 'var(--mc-text)' }}>
+                      {para.heading}
+                    </h2>
+                  )}
+                  {blocks.map((blk, bIdx) => {
+                    if (blk.kind === 'image') {
+                      const sent = blk.sentence;
+                      return (
+                        <figure
+                          key={sent.gid}
+                          className="my-2 rounded-xl border p-2.5 text-center"
+                          style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
                         >
-                          {activeQ}
-                        </span>
-                      )}
-                    </span>
-                  );
-                })}
-              </p>
-            ))}
+                          <img
+                            src={sent.imageUrl}
+                            alt={sent.imageCaption || `${part.title} diagram`}
+                            loading="lazy"
+                            className="mx-auto max-h-96 w-auto max-w-full rounded-lg object-contain"
+                          />
+                          {sent.imageCaption && (
+                            <figcaption className="mt-1.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
+                              {sent.imageCaption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      );
+                    }
+                    const showLabel = Boolean(para.label && !labelRendered);
+                    if (showLabel) labelRendered = true;
+                    return (
+                      <p key={`p-${pIdx}-${bIdx}`} className="m-0 min-w-0 break-words">
+                        {showLabel && (
+                          <strong className="mr-2 rounded px-1.5 py-0.5 text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-reading)' }}>
+                            {para.label}
+                          </strong>
+                        )}
+                        {blk.sentences.map((sent, sIdx) => {
+                          const isGuided = activeEvidenceGid === sent.gid;
+                          const words = sent.text.split(/\s+/).filter(Boolean);
+                          return (
+                            <span key={sent.gid}>
+                              <span
+                                data-sentence-gid={sent.gid}
+                                data-guided={isGuided ? 'true' : 'false'}
+                                className="mc-sentence"
+                              >
+                                {words.map((w, wIdx) => {
+                                  const wordGid = `${sent.gid}-w${wIdx}`;
+                                  const color = highlights[wordGid];
+                                  const hasNote = Boolean(notes[wordGid]);
+                                  return (
+                                    <span key={wordGid}>
+                                      <span
+                                        data-word-gid={wordGid}
+                                        data-hl-color={color}
+                                        data-noted={hasNote ? 'true' : 'false'}
+                                        className="mc-word"
+                                        title={hasNote ? `Note: ${notes[wordGid]}` : undefined}
+                                        onClick={() => handleWordClick(w, wordGid, sent.text)}
+                                      >
+                                        {w}
+                                      </span>
+                                      {wIdx < words.length - 1 ? ' ' : null}
+                                    </span>
+                                  );
+                                })}
+                                {isGuided && (
+                                  <span
+                                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full align-middle text-[10px] font-bold text-white"
+                                    style={{ backgroundColor: 'var(--mc-reading)' }}
+                                  >
+                                    {activeQ}
+                                  </span>
+                                )}
+                              </span>
+                              {sIdx < blk.sentences.length - 1 ? ' ' : null}
+                            </span>
+                          );
+                        })}
+                      </p>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
 
           {Object.keys(highlights).length > 0 && (

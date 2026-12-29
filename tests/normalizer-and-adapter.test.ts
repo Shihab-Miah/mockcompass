@@ -336,10 +336,44 @@ test('real-shape Series 1-21 adapters handle question_id, <input> vs <input=VAL>
     rPart.paragraphs[0].sentences[0].imageUrl,
     'https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-reading/images/a1/a1t2r2.webp'
   );
-  assert.equal(rPart.paragraphs[0].sentences[1].text, 'Commercial beekeepers migrate each spring.');
+  assert.equal(rPart.paragraphs[1].sentences[0].text, 'Commercial beekeepers migrate each spring.');
   assert.deepEqual(rPart.questions.map((q) => q.number), [13, 14, 15]); // <input=D> skipped!
   assert.equal(rPart.questions[0].acceptedRaw, 'B');
   assert.equal(rPart.questions[0].explanation, 'Q13: Set off means depart.');
+
+  // 3b. Reading paragraph splitting preserves single-section multi-paragraph & multi-section E labels
+  const multiParaPart = adaptReadingPartPayload({
+    part: 1,
+    test_text: {
+      title: 'Paragraph Split Check',
+      article: {
+        sections: [
+          {
+            title: '',
+            items: [
+              { type: '', items: [{ items: [{ sentence_gid: 'p1-s1', sentence_raw: 'First paragraph.' }] }] },
+              { type: '', items: [{ items: [{ sentence_gid: 'p2-s1', sentence_raw: 'Second paragraph.' }] }] },
+            ],
+          },
+          {
+            title: 'E',
+            items: [
+              { type: '', items: [{ items: [{ sentence_gid: 'e1-s1', sentence_raw: 'Section E para 1.' }] }] },
+              { type: '', items: [{ items: [{ sentence_gid: 'e2-s1', sentence_raw: 'Section E para 2.' }] }] },
+            ],
+          },
+        ],
+      },
+    },
+    questions: [],
+    answer_key: [],
+  });
+  assert.equal(multiParaPart.paragraphs.length, 4);
+  assert.equal(multiParaPart.paragraphs[0].label, undefined);
+  assert.equal(multiParaPart.paragraphs[0].sentences[0].text, 'First paragraph.');
+  assert.equal(multiParaPart.paragraphs[1].sentences[0].text, 'Second paragraph.');
+  assert.equal(multiParaPart.paragraphs[2].label, 'E');
+  assert.equal(multiParaPart.paragraphs[3].label, undefined);
 
   // 4. Deterministic audio branch routing: Books 1–14 -> part-1, Books 15–21 -> part-2
   const bases = {

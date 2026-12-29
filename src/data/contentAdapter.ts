@@ -1018,13 +1018,85 @@ export function adaptReadingPartPayload(rawPart: RawReadingPart, ctx?: AdaptCont
     }
   }
 
+  const partTitle = (rawPart.test_text?.title ?? `Reading Passage ${rawPart.part}`).trim();
   const paragraphs: NormalizedReadingPart['paragraphs'] = [];
   for (const sec of rawPart.test_text?.article?.sections ?? []) {
-    const sentences: NormalizedSentence[] = [];
-    collectArticleItems(sec.items, sentences, explainByQ, rawPart.part, ctx);
-    if (sentences.length > 0) {
-      paragraphs.push({ label: sec.label ?? sec.title, sentences });
+    const secLabel = (sec.label ?? sec.title ?? '').trim() || undefined;
+    let labelAssigned = false;
+    let flatRun: NormalizedSentence[] = [];
+
+    const flushFlatRun = () => {
+      if (flatRun.length === 0) return;
+      paragraphs.push({
+        label: !labelAssigned ? secLabel : undefined,
+        sentences: flatRun,
+      });
+      if (!labelAssigned && secLabel) labelAssigned = true;
+      flatRun = [];
+    };
+
+    for (const rawItem of sec.items ?? []) {
+      if (!rawItem || typeof rawItem === 'string') continue;
+
+      if (rawItem.type === 'image') {
+        flushFlatRun();
+        const imgSentences: NormalizedSentence[] = [];
+        collectArticleItems([rawItem], imgSentences, explainByQ, rawPart.part, ctx);
+        if (imgSentences.length > 0) {
+          paragraphs.push({ sentences: imgSentences });
+        }
+        continue;
+      }
+
+      // Wrapper block (paragraph / introduction) inside a section -> preserve as its own paragraph
+      if (Array.isArray(rawItem.items) && !(rawItem.sentence_raw ?? rawItem.text ?? rawItem.span ?? '').trim()) {
+        flushFlatRun();
+        const blockSentences: NormalizedSentence[] = [];
+        collectArticleItems(rawItem.items, blockSentences, explainByQ, rawPart.part, ctx);
+        if (blockSentences.length === 0) continue;
+
+        const headingCandidate = rawItem.title?.trim();
+        const heading =
+          headingCandidate && headingCandidate.toLowerCase() !== partTitle.toLowerCase()
+            ? headingCandidate
+            : undefined;
+
+        // Split out any nested image sentences so figures never sit inside a text <p>
+        let textBuf: NormalizedSentence[] = [];
+        let headingUsed = false;
+        for (const s of blockSentences) {
+          if (s.imageUrl) {
+            if (textBuf.length > 0) {
+              paragraphs.push({
+                label: !labelAssigned ? secLabel : undefined,
+                heading: !headingUsed ? heading : undefined,
+                sentences: textBuf,
+              });
+              if (!labelAssigned && secLabel) labelAssigned = true;
+              if (heading) headingUsed = true;
+              textBuf = [];
+            }
+            paragraphs.push({ sentences: [s] });
+          } else {
+            textBuf.push(s);
+          }
+        }
+        if (textBuf.length > 0) {
+          paragraphs.push({
+            label: !labelAssigned ? secLabel : undefined,
+            heading: !headingUsed ? heading : undefined,
+            sentences: textBuf,
+          });
+          if (!labelAssigned && secLabel) labelAssigned = true;
+        }
+        continue;
+      }
+
+      // Direct flat sentence item (legacy / demo section shape)
+      collectArticleItems([rawItem], flatRun, explainByQ, rawPart.part, ctx);
     }
+
+    flushFlatRun();
   }
 
   // Reading `questions` is DIRECTLY a list of question group objects (NOT wrapped in test_question).
@@ -1035,7 +1107,7 @@ export function adaptReadingPartPayload(rawPart: RawReadingPart, ctx?: AdaptCont
   return {
     partNumber: rawPart.part,
     label: `PASSAGE ${rawPart.part}`,
-    title: rawPart.test_text?.title ?? `Reading Passage ${rawPart.part}`,
+    title: partTitle,
     subtitle: rawPart.test_text?.subtitle,
     paragraphs,
     groups,
