@@ -157,6 +157,8 @@ export interface RawQuestionGroup {
   end?: number;
   image_url?: string;
   local_image?: string;
+  image?: string;
+  desc?: { image?: string } | string;
   word_bank?: Array<{ key: string; label: string }>;
   options?: Array<string | { key?: string; value?: string; label?: string }>;
   headers?: string[];

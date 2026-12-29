@@ -145,3 +145,54 @@ test('adaptWritingPayload leaves Task 2 imageUrl null and strips blocked Jumpint
   assert.equal(tasks[0].imageUrl, null); // blocked hotlink stripped!
   assert.equal(tasks[1].imageUrl, null);
 });
+
+test('normalizeQuestionGroups resolves grp.image and grp.desc.image .webp diagram fallbacks cleanly', () => {
+  const parts = adaptListeningPayload([
+    {
+      part: 2,
+      transcript: { test_text: { title: 'Map Part', audioscript: [] } },
+      questions: {
+        test_question: [
+          {
+            title: 'Q11–12',
+            type: 'map-labeling',
+            image: 'images/a21/a21t2l2.webp',
+            items: [{ number: 11, prompt: 'Cafe' }],
+          },
+          {
+            title: 'Q13–14',
+            type: 'map-labeling',
+            local_image: '',
+            desc: { image: 'images/a21/a21t2l2.webp' },
+            items: [{ number: 13, prompt: 'Library' }],
+          },
+          {
+            title: 'Q15',
+            type: 'input-note',
+            desc: 'plain string desc should not crash',
+            image: '/resource/exam/ielts/image/a21/a21t2l2.webp',
+            items: [{ number: 15, prompt: 'Gate' }],
+          },
+          {
+            title: 'Q16',
+            type: 'map-labeling',
+            desc: { image: 'https://oss.jumpinto.com/a21t2l2.webp' },
+            items: [{ number: 16, prompt: 'Pier' }],
+          },
+        ],
+      },
+      answer_key: [
+        { question_number: 11, correct_answer: 'A' },
+        { question_number: 13, correct_answer: 'B' },
+        { question_number: 15, correct_answer: 'North' },
+        { question_number: 16, correct_answer: 'C' },
+      ],
+    },
+  ]);
+
+  assert.equal(parts[0].groups[0].imageUrl, '/images/a21/a21t2l2.webp');
+  assert.equal(parts[0].groups[1].imageUrl, '/images/a21/a21t2l2.webp');
+  // Without VITE_IMAGE_CDN_BASE_URL / VITE_DATA_BASE_URL, /resource/exam/ielts/image/... safely resolves empty (no local 404)
+  assert.equal(parts[0].groups[2].imageUrl, undefined);
+  assert.equal(parts[0].groups[3].imageUrl, undefined);
+});

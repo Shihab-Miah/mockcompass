@@ -85,8 +85,8 @@ export function QuestionGroupRenderer({
         </div>
       )}
 
-      {/* Optional SVG Map / Plan or Authorized Image */}
-      {group.type === 'map-labeling' && (
+      {/* Optional SVG Map / Plan or Authorized Diagram Image */}
+      {(group.imageUrl || group.type === 'map-labeling') && (
         <div
           className="mb-4 rounded-xl border p-3"
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
@@ -95,7 +95,7 @@ export function QuestionGroupRenderer({
             <img
               src={group.imageUrl}
               alt={group.title}
-              className="mx-auto max-h-72 w-auto rounded-lg"
+              className="mx-auto max-h-72 w-auto rounded-lg object-contain"
             />
           ) : (
             <HarbourMapSvg />

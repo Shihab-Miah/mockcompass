@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AlertTriangle,
+  CheckCircle2,
   Clock,
   Eye,
   EyeOff,
@@ -51,11 +53,12 @@ export function WritingWorkspace({
   const [showSample, setShowSample] = useState(false);
   const [chartZoomOpen, setChartZoomOpen] = useState(false);
 
-  // AI Examiner drawer state
+  // AI Examiner drawer state (tracked per task so Task 1 VL/fallback badges never bleed onto Task 2)
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<{ code: string; message: string } | null>(null);
-  const [aiResult, setAiResult] = useState<WritingEvaluationResult | null>(null);
+  const [aiResults, setAiResults] = useState<Partial<Record<1 | 2, WritingEvaluationResult>>>({});
+  const aiResult = aiResults[activeTaskNum] ?? null;
 
   const chartSvgRef = useRef<SVGSVGElement>(null);
 
@@ -106,7 +109,7 @@ export function WritingWorkspace({
     setDrawerOpen(true);
     setAiLoading(true);
     setAiError(null);
-    setAiResult(null);
+    setAiResults((prev) => ({ ...prev, [activeTaskNum]: undefined }));
 
     let imageDataUrl: string | undefined;
     if (activeTaskNum === 1) {
@@ -130,7 +133,7 @@ export function WritingWorkspace({
       setAiError({ code: res.code, message: res.message });
       return;
     }
-    setAiResult(res.result);
+    setAiResults((prev) => ({ ...prev, [activeTaskNum]: res.result }));
     playSoftCue('submit', soundEnabled);
     onRecordAttempt({
       id: `att-w-${Date.now()}`,
@@ -410,15 +413,39 @@ export function WritingWorkspace({
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             {aiResult && (
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(true)}
-                className="font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-bold"
-                style={{ borderColor: 'var(--mc-brass)', backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
-              >
-                <Sparkles className="h-3 w-3" />
-                View Last Report: Band {aiResult.overall_band.toFixed(1)}
-              </button>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(true)}
+                  className="font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-bold"
+                  style={{ borderColor: 'var(--mc-brass)', backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
+                >
+                  <Sparkles className="h-3 w-3" />
+                  View Last Report: Band {aiResult.overall_band.toFixed(1)}
+                </button>
+                {activeTaskNum === 1 && aiResult.meta && (
+                  aiResult.meta.usedImage ? (
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      style={{ backgroundColor: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' }}
+                    >
+                      <CheckCircle2 className="h-3 w-3" />
+                      VL chart read
+                    </span>
+                  ) : (
+                    <span
+                      title={
+                        aiResult.meta.fallbackReason ??
+                        `Text-only grading via ${aiResult.meta.model}; chart image was not read.`
+                      }
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200"
+                    >
+                      <AlertTriangle className="h-3 w-3 shrink-0" />
+                      Text-only · chart not read
+                    </span>
+                  )
+                )}
+              </div>
             )}
             <div className="ml-auto flex items-center gap-2">
               {submitted ? (

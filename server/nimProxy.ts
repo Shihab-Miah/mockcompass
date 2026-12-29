@@ -211,16 +211,25 @@ export async function handleAiEvaluate(
           { role: 'user', content: userText },
         ];
 
+    let usedFallback = false;
+    let fallbackReason: string | undefined;
     let nimRes = await callNimWithRetry(key, AI_PRIMARY_MODEL, messages, 2600);
     // Automatic fallback to fast text model if VL fails on text-only or busy 503
     if (!nimRes.ok && !useImage) {
+      fallbackReason = `Primary model HTTP ${nimRes.status}; switched to text fallback.`;
       nimRes = await callNimWithRetry(key, AI_FALLBACK_TEXT_MODEL, messages, 2600);
+      usedFallback = true;
     } else if (!nimRes.ok && useImage && (nimRes.status === 400 || nimRes.status === 422 || nimRes.status === 503)) {
+      fallbackReason =
+        nimRes.status === 503
+          ? 'VL image screening returned HTTP 503; graded text-only without chart image.'
+          : `VL image request returned HTTP ${nimRes.status}; graded text-only without chart image.`;
       const textOnlyMessages = [
         { role: 'system', content: buildWritingSystemPrompt(wReq.taskType) },
         { role: 'user', content: `${userText}\n(Note: Visual attachment could not be processed; evaluate from essay text and prompt.)` },
       ];
       nimRes = await callNimWithRetry(key, AI_FALLBACK_TEXT_MODEL, textOnlyMessages, 2600);
+      usedFallback = true;
     }
 
     if (!nimRes.ok) {
@@ -232,7 +241,10 @@ export async function handleAiEvaluate(
       parsed.meta = {
         model: nimRes.model,
         latencyMs: Date.now() - startedAt,
-        usedImage: useImage && nimRes.model === AI_PRIMARY_MODEL,
+        usedImage: useImage && !usedFallback && nimRes.model === AI_PRIMARY_MODEL,
+        imageRequested: useImage,
+        usedFallback,
+        ...(fallbackReason ? { fallbackReason } : {}),
         evaluatedAt: Date.now(),
       };
       return { status: 200, body: { ok: true, result: parsed } };

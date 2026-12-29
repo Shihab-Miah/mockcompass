@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  AI_FALLBACK_TEXT_MODEL,
+  AI_PRIMARY_MODEL,
   clampHalfBand,
   computeSpeakingMetrics,
   extractJsonObject,
@@ -9,6 +11,7 @@ import {
   roundOfficialBandAverage,
   validateAiRequest,
 } from '../src/utils/aiParser.ts';
+import { handleAiEvaluate } from '../server/nimProxy.ts';
 import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
 
 test('clampHalfBand and roundOfficialBandAverage enforce official 0.5 IELTS increments', () => {
@@ -135,4 +138,70 @@ test('computeDashboardSummary aggregates streak, per-skill bands, and weakest qu
   assert.equal(s.overallBandEstimate, 7.0); // avg(7.0, 6.5) = 6.75 -> 7.0!
   assert.equal(s.weakQuestionTypes[0].type, 'tfng');
   assert.equal(s.weakQuestionTypes[0].pct, 25);
+});
+
+test('handleAiEvaluate records text-only fallback metadata when Task 1 VL returns HTTP 503', async () => {
+  const origFetch = globalThis.fetch;
+  const calls: string[] = [];
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(String(init?.body ?? '{}')) as { model?: string };
+    calls.push(body.model ?? '');
+    if (body.model === AI_PRIMARY_MODEL) {
+      return new Response(JSON.stringify({ error: { message: 'content safety screening is temporarily unavailable' } }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                overall_band: 6.5,
+                criteria: {
+                  task_achievement_or_response: { band: 6.5, feedback: 'Clear overview.', evidence: ['India led'] },
+                  coherence_and_cohesion: { band: 6.5, feedback: 'Well structured.', evidence: [] },
+                  lexical_resource: { band: 6.0, feedback: 'Adequate.', evidence: [] },
+                  grammatical_range_and_accuracy: { band: 6.5, feedback: 'Mostly accurate.', evidence: [] },
+                },
+                word_count_penalty_note: null,
+                top_strengths: ['Clear comparisons'],
+                priority_improvements: ['Check numbers'],
+                line_by_line_corrections: [],
+                upgraded_paragraph_example: 'Overall, India led.',
+                suggested_vocab_to_star: [],
+              }),
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  };
+
+  try {
+    const out = await handleAiEvaluate(
+      {
+        skill: 'writing',
+        taskType: 'task1',
+        prompt: 'Summarize the bar chart comparing applicant subject preferences.',
+        essay: 'The bar chart illustrates subject preferences across Bangladesh, India, and Pakistan with clear contrasts between fields.',
+        wordCount: 16,
+        imageDataUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      },
+      'test-dummy-key'
+    );
+    assert.equal(out.status, 200);
+    const result = (out.body.result ?? {}) as { meta?: Record<string, unknown> };
+    assert.equal(result.meta?.model, AI_FALLBACK_TEXT_MODEL);
+    assert.equal(result.meta?.usedImage, false);
+    assert.equal(result.meta?.imageRequested, true);
+    assert.equal(result.meta?.usedFallback, true);
+    assert.ok(String(result.meta?.fallbackReason ?? '').includes('503'));
+    assert.ok(calls.includes(AI_PRIMARY_MODEL));
+    assert.ok(calls.includes(AI_FALLBACK_TEXT_MODEL));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

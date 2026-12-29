@@ -63,6 +63,9 @@ export interface WritingEvaluationResult {
     model: string;
     latencyMs: number;
     usedImage: boolean;
+    imageRequested?: boolean;
+    usedFallback?: boolean;
+    fallbackReason?: string;
     evaluatedAt: number;
   };
 }

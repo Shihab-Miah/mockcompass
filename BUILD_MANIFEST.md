@@ -4,10 +4,10 @@
 - **Remote**: `https://github.com/Shihab-Miah/mockcompass` (currently `PUBLIC` on GitHub — review orphan branch visibility before pushing! Local-only commit, NOT pushed.)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
-- **Build Artifact Sizes** (`pnpm build`, exit `0`, built in `11.78s`):
+- **Build Artifact Sizes** (`pnpm build`, exit `0`, built in `20.00s`):
   - `dist/index.html`: `1.77 kB` (gzip `0.88 kB`)
   - `dist/assets/index-CK5U-v9H.css`: `38.53 kB` (gzip `8.34 kB`)
-  - `dist/assets/index-DD_FtRB7.js`: `442.72 kB` (gzip `126.76 kB`)
+  - `dist/assets/index-C1IBKBDw.js`: `444.03 kB` (gzip `127.15 kB`)
 
 ## Design System (Stitch MCP + `modern-web-guidance` + `motion-director`)
 - Stitch project: `projects/16788532430330046222` (`PRIVATE`)
@@ -45,8 +45,14 @@
   - `tests/ai-and-history.test.ts` (7 new tests — AI JSON parsing, `<think>` stripping, band rounding, WPM/fillers, validation, dashboard summary)
 
 ## Live Verification Summary
-- **`pnpm test:unit`**: `16 / 16 PASS`, `0 FAIL` (`2635.86ms`).
+- **`pnpm test:unit`**: `18 / 18 PASS`, `0 FAIL` (`2908.56ms`).
 - **`pnpm typecheck && pnpm build`**: Exit `0`.
+- **v0.3.1-local patch (`2026-12-29`)**:
+  - Added `image?: string` and `desc?: { image?: string } | string` to `RawQuestionGroup` (`src/types/ielts.ts`) and `local_image || image_url || image || desc?.image` fallback in `normalizeQuestionGroups` (`src/data/contentAdapter.ts`).
+  - Updated `src/components/QuestionRenderer.tsx` to render `group.imageUrl` for any question group type (not just `map-labeling`) with `object-contain`.
+  - Extended `WritingEvaluationResult['meta']` (`src/utils/aiParser.ts` + `server/nimProxy.ts`) with `imageRequested`, `usedFallback`, and `fallbackReason`, tracked AI results per task in `src/components/WritingWorkspace.tsx`, and added compact amber **Text-only fallback · Chart not read** badges in both `AiExaminerDrawer.tsx` and `WritingWorkspace.tsx`.
+  - Verified env-injected `VITE_IMAGE_CDN_BASE_URL` and `VITE_AUDIO_CDN_BASE_URL` compile cleanly via `$TMPDIR` Vite build; confirmed `VITE_AUDIO_SOURCE` is unused by `src/config/buildMeta.ts` (intentional — `AUDIO_STORAGE_GUIDE.md` avoids hardcoding GitHub orphan-branch audio streaming).
+  - Synced owner `.webp` media note: `173/173` HD `.webp` (`0` JPGs, `0` `Serial24` hotlinks), `data-listening` `49` (incl. `a21t2l2.webp`), `data-reading` `40`, `data-writing` `84`, `420` JSON refs updated, backup at `05_🗄️_ORIGINAL_IMAGES_JPG_BACKUP/`.
 - **Secret Leak Check**: `grep -rn 'nvapi-' dist/ src/ tests/ index.html api/ vite.config.ts server/` → `0` matches. `.env.local` gitignored (`chmod 600`), not in `git status`.
 - **Hotlink Check**: Only `BLOCKED_HOTLINK_HOSTS` array inside `src/config/buildMeta.ts` references `jumpinto.com`.
 - **Live NVIDIA NIM Tests**:

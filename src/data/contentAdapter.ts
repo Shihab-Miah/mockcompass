@@ -217,6 +217,8 @@ function normalizeQuestionGroups(
       })
     );
 
+    const descImage = grp.desc && typeof grp.desc === 'object' ? grp.desc.image : undefined;
+    const rawGroupImage = grp.local_image || grp.image_url || grp.image || descImage;
     const nums = questions.map((q) => q.number);
     return {
       id: grp.group_id ?? `p${partNumber}-g${gIdx}`,
@@ -230,7 +232,7 @@ function normalizeQuestionGroups(
       headers: grp.headers,
       tableRows,
       summaryTemplate: grp.summary_lines,
-      imageUrl: resolveImageUrl(grp.local_image ?? grp.image_url) || undefined,
+      imageUrl: resolveImageUrl(rawGroupImage) || undefined,
       questions,
     };
   });

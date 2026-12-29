@@ -291,12 +291,23 @@ function WritingReportBody({
           <p className="font-display text-4xl font-bold" style={{ color: 'var(--mc-brand)' }}>
             Band {data.overall_band.toFixed(1)}
           </p>
-          {data.meta?.usedImage && (
+          {data.meta?.usedImage ? (
             <span className="mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-reading)' }}>
               <CheckCircle2 className="h-3 w-3" />
               Visual chart verified by VL examiner
             </span>
-          )}
+          ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
+            <span
+              title={
+                data.meta.fallbackReason ??
+                `Chart image was not read (${data.meta.model}). Evaluate visual numbers carefully.`
+              }
+              className="mt-1 inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200"
+            >
+              <AlertTriangle className="h-3 w-3 shrink-0" />
+              Text-only fallback · Chart not read ({data.meta.model.split('/').pop()})
+            </span>
+          ) : null}
         </div>
         {data.word_count_penalty_note && (
           <p className="max-w-xs rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] font-medium text-amber-800 dark:text-amber-200">
