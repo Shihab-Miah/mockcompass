@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Australian Bureau of Meteorology: Weather Data to Forecast Process",
+    "requirement": [
+      "The diagram below shows how the Australian Bureau of Meteorology collects up-to-the-minute information on the weather in order to produce reliable forecasts.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a1/a1t2w1.webp",
+    "local_image": "images/a1/a1t2w1.webp",
+    "sample": [
+      "The diagram outlines the Australian Bureau of Meteorology's process for gathering weather data and creating forecasts.",
+      "Initially, incoming information is collected through three primary tools: satellites, radar, and drifting buoys. Satellites supply satellite photos, radar generates images on its screen, and drifting buoys provide data for synoptic charts.",
+      "These data sources feed into the analysis and forecasting stage. The satellite photo, radar screen information, and synoptic chart are processed, with all data integrated into a computer system. This system prepares the weather broadcast by consolidating the analyzed data.",
+      "Finally, the forecasts are distributed via multiple channels. Television (through newsreaders), radio, and recorded announcements serve as the final dissemination methods.",
+      "The process demonstrates a systematic workflow - from data collection via diverse technologies, through analysis and computer-based preparation, to widespread broadcasting - ensuring accurate and timely weather predictions. Each step is interconnected, highlighting the reliance on advanced technology and multi-source data integration."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Wealthy Nations Share Wealth with Poorer Ones or Is It Poorer Nations' Responsibility?",
+    "requirement": [
+      "Should wealthy nations be required to share their wealth among poorer nations by providing such things as food and education? Or is it the responsibility of the governments of poorer nations to look after their citizens themselves?",
+      "Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The question of whether affluent countries should redistribute resources to poorer nations sparks complex ethical and practical debates. While wealthier nations bear moral obligations to address global inequality, sustainable progress ultimately depends on domestic governance reforms in developing countries.",
+      "Economically advanced nations possess both capacity and historical responsibility to assist. Centuries of colonial exploitation disrupted natural development trajectories in regions like Africa, where arbitrary border creations and resource extraction created lasting instability. Modern initiatives such as Norway's vocational training programs in Kenya demonstrate how targeted aid can break poverty cycles without creating dependency. Similarly, international vaccine-sharing during the COVID-19 pandemic proved collective action saves lives while preventing global economic paralysis.",
+      "However, external assistance cannot substitute functional governance. Rwanda's post-genocide recovery illustrates how national leadership transforms societies. By prioritizing gender equality and technology adoption, the country achieved 70% parliamentary female representation and became Africa's tech hub. Conversely, Venezuela's oil wealth failed to benefit citizens due to corruption, proving resources alone guarantee nothing. Lasting change requires institutional reforms combating graft, improving tax systems, and investing in human capital - tasks only local governments can sustainably execute.",
+      "The solution lies in conditional partnerships. The European Union's trade agreements with Southeast Asian nations exemplify this approach, offering market access contingent on labor rights improvements and environmental protections. Such models create mutual benefits while respecting national sovereignty. International bodies like the World Bank should similarly tie infrastructure loans to transparency measures, ensuring aid effectiveness without imposing foreign ideologies.",
+      "Ultimately, global poverty is a shared challenge requiring shared solutions. Wealthy nations must provide technical and financial support, but recipient countries must demonstrate commitment to equitable governance. Only through this balanced cooperation can we address inequality's root causes rather than merely treating its symptoms."
+    ]
+  }
+]

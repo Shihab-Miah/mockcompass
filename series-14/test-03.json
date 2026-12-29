@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Process of Electricity Generation in a Hydroelectric Power Station",
+    "requirement": [
+      "The diagram below shows how electricity is generated in a hydroelectric power station.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a14/a14t3w1.webp",
+    "local_image": "images/a14/a14t3w1.webp",
+    "sample": [
+      "The diagram illustrates the process of electricity generation in a hydroelectric power station.",
+      "Water from the river is stored in a high-level reservoir behind a dam. During the day, the intake is open, and water flows down through a channel to the power station. As the water passes through reversible turbines, it drives the generator to produce electricity, which is then transmitted to the national grid via power lines. The used water then enters a low - level reservoir.",
+      "At night, when electricity demand is lower, the intake is closed. The reversible turbines switch function and act as pumps. They take water from the low-level reservoir and pump it back up to the high-level reservoir, ready for the next day's electricity generation. ",
+      "This system effectively utilizes the gravitational potential energy of water to generate electricity, and the reversible turbines play a crucial role in both electricity production during the day and water recycling at night, making it a sustainable and efficient power-generation method."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Is Music a Good Way to Unite People of Different Cultures and Ages?",
+    "requirement": [
+      "Some people say that music is a good way of bringing people of different cultures and ages together.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The idea that music bridges cultural and generational divides is a powerful one, and I wholeheartedly agree with its transformative potential. While challenges like cultural preferences or generational tastes exist, music's unique ability to evoke emotions and create shared experiences far outweighs these barriers.",
+      "One compelling example of music's unifying power is its role in global events. The Olympic Games, for instance, often feature anthems that blend diverse cultural elements. When artists from different countries collaborate on a theme song, such as \"We Are the World\" for famine relief or \"Waka Waka\" for the FIFA World Cup, these melodies transcend language and geography. People across continents sing along, not just because of the tune, but because the music conveys universal messages of hope, unity, and celebration.",
+      "Music also fosters intergenerational bonds. Families, for example, frequently bond over shared playlists during gatherings. A grandmother might introduce her grandchildren to jazz standards, while the younger generation shares modern pop or hip-hop. This exchange creates mutual respect and understanding. Similarly, iconic artists like The Beatles or Bob Dylan continue to resonate with new generations, proving that timeless melodies can erase age gaps. Conversely, collaborations between established and emerging artists, such as Elton John and Ed Sheeran's \"Merry Christmas\", attract listeners of all ages, merging classic and contemporary styles.",
+      "Critics might argue that cultural or generational differences limit music's reach. For instance, traditional Japanese gagaku or Peruvian panpipe music may not appeal to everyone. However, even these genres find global appreciation through platforms like streaming services or international festivals, where curiosity and exposure override initial unfamiliarity.",
+      "In conclusion, music serves as a universal language that unites people across cultures and generations. Whether through global events, family interactions, or digital platforms, its capacity to evoke emotions and build connections remains unparalleled. While diversity in tastes exists, music's inherent ability to create shared meaning ensures it remains a powerful force for harmony in an increasingly divided world."
+    ]
+  }
+]

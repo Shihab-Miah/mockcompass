@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "UK Residents' Overseas Visits (1994 - 1998): Purposes and Destinations",
+    "requirement": [
+      "The first chart below shows the results of a survey which sampled a cross-section of 100,000 people asking if they travelled abroad and why they travelled for the period 1994-98. The second chart shows their destinations over the same period.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a2/a2t3w1.webp",
+    "local_image": "images/a2/a2t3w1.webp",
+    "sample": [
+      "The two charts depict UK residents' overseas visits between 1994 and 1998, focusing on travel purposes and destinations. Holiday travel emerged as the primary motive, while Western Europe dominated as the preferred destination.",
+      "In terms of purpose, holiday visits were the most significant category, increasing steadily from 15,246 in 1994 to 20,700 in 1998. Business trips and visits to friends/relatives also rose: business travel grew from 3,155 to 3,957, and visits to friends/relatives increased from 2,689 to 3,181. \"Other reasons\" fluctuated but remained marginal. The total number of overseas visits climbed from 22,072 in 1994 to 28,828 in 1998.",
+      "For destinations, Western Europe was overwhelmingly popular. In 1994, it accounted for approximately 19,000 visits, peaking near 25,000 by 1998, having experienced a slight dip in 1995. In contrast, North America and \"Other Areas\" attracted far fewer visitors, despite slight increases over the years. North America's numbers stayed below 2,000 annually, while \"Other Areas\" remained around 2,500.",
+      "This highlights that UK residents predominantly chose Western Europe for their trips, aligning with the rising trend in holiday travel over the period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Is Capital Punishment Essential to Control Violence?",
+    "requirement": [
+      "Without capital punishment (the death penalty) our lives are less secure and crimes of violence increase. Capital punishment in essential to control violence in society.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The belief that capital punishment ensures public safety by deterring violent crime remains controversial. While the death penalty might theoretically discourage extreme offenses, I disagree that it is essential for controlling violence in modern societies due to its questionable effectiveness and the availability of superior alternatives.",
+      "Proponents argue that the ultimate punishment creates psychological barriers against severe crimes. However, evidence from criminology studies reveals inconsistent results. In Canada, where capital punishment was abolished in 1976, homicide rates initially decreased from 3.09 per 100,000 people to 1.76 by 2020. Conversely, Japan maintains the death penalty but recorded comparable homicide rates (0.2 per 100,000) to Norway (0.5), which emphasizes rehabilitation over retribution. This paradox suggests that societal stability stems more from effective governance and social equality than punitive measures.",
+      "More critically, alternative approaches demonstrate better crime prevention outcomes. Portugal's radical drug decriminalization policy combined with rehabilitation programs reduced opioid-related deaths by over 80% within fifteen years, showing how addressing root causes outperforms harsh penalties. Singapore's combination of moderate corporal punishment with intensive community policing and education initiatives maintains exceptionally low violent crime rates without frequent executions. These examples prove that sustained public safety requires comprehensive strategies addressing poverty reduction, mental health support, and educational access rather than relying on extreme punishments.",
+      "While the death penalty might satisfy emotional demands for justice in extreme cases, its practical value in crime prevention remains unproven. Modern societies achieve better security through systematic social investments and proportionate legal consequences. The belief in capital punishment as a necessity reflects outdated punitive thinking rather than evidence-based solutions to violence."
+    ]
+  }
+]

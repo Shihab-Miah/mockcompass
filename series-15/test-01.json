@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Coffee and Tea Buying and Drinking Habits in Five Australian Cities",
+    "requirement": [
+      "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a15/a15t1w1.webp",
+    "local_image": "images/a15/a15t1w1.webp",
+    "sample": [
+      "The given bar chart illustrates the buying and consumption patterns of coffee and tea among inhabitants of five Australian cities - Sydney, Melbourne, Brisbane, Adelaide, and Hobart - spanning a four-week period.",
+      "Overall, with the exception of Adelaide, visiting a café for coffee or tea was a popular activity in all cities. Melbourne had the highest percentage of café-goers at around 63%, closely followed by Hobart at approximately 62%. Sydney also had a relatively high proportion at roughly 61%. Brisbane and Adelaide were less enthusiastic about café visits, with around 56% and 49% respectively.",
+      "When it came to buying instant coffee, Hobart had the highest percentage (nearly 55%), followed by Brisbane (around 53%). Sydney and Melbourne had similar figures ranging between 45% and 50%. In Adelaide, the proportion of people choosing instant coffee hovered around 50%, making it the most popular choice among Adelaide residents.",
+      "In terms of purchasing fresh coffee, Sydney led with around 44%, followed by Melbourne in the vicinity of 42%. Brisbane, Adelaide, and Hobart had lower percentages, with Brisbane and Adelaide both hovering around 34%, and Hobart at roughly 38%.",
+      "Generally, the data indicates differences in coffee and tea-related habits among the five cities, with café visits being a common preference across most of them."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Reasons and Evaluation of Home-ownership Preference in Some Countries",
+    "requirement": [
+      "In some countries, owning a home rather than renting one is very important for people.",
+      "Why might this be the case?",
+      "Do you think this is a positive or negative situation?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The cultural emphasis on homeownership over renting in certain societies stems from complex psychological and economic factors. While property ownership offers perceived stability, its societal prioritization carries significant drawbacks that merit critical examination.",
+      "Three interlinked drivers fuel this phenomenon. Firstly, property serves as a tangible store of value in economies with volatile currencies or limited investment options - many middle-class families in Argentina traditionally convert savings into real estate as protection against peso fluctuations. Secondly, homeownership often functions as a social status marker, particularly in Mediterranean cultures where multigenerational home inheritance symbolizes family continuity. Spanish families might renovate ancestral village houses despite urban relocation, viewing them as heritage rather than assets. Thirdly, legal frameworks in some nations disadvantage tenants - until recent reforms, German rental contracts offered such strong tenant protections that landlords preferred temporary leases, inadvertently pushing stability-seekers toward buying.",
+      "The societal consequences of this housing paradigm prove problematic. Young adults in Seoul exemplify the financial strain, where average apartment prices require 18 years of median income, forcing many into lifelong debt or delayed life milestones. Urban planning distortions emerge when cities like Dublin prioritize luxury developments over affordable rentals to satisfy investor demand, exacerbating housing shortages. Environmental impacts compound these issues as suburban sprawl intensifies in markets favoring detached homes - Phoenix's water crisis partially stems from unchecked desert housing expansion catering to ownership aspirations.",
+      "While property ownership provides individual security, its cultural glorification creates systemic risks. Balanced housing policies should decouple residential stability from ownership status, as demonstrated by Vienna's successful social housing model where 60% rent high-quality public apartments without stigma. Only when societies stop equating walls with worth can sustainable housing ecosystems emerge."
+    ]
+  }
+]

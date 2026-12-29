@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Consumer Spending on Different Items in Five Countries in 2002",
+    "requirement": [
+      "The table below gives information on consumer spending on different items in five different countries in 2002.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a7/a7t1w1.webp",
+    "local_image": "images/a7/a7t1w1.webp",
+    "sample": [
+      "The table compares consumer expenditure across five countries in 2002, focusing on three categories: Food/Drinks/Tobacco, Clothing/Footwear, and Leisure/Education. Turkey led in spending on Food/Drinks/Tobacco (32.14%) and Leisure/Education (4.35%), while Italy had the highest expenditure on Clothing/Footwear (9.00%).",
+      "In Food/Drinks/Tobacco, Turkey's 32.14% was significantly higher than Ireland's 28.91%, Spain's 18.80%, Italy's 16.36%, and Sweden's 15.77%. For Clothing/Footwear, Italy's 9.00% stood out, followed by Turkey (6.63%), Spain (6.51%), Ireland (6.43%), and Sweden (5.40%) - the lowest. In Leisure/Education, Turkey (4.35%) and Sweden (3.22%) spent more, while Italy (3.20%) and Ireland (2.21%) followed, with Spain having the smallest share at 1.98%.",
+      "Overall, Turkey prioritized spending on essential and leisure/education categories, whereas Italy focused more on clothing. Sweden consistently allocated the least to Food/Drinks/Tobacco and Clothing/Footwear among the countries listed."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Nature vs Nurture in Talent Development",
+    "requirement": [
+      "It is generally believed that some people are born with certain talents, for instance for sport or music, and others are not. However, it is sometimes claimed that any child can be taught to become a good sports person or musician.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate between innate talent and acquired skill in fields like sports and music has persisted for decades. While some argue that exceptional abilities are genetic gifts, others believe systematic training can cultivate excellence in any child. Both perspectives hold merit but overlook the complex interplay between biology and environment.",
+      "Proponents of natural talent often cite prodigies like Mozart, who composed symphonies at five, or sprinter Usain Bolt, whose unique muscle composition contributed to his record-breaking speed. These cases suggest biological advantages create a performance ceiling that training alone cannot breach. Neuroscientific studies reveal that predispositions like perfect pitch or fast-twitch muscle fibers do occur naturally, giving some individuals a head start. However, this view risks underestimating human adaptability - the brain's neuroplasticity allows for remarkable skill development through sustained practice.",
+      "The nurture argument gains credibility through pedagogical systems like Japan's Suzuki violin method, which produces competent musicians from ordinary children through immersive training. Football academies in Brazil demonstrate how structured coaching in favelas transforms street players into world-class athletes. Psychologist Anders Ericsson's research on deliberate practice contends that 10,000 hours of focused training can develop expertise regardless of initial aptitude. Yet this approach struggles to explain why identically trained individuals achieve differing mastery levels.",
+      "In my view, talent and training operate synergistically rather than exclusively. Innate abilities provide initial advantages but require cultivation through disciplined practice. Conversely, dedicated training can compensate for biological limitations to a significant degree, though reaching elite levels might necessitate both. The story of Beethoven composing masterpieces while deaf illustrates how acquired skill can transcend physical constraints. Ultimately, while biology might influence the starting line, persistent effort determines how far one progresses in the marathon of skill development."
+    ]
+  }
+]

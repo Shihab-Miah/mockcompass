@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Processes of Cement Production and Concrete Making",
+    "requirement": [
+      "The diagrams below show the stages and equipment used in the cement-making process, and how cement is used to produce concrete for building purposes.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a8/a8t3w1.webp",
+    "local_image": "images/a8/a8t3w1.webp",
+    "sample": [
+      "The diagrams detail the processes of cement production and its use in making concrete.",
+      "Cement production involves several stages: first, limestone and clay are crushed into a powder, which is then mixed. This mixture enters a rotating heater, where heat transforms it into a new material. Afterward, the material is ground into fine cement using a grinder and finally packaged into bags.",
+      "For concrete production, cement (15%) is combined with sand (25%), gravel (50%, small stones), and water (10%) in a concrete mixer. The ingredients are blended thoroughly to create concrete.",
+      "A key comparison highlights the complexity difference: cement production requires multiple steps - crushing, mixing, heating, and grinding - using specialized equipment like crushers and grinders. In contrast, concrete production is simpler, focusing on mixing pre-made cement with other materials in specific proportions. Thus, cement serves as a foundational component in the more straightforward concrete-making process."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Petrol Price Hike: Best Solution for Traffic and Pollution?",
+    "requirement": [
+      "Increasing the price of petrol is the best way to solve growing traffic and pollution problems.",
+      "To what extent do you agree or disagree?",
+      "What other measures do you think might be effective?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Raising fuel costs is often proposed as a primary solution to traffic congestion and environmental damage, but I believe this approach alone is insufficient. While increasing petrol prices might reduce car usage to some extent, it disproportionately affects lower-income groups and fails to address systemic issues. Practical alternatives exist that could yield better long-term results without exacerbating social inequality.",
+      "Higher petrol prices could temporarily discourage unnecessary car trips, as seen in Norway's 2022 carbon tax adjustments that reduced urban traffic by 8%. However, this strategy becomes less effective when commuters lack alternatives. Office workers in car-dependent cities like Los Angeles continued driving despite fuel price hikes because inadequate public transport left them no choice. Moreover, this measure unfairly burdens essential workers like nurses and delivery drivers who cannot avoid daily commuting.",
+      "More equitable solutions should focus on transforming transportation infrastructure. Amsterdam's bicycle-friendly urban redesign decreased car reliance from 40% to 22% of trips within a decade through dedicated cycling lanes and bike-sharing systems. Similarly, Seoul's investment in electric buses and subway expansions reduced traffic-related emissions by 15% while maintaining affordable fares. These systemic changes provide accessible alternatives rather than punishing drivers financially.",
+      "Complementary measures could include congestion charges for city centers, as successfully implemented in London, where traffic decreased by 30% in charged zones. Workplace initiatives like mandatory remote work days for desk-based employees, tested by major tech companies in Berlin, also show promise in reducing rush-hour gridlock. Such targeted strategies address root causes of traffic and pollution without penalizing low-income citizens for essential travel.",
+      "In conclusion, while fuel price increases might contribute marginally to solving transportation issues, lasting solutions require infrastructure modernization and policy innovations that make sustainable choices convenient and affordable. A combination of improved public transit, urban planning reforms, and smart regulations would prove more effective and socially just than simply making driving more expensive."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Spending on Six Consumer Goods in Four European Countries",
+    "requirement": [
+      "The chart below shows the amount spent on six consumer goods in four European countries.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a3/a3t2w1.webp",
+    "local_image": "images/a3/a3t2w1.webp",
+    "sample": [
+      "The bar chart illustrates the expenditure on six consumer goods - personal stereos, tennis rackets, perfumes, CDs, toys, and photographic film - in four European countries: Germany, Italy, France, and Britain. Overall, Britain consistently recorded the highest spending across all goods, while spending patterns varied significantly among the nations.",
+      "For CDs, Britain led with expenditures exceeding 160,000 pounds, far surpassing Germany's approximately 150,000 pounds. In the toys category, Britain again topped the chart, spending nearly 170,000 pounds, while Germany's expenditure remained the lowest. Photographic film saw a similar trend: Britain spent over 170,000 pounds, outpacing France (between 160,000 and 170,000 pounds), Italy (slightly under 160,000 pounds), and Germany (nearly 150,000 pounds).",
+      "Regarding other goods, France consistently recorded the lowest expenditures. Britain demonstrated the highest spending on perfumes (£160,000), compared to France's roughly £145,000 - the lowest among the four countries. Similarly, France spent the least on tennis rackets (£140,000+), contrasting sharply with Britain's nearly £155,000. For personal stereos, Britain's expenditure (£155,000) exceeded both Germany and France's approximately £145,000.",
+      "In summary, Britain emerged as the highest spender across all consumer goods, while each country exhibited distinct preferences, reflecting varied consumption habits among the four nations."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Traditional Skills and Ways of Life Be Preserved Amid Technological Development?",
+    "requirement": [
+      "When a country develops its technology, the traditional skills and ways of life die out. It is pointless to try and keep them alive.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The relationship between technological advancement and the survival of traditional practices remains a complex issue. While I acknowledge that certain outdated methods naturally fade with progress, I firmly disagree with the notion that preserving cultural heritage is meaningless. Traditional skills and lifestyles maintain cultural identity while coexisting with modern innovations when managed thoughtfully.",
+      "Firstly, traditional practices form the foundation of a nation's unique character. Japan exemplifies this balance, where bullet trains and robotics coexist with tea ceremonies and kimono-making. These traditions attract global tourism while fostering national pride. Similarly, India preserves ancient yoga and Ayurvedic practices alongside its booming IT industry. Such cultural assets provide psychological stability in rapidly changing societies and serve as creative inspiration for modern designers, chefs, and artists worldwide.",
+      "Economically, heritage conservation creates sustainable livelihoods. In Italy, generations-old glassblowing workshops in Murano thrive by supplying luxury markets, proving traditional craftsmanship can adapt to contemporary demands. Norway's stave churches employ medieval woodworking techniques while using modern preservation technologies, demonstrating how old and new methods can collaborate. These examples show that tradition and technology aren't mutually exclusive but can form symbiotic relationships.",
+      "However, clinging to impractical traditions without adaptation is indeed futile. Traditional farming methods using ox-drawn plows have reasonably given way to mechanized agriculture to feed growing populations. The key lies in selective preservation - maintaining traditions that hold cultural, artistic, or practical value while letting obsolete practices evolve naturally. Governments and communities should document endangered traditions through digital archives and apprenticeship programs rather than artificially sustaining irrelevant customs.",
+      "Ultimately, preserving worthwhile traditions alongside technological progress enriches human civilization. This balanced approach allows societies to advance without losing their soul, creating diverse global cultures where innovation and heritage inform each other."
+    ]
+  }
+]

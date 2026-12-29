@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Sugar Manufacturing Process from Sugar Cane",
+    "requirement": [
+      "The diagram below shows the manufacturing process for making sugar from sugar cane.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a16/a16t2w1.webp",
+    "local_image": "images/a16/a16t2w1.webp",
+    "sample": [
+      "The diagram illustrates the step-by-step process of producing sugar from sugar cane.",
+      "The process commences with the growing stage, where sugar canes are cultivated for 12 to 18 months. Once mature, the canes enter the harvesting phase, which can be carried out either mechanically, using a harvester to cut and load the canes, or manually by workers.",
+      "Next, the harvested sugar canes are sent for crushing. This step extracts the juice from the canes. The obtained juice then proceeds to the purification stage, passing through a limestone filter to remove impurities.",
+      "After purification, the juice is transferred to an evaporator. Here, the juice is concentrated into syrup by heating. Subsequently, the syrup is put into a centrifuge, which separates the sugar crystals from the syrup.",
+      "Finally, the separated sugar crystals are dried and cooled, resulting in the finished sugar product ready for use or distribution.",
+      "Overall, the process is a well-defined sequence of agricultural and industrial steps, from the growth of sugar canes to the production of refined sugar."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Businesses' Emphasis on New Products: Reasons and Impact",
+    "requirement": [
+      "In their advertising, businesses nowadays usually emphasise that their products are new in some way.",
+      "Why is this? Do you think it is a positive or negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Businesses increasingly highlight the novelty of their products in advertisements primarily due to market competition and evolving consumer psychology. In saturated markets where similar items exist, emphasizing new features helps companies differentiate themselves. Consumers, particularly younger generations raised in fast-paced digital environments, often associate innovation with progress and quality. This creates a cycle where businesses feel compelled to continuously present updates to maintain relevance.",
+      "This trend has both constructive and problematic aspects. Positively, it drives technological advancement and creative problem-solving. Smartphone manufacturers like Apple and Samsung, for instance, have consistently introduced improved camera systems and battery technologies through this competitive process. Similarly, furniture companies like IKEA now develop space-saving modular designs to address urban housing challenges, demonstrating how market demands spur practical innovation. These developments frequently translate to better user experiences and expanded consumer choices.",
+      "However, the obsession with novelty risks promoting wasteful consumption patterns. Fast fashion brands releasing weekly clothing collections exemplify this issue, as garments are often discarded after minimal use despite being labeled \"new.\" Research by the Ellen MacArthur Foundation reveals that such practices contribute significantly to textile waste, with 73% of clothing ending up in landfills. Moreover, superficial updates like repackaged snacks with identical ingredients mislead customers seeking genuine improvements.",
+      "While the emphasis on newness accelerates innovation cycles, its benefits depend on ethical implementation. Governments and industry bodies should incentivize meaningful upgrades over cosmetic changes. For example, Germany's Blue Angel certification rewards products with verifiable environmental advantages rather than mere novelty claims. When businesses prioritize substantial improvements aligned with societal needs, this marketing strategy becomes a force for progress rather than exploitation."
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Japanese Tourists Abroad (1985 - 1995) and Australia's Market Share",
+    "requirement": [
+      "The charts below show the number of Japanese tourists travelling abroad between 1985 and 1995 and Australia's share of the Japanese tourist market.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a3/a3t1w1.webp",
+    "local_image": "images/a3/a3t1w1.webp",
+    "sample": [
+      "The two charts illustrate the number of Japanese tourists traveling abroad and Australia's share of Japan's tourist market from 1985 to 1995. Overall, the number of Japanese tourists abroad showed a consistent upward trend, while Australia's market share experienced fluctuations with an overall growth.",
+      "In the first chart, the number of Japanese tourists traveling overseas rose steadily. Starting at around 5 million in 1985, it rose to about 6 million in 1986 and continued increasing until reaching approximately 11 million in 1990. After a minor dip to nearly 10 million in 1991, the figure resumed growth and eventually peaked at approximately 15 million by 1995, reflecting a tripling over the decade.",
+      "For Australia's share, the second chart shows significant changes. Australia's market share was around 2% in 1985, then rapidly increased to nearly 5% by 1988. After a slight drop to just over 4% in 1989, the share resumed growth. It reached marginally above 6% in 1993, the highest point, before a minor decline to about 6% in 1994. Despite these fluctuations, Australia's share demonstrated a clear upward trend overall, aligning with the growing number of Japanese tourists exploring international destinations."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Role of Popular Sporting Events in Easing Tensions and Releasing Patriotism",
+    "requirement": [
+      "Popular events like the football World Cup and other international sporting occasions are essential in easing international tensions and releasing patriotic emotions in a safe way.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "International sporting spectacles undoubtedly serve as temporary bridges between nations, but their capacity to resolve deep-rooted geopolitical conflicts remains debatable. While events like the World Cup foster camaraderie through shared passions, their influence on easing international tensions should not be overstated.",
+      "On one hand, global tournaments create neutral platforms for dialogue. The 2018 Winter Olympics witnessed an unprecedented joint Korean women's hockey team, symbolizing thawing relations between North and South Korea. Similarly, cricket matches between India and Pakistan consistently demonstrate how athletic rivalries can channel nationalist sentiments into healthy competition rather than hostility. During these events, fans from conflicting nations often bond over their mutual love for the sport, forming interpersonal connections that transcend political narratives.",
+      "However, the notion that such events fundamentally ease tensions often ignores their limitations. The FIFA World Cup in Qatar faced boycotts from Western nations over human rights concerns, exacerbating cultural divides rather than healing them. Moreover, Russia's exclusion from international competitions following the Ukraine conflict confirms that sports diplomacy collapses when core national interests are at stake. These examples reveal that athletic events reflect existing political climates more than they reshape them.",
+      "Regarding patriotic expression, while tournaments provide controlled outlets for national pride, this emotional release remains superficial. Brazilian street celebrations during World Cup victories don't address systemic inequality, just as Argentine euphoria over Messi's triumphs doesn't resolve economic crises. Worse still, unchecked nationalism in sports occasionally sparks violence, as seen in the 2020 Euro Cup final riots in London.",
+      "In conclusion, while international sports events offer valuable opportunities for cultural exchange and emotional expression, they function more as social lubricants than conflict solutions. True diplomatic progress requires sustained political efforts beyond stadiums and arenas. Athletic competitions can momentarily pause tensions but rarely erase their causes."
+    ]
+  }
+]

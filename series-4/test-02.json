@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Electricity Demand in England (Winter vs Summer) and Home Usage",
+    "requirement": [
+      "The graph below shows the demand for electricity in England during typical days in winter and summer. The pie chart shows how electricity is used in an average English home.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a4/a4t2w1.webp",
+    "local_image": "images/a4/a4t2w1.webp",
+    "sample": [
+      "The line graph depicts England's daily electricity demand in winter and summer, while the pie chart outlines household electricity usage.",
+      "Winter demand is notably higher, peaking above 40,000 units, compared to summer's peak at 20,000 units. In winter, demand surges in the morning, remains stable in the afternoon, and peaks again in the evening. Summer shows a more stable pattern with a small afternoon increase, a midday dip, and a modest evening spike.",
+      "For home electricity use, heating rooms and water dominates at 52.5%. Ovens, kettles, and washing machines account for 17.5%, while lighting, TV, radio (15%), and appliances like vacuum cleaners (15%) make up the remaining shares.",
+      "The stark winter-summer demand difference correlates with heating needs, as highlighted in the pie chart. Winter's higher demand directly reflects increased reliance on heating, underscoring how seasonal requirements shape electricity consumption patterns in England."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Elusive Definition and Key Factors of Happiness",
+    "requirement": [
+      "Happiness is considered very important in life.",
+      "Why is it difficult to define?",
+      "What factors are important in achieving happiness?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The concept of happiness remains universally valued yet notoriously challenging to define due to its subjective nature. While philosophers and psychologists have debated its meaning for centuries, modern individuals continue to interpret it through personal lenses shaped by cultural, social, and psychological factors.",
+      "The difficulty in defining happiness primarily stems from its emotional relativity. What constitutes joy for a community-oriented farmer in Vietnam - perhaps a successful harvest celebrated with neighbors - might differ entirely from a Swedish entrepreneur's satisfaction in launching an eco-friendly startup. Cultural conditioning plays a significant role, as collectivist societies often equate happiness with familial harmony, whereas individualistic cultures may prioritize self-actualization. Moreover, the evolving nature of human desires complicates definitions - achieving academic success might bring temporary euphoria to students, but this often gives way to new aspirations.",
+      "Three fundamental elements appear crucial in pursuing happiness. First, self-awareness enables individuals to identify authentic sources of fulfillment rather than chasing socially prescribed goals. A teacher finding purpose in mentoring underprivileged students exemplifies this principle. Second, meaningful social connections serve as happiness anchors, evidenced by Denmark's emphasis on \"hygge\" (communal coziness) correlating with high life satisfaction rates. Finally, psychological resilience allows people to maintain equilibrium during adversity, as demonstrated by communities rebuilding after natural disasters through collective effort rather than material wealth.",
+      "Ultimately, happiness manifests as an ongoing process rather than a fixed destination. While its definition resists standardization, cultivating personal authenticity, nurturing relationships, and developing emotional adaptability emerge as universal pathways to this elusive state. The Norwegian practice of \"friluftsliv\" (open-air living), which combines self-reflection, social bonding, and nature immersion, beautifully encapsulates this multidimensional approach to well-being."
+    ]
+  }
+]

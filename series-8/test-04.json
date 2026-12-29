@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Goods Transport Quantities in UK by Mode (1974 - 2002)",
+    "requirement": [
+      "The graph below shows the quantities of goods transported in the UK between 1974 and 2002 by four different modes of transport.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a8/a8t4w1.webp",
+    "local_image": "images/a8/a8t4w1.webp",
+    "sample": [
+      "The line graph illustrates the quantities of goods transported in the UK between 1974 and 2002 using four modes: road, water, rail, and pipeline. Overall, road transport remained the dominant method, while pipeline transport showed steady growth over the period.",
+      "Road transport started at approximately 70 million tonnes in 1974 and increased consistently, reaching nearly 100 million tonnes by 2002. Water transport also demonstrated a steady upward trend, rising from below 40 million tonnes to roughly 65 million tonnes. In contrast, rail transport fluctuated: it began relatively high, experienced a significant drop in the 1980s, and then showed a slight recovery toward the end of the period. Pipeline transport, starting from a minimal volume, grew steadily to over 20 million tonnes by 2002.",
+      "A key comparison highlights road's unwavering dominance, with its upward trajectory outpacing other modes. Water transport's steady growth contrasts with rail's instability, while pipeline's slow but consistent rise reflects a gradual shift in transportation preferences. These trends underscore the varying popularity and reliability of different transport methods over the 28-year span."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Causes and Solutions for Increasing Weight and Decreasing Health in Some Countries",
+    "requirement": [
+      "In some countries the average weight of people is increasing and their levels of health and fitness are decreasing.",
+      "What do you think are the causes of these problems and what measures could be taken to solve them?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The rising prevalence of obesity and declining health standards globally stem from interconnected lifestyle shifts and environmental factors. Two primary causes appear most significant: sedentary habits reinforced by modern work culture and the widespread availability of nutrient-poor processed foods. ",
+      "Firstly, physical inactivity has become normalized through office-based employment and digital leisure activities. In urban Brazil, for instance, white-collar workers average only 3,000 daily steps compared to 18,000 steps among traditional farming communities. This energy imbalance worsens with prolonged screen time - American teenagers now spend 7.5 hours daily on electronic devices, replacing outdoor activities. Secondly, food industries prioritize shelf-stable products over nutritional value. Supermarket aisles in Mexico display more processed snack options than fresh produce, with high-sugar beverages occupying 40% of drink sections. These dietary patterns particularly affect low-income families, as seen in South Africa where canned foods constitute 60% of weekly groceries due to affordability and storage convenience.",
+      "Addressing this requires systemic changes rather than individual blame. Governments could mandate \"active design\" in urban planning, as demonstrated by Copenhagen's bicycle highways that increased cycling commutes by 68% within five years. Schools should implement practical nutrition education, like Japan's \"Shokuiku\" program where students plan balanced menus using local ingredients. Food corporations must reformulate products, following the UK's successful salt reduction initiative that decreased average intake by 15% through gradual recipe adjustments. ",
+      "Ultimately, reversing this health crisis demands collaborative efforts across policy, education, and industry sectors. By creating environments that naturally encourage movement and provide accessible wholesome foods, societies can reshape cultural norms around wellness without sacrificing modern conveniences."
+    ]
+  }
+]

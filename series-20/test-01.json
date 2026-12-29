@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Population Changes in New York City and Its Five Districts (1800 - 2000)",
+    "requirement": [
+      "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a20/a20t1w1.webp",
+    "local_image": "images/a20/a20t1w1.webp",
+    "sample": [
+      "The tables detail population changes in New York City and its districts (Manhattan; Brooklyn, Bronx, Queens, Staten Island) from 1800 to 2000.",
+      "Overall, New York City's total population soared over these two centuries. Manhattan's population share declined, while the other districts' population and share surged.",
+      "In 1800, the city had 79,216 people. By 1900, this jumped to 3,437,202, and further to 8,009,185 in 2000.",
+      "Manhattan held 60,515 residents (76% of the total) in 1800. By 1900, its population grew to 1,850,093 but its share dropped to 54%. By 2000, it fell to 1,538,096, making up just 19% of the total.",
+      "The other districts had 18,701 people (24% of the total) in 1800. In 1900, their population reached 1,587,109 (46% of the total). By 2000, it soared to 6,471,089, accounting for 81% of the city's population.",
+      "In short, New York City's overall population expanded dramatically. Manhattan's demographic influence waned, while the other districts became far more populous and dominant in the city's makeup."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Clean Water Be Free for Every Home?",
+    "requirement": [
+      "Access to clean water is a basic human right. Therefore every home should have a water supply that is provided free of charge. ",
+      "Do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "While access to clean water is undeniably a fundamental human right as recognized by the United Nations, the assertion that every home should receive free water supply requires careful consideration of practical sustainability and equitable resource management. I disagree with the absolute proposal of universal free water, believing instead that a balanced approach combining affordability, government responsibility, and conservation is more effective in fulfilling this right.​",
+      "First, framing water as an entirely free commodity risks encouraging waste and inefficient use, particularly in regions facing growing water scarcity. Economic theory and real-world examples demonstrate that when resources are priced at zero, consumers have fewer incentives to conserve. Free water could also strain public budgets, diverting funds from critical infrastructure upgrades needed to ensure consistent clean water supply, especially in developing nations where pipelines and purification systems are often inadequate.​",
+      "However, this does not mean denying the human right to water. The key lies in establishing a tiered pricing system that guarantees a basic monthly water allocation - sufficient for drinking, cooking, and hygiene - nearly free of charge, while charging progressively for excessive usage. This model ensures vulnerable populations are protected without promoting waste. Governments must also prioritize subsidizing water services for low-income families and investing in renewable water sources like wastewater recycling to expand accessibility without compromising fiscal stability.​",
+      "In conclusion, while the ideal of free water aligns with the moral imperative of human rights, its implementation must account for environmental sustainability and economic viability. A targeted approach that combines subsidized basic access, price signals for conservation, and robust public investment strikes a necessary balance, ensuring clean water remains a universal right without compromising the long-term capacity to deliver it."
+    ]
+  }
+]

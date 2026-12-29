@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Changes in Modes of Travel in England (1985 - 2000)",
+    "requirement": [
+      "The table below gives information about changes in modes of travel in England between 1985 and 2000.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a6/a6t2w1.webp",
+    "local_image": "images/a6/a6t2w1.webp",
+    "sample": [
+      "The table illustrates changes in travel modes in England between 1985 and 2000. Overall, the total average distance travelled per person annually increased significantly, rising from 4,740 miles in 1985 to 6,475 miles in 2000.",
+      "The most notable trend is the dramatic growth in car usage, which jumped from 3,199 miles to 4,806 miles - highlighting its dominance. Conversely, walking and bicycle travel declined: walking fell from 255 miles to 237 miles, and bicycle use dropped from 51 miles to 41 miles. Local bus travel also decreased, dropping from 429 miles to 274 miles.",
+      "However, some modes saw increases. Long-distance bus travel rose from 54 miles to 124 miles, train travel increased from 289 miles to 366 miles, and taxi use surged from 13 miles to 42 miles. The \"other\" category also expanded, growing from 450 miles to 585 miles.",
+      "These changes reflect a broader shift toward private car use and select public transport options, while non-motorized and local bus travel became less popular."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Sports Professionals Earn More Than Others?",
+    "requirement": [
+      "Successful sports professionals can earn a great deal more money than people in other important professions. Some people think this is fully justified while others think it is unfair.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The disparity in earnings between elite athletes and professionals in fields like education or healthcare sparks heated debates. While some defend sports stars' incomes as natural market outcomes, others view this wealth gap as socially irresponsible. Both perspectives hold merit but require balanced evaluation.",
+      "Proponents of high athlete salaries argue that market forces legitimately determine earnings. Global sports generate billions through broadcasting rights and sponsorships, with top performers like Cristiano Ronaldo or Naomi Osaka directly driving revenue. Their careers typically last under 15 years, facing constant injury risks and intense competition. A tennis player's decade-long career peak contrasts with a teacher's 40-year service, justifying higher short-term compensation. Moreover, athletes' earnings often fund post-retirement ventures, as seen in Serena Williams' investment initiatives.",
+      "Opponents counter that essential professions remain undervalued despite greater societal impact. Nurses during the pandemic demonstrated irreplaceable value, yet their compensation rarely reflects such critical contributions. In Sweden, teacher strikes have highlighted the paradox where educators shaping future generations earn less than hockey players. This imbalance arguably distorts youth aspirations, potentially steering talent toward lucrative sports over socially vital careers.",
+      "I believe market dynamics partially explain but don't fully justify this earnings chasm. While entertainment industries naturally reward star power, societies must consciously elevate essential workers' status through policy measures. Norway's approach of redirecting sports earnings into community athletic programs offers a balanced model, celebrating athletic achievement while reinvesting in public welfare. Ultimately, a civilization's priorities reflect not just in whom it pays, but in whom it values."
+    ]
+  }
+]

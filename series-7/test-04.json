@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Electricity Production by Fuel Source in Australia and France (1980 & 2000)",
+    "requirement": [
+      "The pie charts below show units of electricity production by fuel source in Australia and France in 1980 and 2000.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a7/a7t4w1.webp",
+    "local_image": "images/a7/a7t4w1.webp",
+    "sample": [
+      "The pie charts compare electricity production by fuel source in Australia and France in 1980 and 2000. Australia relied heavily on coal, while France shifted to nuclear power, reflecting distinct energy strategies.",
+      "In Australia, coal was the primary fuel. In 1980, it accounted for 50 units out of 100 total production. By 2000, total production rose to 170 units, with coal contributing 130 units. Hydro power increased slightly from 20 to 36 units, while natural gas and oil became negligible. Thus, coal's dominance grew, underpinning Australia's electricity supply.",
+      "France showed a dramatic shift to nuclear power. In 1980, coal, oil, and natural gas each contributed 25, 20, and 25 units (total 90). By 2000, total production reached 180 units, with nuclear power surging to 126 units. Coal and oil each remained at 25 units, while hydro and natural gas had minimal roles. This highlights France's reliance on nuclear energy.",
+      "Overall, Australia's electricity production was coal-driven, whereas France prioritized nuclear power. Both nations increased total production, but their fuel preferences diverged significantly, showcasing different approaches to energy generation."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Main Function of a University: Workplace Skills or Knowledge for Its Own Sake?",
+    "requirement": [
+      "Some people think that universities should provide graduates with the knowledge and skills needed in the workplace. Others think that the true function of a university should be to give access to knowledge for its own sake, regardless of whether the course is useful to an employer.",
+      "What, in your opinion, should be the main function of a university?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The primary purpose of universities has become a contentious issue in an era where education costs rise alongside graduate unemployment rates. While vocational training undeniably benefits students entering competitive job markets, I believe universities must balance practical skills with intellectual exploration to remain socially relevant institutions.",
+      "Proponents of workplace-oriented education rightly emphasize universities' responsibility to prepare students for economic participation. Germany's dual education system, which combines academic learning with corporate apprenticeships, demonstrates how structured skill development reduces youth unemployment. Similarly, medical schools universally require clinical rotations because theoretical knowledge alone cannot produce competent doctors. These examples confirm that profession-specific training remains vital in fields where human welfare directly depends on practical expertise.",
+      "However, reducing universities to vocational centers would impoverish human civilization. The internet itself originated from theoretical physics research at CERN, not corporate R&D departments. Philosophy graduates, though rarely directly employed as philosophers, develop critical thinking that benefits law, politics, and social activism. A university that only teaches \"employable\" skills might never have nurtured someone like Einstein, whose relativity theories initially had no commercial application but later revolutionized GPS technology. Moreover, interdisciplinary fields like bioethics or digital humanities demonstrate how abstract knowledge addresses modern dilemmas that rigid job training cannot anticipate.",
+      "Ultimately, universities serve society best by being laboratories for both applied and pure knowledge. They should equip students with transferable skills like data analysis and problem-solving while preserving space for intellectual curiosity. This balanced approach allows graduates to adapt to evolving workplaces while contributing to long-term societal progress. A computer science student studying Renaissance art history might develop user-friendly AI interfaces; an engineering major exploring philosophy could pioneer ethical AI frameworks. Such cross-pollination of practical and theoretical learning defines truly transformative education."
+    ]
+  }
+]

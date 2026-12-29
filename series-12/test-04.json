@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Geothermal Energy for Electricity Production",
+    "requirement": [
+      "The diagram below shows how geothermal energy is used to produce electricity.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a12/a12t4w1.webp",
+    "local_image": "images/a12/a12t4w1.webp",
+    "sample": [
+      "The diagram illustrates the process of generating electricity using geothermal energy. Overall, the system harnesses heat from underground hot rocks to produce steam, which powers a turbine and generator.",
+      "The process begins with cold water being pumped down an injection well to a geothermal zone 4.5 km underground, where hot rocks heat the water. The heated water is then pumped up through a production well to the surface. Next, the hot water enters a condenser, where it is converted into steam. This steam drives a turbine, which is connected to a generator. As the turbine spins, the generator produces electricity, which is transmitted via power lines. After driving the turbine, the steam cools down, likely restarting the cycle as condensed water.",
+      "This renewable energy system efficiently utilizes Earth's internal heat, converting thermal energy into electrical energy through a series of mechanical and thermodynamic processes, demonstrating a sustainable power generation method."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Children Make Their Own Choices on Everyday Matters?",
+    "requirement": [
+      "Some people believe that allowing children to make their own choices on everyday matters (such as food, clothes and entertainment) is likely to result in a society of individuals who only think about their own wishes. Other people believe that it is important for children to make decisions about matters that affect them.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over children's autonomy in daily decisions reflects broader concerns about social values. Critics argue that permitting unrestricted choices in matters like meals or leisure fosters self-centered attitudes. They observe that children who habitually select sugary snacks over vegetables or demand expensive toys may develop entitlement, prioritizing instant gratification over collective well-being. For instance, a British study revealed that 63% of parents who let children control weekend plans reported increased conflicts about family activities, suggesting such freedom might undermine cooperation skills.",
+      "Conversely, proponents of childhood decision-making emphasize its role in developing essential life competencies. When children choose their extracurricular activities or manage weekly allowances, they gradually cultivate responsibility and critical thinking. Scandinavian education systems exemplify this approach, where primary students collaboratively plan classroom rules and learning methods. This practice not only teaches negotiation skills but also demonstrates how personal choices intersect with community needs. A Swedish teenager selecting eco-friendly clothing through independent research, for example, learns to align personal preferences with environmental consciousness.",
+      "From my perspective, balanced autonomy guided by parental mentorship yields optimal outcomes. Complete freedom without context risks creating impulsive decision-makers, while excessive control stifles emotional growth. Practical solutions include offering limited options within boundaries - allowing a child to choose between broccoli and spinach at dinner, or between saving allowance for video games versus donating to animal shelters. This structured approach mirrors workplace scenarios where employees exercise creativity within professional frameworks, preparing children for real-world collaboration.",
+      "Ultimately, the goal should be nurturing individuals who make informed choices while considering broader implications. Like saplings needing both space to grow and stakes for support, children require measured independence to become socially responsible adults."
+    ]
+  }
+]

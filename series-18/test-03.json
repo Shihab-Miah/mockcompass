@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Transformation of Central Library Layout over 20 Years",
+    "requirement": [
+      "The diagram below shows the floor plan of a public library 20 years ago and how it looks now.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a18/a18t3w1.webp",
+    "local_image": "images/a18/a18t3w1.webp",
+    "sample": [
+      "The diagrams illustrate the transformation of the Central Library's layout over a span of two decades. The most striking change is the modernization of the library to accommodate technological advancements and the evolving needs of its patrons.",
+      "Twenty years ago, the library was primarily divided into sections for different types of books and media. The children's section was specifically dedicated to books, while a separate section was allocated for CDs, videos, and computer games. The adult section was bifurcated into fiction and non-fiction books. A reading room was available for newspapers and magazines, and an enquiry desk handled tickets and book returns.",
+      "Fast forward to the present day, the library has undergone significant changes. The children's section now exclusively contains fiction books, and storytelling events are a new addition. The adult section remains dedicated to fiction books, but all reference books are now consolidated into a single area. The enquiry desk has been replaced by self-service machines, reflecting the shift towards automation. Notably, the library has expanded its services to include a computer room and a café, catering to the digital needs and comfort of its users. A lecture room has also been introduced, indicating a focus on educational events.",
+      "In conclusion, the Central Library has evolved over the past 20 years, transitioning from a traditional book-centric model to a more diverse, user-friendly hub that embraces technology and community engagement. This transformation reflects broader societal changes and the dynamic role of libraries in the 21st century."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Inevitability and Advantages of Urbanization",
+    "requirement": [
+      "In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing.",
+      "Do you think this is a positive or a negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The global trend of rural populations shifting to urban centers has sparked debate about its implications. While cities offer economic opportunities and modern amenities, the rapid depopulation of rural areas often leads to long-term societal, economic, and environmental challenges, making this development more negative than positive.",
+      "One significant drawback is the decline in agricultural productivity. As young rural residents move to cities in search of higher-paying jobs, farms struggle with labor shortages. For instance, in Thailand, the exodus of farmers to Bangkok has left vast rice fields abandoned, forcing the country to import staple crops despite its historical agrarian strength. This not only disrupts local food security but also weakens national self-sufficiency.",
+      "Socially, urban overcrowding exacerbates inequality. Cities like Mumbai, India, and Dhaka, Bangladesh, grapple with slums where millions lack access to clean water, healthcare, and education. These conditions breed social unrest and widen the gap between urban elites and marginalized migrants. Conversely, rural communities lose their cultural identity as traditional practices fade with dwindling populations, eroding heritage that defines a nation's character.",
+      "Environmental degradation compounds these issues. Urban expansion often encroaches on fertile land, while rural neglect leads to deforestation and soil erosion. In Brazil, the Amazon rainforest continues to shrink as land is cleared for urban development and agriculture, driven by population growth in cities like Rio de Janeiro. Meanwhile, cities themselves face pollution crises, as seen in Mexico City's smog alerts caused by unchecked urbanization.",
+      "Critics argue that urbanization fuels economic growth by concentrating labor and innovation. However, this progress often comes at the expense of sustainability and equity. Without policies to revitalize rural infrastructure, such as investing in education and renewable energy, the cycle of rural decline and urban strain will persist.",
+      "In conclusion, while urban migration brings short-term benefits, its long-term consequences - economic vulnerability, social fragmentation, and environmental harm - outweigh its advantages. A balanced approach prioritizing rural development is essential to mitigate these risks and ensure holistic progress."
+    ]
+  }
+]

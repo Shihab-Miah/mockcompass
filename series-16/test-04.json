@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "The Process of Recycling Plastic Bottles",
+    "requirement": [
+      "The diagram below shows the process for recycling plastic bottles.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a16/a16t4w1.webp",
+    "local_image": "images/a16/a16t4w1.webp",
+    "sample": [
+      "The diagram illustrates the step-by-step process of recycling plastic bottles.",
+      "It all begins when individuals discard used plastic bottles into collection bins (step 1). Subsequently, these bottles are transported by trucks to a recycling centre (step 2). At the centre, workers sort the bottles carefully, separating suitable ones from those unfit for recycling (step 3).",
+      "The selected bottles are then compressed into blocks (step 4), followed by crushing them into small pieces (step 5). These pieces are washed thoroughly to remove any contaminants. After that, the clean fragments are processed to produce plastic pellets (step 6).",
+      "The plastic pellets are heated to form raw material (step 7), which is then stored as large packages (step 8). Finally, this raw material is used to manufacture a variety of end products, such as new plastic bottles, clothing, pens, and bags (step 9).",
+      "Overall, the recycling process is a complex yet essential system that transforms waste plastic bottles into valuable resources, reducing environmental pollution and conserving energy."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Driverless Vehicles: Advantages vs Disadvantages",
+    "requirement": [
+      "In the future all cars,buses and trucks will be driverless. The only people traveling inside these vehicles will be passengers.",
+      "Do you think the advantages of driverless vehicles outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The transition to fully autonomous vehicles presents transformative possibilities for modern transport systems. While concerns about technological reliability and employment impacts exist, I believe the benefits of eliminating human drivers substantially outweigh potential drawbacks.",
+      "The foremost advantage lies in enhanced road safety. Human error causes over 90% of traffic accidents globally according to World Health Organization estimates. Driverless systems eliminate risks from fatigue, distraction, and impaired judgment. For instance, Singapore's trial of autonomous buses in 2022 reported zero collisions during its initial 10,000 km of operation, contrasting sharply with human-operated routes. This technology could prevent countless tragedies, particularly protecting vulnerable road users like cyclists and children.",
+      "Environmental and efficiency gains equally merit consideration. Self-driving vehicles optimize routes and driving patterns, reducing fuel consumption by up to 20% as demonstrated in California's freight trials. When integrated with smart traffic systems, platooning trucks could decrease highway congestion by maintaining consistent speeds and safe following distances. Shared autonomous fleets in cities like Oslo have already shown 30% reductions in urban traffic volume through efficient ride-pooling algorithms.",
+      "Critics rightly highlight cybersecurity risks and potential job losses in driving professions. However, these challenges are addressable through robust encryption protocols and workforce transition programs. Germany's autonomous truck initiative includes retraining schemes for drivers as logistics coordinators, demonstrating viable adaptation pathways. The greater ethical imperative lies in preventing road deaths - equivalent to a commercial airliner crashing daily - which autonomous systems could dramatically reduce.",
+      "While no technological shift is flawless, the lifesaving potential and sustainability benefits of driverless transport present an overwhelming case for adoption. With proper safeguards and phased implementation, autonomous vehicles promise to create safer, cleaner, and more efficient mobility networks for future generations."
+    ]
+  }
+]

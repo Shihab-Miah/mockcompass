@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Number of Jobs in Four US Economic Sectors (1960-2020)",
+    "requirement": [
+      "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a21/a21t1w1.webp",
+    "local_image": "images/a21/a21t1w1.webp",
+    "sample": [
+      "The line graph illustrates changes in employment levels (in millions) across four key economic sectors in the United States - Manufacturing, Retail, Agriculture, and Healthcare - from 1960 to 2020.",
+      "Overall, manufacturing and agriculture experienced a long-term decline in jobs, while healthcare showed consistent growth. Retail employment rose steadily until around 2000 before plateauing and slightly declining thereafter.",
+      "In 1960, manufacturing was the largest employer among the four sectors, with approximately 15 million jobs. It peaked at around 20 million in 1980, after which it declined steadily to roughly 13 million by 2020. In contrast, agriculture started with about 6 million jobs in 1960 and fell sharply to just under 2 million by 2020 - a reduction of over two-thirds.",
+      "Healthcare began with the fewest jobs (around 2 million) in 1960 but demonstrated uninterrupted growth, rising to approximately 16 million by 2020 - surpassing manufacturing as the largest sector by the end of the period. Retail employment grew from about 6 million in 1960 to 15 million in 2020, though its trajectory was not linear: it increased steadily until 2000 (reaching ~15 million), then levelled off and dipped slightly to 15.5 million by 2020 - still higher than in 1960 but marginally below its 2000 peak.",
+      "Notably, healthcare overtook retail around 2010 and surpassed manufacturing by 2020, reflecting a structural shift toward service- and care-based employment in the US economy over the six decades."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Building Tall Apartment Blocks to Provide Enough Homes in Large Cities",
+    "requirement": [
+      "The best way to provide enough homes in large cities is to build tall apartment blocks.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The assertion that constructing high-rise apartment blocks is the optimal solution to urban housing shortages is widely debated. While vertical development is undeniably necessary in densely populated metropolises, I only partially agree with this statement, as it overlooks critical social and infrastructural dimensions of sustainable urban living.",
+      "Admittedly, tall buildings offer a pragmatic response to land scarcity. In cities like Tokyo or Singapore, where horizontal expansion is geographically or economically unfeasible, high-density residential towers maximise limited space and can accommodate thousands within a small footprint. Furthermore, concentrating populations vertically can improve the efficiency of public transport and utility networks, reducing per-capita infrastructure costs and curbing urban sprawl that consumes agricultural land.",
+      "However, labeling high-rises as the \"best\" solution is reductive. Sole reliance on vertical density often exacerbates social isolation, inadequate natural light, and strain on local services such as schools and hospitals. More importantly, housing adequacy encompasses not just quantity but also affordability, community cohesion, and long-term livability. Alternative or complementary strategies - such as adaptive reuse of industrial buildings, incentivising medium-density \"missing middle\" housing, and reforming zoning laws to allow mixed-use neighbourhoods - can address supply gaps while fostering more resilient communities. Additionally, without robust rent controls and inclusionary zoning, new high-rises frequently cater to investors rather than low- and middle-income residents, worsening inequality.",
+      "In conclusion, while tall apartment blocks are a vital component of urban housing strategy, they are insufficient alone. A truly effective approach must integrate diverse housing typologies with equitable policies and holistic urban planning to ensure cities are not only housed but also humane and sustainable."
+    ]
+  }
+]

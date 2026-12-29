@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Unemployment Rates in the US and Japan (1993 - 1999)",
+    "requirement": [
+      "The graph below shows the unemployment rates in the US and Japan between March 1993 and March 1999.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a3/a3t4w1.webp",
+    "local_image": "images/a3/a3t4w1.webp",
+    "sample": [
+      "The line graph illustrates the unemployment rates in the US and Japan from March 1993 to March 1999. Overall, the US experienced a downward trend in unemployment, while Japan's rate showed a steady increase, with the two nations' figures converging by the end of the period.",
+      "In 1993, the US unemployment rate started at approximately 7%. Over the next six years, it demonstrated a gradual decline, fluctuating slightly but generally moving downward. By March 1999, the rate had dropped to around 5%. In contrast, Japan began with a much lower unemployment rate of 2.5% in 1993. However, it exhibited a consistent upward trend throughout the period. Despite minor fluctuations, the rate rose steadily, reaching nearly 5% by March 1999.",
+      "A notable comparison is the reversal in their positions: the US improved its employment situation significantly, while Japan's job market worsened. By the end of the period, both countries' unemployment rates were close to 5%, marking a significant shift from their initial disparity. This highlights contrasting economic performances in the two nations over the six-year span."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Richer Nations Take More Responsibility for Poorer Nations' Development?",
+    "requirement": [
+      "Improvements in health, education and trade are essential for the development of poorer nations. However, the governments of richer nations should take more responsibility for helping the poorer nations in such areas.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "While economic disparities between nations persist in our interconnected world, the question of responsibility for uplifting developing regions remains complex. I partially agree that wealthier nations should contribute significantly to improving health, education, and trade systems in poorer countries, but sustainable development ultimately requires collaborative efforts rather than unilateral responsibility.",
+      "Historically affluent nations bear moral obligations due to colonial exploitation that disrupted traditional development trajectories. For instance, European countries' historical extraction of resources from African nations created structural imbalances that persist today. Current initiatives like Germany's support for Uganda's vocational training programs demonstrate how targeted educational assistance can address skill gaps caused by colonial-era disruptions. Similarly, Scandinavian countries' funding of vaccination programs in Southeast Asia illustrates effective health sector collaboration that acknowledges historical trade imbalances.",
+      "However, developing nations must demonstrate accountability through institutional reforms. Rwanda's post-genocide recovery exemplifies this balance - while accepting international aid, the government implemented rigorous anti-corruption measures and prioritized technology education. This combination of external support and domestic commitment transformed the country into Africa's emerging tech hub. Trade improvements particularly require local initiative, as seen in Vietnam's strategic partnerships with multiple nations rather than dependency on single donors, which boosted manufacturing exports while preserving economic sovereignty.",
+      "International organizations should mediate this cooperation to ensure effectiveness. The World Health Organization's coordinated response to Ebola outbreaks in West Africa succeeded by combining Western funding with regional medical expertise, contrasting with poorly monitored aid programs that often breed dependency. Ultimately, development resembles building a bridge where richer nations provide quality materials while poorer nations contribute labor and maintenance plans. Only through such reciprocal engagement can we ensure that progress in healthcare, literacy, and commerce becomes permanent rather than charitable gestures."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "U.S. Marriage, Divorce Rates and Marital Status Shifts (1970 - 2000)",
+    "requirement": [
+      "The charts below give information about USA marriage and divorce rates between 1970 and 2000, and the marital status of adult Americans in two of the years.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a6/a6t4w1.webp",
+    "local_image": "images/a6/a6t4w1.webp",
+    "sample": [
+      "The charts illustrate trends in U.S. marriage and divorce rates (1970-2000) and changes in adult marital status (1970 vs. 2000).",
+      "In the first chart, marriages remained relatively stable between 1970 and 1980 before gradually decreasing from 2.5 million in 1980 to 2 million in 2000. Divorces first peaked at about 1.5 million in 1980, then declined back to 1 million by 2000, returning to the 1970 level.",
+      "The second chart shows shifts in marital status. In 1970, 70% of adults were married, dropping to under 60% by 2000. The \"never married\" group rose from roughly 15% to 20%, while the \"divorced\" category increased significantly, from approximately 2% to slightly below 10%. Conversely, the \"widowed\" population decreased marginally, falling from nearly 10% to around 7%.",
+      "Overall, while marriage rates trended downward and divorce rates fluctuated, societal changes are evident in the marital status data: fewer adults were married in 2000, with more remaining single or divorced, reflecting evolving social norms and changing attitudes toward marriage over the 30-year period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "To Embrace Change or Avoid It?",
+    "requirement": [
+      "Some people prefer to spend their lives doing the same things and avoiding change. Others, however, think that change is always a good thing.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Human societies have always balanced tradition with innovation, creating ongoing debates about embracing change. While stability provides psychological comfort, adaptability remains crucial for survival in our evolving world. This essay will examine both perspectives before presenting a balanced viewpoint.",
+      "Advocates of routine argue that predictable patterns reduce anxiety and preserve cultural heritage. Many find comfort in daily rituals that anchor their identity, such as family meals or religious practices. Traditional craftsmanship illustrates this principle effectively - Swiss watchmakers maintaining centuries-old techniques demonstrate how consistency preserves expertise. Psychologists confirm that familiar routines lower cortisol levels, particularly valuable in high-stress modern environments. Elderly populations often exemplify this preference, having established life patterns that provide emotional security.",
+      "Conversely, proponents of change emphasize its role in personal and societal progress. The technology sector offers clear examples: companies like Apple continually reinvent products to meet evolving needs, whereas rigid corporations like Kodak failed by clinging to outdated film technology. On individual levels, career flexibility has become essential - a German engineer learning AI tools secures better opportunities than peers resisting digital transformation. Neuroscience research shows that novel experiences stimulate neural plasticity, enhancing cognitive function across age groups.",
+      "In my view, strategic adaptation yields optimal results. Iceland's approach to economic development demonstrates this balance perfectly. While preserving fishing traditions that define national identity, the nation simultaneously pioneers geothermal energy solutions. This dual approach maintains cultural continuity while addressing contemporary environmental challenges. Similarly, individuals might maintain core values while acquiring new skills - a teacher preserving pedagogical principles while adopting virtual reality teaching tools exemplifies this synthesis.",
+      "Ultimately, the change versus stability debate presents false dichotomy. Wise individuals and societies cultivate dynamic stability - preserving essential traditions while selectively embracing innovation. This middle path harnesses the security of continuity with the growth potential of measured transformation, creating resilience against life's inevitable fluctuations."
+    ]
+  }
+]

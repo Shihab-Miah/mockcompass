@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Changes in Appliance Ownership and Housework Time (1920 - 2019)",
+    "requirement": [
+      "The charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a16/a16t1w1.webp",
+    "local_image": "images/a16/a16t1w1.webp",
+    "sample": [
+      "The provided set of charts details two aspects of household life in a specific country from 1920 to 2019: the ownership of electrical appliances and the time dedicated to housework.",
+      "In the chart about appliance ownership, in 1920, the percentage of households with refrigerators was close to zero, while for washing machines and vacuum cleaners, it was around 40% and 30% respectively. By 1940, the proportion of households with refrigerators increased significantly to around 55%, slightly overtaking the ownership rate of vacuum cleaners, but still remained below the 60% rate of washing machines.",
+      "The ownership of vacuum cleaners grew steadily over the years, reaching a plateau close to 100% around 2000 and maintaining that level through 2019. Refrigerator ownership reached 100% even earlier in 1980 and remained at that level through 2019. The percentage of households with washing machines increased gradually from 1920 to 1960, approaching 70%, before briefly dropping to approximately 62% in 1980. It then continued to slowly increase again until reaching about 75% in 2019.",
+      "Turning to the housework-related chart, in 1920, an average household spent approximately 50 hours per week on housework, which included washing clothes, preparing meals, and cleaning. This number declined continuously over the years. By 1960, it had dropped to around 20 hours, and by 2019, it further decreased to roughly 11 hours per week.",
+      "In summary, the increased prevalence of electrical appliances in households seems to have coincided with a substantial reduction in the time spent on housework over the 99-year period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Reasons and Research Methods for People's Interest in the History of Their Living Places",
+    "requirement": [
+      "In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in.",
+      "What are the reasons for this?",
+      "How can people research this?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The growing curiosity about residential history stems from our innate desire to connect with the past through tangible surroundings. This trend reflects both personal identity formation and collective cultural preservation efforts, enabled by modern accessibility of historical data.",
+      "One primary driver is the increasing value placed on heritage conservation. Homeowners often discover that understanding a building's past helps preserve architectural integrity during renovations. For instance, those residing in Amsterdam's canal houses frequently uncover original 17th-century features beneath modern layers, prompting careful restoration rather than demolition. Additionally, historical awareness satisfies emotional needs - knowing a Victorian-era London terrace survived wartime bombings creates deeper emotional attachment to living spaces.",
+      "The digital revolution has democratized historical research through various channels. Local council archives now digitize property records, enabling online access to blueprints and ownership history. The UK's \"Historic England\" database allows postcode-based searches of listed buildings with construction details. Physical investigation also yields clues - examining attic beams in New England colonial homes might reveal shipbuilding techniques through tool marks and joint types. Oral histories remain valuable; Chicago residents often trace brownstone histories through elderly neighbors' recollections of previous occupants.",
+      "Community initiatives further facilitate discovery. Toronto's \"House History Project\" trains volunteers to interpret census records and fire insurance maps, while Melbourne's heritage walks emphasize architectural storytelling. These approaches transform private curiosity into collective knowledge preservation. Ultimately, researching a building's past satisfies both practical preservation needs and the human yearning for connection across generations, turning houses into living history books rather than mere shelters."
+    ]
+  }
+]

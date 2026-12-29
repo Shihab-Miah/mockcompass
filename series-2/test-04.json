@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Imprisonment Figures in Five Countries (1930 - 1980)",
+    "requirement": [
+      "The bar graph below shows the figures for imprisonment in five countries between 1930 and 1980.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a2/a2t4w1.webp",
+    "local_image": "images/a2/a2t4w1.webp",
+    "sample": [
+      "The bar chart illustrates imprisonment figures in Great Britain, Australia, New Zealand, the United States, and Canada from 1930 to 1980.",
+      "The United States maintained the highest imprisonment rates throughout most years, except for ranking second in 1930 (100,000) and 1950 (approximately 105,000). By 1980, its rate peaked at nearly 140,000 - the highest among all countries over the period. Great Britain's numbers showed a steady upward trend: rising from about 30,000 in 1930 without any significant decline, ultimately reaching slightly above 80,000 in 1980.",
+      "Australia's imprisonment figures fluctuated constantly throughout the period, first declining, then rising, and then declining again, remaining between 40,000 and 80,000. New Zealand's figures sharply dropped from 100,000 in 1930 to around 50,000 in 1950, followed by a steady increase to near 90,000 in 1980. Canada, meanwhile, began with the highest rate in 1930 (120,000) but showed a gradual decline to 80,000 by 1980.",
+      "Overall, the US's imprisonment rates were relatively higher compared to other countries, while other countries displayed inconsistent patterns, highlighting notable differences in penal trends across the five nations over the 50-year span."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Impact of Working Married Women on Youth Problems",
+    "requirement": [
+      "The position of women in society has changed markedly in the last twenty years. Many of the problems young people now experience, such as juvenile delinquency, arise from the fact that many married women now work and are not at home to care for their children.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The argument that rising female workforce participation directly causes youth issues like delinquency oversimplifies complex social dynamics. While shifting family structures undoubtedly influence childhood development, attributing societal problems primarily to working mothers reflects outdated assumptions about gender roles and parenting responsibilities.",
+      "Modern youth challenges stem from interconnected factors beyond maternal employment. Economic pressures forcing both parents to work long hours often reduce family bonding time across socioeconomic groups. In urban areas globally, shrinking community support networks leave teenagers unsupervised after school. For instance, studies in US suburbs show higher delinquency rates correlate with limited recreational facilities rather than maternal employment status. Additionally, digital addiction and exposure to online risks represent unprecedented challenges unrelated to traditional parenting models.",
+      "Critics claiming stay-at-home mothers prevent delinquency ignore evidence from societies supporting working parents. Scandinavian countries with high female employment rates report lower youth crime, attributed to accessible childcare and emphasis on shared parenting. Conversely, nations with rigid gender roles often experience intergenerational cycles of dysfunction regardless of maternal employment. This suggests institutional support systems matter more than which parent provides care.",
+      "Rather than blaming working women, solutions should address systemic gaps. Flexible work policies allowing parental involvement in school activities, after-school programs in vulnerable neighborhoods, and digital literacy education could mitigate youth issues more effectively. The nuclear family model itself faces strain in our hyper-connected world - adapting social infrastructure to modern realities proves more constructive than idealizing obsolete domestic arrangements.",
+      "Ultimately, correlating social progress for women with youth problems misidentifies both the causes and solutions. Children thrive when communities collectively nurture their development, not when half the population's potential remains domestically confined."
+    ]
+  }
+]

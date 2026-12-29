@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Family Weekly Income Spending in 1968 and 2018",
+    "requirement": [
+      "The chart below gives information about how families in one country spent their weekly income in 1968 and in 2018.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a17/a17t3w1.webp",
+    "local_image": "images/a17/a17t3w1.webp",
+    "sample": [
+      "The bar chart compares the average weekly spending patterns of families in a country in 1968 and 2018, presented as a percentage of weekly income.",
+      "In 1968, food was the largest expense, accounting for close to 35% of the weekly income. However, by 2018, this proportion dropped significantly to around 17%. Housing expenditure showed an opposite trend. In 1968, it made up a small part, roughly 10%, but in 2018, it increased to about 19%. ",
+      "Spending on fuel and power, clothing and footwear, and personal goods decreased from 1968 to 2018. For instance, fuel and power spending fell from about 7% to around 4%. On the other hand, expenditure on transport and leisure increased. The most notable growth was in leisure, which rose from approximately 9% in 1968 to around 22% in 2018.",
+      "The only category that remained relatively unchanged was household goods spending, which accounted for around 8% of weekly income in both 1968 and 2018.",
+      "Overall, the chart reveals significant changes in family spending priorities over the 50-year period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Professionals Work in the Training Country or Abroad?",
+    "requirement": [
+      "Some people believe that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over whether trained professionals should remain in their home countries or seek opportunities abroad involves balancing national interests with individual freedoms. Both perspectives present valid arguments that merit careful consideration.",
+      "Proponents of mandatory service argue that countries investing in education deserve returns. Medical schools and engineering programs often receive public funding, creating an ethical obligation for graduates to address local needs. For instance, India faces a critical shortage of rural healthcare workers, yet many doctors emigrate for higher salaries abroad. Retaining professionals ensures that taxpayers' investments directly benefit communities through improved services and infrastructure development. Similarly, engineers trained in flood-prone nations like Bangladesh could apply specialized knowledge to build climate-resonant infrastructure unavailable in foreign markets.",
+      "Conversely, advocates for mobility rights emphasize global interdependence. Cross-border employment enables knowledge transfer and collaborative problem-solving. German renewable energy engineers working on African solar projects demonstrate how expertise circulates to regions needing sustainable solutions. The European Union's Erasmus program for young professionals illustrates how temporary international exposure enhances skills that professionals eventually bring home. Moreover, restrictive policies might discourage talent cultivation - Malaysia's brain drain decreased after implementing flexible repatriation incentives rather than compulsory service.",
+      "In my view, balanced approaches prove most effective. Governments could implement graduated service requirements rather than indefinite obligations. For example, South Africa's compulsory community service for medical graduates lasts two years, ensuring temporary contribution while permitting subsequent mobility. Tax incentives for professionals working in underserved areas, as practiced in Brazil's Amazon regions, address local needs without restricting fundamental freedoms. Such solutions acknowledge national interests while respecting individual career aspirations in our interconnected world.",
+      "Ultimately, fostering voluntary commitment through equitable opportunities and fair compensation proves more sustainable than coercive measures. When professionals feel valued rather than obligated, they're more likely to contribute meaningfully both locally and globally."
+    ]
+  }
+]

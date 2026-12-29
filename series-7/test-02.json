@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Consumption of Fish and Meat in a European Country (1979 - 2004)",
+    "requirement": [
+      "The graph below shows the consumption of fish and some different kinds of meat in a European country between 1979 and 2004.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a7/a7t2w1.webp",
+    "local_image": "images/a7/a7t2w1.webp",
+    "sample": [
+      "The line graph illustrates the consumption of fish, chicken, beef, and lamb in a European country between 1979 and 2004. Overall, chicken emerged as the most consumed protein source over time, while beef and lamb saw significant declines, and fish consumption remained relatively stable.",
+      "In 1979, beef was the top choice, with consumption around 220 grams per person weekly. However, this dropped steadily, reaching approximately 100 grams by 2004. Lamb followed a similar downward trend, decreasing from roughly 150 grams to marginally over 50 grams over the period. In contrast, chicken consumption rose consistently, starting at nearly 140 grams and peaking at about 250 grams by 2004. Fish consumption remained stable throughout, fluctuating slightly around 50 grams per person weekly, with no notable upward or downward trend.",
+      "These trends highlight a shift in dietary preferences: while chicken became increasingly popular, beef and lamb declined, and fish maintained a steady, minor role in consumption patterns."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Fixed Punishments vs. Considering Circumstances for Crimes",
+    "requirement": [
+      "Some people believe that there should be fixed punishments for each type of crime. Others, however, argue that the circumstances of an individual crime, and the motivation for committing it, should always be taken into account when deciding on the punishment.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over whether legal systems should apply standardized penalties or consider contextual factors in sentencing remains contentious. Both perspectives have valid reasoning, yet a balanced approach that prioritizes consistency while allowing flexibility for extraordinary situations appears most just.",
+      "Proponents of fixed punishments argue that uniform sentencing ensures equality before the law. When identical crimes receive identical penalties regardless of the perpetrator's background, it eliminates judicial bias and prevents arbitrary decisions. For instance, many countries impose standardized fines for traffic violations like speeding, which helps drivers clearly understand consequences and discourages reckless behavior. This system also streamlines court processes, reducing delays caused by prolonged case-by-case evaluations. Such predictability strengthens public trust in legal institutions, as citizens perceive the law as an impartial force rather than a subjective human judgment.",
+      "Conversely, advocates for contextual sentencing emphasize that human behavior cannot be neatly categorized. A teenager stealing bread to feed siblings during an economic crisis fundamentally differs from an organized retail theft ring profiting from luxury goods. Norway's judicial system exemplifies this approach, where courts evaluate offenders' backgrounds, mental states, and societal conditions. A notable case involved reducing sentences for addicts committing petty crimes when rehabilitation programs were deemed more effective than imprisonment. This philosophy recognizes that mechanical punishment without understanding root causes often perpetuates criminal cycles rather than solving them.",
+      "In my view, while core penalties should maintain consistency for common offenses, exceptional circumstances warrant judicial discretion. Murder charges could carry mandatory minimum sentences but permit reduced penalties for crimes committed under duress or severe psychological distress. South Africa's Truth and Reconciliation Commission demonstrated how context-sensitive approaches could address systemic injustices while maintaining legal principles during post-apartheid transitions.",
+      "Ultimately, justice requires both the stability of clear legal frameworks and the humanity to recognize unique situations. By establishing baseline punishments while permitting carefully regulated exceptions, legal systems can uphold fairness without sacrificing compassion."
+    ]
+  }
+]

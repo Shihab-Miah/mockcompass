@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "U.S. Household Numbers by Income Brackets: 2007 - 2015 Trends",
+    "requirement": [
+      "The chart below shows the number of households in the US by their annual income in 2007, 2011 and 2015.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a18/a18t2w1.webp",
+    "local_image": "images/a18/a18t2w1.webp",
+    "sample": [
+      "The column chart depicts the variation in the number of households across different annual income brackets in the United States in 2007, 2011, and 2015.",
+      "For the lowest-income households (earning less than $25,000), there was a notable rise from around 25 million in 2007 to approximately 28 million in 2011. However, this number dipped slightly to about 27 million in 2015. Similarly, households with an income range of $25,000 - $49,999 grew from about 27 million in 2007 to nearly 30 million in 2011, only to decline back to 28 million in 2015.",
+      "In contrast, the highest-income households ($100,000 or more) saw their numbers fall from nearly 29 million in 2007 to around 27 million in 2011, but then they experienced a remarkable surge, reaching roughly 33 million in 2015.",
+      "Households in the $50,000 - $74,999 and $75,000 - $99,999 income brackets remained relatively steady throughout the years, with figures hovering around 21 million and 14 million respectively.",
+      "Overall, most income-level groups showed some form of growth during this period, apart from the $50,000 - $74,999 group. The $75,000 - $99,999 income group consistently represented the smallest proportion, while those with at least $100,000 income held the largest share in 2007 and 2015."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Balancing Specialization and Diversification in University Education",
+    "requirement": [
+      "Some university students want to learn about other subjects in addition to their main subjects Others believe it is more important to give all their time and attention to studying for a qualification.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "In today's ever-evolving academic landscape, university students are frequently confronted with a pivotal choice regarding their educational paths. While some students advocate for delving into supplementary subjects alongside their core disciplines, others firmly believe that dedicating all their time and energy to attaining a qualification in their main field is of paramount importance.",
+      "Those who champion the exploration of additional subjects underscore the manifold benefits it offers. Interdisciplinary learning, for example, has the potential to significantly broaden students' intellectual horizons. Consider a computer science major who enrolls in a course on cognitive psychology. By understanding the intricacies of human thought processes, this student can design more user-centric software, thereby enhancing the overall user experience. Moreover, exposure to diverse academic disciplines fosters creativity and critical thinking skills, equipping students with a versatile skill set that is highly sought after in the contemporary job market. This holistic approach to education enriches the students' overall university experience, enabling them to develop a more comprehensive understanding of the world.",
+      "Conversely, proponents of concentrating solely on the main qualification emphasize the necessity of in-depth knowledge. In certain fields, such as medicine, a profound understanding of the subject matter is non-negotiable. A medical student, for instance, must master a vast array of complex medical concepts, from anatomy and physiology to pharmacology. Any diversion of time and attention to non-relevant subjects could potentially dilute their focus and impede their ability to achieve a high level of expertise. By adopting a single-minded approach, students can attain better grades and acquire specialized skills that are highly valued in their chosen professions.",
+      "In my considered opinion, a judicious balance between the two approaches is the most prudent strategy. While it is imperative to establish a solid foundation in the main subject, exploring related or interesting subjects can add immeasurable value to a student's education. Universities should actively encourage students to take a selection of elective courses in different fields. For example, an engineering student could benefit greatly from taking a course in business administration. This would enable them to understand the commercial aspects of engineering projects, such as project management, cost-benefit analysis, and market trends. By combining in-depth knowledge in their main field with a broader understanding of other disciplines, students will be well-prepared to tackle the multifaceted challenges of the real world.",
+      "In conclusion, by striking a harmonious balance between specialization and diversification, university students can maximize their educational potential and enhance their prospects for success in their future careers."
+    ]
+  }
+]

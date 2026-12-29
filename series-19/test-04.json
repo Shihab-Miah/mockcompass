@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Dance Classes in an Australian Town: Location and Age-related Preferences",
+    "requirement": [
+      "The charts below give information on the location and types of dance classes young people in a town in Australia are currently attending.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a19/a19t4w1.webp",
+    "local_image": "images/a19/a19t4w1.webp",
+    "sample": [
+      "The provided charts offer insights into the location and types of dance classes attended by young people in an Australian town.",
+      "In terms of the location of dance classes, as depicted in the pie chart, private studios emerge as the most favored venue, accommodating nearly half (48%) of all dance classes. School halls (after-school) follow, accounting for 24% of the total. Community halls and other locations jointly constitute 18%, while college-based studios are the least utilized, representing a mere 10%.",
+      "The bar chart presents a breakdown of the types of dance classes by age group. Ballet attracts a significantly larger number of students under 11 (approximately 600) compared to 11-16-year-olds (around 300). Tap dance is also more popular with younger children, with roughly 450 students aged under 11 versus about 420 students in the 11–16 age group. Modern dance shows the opposite pattern, with around 500 students aged 11-16 and only about 300 students under 11.",
+      "Overall, it is evident that private studios are the dominant choice for dance-class locations. Moreover, different dance types have distinct appeal across age groups. While ballet and tap are more popular among younger students, modern dance is favoured by the 11–16 age bracket."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Positive Impact of Global Food Availability in Local Supermarkets",
+    "requirement": [
+      "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world.",
+      "Do you think this is a positive or negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Nowadays, supermarkets filled with globally sourced food have become a common scene in many countries. From my perspective, the advantages of this trend undoubtedly outweigh its drawbacks, as it enriches people's lives in various aspects.",
+      "First, the presence of international food offers consumers a wider range of choices. For example, in a country with a cold climate, people can easily find tropical fruits such as mangoes or pineapples on supermarket shelves, which were once rare or costly. These imports not only diversify daily diets but also supply nutrients absent in local produce. Moreover, sampling foods from different cultures, like Japanese sushi or Mexican tacos, has become an accessible pleasure, enabling people to experience global cuisines without traveling long distances. This variety meets changing tastes and promotes a more balanced and interesting diet.",
+      "Another positive aspect is the economic and cultural bonds it creates. When countries export their local products to foreign supermarkets, it provides opportunities for farmers and producers in those regions. Take coffee from Colombia or olive oil from Greece as examples; their access to global markets helps sustain livelihoods in agrarian regions. Meanwhile, the sight of these products on shelves allows consumers to learn about the traditions and lifestyles of different countries. A family purchasing Italian pasta may become interested in Italian cooking methods, thus fostering cross-cultural appreciation. In this sense, food serves as a bridge, bringing people and nations closer.",
+      "Some may claim that relying on global food sources could reduce support for local agriculture. However, in reality, supermarkets usually stock both local and international products, allowing consumers to make choices according to their needs. Local farmers still have a stable market for fresh, seasonal goods, while global options complement these offerings. This coexistence fosters a balanced market, ensuring that people maintain their connection to local food heritage while benefiting from global offerings.",
+      "In conclusion, the availability of food from around the world in supermarkets is a positive development. It enhances dietary choices, strengthens cultural understanding, and supports global economic links, enriching societies holistically in meaningful ways."
+    ]
+  }
+]

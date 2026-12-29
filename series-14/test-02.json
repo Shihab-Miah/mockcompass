@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Exports Value and Percentage Change in 2015 - 2016",
+    "requirement": [
+      "The chart below shows the value of one country's exports in various categories during 2015 and 2016. The table shows the percentage change in each category of exports in 2016 compared with 2015.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a14/a14t2w1.webp",
+    "local_image": "images/a14/a14t2w1.webp",
+    "sample": [
+      "The bar chart and table present data on a country's export earnings in different categories in 2015 and 2016, along with the percentage change from 2015 to 2016.",
+      "In terms of export earnings, petroleum products and engineered goods were the top-two categories in both years. Petroleum products earned around 60 billion dollars in 2015 and slightly more in 2016, while engineered goods increased from approximately 57 billion in 2015 to over 60 billion in 2016. Gems and jewellery, agricultural products, and textiles had lower earnings, with gems and jewellery seeing a decline in value from approximately 42 billion in 2015 to around 40 billion in 2016. Textiles, on the other hand, observed a significant increase from approximately 26 billion in 2015 to over 30 billion, while agricultural products remained relatively stable at around 30 billion.",
+      "The table reveals that most categories experienced growth in 2016 except for gems and jewellery. Textiles had the highest percentage increase at 15.24%, followed by engineered goods at 8.5%. Petroleum products and agricultural products also grew by 3% and 0.81% respectively. However, gems and jewellery witnessed a 5.18% decrease in value.",
+      "Overall, the export performance showed a mixed trend across different product categories."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Main Environmental Problem: Loss of Species or Others?",
+    "requirement": [
+      "Some people say that the main environmental problem of our time is the loss of particular species of plants and animals. Others say that there are more important environmental problems.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The accelerating disappearance of species and broader ecological crises both represent critical challenges, yet their interconnected nature complicates simplistic comparisons. Proponents of species conservation rightly emphasize that each extinction triggers unpredictable chain reactions. The near-disappearance of bees in parts of Europe demonstrated how pollinator loss could threaten food security, given that 75% of crops require animal pollination. Similarly, coral reef collapses in the Caribbean have not only erased marine habitats but destabilized coastal economies reliant on fishing and tourism. These cases prove that preserving biodiversity isn't merely sentimental but pragmatically safeguards human systems.",
+      "However, prioritizing climate change as the paramount issue appears equally justified given its omnipresent impacts. Melting permafrost in Siberia releasing methane, intensified hurricanes in the Gulf of Mexico, and prolonged droughts turning Mediterranean farmlands barren all illustrate how climate disruption transcends ecological niches to affect entire civilizations. Unlike localized species loss, atmospheric changes create global domino effects - a single coal plant's emissions might simultaneously bleach Australian reefs and flood Bangladeshi deltas.",
+      "Rather than competing for priority, these crises demand integrated solutions. Rewilding projects in Costa Rica show how restoring forests can both protect endemic species and sequester carbon. Kenya's adoption of solar-powered water pumps reduces fossil fuel dependence while preventing habitat destruction from energy infrastructure. This synergy suggests that framing environmental issues as either/or choices creates false dichotomies. Effective policies must address biodiversity collapse and climate change as facets of the same problem: humanity's unsustainable resource consumption. Only through systemic changes in energy, agriculture, and urban planning can we mitigate both crises simultaneously."
+    ]
+  }
+]

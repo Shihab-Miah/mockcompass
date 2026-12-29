@@ -1,0 +1,37 @@
+[
+  {
+    "task": 1,
+    "title": "Activity Participation Trends at a Melbourne Social Centre (2000 - 2020)",
+    "requirement": [
+      "The graph below gives information on the numbers of participants for different activities at one social centre in Melbourne, Australia for the period 2000 to 2020.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a19/a19t1w1.webp",
+    "local_image": "images/a19/a19t1w1.webp",
+    "sample": [
+      "The line graph illustrates the number of participants in five different activities at a social centre in Melbourne, Australia, from 2000 to 2020. Overall, while some activities witnessed significant growth, others experienced a decline, and one remained consistently popular.",
+      "The film club was the most popular activity throughout the period. In 2000, it boasted approximately 64 participants. Although the number dipped to around 60 in 2010, it rebounded to nearly 66 by 2020.",
+      "Martial arts participation was characterized by fluctuations. Starting at about 36 in 2000, it decreased to roughly 32 in 2005, reached a peak of 39 in 2010, and then returned to around 36 in 2020.",
+      "Table-tennis showed a remarkable upward trend. Beginning with just about 16 participants in 2000, it soared to approximately 54 in 2020, outpacing all other activities in terms of growth rate.",
+      "Amateur dramatics, on the other hand, suffered a steady decline. The number of participants dropped from around 26 in 2000 to merely about 7 in 2020.",
+      "Musical performances started from scratch in 2000. They gradually gained popularity, reaching around 12 in 2010 and approximately 19 in 2020.",
+      "In conclusion, the popularity of activities at the social centre varied significantly over the 20-year period, with table-tennis emerging as the fastest-growing activity and amateur dramatics experiencing the most substantial decline."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Balance Between Competition and Cooperation",
+    "requirement": [
+      "Some people think that competition at work, at school and in daily life is a good thing. Others believe that we should try to cooperate more, rather than competing against each other.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Whether competition or cooperation better drives success in work, education, and daily life remains a debated topic. While competition fuels individual ambition, cooperation fosters collective progress. Both have distinct roles, and their effectiveness depends on the context.",
+      "Advocates for competition highlight its ability to motivate excellence. In workplaces, competitive environments often boost productivity: sales teams with targets, for example, push employees to innovate and exceed expectations, driving personal growth and company success. In schools, healthy academic competition encourages students to strive for better grades and develop resilience. However, excessive competition can lead to negative outcomes, such as stress or a focus on winning over ethical behavior, which may harm relationships or well-being.",
+      "Those who prioritize cooperation emphasize its power to unite diverse strengths. Complex tasks, like scientific research or corporate projects, rely on teamwork. For instance, developing a new vaccine requires collaboration between scientists, engineers, and clinicians, whose combined expertise solves problems no individual could tackle alone. In education, group projects teach communication and empathy, preparing students for a world where interdisciplinary collaboration is essential. Yet, unstructured cooperation may cause inefficiencies if roles are unclear, leading to unequal contributions or reduced accountability.",
+      "In my view, the key is balancing competition and cooperation, as their value varies by context. Competition drives individual ambition and innovation, while cooperation unites diverse strengths for shared goals like climate solutions. Far from opposites, they complement each other: competition fuels personal growth, cooperation enables collective progress. By using them thoughtfully - prioritizing one where needed - societies can foster environments where individuals thrive and communities advance together."
+    ]
+  }
+]

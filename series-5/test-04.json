@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Underground Railway Systems in Six Cities: Key Metrics Comparison",
+    "requirement": [
+      "The table below gives information about the underground railway systems in six cities.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a5/a5t4w1.webp",
+    "local_image": "images/a5/a5t4w1.webp",
+    "sample": [
+      "The table provides an overview of underground railway systems in six cities, comparing their opening dates, route lengths, and annual passenger numbers.",
+      "London's system, opened in 1863, is the oldest and has the longest route at 394 kilometres. However, it serves 775 million passengers annually, significantly fewer than Tokyo's system. Tokyo, which opened in 1927 with 155 kilometres of route, has the highest passenger volume at 1,927 million per year.",
+      "Paris, operational since 1900 with 199 kilometres of track, accommodates 1,191 million passengers. Among newer systems, Washington DC (opened 1976, 126 km) serves 144 million passengers, while Kyoto's system (1981, 11 km) and Los Angeles' (2001, 28 km) are the smallest, with 45 million and 50 million passengers annually, respectively.",
+      "Notably, older systems like London and Paris have longer routes, but Tokyo's network, despite shorter track length, attracts the most riders. Conversely, newer systems such as Kyoto's and LA's have minimal routes and passenger numbers, reflecting their more recent development and potentially smaller urban demand."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Nature vs Nurture: Which Has a Greater Influence?",
+    "requirement": [
+      "Research indicates that the characteristics we are born with have much more influence on our personality and development than any experiences we may have in our life.",
+      "Which do you consider to be the major influence?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate between nature and nurture in shaping human personality has persisted for decades. While genetic predispositions undoubtedly form the foundation of our traits, I believe life experiences exert greater influence in molding individual development through continuous interaction with our environment.",
+      "Inherited characteristics certainly establish basic parameters for personality. Twin studies from Sweden demonstrate that separated siblings often share similar temperament patterns, suggesting biological factors influence traits like introversion or risk tolerance. These innate qualities act like raw materials - marble for a sculptor - providing possibilities but requiring shaping. However, this genetic \"starter pack\" remains incomplete without environmental chiseling.",
+      "Life experiences transform potential into actual personality through sustained adaptation. Consider language acquisition: while humans possess innate capacity for speech, the specific language fluency and cultural mindset developed depend entirely on upbringing. A child raised in multilingual Switzerland naturally becomes code-switching proficient, whereas one isolated from human contact fails to develop normal communication skills. Similarly, career choices often reflect environmental exposure more than genetic destiny - the son of Olympic athletes might become a musician if mentored by passionate teachers.",
+      "Modern neuroscience reinforces experience's transformative power. Brain plasticity allows neural pathways to reorganize through learning, literally reshaping our biological makeup. Trauma survivors developing resilience mechanisms or immigrants adopting new cultural norms exemplify how experiences override initial dispositions. Even apparent \"natural talents\" require cultivation - Mozart's musical genius emerged through childhood immersion in rigorous training, not mere genetic luck.",
+      "Ultimately, while nature provides the canvas, nurture paints the portrait. Our evolving personalities represent dynamic negotiations between biological givens and lived realities. Recognizing this interdependence helps create environments where both inherent qualities and experiential growth receive due respect in human development."
+    ]
+  }
+]

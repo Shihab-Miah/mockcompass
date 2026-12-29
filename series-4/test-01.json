@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Proportion of Australian Families in Poverty by Category in 1999",
+    "requirement": [
+      "The table below shows the proportion of different categories of families living in poverty in Australia in 1999.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a4/a4t1w1.webp",
+    "local_image": "images/a4/a4t1w1.webp",
+    "sample": [
+      "The table illustrates the proportion of various household types living in poverty in Australia in 1999. Overall, sole parent families and single individuals without children faced the highest poverty rates, while aged households had the lowest.",
+      "Sole parent families topped the list, with 21% (232,000 people) living in poverty. Single individuals without children followed closely, at 19% (359,000). Couples with children had a 12% poverty rate, representing the largest number of people (933,000) due to their higher base population. In contrast, aged households had the lowest poverty rates: 6% for single aged persons (54,000) and 4% for aged couples (48,000). Couples without children also fared better, with 7% (211,000) in poverty.",
+      "Comparatively, family structures with children - especially sole parent households - faced significant poverty challenges, while aged households, likely supported by pensions, had minimal poverty rates. The data highlights how family type strongly influences poverty risk in Australia."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Advantages and Disadvantages of Three Media for Information Communication",
+    "requirement": [
+      "Compare the advantages and disadvantages of three of the following as media for communicating information. State which you consider to be the most effective.",
+      "comics / books / radio / television / film / theatre"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "When evaluating media for information dissemination, books, television, and theatre each present distinct strengths and limitations. Books remain unparalleled in delivering in-depth analysis, as their extended format allows authors to explore complex themes systematically. For instance, academic publications like \"Sapiens\" effectively break down human history into digestible theories. However, their text-heavy nature demands sustained concentration, making them less accessible in our fast-paced digital age. ",
+      "Television combines visual and auditory elements to create engaging content with mass appeal. Nature documentaries such as BBC's \"Planet Earth\" utilize stunning visuals and narration to educate global audiences about biodiversity. This medium's ability to simplify intricate concepts through multimedia makes it particularly effective for reaching diverse demographics. Nevertheless, TV programming often prioritizes entertainment over educational value, potentially diluting informational content. The passive viewing experience also limits critical thinking compared to reading.",
+      "Theatre offers a unique live interaction between performers and audiences, creating emotional resonance through immediate human connection. Modern adaptations like a contemporary \"Hamlet\" set in corporate environments can make classical themes relatable to new generations. However, its physical constraints - requiring audiences to attend specific venues at fixed times - drastically reduce its reach compared to digital media. High production costs further restrict theatre's capacity for frequent information updates.",
+      "While all three media have merits, television emerges as the most effective overall. Its combination of sensory engagement, accessibility across age groups, and capacity for real-time updates through news networks makes it superior for modern information dissemination. The visual storytelling techniques employed in educational programs demonstrate how television can balance entertainment and instruction effectively, overcoming literacy barriers that limit books and logistical limitations inherent to theatre."
+    ]
+  }
+]

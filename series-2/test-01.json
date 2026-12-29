@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Consumer Durables Owned in Britain (1972 - 1983)",
+    "requirement": [
+      "The table below shows the consumer durables (telephone, refrigerator, etc.) owned in Britain from 1972 to 1983.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a2/a2t1w1.webp",
+    "local_image": "images/a2/a2t1w1.webp",
+    "sample": [
+      "The table illustrates the ownership of consumer durables in British households from 1972 to 1983, highlighting a consistent rise in the adoption of most items.",
+      "Television ownership was already dominant in 1972 (93%), increasing to 98% by 1983, reflecting near-universal access. Similarly, central heating saw steady growth, climbing from 33% in 1972 to 64% in 1983.",
+      "Telephone ownership also rose significantly, from 42% in 1972 to 77% by 1983. For vacuum cleaners and refrigerators, ownership grew steadily: vacuum cleaners increased from 87% to 95% (with a minor plateau in 92%), while refrigerators rose from 73% to 94%. Washing machines followed a similar trend, climbing from 66% to 80% over the period.",
+      "Newer durables like dishwashers and video recorders had lower penetration but showed growth. Dishwashers emerged in 1978 at 3%, rising to 5% by 1983. Video recorders, introduced in 1983, already accounted for 18% of households.",
+      "Overall, most durables demonstrated increasing ownership, reflecting growing household access to modern appliances over the 11-year period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Emphasizing Fatherhood and Motherhood in Child-rearing",
+    "requirement": [
+      "\"Fatherhood ought to be emphasised as much as motherhood. The idea that women are solely responsible for deciding whether or not to have babies leads to the idea that they are also responsible for bringing the children up.\"",
+      "To what extent do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The notion that parenting responsibilities should be equally distributed between fathers and mothers reflects evolving social values, yet traditional gender roles still dominate childcare discussions. I strongly agree that emphasizing fatherhood is crucial for achieving family equity and child development, though practical implementation requires systemic support.",
+      "Historically, societies have disproportionately burdened mothers with childcare through cultural norms rather than biological necessity. In Japan, for instance, working mothers often face \"maternity harassment\" forcing career interruptions, while fathers taking parental leave dropped to 17.1% in 2022 despite government incentives. This imbalance stems from outdated perceptions that nurturing remains feminine work, creating psychological and professional disadvantages for women. When mothers become default caregivers, daughters internalize these roles through generational modeling, perpetuating inequality cycles.",
+      "Shared parenting yields measurable benefits beyond gender equality. Canadian research indicates children with actively involved fathers demonstrate 26% better emotional regulation and 23% higher academic performance. Modern workplaces like Sweden's tech startups now mandate equal parental leave, reporting reduced staff turnover and improved team creativity. Practical solutions already exist: Barcelona's \"Daddy Bootcamps\" teach infant care skills to expectant fathers, while New Zealand's \"Working For Families\" tax credits require paternal involvement to claim full benefits. These initiatives demonstrate that institutional frameworks can catalyze cultural change.",
+      "Critics arguing for maternal biological primacy overlook contemporary realities. Breastfeeding constitutes only part of infant care, and modern formula/pumping technologies enable flexible feeding arrangements. Norway's 15-week paternal quota leave, introduced in 1993, increased father-child bonding time by 400% without compromising child health metrics. This proves caregiving capacity develops through practice rather than innate ability.",
+      "True parental equality requires dismantling structural barriers alongside shifting mindsets. When schools require both parents' signatures on permission slips, or hospitals provide mandatory paternal training post-birth, societies institutionalize shared responsibility. Fatherhood deserves equal emphasis not as tokenism, but as necessary rebalancing of caregiving ecosystems. Only through practical policy and cultural reinforcement can we transform parenting from gendered duty into collaborative human experience."
+    ]
+  }
+]

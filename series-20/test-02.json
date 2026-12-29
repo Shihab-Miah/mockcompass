@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Changes at Beechwood Farm: 1950 vs. Today",
+    "requirement": [
+      "The plans below show the site of a farm in 1950 and the same site today.  ",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a20/a20t2w1.webp",
+    "local_image": "images/a20/a20t2w1.webp",
+    "sample": [
+      "The two maps illustrate the transformations of Beechwood Farm from 1950 to the present.",
+      "In 1950, the farm had a layout centered on agricultural production. There were areas for fruit trees, soft fruits, and vegetables by the river. A system of tracks connected the barn, farmhouse, and chicken area, serving as the primary routes within the farm, while the northeast section was dedicated to sheep grazing.",
+      "Today, Beechwood Farm has undergone a series of significant changes. The tracks have been replaced by roads. Agricultural elements like the sheep area are gone. New additions include a farm shop, parking lots, a camping field with tents, holiday cottages, and solar panels. The barn has moved southwest of the farmhouse, which remains in place, as does the chicken area and the fruit-growing regions.",
+      "Overall, Beechwood Farm has shifted from a focus on traditional farming to a more diversified use, incorporating tourism and modern energy features while retaining some agricultural aspects."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Value of Long and Short School Holidays",
+    "requirement": [
+      "In many countries, primary and secondary schools close for two months or more in the summer holidays. ",
+      "What is the value of long school holidays? ",
+      "What are the arguments in favour of shorter school holidays?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Long summer holidays in primary and secondary education hold significant value in fostering holistic development, yet they also spark debates about academic continuity. Understanding both perspectives is crucial for balancing educational goals with student well-being.​",
+      "The primary value of extended holidays lies in promoting physical and mental rejuvenation. Students and teachers alike benefit from prolonged breaks that allow them to escape the pressures of daily curricula. For instance, children can use this time to explore non-academic interests - such as joining art workshops, sports camps, or volunteering - that nurture creativity and social skills, which classroom settings alone cannot fully develop. Long holidays also strengthen family bonds, as families often use this period for travel or shared activities, enhancing emotional connections. Moreover, these breaks provide opportunities for experiential learning, like visiting museums or engaging in nature-based projects, which complement classroom education.​",
+      "On the other hand, arguments in favor of shorter holidays emphasize maintaining academic momentum. Extended breaks can lead to \"learning loss,\" where students forget up to 30% of previously acquired knowledge, particularly in math and language skills, according to educational studies. Shorter holidays would minimize such cognitive regression, ensuring a more consistent learning curve. This is especially important for students from disadvantaged backgrounds who may lack access to structured holiday programs, exacerbating educational inequalities during long breaks. Additionally, compressed holidays allow schools to offer more intensive instruction or remedial classes, addressing gaps in student understanding.",
+      "In conclusion, while long holidays are vital for holistic growth and personal connections, shorter holidays address academic retention and equity concerns. Educational systems should consider adaptive approaches - perhaps modular breaks throughout the year - to balance rest and rigorous learning, ensuring students thrive both academically and personally."
+    ]
+  }
+]

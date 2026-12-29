@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "How Bamboo Fabric Is Made",
+    "requirement": [
+      "The diagram below shows how fabric is manufactured from bamboo. ",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a20/a20t4w1.webp",
+    "local_image": "images/a20/a20t4w1.webp",
+    "sample": [
+      "This diagram illustrates the step-by-step process of making fabric from bamboo, which consists of several distinct stages spanning from cultivation to the creation of final products.",
+      "The process commences in spring with planting bamboo plants, allowing them sufficient time to grow before harvest. In autumn, when the bamboo reaches maturity, it is carefully harvested. Subsequently, the harvested bamboo is cut into thin strips to facilitate further processing, and these strips are then crushed mechanically to form a liquid pulp. After that, the pulp undergoes a thorough filtering process to separate long, usable fibres from the liquid.",
+      "Next, the extracted fibres are softened by mixing them with water and amine oxide, a substance that helps enhance their flexibility. Following this treatment, the softened fibres are spun into continuous yarn using specialized spinning equipment. The yarn is then woven on looms to create fabric, which can ultimately be made into a variety of bamboo-fabric products like T-shirts, socks, and other clothing items.",
+      "Overall, the production of bamboo fabric involves multiple stages, from bamboo cultivation and harvesting to fibre processing, spinning, weaving, and final product manufacturing, transforming raw bamboo into practical and comfortable textile materials."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Impact of Global Fashion Trends",
+    "requirement": [
+      "Many aspects of the way people dress today are influenced by global fashion trends. ",
+      "How has global fashion become such a strong influence on people's lives? ",
+      "Do you think this is a positive or negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Global fashion trends have become a dominant force in shaping people's clothing choices, a phenomenon driven by interconnected modern forces with both beneficial and problematic outcomes.​",
+      "The rise of global fashion's influence is rooted in three key factors. Firstly, digital platforms like TikTok and Instagram enable instantaneous dissemination of styles, turning a celebrity's red carpet outfit or a streetwear look from Tokyo into a viral trend within hours. Secondly, fast fashion giants such as Shein and Uniqlo accelerate this process by mass-producing these trends at low costs, making them accessible to consumers worldwide - whether in Paris or Hanoi. Thirdly, globalization has blurred cultural boundaries; international travel and streaming services expose people to diverse aesthetics, creating a shared \"visual vocabulary\" that transcends local traditions.​",
+      "This development is a double-edged sword. On one hand, global fashion promotes cultural exchange and inclusivity. For example, traditional patterns from African or Asian textiles often appear in mainstream collections, fostering cross-cultural appreciation. It also empowers individuals to express identity through widely recognized styles, enhancing self-confidence in a globalized world. However, the downsides are substantial. The fast fashion model encourages overconsumption, with garments discarded after a few wears, contributing to massive waste and environmental degradation. Moreover, the homogenization of style risks eroding local sartorial traditions; in many cities, traditional clothing is being replaced by generic global brands, diminishing cultural diversity.",
+      "In essence, global fashion's influence reflects modern connectivity's strengths and flaws. Its cultural exchange value is undeniable, but unchecked, it threatens sustainability and cultural diversity. A balanced approach - valuing both global trends and local heritage - would maximize its benefits."
+    ]
+  }
+]

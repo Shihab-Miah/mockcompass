@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Police Budget in One Area of Britain (2017 - 2018)",
+    "requirement": [
+      "The table and charts below give information on the police budget for 2017 and 2018 in one area of Britain. The table shows where the money came from and the charts show how it was distributed.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a17/a17t2w1.webp",
+    "local_image": "images/a17/a17t2w1.webp",
+    "sample": [
+      "The provided materials display the police budget in a British area for 2017 and 2018, covering funding sources and expenditure distribution.",
+      "Overall, the total police budget increased from £304.7 million in 2017 to £318.6 million in 2018. National government funding rose slightly from £175.5 million to £177.8 million, local taxes contributed £91.2 million in 2017 and £102.3 million in 2018, showing a notable growth, while other sources had a marginal increase from £38 million to £38.5 million.",
+      "Regarding spending, in 2017, 75% of the budget went to salaries for officers and staff, 8% to technology, and 17% to buildings and transport. In 2018, the proportion for salaries decreased to 69%, technology spending increased to 14%, and the percentage for buildings and transport remained the same at 17%. Thus, there was a shift from salary-related expenses to technology investment between the two years."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Children's Daily Smartphone Use: Reasons and Impact",
+    "requirement": [
+      "Some children spend hours every day on their smartphones.",
+      "Why is this the case? Do you think this is a positive or a negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The widespread use of smartphones among children has become a defining feature of modern childhood. While some view this trend as inevitable technological progress, others express concerns about its implications. This essay will examine the driving forces behind this phenomenon and argue that its negative consequences outweigh potential benefits.",
+      "Two primary factors explain children's smartphone dependency. Firstly, digital platforms provide instant gratification through algorithm-driven content. Applications like TikTok and YouTube Shorts deliver endless streams of entertaining videos tailored to individual preferences, creating compulsive viewing habits. Secondly, smartphones serve as social lifelines for young users. In many Western schools, for instance, group chats on platforms like Snapchat have become essential for maintaining peer relationships and accessing real-time social updates.",
+      "The educational potential of smartphones should not be dismissed entirely. During the COVID-19 pandemic, students globally utilized devices for remote learning through platforms like Khan Academy. However, such constructive usage remains the exception rather than the norm. Most screen time involves passive consumption rather than active learning, with the average teenager spending over 4 hours daily on non-academic mobile activities according to Common Sense Media research.",
+      "The long-term consequences of excessive smartphone use raise significant concerns. In Japan, medical professionals have reported increasing cases of \"smartphone-induced insomnia\" among adolescents, linking late-night device usage to reduced academic performance and emotional instability. Moreover, the constant stimulation from devices appears to diminish attention spans - a phenomenon observed by European educators who note declining reading comprehension levels coinciding with increased mobile usage.",
+      "While smartphones have become embedded in modern life, their dominance in childhood development presents more risks than rewards. Parents and educators should implement balanced approaches, such as Germany's \"device-free Wednesday\" initiatives in some schools, to help children cultivate healthier relationships with technology. Ultimately, childhood should prioritize real-world experiences over virtual engagement."
+    ]
+  }
+]

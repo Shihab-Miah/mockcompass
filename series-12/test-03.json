@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Fast Food Restaurant Visits in the USA (2003 - 2013)",
+    "requirement": [
+      "The chart below shows how frequently people in the USA ate in fast food restaurants between 2003 and 2013.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a12/a12t3w1.webp",
+    "local_image": "images/a12/a12t3w1.webp",
+    "sample": [
+      "The bar chart depicts the frequency of Americans dining at fast food restaurants between 2003 and 2013. Overall, while some categories saw fluctuations, patterns emerged in weekly and monthly consumption.",
+      "For \"once a week\" visits, about 31% of people did so in 2003, rising to approximately 33% in 2006 before dropping to around 28% in 2013. Conversely, \"once or twice a month\" showed growth: starting at 30% in 2003, it dipped to 25% in 2006 but rebounded to nearly 33% in 2013. \"Several times a week\" peaked at 20% in 2006, then fell to roughly 16% in 2013.",
+      "Categories like \"every day\" remained consistently low, under 5% across all years. \"A few times a year\" fluctuated slightly between nearly 13% and 15%, while \"never\" stayed steady at close to 5%.",
+      "These trends highlight shifting habits: fewer weekly visits by 2013, yet an increase in monthly fast food consumption."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Spending on New High-speed Railways vs. Existing Public Transport",
+    "requirement": [
+      "In a number of countries, some people think it is necessary to spend large sums of money on constructing new railway lines for very fast trains between cities. Others believe the money should be spent on improving existing public transport.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Investing in transportation infrastructure remains a contentious issue globally. Advocates for high-speed rail networks argue that intercity bullet trains stimulate regional economies by connecting business hubs efficiently. For instance, Japan's Shinkansen system reduced travel time between Tokyo and Osaka from 6 hours to under 3, enabling daily commutes that boosted commercial activities in both cities. Similarly, France's TGV lines have revitalized secondary cities like Lyon by making them accessible within 2 hours from Paris, attracting investments and skilled workers. Such projects demonstrate how rapid rail links can redistribute economic opportunities beyond overcrowded metropolises.",
+      "Conversely, opponents emphasize that existing public transport serves broader societal needs. Urban buses, subways, and trams cater to daily commuters, students, and low-income groups who form the backbone of city economies. London's Crossrail project exemplifies this approach, where upgrading suburban rail networks improved accessibility for 1.5 million residents while creating 55,000 jobs. Unlike high-speed trains that primarily benefit business travelers, modernizing aging infrastructure addresses chronic issues like traffic congestion and air pollution. Mumbai's suburban rail upgrades, despite being less glamorous than bullet trains, reduced overcrowding by 22% while accommodating 8 million daily passengers - a tangible impact on ordinary citizens' quality of life.",
+      "In my view, governments should prioritize current transport systems while selectively developing high-speed corridors. Cities like Berlin demonstrate this balance effectively: while maintaining Europe's most punctual metro system, Germany also built the ICE network connecting major cities without neglecting regional services. This dual approach ensures equitable access for all citizens while fostering intercity commerce. Allocating 70% of budgets to maintain affordable fares, electrify buses, and expand metro coverage would yield immediate benefits, reserving the remainder for strategic rail projects between economic powerhouses. Ultimately, transportation policies must serve both economic ambitions and social equality to achieve sustainable development."
+    ]
+  }
+]

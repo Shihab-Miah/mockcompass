@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Physical Activity Proportions of Australian Men and Women by Age in 2010",
+    "requirement": [
+      "The bar chart below shows the percentage of Australian men and women in different age groups who did regular physical activity in 2010.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a12/a12t1w1.webp",
+    "local_image": "images/a12/a12t1w1.webp",
+    "sample": [
+      "The bar chart illustrates the proportion of Australian men and women across different age groups who engaged in regular physical activity in 2010. Overall, females demonstrated higher participation in physical activity than males in most age groups, except among 15 to 24-year-olds. Additionally, activity trends varied significantly between genders across age brackets.",
+      "In the 15 to 24 age group, 52.8% of men exercised regularly, exceeding the 47.7% of women. However, in all other groups, women had higher activity rates. For example, among 25 to 34-year-olds, 48.9% of women were active compared to 42.2% of men. This pattern continued: 52.5% of women (vs. 39.5% of men) in 35 to 44; 53.3% of women (vs. 43.1% of men) in 45 to 54; and 53% of women (vs. 45.1% of men) in 55 to 64. In the 65 and over category, the gap narrowed significantly - 47.1% of women versus 46.7% of men, showing minimal difference.",
+      "For males, the highest activity rate occurred in the youngest group, declining steadily until the 35-44 age group, after which a gradual upward trend resumed. Females, by contrast, peaked in the 45 to 54 age group, highlighting distinct activity patterns throughout their life stages."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "To Share or Not to Share Information in Research, Business and Academia",
+    "requirement": [
+      "Some people believe that it is good to share as much information as possible in scientific research,business and the academic world. Others believe that some information is too important or too valuable to be shared freely.",
+      "Discuss both views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over information sharing in professional fields centers on balancing collective progress with legitimate protections. Advocates of open knowledge exchange argue that transparency accelerates innovation and addresses global challenges. During the COVID-19 pandemic, scientists worldwide shared viral genome data within days of discovery, enabling rapid vaccine development. Similarly, academic institutions collaborating on climate change research have created comprehensive models guiding international environmental policies. These examples demonstrate how removing information barriers can yield solutions benefiting humanity.",
+      "However, reasonable limitations exist. Businesses investing heavily in R&D require intellectual property protections to sustain operations. The pharmaceutical industry, for instance, relies on patent systems to fund drug development while eventually making medicines accessible through generic versions. National security concerns also justify controlled information flow - nuclear technology research remains restricted to prevent weapon proliferation. Even in academia, premature disclosure of incomplete findings could misguide public understanding, as seen when early hypotheses about volcanic activity were mistakenly reported as confirmed predictions.",
+      "In my view, the solution lies in tiered sharing systems. Core scientific principles and non-sensitive data should remain publicly accessible to foster innovation. The Human Genome Project's decision to make basic genetic information freely available while allowing commercial applications exemplifies this balance. Meanwhile, proprietary details in business or sensitive military technologies warrant protection through ethical frameworks. Modern patent systems that mandate eventual public disclosure after exclusive periods demonstrate how time-bound restrictions can serve both commercial and societal interests.",
+      "Ultimately, information control should follow a \"shared by default, protected by necessity\" principle. This approach encourages collaborative problem-solving without undermining fair competition or global security. The key lies in continually reassessing what constitutes necessary protection as technological and social contexts evolve."
+    ]
+  }
+]

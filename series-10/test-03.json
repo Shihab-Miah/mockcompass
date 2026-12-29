@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "UK Graduate and Postgraduate Non-full-time Work Paths in 2008",
+    "requirement": [
+      "The charts below show what UK graduate and postgraduate students who did not go into full-time work did after leaving college in 2008.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a10/a10t3w1.webp",
+    "local_image": "images/a10/a10t3w1.webp",
+    "sample": [
+      "The bar charts display the post-college destinations of UK graduate and postgraduate students who did not pursue full-time work in 2008.",
+      "For undergraduates, further study was the most popular path, with 29,665 students choosing it. Part-time work (17,735) and unemployment (16,235) followed, while voluntary work had the fewest participants (3,500).",
+      "Among postgraduates, further study also led, with 2,725 students. Part-time work accounted for 2,535, unemployment 1,625, and voluntary work the least (345).",
+      "A key comparison lies in scale: undergraduate numbers in all categories vastly exceeded those of postgraduates. For instance, undergraduate further study enrollment was over ten times that of postgraduates. Voluntary work remained the least chosen for both groups, but the gap between undergraduate and postgraduate participants in this area was pronounced.",
+      "Overall, while further study was the primary choice for both graduate levels, undergraduates exhibited a wider distribution across other destinations, reflecting differing post-graduation trends between the two groups."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Is the Global Similarity due to Uniform Products a Positive or Negative Development?",
+    "requirement": [
+      "Countries are becoming more and more similar because people are able to buy the same products anywhere in the world.",
+      "Do you think this is a positive or negative development?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The increasing uniformity of consumer goods across nations presents both practical benefits and cultural risks. While globalized trade enhances living standards through accessibility, the erosion of regional distinctiveness threatens cultural diversity in ways that demand careful consideration.",
+      "On the positive side, standardized global products democratize access to essential innovations. Medical equipment like MRI scanners, developed through international collaboration, now benefit patients from Nairobi to Oslo. Affordable smartphones designed in California but manufactured in Vietnam have connected remote Indonesian fishing communities to global weather alerts and educational resources. This technological equalization helps bridge developmental gaps, particularly benefiting emerging economies through knowledge transfer and improved infrastructure.",
+      "However, the cultural cost of this homogenization manifests in diminishing local traditions. The replacement of Parisian bookshops with multinational chain stores illustrates how distinctive urban identities become diluted. When Swedish furniture giant IKEA replaces handcrafted Moroccan souk furniture in Middle Eastern homes, centuries-old artisan skills face extinction alongside the social rituals surrounding their creation. More alarmingly, dietary globalization sees Brazil's tapioca-based cuisine yielding to American fast food patterns, correlating with rising health issues in urban populations.",
+      "The solution lies in balanced globalization that preserves cultural assets while embracing beneficial innovations. Japan's approach offers guidance - while adopting global technologies, it maintains strict protections for traditional craftsmen through the \"Living National Treasure\" system. Similarly, Mexico's requirement for international retailers to stock locally-made products alongside global brands demonstrates how commercial spaces can celebrate both modernity and heritage.",
+      "Ultimately, the standardization of goods should serve as a tool for progress rather than cultural erasure. By consciously preserving regional identities while sharing practical innovations, nations can achieve meaningful development without becoming indistinct copies of one another."
+    ]
+  }
+]

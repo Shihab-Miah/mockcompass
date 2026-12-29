@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Instant Noodles Manufacturing Process",
+    "requirement": [
+      "The diagram below shows how instant noodles are manufactured.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a15/a15t3w1.webp",
+    "local_image": "images/a15/a15t3w1.webp",
+    "sample": [
+      "The diagram illustrates the step-by-step process of manufacturing instant noodles.",
+      "First, flour is transported from storage silos to a mixer, where water and oil are blended into the mixture. The combined ingredients are then passed through rollers to form dough sheets, which are subsequently transformed into dough strips via mechanical cutting.",
+      "Next, the dough strips are shaped into noodles discs. Once formed, these discs undergo simultaneous oil-cooking and drying processes. After this stage, cups are loaded with the cooked noodles alongside vegetable and spice packets.",
+      "Finally, the cups are labeled and sealed for distribution.",
+      "This manufacturing process is highly automated and sequential, commencing with raw material storage and concluding at product packaging. Each stage plays a critical role in creating the familiar ready-to-eat noodles, with final ingredient additions and sealing ensuring both convenience and flavor preservation."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Advertising: Persuasive or Ignored?",
+    "requirement": [
+      "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate around advertising's effectiveness hinges on whether its persuasive power outweighs public desensitization. While some argue that ads actively shape consumer behavior, others believe their omnipresence renders them invisible. Both perspectives contain elements of truth, depending on context and audience.",
+      "Proponents of advertising's influence rightly point to its emotional engineering. Global brands like Coca-Cola have spent decades associating their products with universal themes of happiness and togetherness through seasonal campaigns. Apple's minimalist product reveals generate immediate consumer anticipation, demonstrating how targeted messaging can create cultural moments. These examples show advertising's capacity to embed products into social narratives rather than merely promoting features.",
+      "However, the counterargument gains validity when considering modern media saturation. YouTube viewers instinctively reach for the \"skip ad\" button, while streaming service subscribers pay premiums to avoid commercials. The proliferation of ad-blockers across 63% of European internet users (Statista 2023) suggests many actively resist promotional content. This behavioral shift implies that generic advertising often fails to penetrate public consciousness unless exceptionally crafted.",
+      "My view aligns with a middle ground: advertising succeeds selectively through audience segmentation. Children's programming remains a potent advertising channel, with cereal companies using cartoon mascots to drive pester power - a tactic so effective that Norway banned such ads. Conversely, adult consumers increasingly adopt defensive behaviors; smartphone shoppers typically compare online reviews despite seeing flashy commercials.",
+      "Ultimately, advertising functions like rainfall - its impact depends on the soil it touches. While repetitive campaigns drown in the noise of modern life, strategically targeted messages continue to harvest consumer attention. The industry's future lies not in blanket coverage but in understanding micro-audiences, blending psychological insight with respect for consumer autonomy."
+    ]
+  }
+]

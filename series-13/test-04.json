@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "University Sports Centre: Current and Redeveloped Layouts",
+    "requirement": [
+      "The plans below show the layout of a university's sports centre now, and how it will look after redevelopment.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a13/a13t4w1.webp",
+    "local_image": "images/a13/a13t4w1.webp",
+    "sample": [
+      "The two diagrams illustrate the current layout and the future plans of a university sports centre.",
+      "Currently, the centre has a 25-metre pool in the middle, surrounded by a gym to the north, a changing room to the west, seating to the east, and outdoor courts on both the east and west sides. The reception is at the south entrance.",
+      "In the future, several significant changes are planned. A new leisure pool will be built in the northwest area, replacing the existing outdoor courts. To the east of the 25-metre pool, a sports hall will be constructed, taking the place of the original outdoor courts. Additionally, two dance studios will be added next to the sports hall. A sports shop will be opened near the west side of the south entrance, and a café will be set up near the east side of the south entrance. There will also be extra changing rooms for the new facilities.",
+      "Overall, the redeveloped sports centre will offer more diverse functions and a better-equipped environment for students and faculty."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Reasons and Solutions for Global Hunger Despite Agricultural Advances",
+    "requirement": [
+      "In spite of the advances made in agriculture, many people around the world still go hungry.",
+      "Why is this the case?",
+      "What can be done about this problem?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Despite remarkable progress in agricultural productivity over the past century, global hunger persists as a paradox of modern civilization. This issue stems from systemic failures in distribution systems, economic inequalities, and political instability rather than absolute food shortages.",
+      "The primary obstacle lies in unequal access to food resources. While industrialized nations produce surplus crops, many developing regions lack infrastructure to store and transport perishable goods. In India, for instance, nearly 40% of harvested fruits and vegetables rot before reaching markets due to inadequate cold storage facilities. Meanwhile, economic disparities prevent vulnerable populations from purchasing available food. A family in rural Kenya might live near maize fields yet remain food-insecure because they cannot afford market prices. Political conflicts exacerbate these challenges, as seen in Yemen where war has disrupted food supply chains despite international aid efforts.",
+      "Addressing this crisis requires coordinated global action. Governments and international organizations should invest in rural infrastructure, particularly in climate-resilient storage systems and transportation networks. The success of Brazil's school feeding program, which connects local farmers to educational institutions, demonstrates how supply chain improvements can benefit both producers and consumers. Simultaneously, wealthier nations must reform trade policies that disadvantage developing economies through unfair subsidies and export restrictions. Reducing food waste presents another critical opportunity - European nations like France have shown that supermarket donation mandates and consumer education can dramatically decrease edible food discards.",
+      "Ultimately, solving world hunger demands recognizing it as a political and logistical challenge rather than purely agricultural. By prioritizing equitable distribution over maximum production, humanity could realistically eliminate starvation within our lifetime. This requires sustained commitment to infrastructure development, fair trade practices, and conflict resolution - challenges that are surmountable with coordinated international effort."
+    ]
+  }
+]

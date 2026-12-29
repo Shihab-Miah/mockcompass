@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Global Water Usage Distribution by Region and Purpose",
+    "requirement": [
+      "The charts below show the percentage of water used for different purposes in six areas of the world.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a11/a11t1w1.webp",
+    "local_image": "images/a11/a11t1w1.webp",
+    "sample": [
+      "The pie charts illustrate the distribution of water usage for industrial, agricultural, and domestic purposes across six global regions. A clear trend is that agricultural use dominates water consumption in most areas, except North America and Europe.",
+      "In South America, Africa, Central Asia, and South East Asia, agriculture accounts for the largest share: 71%, 84%, 88%, and 81% respectively. These regions heavily rely on water for farming. In contrast, North America and Europe show different patterns. North America uses 48% of water industrially - the highest industrial share among all regions - while Europe follows with 53% industrial use. Agricultural water use in these two regions is lower: 39% in North America and 32% in Europe.",
+      "Domestic water usage remains relatively low across all areas. South America has the highest domestic share at 19%, while Central Asia and South East Asia only allocate 7% to domestic use.",
+      "This highlights a global disparity: regions with stronger industrial bases (North America, Europe) prioritize industrial water use, whereas agrarian-dominated areas focus heavily on agricultural consumption."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should Governments Spend More on Railways than Roads?",
+    "requirement": [
+      "Governments should spend money on railways rather than roads.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "While railways undoubtedly offer environmental and efficiency advantages, I believe governments must maintain balanced transport investments that address both intercity connectivity and rural accessibility. Prioritizing rail over road infrastructure risks neglecting communities where trains cannot practically operate, though rail expansion deserves strategic focus in urban corridors.",
+      "Rail networks excel in reducing carbon emissions and transporting large passenger volumes between major population centers. Japan's Shinkansen system demonstrates how high-speed trains can replace domestic flights and long-distance driving, cutting transportation-related pollution while stimulating regional economies through improved connectivity. Similarly, European intercity rail networks have proven effective in decongesting highways and offering affordable cross-border travel options. These examples justify concentrated railway spending in densely populated areas where tracks can serve millions daily.",
+      "However, exclusive focus on railways would disadvantage regions requiring flexible road access. Mountainous areas like the Andes or scattered settlements across sub-Saharan Africa depend on roads for delivering essential supplies, accessing healthcare, and maintaining economic lifelines. India's rural road construction program illustrates how all-weather highways can uplift remote villages by connecting farmers to markets and students to schools. Roads also remain crucial for last-mile delivery in urban logistics chains, complementing rather than competing with rail systems.",
+      "Governments should adopt context-sensitive investment strategies. Allocate railway funds to high-demand corridors between major cities while maintaining road budgets for rural development and urban feeder networks. Emerging technologies like hydrogen-powered trains and electric trucks could further harmonize these systems' environmental performance. Ultimately, sustainable mobility requires integrated planning rather than binary choices between transport modes."
+    ]
+  }
+]

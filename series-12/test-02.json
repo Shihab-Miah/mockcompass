@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Islip Town Centre: Current State and Development Plans",
+    "requirement": [
+      "The maps below show the centre of a small town called Islip as it is now, and plans for its development.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a12/a12t2w1.webp",
+    "local_image": "images/a12/a12t2w1.webp",
+    "sample": [
+      "The two maps illustrate the current layout of Islip town centre and its planned development. Overall, the town centre will undergo significant structural and functional changes, focusing on enhanced transportation, commercial facilities, and housing.",
+      "Currently, the town centre features a main road with shops on both sides. To the north of the road is countryside, while the south contains housing, a park, and a school.",
+      "Under the planned development, the main road will be converted into a dual-carriageway ring road encircling the town center, replacing the old route that ran through the town center, while the area inside becomes a pedestrian-only zone. Within this zone, a bus station, shopping centre, and car park will be built in the northern part, replacing the original simple shop arrangements and partial countryside areas north of the main road.",
+      "Housing will expand: new housing areas are planned both in the northeast area within the ring road and near the existing park, which remains unchanged. The school's location stays the same, connected to the town centre via the new road system.",
+      "These developments indicate a shift from a basic town centre to a more integrated community with improved transportation, commercial services, and residential spaces."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Young Adults vs. Older People: Advantages Outweigh Disadvantages?",
+    "requirement": [
+      "At the present time, the population of some countries includes a relatively large number of young adults, compared with the number of older people.",
+      "Do the advantages of this situation outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The demographic structure favoring younger populations, as seen in nations like India and Nigeria, presents both opportunities and challenges for national development. While this situation brings economic vitality, it also tests social systems' capacity to manage youthful aspirations.",
+      "A youthful population primarily benefits economic growth through workforce expansion. Countries with median ages below 25, such as Kenya, demonstrate how abundant labor attracts manufacturing investments. Vietnam's electronics industry boom, fueled by its young workforce supplying companies like Samsung, illustrates this advantage. Moreover, younger demographics drive technological adoption, with Nigerian fintech startups like Flutterwave revolutionizing digital payments across Africa. This demographic dividend also fosters cultural innovation, as seen in South Korea's global entertainment influence powered by its creative youth.",
+      "However, disproportionate youth populations create systemic pressures. Educational infrastructure often struggles to meet demand, exemplified by overcrowded universities in Egypt where lecture halls frequently accommodate triple their intended capacity. Job market saturation remains critical, with South Africa's 63% youth unemployment demonstrating the risks of unabsorbed labor forces. Urbanization challenges emerge concurrently, as observed in Manila's traffic gridlock and housing shortages caused by rural youth migration. These factors combined may fuel social unrest, similar to the \"Arab Spring\" movements partially rooted in youth unemployment.",
+      "The advantages generally outweigh disadvantages when governments implement balanced policies. Indonesia's vocational training programs, preparing youth for renewable energy sectors, show how strategic education investments can transform demographic potential into economic assets. Conversely, nations failing to create youth opportunities, like certain Sahel region countries facing radicalization issues, demonstrate the critical need for proactive measures. Sustainable advantage requires matching workforce growth with skills development and job creation.",
+      "Ultimately, youthful populations offer nations a dynamic growth engine, but this potential converts to prosperity only through educational investment, economic planning, and social inclusion strategies. The demographic window becomes either an opportunity or crisis based on policy responses."
+    ]
+  }
+]

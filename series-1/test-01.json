@@ -1,0 +1,32 @@
+[
+  {
+    "task": 1,
+    "title": "Results of Adult Education Survey: Reasons for Studying and Cost-sharing Views",
+    "requirement": [
+      "The charts below show the results of a survey of adult education. The first chart shows the reasons why adults decide to study. The pie chart shows how people think the costs of adult education should be shared.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a1/a1t1w1.webp",
+    "local_image": "images/a1/a1t1w1.webp",
+    "sample": [
+      "The bar chart and pie chart present data on adults' motivations for pursuing education and their perspectives on cost-sharing for adult education. Overall, personal interest and qualification goals drive most adult learners, while individuals are considered the primary contributors to educational costs.",
+      "In the bar chart, the primary motivations for adult learning are \"interest in the subject\" (40%) and \"to gain qualifications\" (38%). Practical career-related needs rank next: 22% study to enhance their current job performance, while 20% aim to improve promotion prospects. Notably, \"enjoyment of learning\" and \"promotion goals\" both tie for third place at 20%. Lower-priority reasons include career change (12%) and social interaction (9%).",
+      "The pie chart reveals cost-sharing preferences. Individuals are expected to cover the largest share (40%), followed by employers (35%). Taxpayers account for the smallest proportion (25%). This distribution suggests a belief that those directly benefiting (individuals) and employers (who profit from skilled workers) should bear the majority of costs, with public funding playing a secondary role."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Need for Music: Traditional vs. International",
+    "requirement": [
+      "There are many different types of music in the world today. Why do we need music? Is the traditional music of a country more important than the International music that is heard everywhere nowadays?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Music serves as a universal language that transcends borders, fulfilling emotional needs and connecting people across cultures. Its fundamental purpose lies in expressing human experiences that words alone cannot capture. From lullabies soothing infants to protest songs fueling social movements, music amplifies emotions and fosters shared understanding. A teenager streaming pop anthems to cope with loneliness and a farmer chanting work songs in rice fields both demonstrate how music addresses psychological needs regardless of technological context.",
+      "Regarding traditional versus international music, neither should be considered inherently superior. Traditional music acts as an acoustic archive preserving cultural identity. The complex rhythms of West African djembe drumming, for instance, maintain oral histories and community values that predate written records. Similarly, flamenco guitar techniques encapsulate centuries of Spanish Romani heritage through distinctive melodic patterns. These art forms become living museums safeguarding intangible cultural heritage against globalization's homogenizing effects.",
+      "Conversely, international music genres facilitate cross-cultural dialogue in our interconnected age. Reggae's evolution from Jamaican folk traditions to global protest music illustrates this perfectly - its offbeat rhythms now resonate with activists from Brazil to New Zealand. K-pop's worldwide dominance demonstrates how hybrid musical forms can create new cultural bridges, blending Korean traditions with Western pop sensibilities to forge a unique transnational identity.",
+      "Rather than competing, both musical traditions coexist and enrich each other. Colombian cumbia music gained renewed global popularity through modern electronic remixes, while traditional Indian ragas inspire jazz improvisations. This symbiotic relationship allows ancient musical wisdom to remain relevant while fresh interpretations keep cultures dynamically engaged. Ultimately, music's true value lies not in its origin but in its capacity to simultaneously root us in tradition and propel us toward global conversations."
+    ]
+  }
+]

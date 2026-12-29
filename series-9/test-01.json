@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Island Before and After Tourist Facilities Construction",
+    "requirement": [
+      "The two maps below show an island, before and after the construction of some tourist facilities.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a9/a9t1w1.webp",
+    "local_image": "images/a9/a9t1w1.webp",
+    "sample": [
+      "The maps illustrate an island's transformation before and after the construction of tourist facilities.",
+      "Initially, the island was natural, featuring a beach, sea, and scattered palm trees with no human structures. After development, it became a tourist hub with various amenities.",
+      "Key additions include multiple accommodation huts distributed across the island, connected by footpaths. A reception building is centrally located, surrounded by a vehicle track that links to a restaurant in the north. A pier extends into the sea on the southern coast, with sailboats docked nearby, indicating water-based activities. The beach now has a designated swimming area. While most palm trees remain in their original locations, the western and central areas are now dominated by tourist infrastructure.",
+      "Overall, the island transitioned from a barren, natural landscape to a developed tourist site, balancing new facilities like accommodation, dining, and recreational spots with some preservation of its natural vegetation."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Learning Foreign Languages at Primary vs Secondary School: Advantages vs Disadvantages",
+    "requirement": [
+      "Some experts believe that it is better for children to begin learning a foreign language at primary school rather than secondary school.",
+      "Do the advantages of this outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Introducing foreign language education at primary level presents both opportunities and challenges. While early exposure may create academic pressures, the cognitive and cultural benefits for young learners appear more significant when supported by proper implementation.",
+      "The primary advantage lies in children's natural language acquisition abilities. Between ages 5-10, the brain demonstrates remarkable plasticity in phonetic recognition and pattern detection. Swedish primary schools' successful English programs demonstrate how young learners effortlessly adopt native-like pronunciation through interactive games and songs - an advantage rarely replicated in teenage classrooms. Early bilingual exposure also enhances cognitive flexibility, as shown by Canadian immersion students outperforming monolingual peers in problem-solving tasks. These neurological benefits create lifelong learning advantages that secondary school starters might never fully recover.",
+      "However, valid concerns exist regarding educational priorities. In developing nations like India, where primary schools often struggle with basic literacy instruction, adding foreign languages might dilute core competencies. The 2018 Kerala education survey revealed that 40% of primary teachers felt overwhelmed when implementing English alongside regional language instruction. There's also the risk of creating linguistic confusion, particularly when the foreign language's alphabet differs significantly from the native script, as observed in Japanese schools teaching English romanization alongside kanji characters.",
+      "When properly resourced, early language programs yield greater benefits than drawbacks. Germany's modular approach demonstrates this balance effectively - children learn through play-based methods for 20-minute daily sessions, avoiding academic overload while building foundational skills. Such measured implementation prevents curriculum crowding while harnessing children's peak learning potential. The cultural awareness gained through early language exposure, as seen in Dutch children's understanding of German media, ultimately outweighs temporary logistical challenges.",
+      "In conclusion, while requiring careful planning to prevent educational strain, initiating language learning during primary years leverages critical developmental windows that secondary education cannot replicate. The lasting cognitive benefits and intercultural competence justify prioritizing this educational approach."
+    ]
+  }
+]

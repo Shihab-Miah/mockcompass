@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Global and Regional Causes of Agricultural Land Degradation",
+    "requirement": [
+      "The pie chart below shows the main reasons why agricultural land becomes less productive. The table shows how these causes affected three regions of the world during the 1990s.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a8/a8t1w1.webp",
+    "local_image": "images/a8/a8t1w1.webp",
+    "sample": [
+      "The pie chart illustrates global causes of agricultural land degradation, while the table compares how these factors affected North America, Europe, and Oceania in the 1990s. Overall, over-grazing is the primary global cause, though regional patterns vary significantly.",
+      "In the pie chart, over-grazing accounts for 35% of worldwide land degradation, followed by deforestation (30%) and over-cultivation (28%). Minor causes make up 7%.",
+      "The table reveals distinct regional trends: North America has the lowest total degradation (5%), with over-cultivation (3.3%) being the main cause. Europe, with 23% degraded land, faces higher impacts from deforestation (9.8%) and over-cultivation (7.7%). Oceania (13% degradation) is most affected by over-grazing (11.3%), with no contribution from over-cultivation.",
+      "Comparatively, over-grazing is dominant globally and in Oceania, while Europe struggles more with deforestation. North America's land degradation is minimal across all causes, highlighting regional disparities in the drivers of agricultural land degradation."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Parents or School: Who Should Teach Children to Be Good Social Members?",
+    "requirement": [
+      "Some people think that parents should teach children how to be good members of society. Others, however, believe that school is the place to learn this.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The responsibility of shaping children into responsible community members sparks debate between family-centered and school-based approaches. While both institutions play crucial roles, their contributions differ in nature and scope, making them complementary rather than conflicting forces.",
+      "Proponents of parental guidance rightly emphasize the formative power of home environments. Through daily interactions, children absorb fundamental moral frameworks - whether learning table manners demonstrates respect for others, or observing parents assist elderly neighbors models community care. These organic lessons in empathy and social consciousness often predate formal education, forming what psychologists call \"moral intuition.\" A child raised in a household that values honesty and kindness will likely carry these traits into adulthood, regardless of subsequent influences.",
+      "Schools, however, provide structured socialization that families cannot replicate. Classroom group projects teach collaborative problem-solving, while school-organized community services like park clean-ups or charity drives offer practical citizenship training. International studies show students participating in peer mediation programs develop stronger conflict-resolution skills than those solely relying on family teachings. Educational institutions also expose children to diverse perspectives through multicultural curricula, preparing them for societal participation beyond their immediate cultural bubble.",
+      "In reality, effective character education requires synergy between both spheres. Parents establish core values through emotional bonding and consistent modeling, while schools refine these values through systematic practice in broader social contexts. For instance, a child taught generosity at home can expand this virtue through school-organized donation drives for disaster victims. Conversely, schools emphasizing environmental responsibility rely on families to reinforce these lessons through home recycling practices.",
+      "Ultimately, expecting either parents or schools to single-handedly cultivate social responsibility creates unnecessary limitations. Like two wings enabling a bird's flight, family nurturing and educational systems must work in concert to raise socially conscious individuals. Society benefits most when homes plant the seeds of morality and schools provide the soil for these values to grow and bear fruit."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Top Ten Countries' Electricity Production and Consumption in 2014",
+    "requirement": [
+      "The bar chart below shows the top ten countries for the production and consumption of electricity in 2014.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a13/a13t3w1.webp",
+    "local_image": "images/a13/a13t3w1.webp",
+    "sample": [
+      "The bar chart presents the top ten countries in terms of electricity production and consumption in 2014.",
+      "China ranked first in both aspects, with a production of 5,398 billion kWh and consumption of 5,322 billion kWh, indicating its large-scale electricity market and high demand for energy. The United States came second, with production at 4,099 billion kWh and consumption at 3,866 billion kWh, still showing a significant volume but much lower than China.",
+      "Russia, Japan, and India followed, with Russia's production and consumption figures relatively close - both slightly exceeding 1,000 billion kWh. Japan and India also had considerable amounts, yet both fell below 1,000 billion kWh, far less than the top two countries.",
+      "Among the rest, Canada, France, Brazil, Germany, and the Republic of Korea had lower production and consumption levels. Germany was the only one among them where consumption (582.5 billion kWh) exceeded production (526.6 billion kWh), suggesting it might rely on imported electricity.",
+      "Overall, there was a clear gap between the leading countries and the others in the electricity production and consumption scale."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "History vs. Science and Technology in School Subjects",
+    "requirement": [
+      "Some people say History is one of the most important school subjects. Other people think that, in today's world, subjects like Science and Technology are more important than History.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over educational priorities reflects our evolving societal values. While some argue that history remains fundamental to holistic learning, others prioritize STEM subjects as drivers of contemporary progress. Both perspectives contain valid arguments that merit careful examination.",
+      "Proponents of history's significance rightly emphasize its role in shaping critical thinking and cultural awareness. By studying past civilizations, students gain perspective on current geopolitical landscapes and social structures. For instance, understanding the Roman Empire's administrative systems helps explain modern European legal frameworks. Historical analysis also develops pattern recognition skills crucial for decision-making - the 2008 financial crisis repeated many mistakes from the 1920s economic policies, demonstrating how historical illiteracy can have real-world consequences. Furthermore, examining events like the civil rights movement fosters empathy and ethical reasoning, qualities increasingly valuable in our interconnected world.",
+      "Conversely, advocates for science and technology education highlight their immediate practical applications. In an era defined by AI development and climate challenges, STEM skills directly address pressing global issues. Countries like South Korea and Germany have strengthened their economies through focused investments in technological education, creating skilled workforces for industries ranging from renewable energy to biomedical engineering. The COVID-19 pandemic particularly illustrated this, where vaccine development relied entirely on advanced scientific knowledge. Moreover, digital literacy has become a survival skill, with basic coding and data analysis now essential across numerous professions.",
+      "In my view, a balanced curriculum serves students best. While technological proficiency ensures economic competitiveness, historical understanding prevents societies from becoming culturally rootless. Singapore's education model demonstrates this equilibrium effectively, combining rigorous STEM programs with mandatory national history courses. Schools should integrate interdisciplinary approaches - for example, studying the Industrial Revolution could simultaneously cover historical timelines, sociological impacts, and the scientific principles behind steam engines. This synthesis prepares students to address complex modern challenges without losing touch with humanity's collective wisdom. Ultimately, education shouldn't force choices between past and future, but rather build bridges between them."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "U.S. Energy Consumption by Fuel Type (1980 - 2030)",
+    "requirement": [
+      "The graph below gives information from a 2008 report about consumption of energy in the USA since 1980 with projections until 2030.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a9/a9t4w1.webp",
+    "local_image": "images/a9/a9t4w1.webp",
+    "sample": [
+      "The line graph illustrates U.S. energy consumption by fuel type from 1980 to 2030, including historical data and projections.",
+      "Petrol and oil remain the dominant energy source, starting at 35 quadrillion units in 1980 and projected to rise steadily to nearly 50 units by 2030, despite some early fluctuations. Coal and natural gas also show growth: coal increases from about 15 units in 1980 to over 30 units by 2030, while natural gas rises from 20 units to around 25 units in the same period.",
+      "Among non-fossil fuels, nuclear energy experiences a gradual increase, climbing from under 5 units in 1980 to approximately 10 units by 2030. Solar and wind energy also experience moderate growth, starting from approximately 3 units and projected to reach roughly 7 units by 2030. In contrast, hydropower remains relatively stable, fluctuating slightly below 5 units throughout the period.",
+      "Overall, fossil fuels (petrol, oil, coal, natural gas) contribute significantly to U.S. energy consumption, with steady increases projected. While renewable sources like solar/wind grow, they still constitute a minor portion compared to traditional fuels."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Significance of Dying Languages and the Ease of Fewer Languages",
+    "requirement": [
+      "Every year several languages die out. Some people think that this is not important because life will be easier if there are fewer languages in the world.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The gradual extinction of languages worldwide sparks debate about whether this trend truly matters. While some argue that fewer languages would simplify global communication, I firmly disagree because language loss erodes cultural identity and diminishes humanity's collective wisdom.",
+      "Each language serves as a living repository of cultural heritage. When a language disappears, unique traditions, oral histories, and social practices often vanish with it. For instance, the revitalization of Māori in New Zealand has been crucial for preserving indigenous storytelling methods and ancestral knowledge about environmental stewardship. Similarly, Australia's Aboriginal languages contain intricate vocabularies describing land formations and seasonal patterns that modern science is only beginning to understand. These examples demonstrate how languages act as cultural DNA that cannot be fully translated into dominant tongues.",
+      "Moreover, linguistic diversity contributes to scientific and philosophical understanding. Many indigenous languages encode specialized knowledge about local ecosystems. The Kallawaya people of South America, through their secret language, have preserved extensive medicinal plant knowledge that has contributed to modern pharmacology. If their language had disappeared before documentation, this valuable information might have been lost forever. Languages also shape cognitive processes differently - the Guugu Yimithirr language's use of cardinal directions instead of relative spatial terms literally changes how speakers perceive their environment.",
+      "Admittedly, having fewer languages could reduce communication barriers in theory. However, the actual convenience gained would be minimal compared to the irreversible losses. Most international communication already occurs through major languages like English, Spanish, or Mandarin, without requiring smaller languages to disappear. Technology now enables instant translation services, making multilingual coexistence more practical than ever before.",
+      "In conclusion, the argument for accepting language extinction as beneficial overlooks the profound connections between linguistic diversity and human civilization. Protecting endangered languages through education policies and digital preservation isn't about resisting progress, but rather about maintaining the rich tapestry of human thought and experience. Our world becomes poorer with every language that falls silent."
+    ]
+  }
+]

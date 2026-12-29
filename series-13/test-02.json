@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Percentage of Owned and Rented Households in England and Wales (1918 - 2011)",
+    "requirement": [
+      "The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a13/a13t2w1.webp",
+    "local_image": "images/a13/a13t2w1.webp",
+    "sample": [
+      "The bar chart illustrates the proportion of households owning and renting accommodation in England and Wales over a period from 1918 to 2011. ",
+      "In 1918, the majority of households were in rented accommodation, with the figure standing at around 77%, while only about 23% of households owned their accommodation. Over the next few decades, the percentage of rented households gradually declined. By 1971, the proportion of rented and owned households was roughly equal, both at about 50%.",
+      "After 1971, the trend continued, and the percentage of owned accommodation kept rising. It peaked at around 68% in 1991 and 2001. Meanwhile, the proportion of rented households dropped to around 32% during the same period. By 2011, although the percentage of owned households decreased slightly to about 64%, it was still much higher than that of rented households, which was around 36%.",
+      "Overall, there was a significant shift from renting to owning accommodation in England and Wales during the 93-year period."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Do We Have Too Many Choices Nowadays?",
+    "requirement": [
+      "Some people believe that nowadays we have too many choices.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The notion that modern society offers excessive choices warrants careful examination. While I acknowledge that decision-making has become more complex in consumer-driven economies, I believe the core issue lies not in the quantity of options but in our ability to navigate them effectively. This essay will demonstrate how choice abundance becomes problematic primarily when combined with inadequate decision-making skills.",
+      "Technological advancements have undoubtedly expanded our selection spectrum. Streaming platforms like Netflix host thousands of titles, while e-commerce giants such as Amazon present countless product variations. This proliferation often leads to decision fatigue, where consumers spend 40% longer choosing toothpaste from 50 varieties than when selecting from 5 options, as demonstrated in a Columbia University behavioral study. The paradox emerges when increased options reduce satisfaction, as buyers frequently second-guess their selections, wondering if a better alternative exists.",
+      "Educational and career pathways exemplify another dimension of this challenge. Where previous generations might have followed linear vocational routes, modern students confront interdisciplinary programs and hybrid professions. A European university freshman today chooses from 120+ course combinations compared to 20 options available in the 1980s. While this diversity accommodates individual talents, it overwhelms many adolescents lacking career guidance systems. The Swedish education model addresses this effectively through mandatory mentorship programs, proving that structural support can transform choice overload into empowerment.",
+      "Critically, the value of choice abundance manifests through minority needs fulfillment. Gluten-free consumers in the 1990s struggled to find suitable products, whereas contemporary supermarkets dedicate entire aisles to dietary alternatives. This inclusivity justifies the expanded marketplace, suggesting that the problem resides not in choice quantity but in consumers' ability to filter options through self-awareness. Those who understand personal priorities navigate options efficiently, while others drown in indecision.",
+      "Ultimately, the solution lies not in reducing choices but in cultivating decision-making literacy through education systems and consumer guidance programs. When individuals develop clarity about their values and needs, choice abundance transforms from a burden into a liberation tool. Societies must therefore invest in critical thinking education rather than lamenting the wealth of opportunities available."
+    ]
+  }
+]

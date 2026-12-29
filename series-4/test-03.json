@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Post-school Qualifications in Australia in 1999 by Gender",
+    "requirement": [
+      "The chart below shows the different levels of post-school qualifications in Australia and the proportion of men and women who held them in 1999.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a4/a4t3w1.webp",
+    "local_image": "images/a4/a4t3w1.webp",
+    "sample": [
+      "The chart illustrates the distribution of post-school qualifications in Australia in 1999, differentiated by gender. Overall, gender preferences varied significantly across qualification levels.",
+      "For skilled vocational diplomas, males dominated, comprising nearly 90% of recipients, while females represented a small minority (10%). In contrast, undergraduate diplomas saw a higher proportion of females (about 70%) compared to males (close to 30%).",
+      "At the bachelor's degree level, females held a slight majority (approximately 55%), surpassing males by around 10 percentage points. Among all post-school qualifications, the gender proportions for bachelor's degrees were the closest. For postgraduate diplomas, males dominated with 70% of holders versus females' 30%. Similarly, in master's degrees, males outnumbered females (60% vs. 40%).",
+      "Notably, males were more prevalent in vocational and higher-level qualifications (postgraduate diplomas/master's degrees), while females showed stronger representation in sub-degree diplomas and bachelor's degrees. This data highlights distinct gender-based trends in post-school educational pathways in Australia during 1999."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Freedom for Creative Artists vs. Government Restrictions",
+    "requirement": [
+      "Creative artists should always be given the freedom to express their own ideas (in words, pictures, music or film) in whichever way they wish. There should be no government restrictions on what they do.",
+      "To what extent do you agree or disagree with this opinion?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "I partially agree with the statement that creative artists should enjoy complete freedom without government interference. While artistic liberty is essential for cultural progress, reasonable limitations remain necessary to protect public interests in specific situations.",
+      "Unrestricted creative expression undoubtedly drives societal evolution. Artists often challenge established norms through their work, sparking crucial conversations about human rights, environmental issues, and social justice. Picasso's \"Guernica,\" for instance, powerfully condemned war atrocities without using a single word, influencing global anti-war movements. Similarly, protest songs during the American civil rights movement gave voice to marginalized communities and accelerated legislative changes. These examples demonstrate how art can serve as society's conscience when creators operate freely.",
+      "However, absolute artistic freedom becomes problematic when it threatens public safety or promotes harmful ideologies. Governments must intervene when artworks incite violence, spread medical misinformation, or systematically degrade specific groups. The 2020 controversy surrounding a European cartoonist's pandemic-related illustrations shows this balance - while satire is protected, drawings encouraging vaccine refusal during a health crisis required moderation. Similarly, films glorifying terrorist activities could radicalize vulnerable viewers, justifying content restrictions.",
+      "The digital age complicates this issue further. Unlike traditional galleries, online platforms allow instant global distribution of content, including to children. This necessitates age-appropriate content filters and hate speech regulations, much like how broadcast standards prevent daytime TV from airing explicit material. A balanced approach preserves artistic integrity while preventing misuse of creative platforms. For example, streaming services employ content warnings instead of outright bans, respecting both creator freedom and audience sensitivities.",
+      "Ultimately, artistic freedom should be protected as a default position, with restrictions applied only when there's clear evidence of potential harm. This equilibrium allows art to fulfill its role as a social mirror while maintaining collective responsibility for ethical expression."
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "UK Travel: Inbound, Outbound and Popular Destinations",
+    "requirement": [
+      "The charts below give information about travel to and from the UK, and about the most popular countries for UK residents to visit.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a4/a4t4w1.webp",
+    "local_image": "images/a4/a4t4w1.webp",
+    "sample": [
+      "The line graph illustrates the trend in visits to and from the UK between 1979 and 1999, while the bar chart highlights the most popular countries visited by UK residents in 1999. Overall, travel to and from the UK increased over the period, with UK residents traveling abroad showing more significant growth.",
+      "In the line graph, visits abroad by UK residents rose sharply from around 12 million in 1979 to over 50 million in 1999. Conversely, visits to the UK by overseas residents increased more steadily, from about 10 million to approximately 28 million during the same period. This highlights a stronger upward trend in outbound travel by UK residents.",
+      "The bar chart reveals France as the most popular destination for UK residents in 1999, with more than 10 million visits. Spain followed closely, attracting roughly 9 million visitors. The USA, Greece, and Turkey had fewer visitors, with nearly 4 million, 3 million, and 2 million respectively. This shows that European countries, particularly France and Spain, were favored over non-European destinations like the USA and Turkey.",
+      "In summary, while both inbound and outbound travel to/from the UK grew, outbound travel dominated. Among destinations, European countries were the top choices for UK residents in 1999."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Causes and Solutions of Students' Behaviour Problems in Schools",
+    "requirement": [
+      "In many countries schools have severe problems with students behaviour.",
+      "What do you think are the causes of this?",
+      "What solutions can you suggest?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Disruptive student conduct in classrooms has become a pressing global concern, with root causes lying in evolving social dynamics and educational priorities. Two primary factors appear responsible for this trend, alongside practical solutions worth implementing.",
+      "Firstly, the erosion of traditional family structures contributes significantly to behavioral issues. Many children now grow up in single-parent households or dual-income families where parental supervision becomes sporadic. In Sweden, for instance, extended daycare hours correlate with increased aggression reported in primary schools, as children receive less emotional guidance at home. Secondly, digital culture glorifying rebellion undermines school authority. Viral YouTube challenges promoting classroom pranks or TikTok trends mocking teachers have normalized disrespect, particularly affecting teenagers in countries like Brazil and Italy.",
+      "Addressing these issues requires collaborative efforts between schools and communities. Schools should establish mandatory parenting workshops focusing on consistent discipline techniques, similar to Canada's \"Positive Parenting Partnerships\" program that reduced disciplinary cases by 38% within three years. Concurrently, education systems must integrate social-emotional learning into core curricula. Finland's approach of dedicating 15% of school time to collaborative problem-solving and empathy-building activities offers a replicable model, having decreased bullying incidents by half since 2018.",
+      "Technology companies also bear responsibility. France's recent legislation requiring social media platforms to flag educational content during school hours demonstrates how digital environments can support rather than sabotage classroom management. When combined with after-school mentorship programs like Australia's \"Big Brother/Sister\" initiative pairing students with workplace volunteers, these measures create consistent behavioral expectations across learning spaces.",
+      "Ultimately, resolving classroom conduct issues demands redefining educational success beyond academic metrics. By valuing emotional intelligence as highly as mathematics scores and transforming digital platforms from distractions into character-building tools, schools can cultivate environments where respect and responsibility become natural student behaviors rather than enforced rules."
+    ]
+  }
+]

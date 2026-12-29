@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Proportions of British Students' Language Proficiency in 2000 and 2010",
+    "requirement": [
+      "The charts below show the proportions of British students at one university in England who were able to speak other languages in addition to English, in 2000 and 2010.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a11/a11t2w1.webp",
+    "local_image": "images/a11/a11t2w1.webp",
+    "sample": [
+      "The two pie charts compare the proportions of British university students in England who could speak languages other than English in 2000 and 2010. Overall, in 2010, a higher percentage of students knew additional languages, with Spanish becoming more popular while French usage declined.",
+      "In 2000, Spanish-only speakers accounted for 30% of the student population, followed by French-only speakers at 15% and German-only speakers at 10%. 15% knew another single language, and 10% mastered two other languages. Meanwhile, 20% could not speak any language besides English.",
+      "By 2010, the proportion of students speaking Spanish only rose to 35%. French-only speakers dropped to 10%, while German-only speakers remained at 10%. The percentage of students knowing another single language increased to 20%. The \"no other language\" group shrank to 10%, and those speaking two other languages rose to 15%.",
+      "These changes indicate a growing trend of students learning other languages, with Spanish emerging as the most commonly studied language over the decade."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Are Laws Needed to Boost Home Waste Recycling?",
+    "requirement": [
+      "Some people claim that not enough of the waste from homes is recycled. They say that the only way to increase recycling is for governments to make it a legal requirement.",
+      "To what extent do you think laws are needed to make people recycle more of their waste?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "While public awareness campaigns about recycling have existed for decades, household waste separation rates remain disappointingly low in many regions. This reality leads some to argue that only legal enforcement can drive behavioral change. Though legislation alone cannot solve this complex issue, I believe implementing recycling laws forms a necessary foundation for progress.",
+      "Legal requirements create universal participation that voluntary schemes cannot achieve. Germany's \"Green Dot\" system demonstrates this principle effectively. Since 1991, manufacturers have been legally required to finance packaging recycling, leading to 70% of household packaging being recovered compared to 50% before legislation. Similarly, Seoul's mandatory food waste recycling law reduced landfill-bound organic waste by 40% within three years through enforced separation and composting programs. These examples show how laws establish clear expectations and accountability mechanisms that overcome the limitations of relying solely on civic responsibility.",
+      "However, legislation must be complemented by education and infrastructure to ensure effectiveness. Japan's meticulous recycling system combines strict sorting laws with neighborhood workshops teaching waste categorization. Sweden pairs recycling mandates with accessible bottle return machines in supermarkets and waste-to-energy plants that make compliance convenient. Without such supportive measures, laws risk becoming punitive rather than transformative. Public resistance often emerges when rules feel arbitrary, as seen in early phases of California's plastic bag ban before reusable alternatives became widely available.",
+      "Ultimately, recycling mandates serve as essential catalysts rather than complete solutions. They create the structural framework within which education campaigns gain relevance and infrastructure investments make practical sense. Norway's deposit return system for bottles, which achieved 97% return rates through a blend of legislation, consumer refund incentives, and automated collection points, exemplifies this balanced approach. While laws cannot instantly alter deeply ingrained habits, they establish the minimum standards that allow other initiatives to flourish."
+    ]
+  }
+]

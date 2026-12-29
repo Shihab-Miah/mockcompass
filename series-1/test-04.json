@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "The Development of Chorleywood Village",
+    "requirement": [
+      "Chorleywood is a village near London whose population has increased steadily since the middle of the nineteenth century. The map below shows the development of the village.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a1/a1t4w1.webp",
+    "local_image": "images/a1/a1t4w1.webp",
+    "sample": [
+      "The map illustrates the expansion of Chorleywood village near London from 1868 to 1994, highlighting how the village developed alongside its continuous population growth.",
+      "Initially, from 1868 to 1883, the village was small, located to the southeast of the intersection of two main roads. Between 1883 and 1922, it expanded southward, adjacent to the north-south main road. During this period, a new railway was constructed through the village in 1909, with a station (Chorleywood Station) built in the new area. From 1922 to 1970, urban areas expanded east and west along the railway from the original location.",
+      "After a new motorway was completed east of the village in 1970, development surged eastward, with new areas like Chorleywood Park and Golf Course emerging. The motorway runs north-south, intersecting the east-west main road and railway. Between 1970 and 1994, five new zones appeared on both sides of the motorway, comparable in size to the original village area.",
+      "Overall, as the population grew, Chorleywood village expanded significantly, accompanied by major transportation developments: the railway and motorway facilitated systematic growth, transforming the village from a small settlement into a larger, dispersed community over the century."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Adapting to Change: Multicareers and Lifelong Learning",
+    "requirement": [
+      "The idea of having a single career is becoming an old fashioned one. The new fashion will be to have several careers or ways of earning money and further education will be something that continues throughout life.",
+      "To what extent do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "In today's rapidly changing world, the concept of sticking to one career for life is indeed becoming outdated. I strongly agree that having several careers or income sources, along with continuous education, will be the new norm, driven by technological advancements and evolving societal needs.​",
+      "First, the modern job market demands adaptability. Rapid technological progress, such as artificial intelligence and automation, is replacing traditional jobs while creating new industries. For example, administrative roles that relied heavily on manual tasks are now being automated, prompting workers to develop new skills for jobs in data analysis or digital marketing. Many individuals now pursue \"portfolio careers,\" combining different roles: a teacher might also work as an online tutor and a content writer, leveraging diverse skills to stay employable. This flexibility not only mitigates the risk of job obsolescence but also offers personal fulfillment by exploring multiple interests.​",
+      "Lifelong learning has become a necessity rather than a choice. Even in stable professions like medicine or engineering, new research and technologies emerge constantly. Doctors, for instance, must regularly update their knowledge of new drugs and minimally invasive procedures through workshops and online courses. Platforms like Coursera and LinkedIn Learning have made it accessible for millions to acquire new qualifications without pausing their careers. This continuous education ensures people can switch industries or enhance their expertise.​",
+      "Critics might argue that deep specialization in one field still holds value, and they are right - some roles like academic research require decades of focused study. However, even specialists now often integrate cross-disciplinary knowledge: a biologist might learn programming to analyze genetic data, blending their core expertise with new skills. This shows that even traditional careers are evolving to embrace multiple skill sets.​",
+      "In conclusion, the era of single-career lifetimes is giving way to a more dynamic model where people pursue diverse work paths and prioritize ongoing learning. This trend is not just a fashion but a practical response to the challenges and opportunities of the new era, enabling individuals to thrive in an unpredictable world."
+    ]
+  }
+]

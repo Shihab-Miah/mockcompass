@@ -1,0 +1,38 @@
+[
+  {
+    "task": 1,
+    "title": "Urban Population Percentage Trends in Four Asian Countries (1970 - 2040)",
+    "requirement": [
+      "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a18/a18t1w1.webp",
+    "local_image": "images/a18/a18t1w1.webp",
+    "sample": [
+      "The line graph presents the proportion of the urban population in four Asian countries - the Philippines, Malaysia, Thailand, and Indonesia - from 1970 to 2020, along with projections for 2030 and 2040.",
+      "Overall, all four nations have witnessed a continuous increase in urbanization over the period, with Malaysia emerging as the front-runner in terms of the urban population share, while Indonesia has demonstrated the most substantial growth rate.",
+      "In 1970, Malaysia started with approximately 30% of its populace residing in urban areas. Subsequently, it experienced a relentless and steady ascent. By 2040, it is anticipated to soar to over 80%, firmly establishing itself as the country with the highest urban-dwelling percentage among the four.",
+      "The Philippines, commencing at a comparable level to Malaysia in 1970, endured a more erratic journey. Despite the fluctuations, it is forecast to attain around 55% urban population by 2040.",
+      "Indonesia, starting from a meager base of below 15% in 1970, has undergone a remarkable surge. It is projected to draw close to 65% by 2040, signifying a substantial transformation in its urbanization landscape.",
+      "Thailand, beginning at roughly 20% in 1970, has had a rather sluggish yet consistent growth pattern. It is predicted to reach nearly 50% in 2040.",
+      "In conclusion, the line graph shows an ongoing upward trend of urbanization in these four Asian countries, with each following its own unique path."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Role of Science in Improving People's Lives",
+    "requirement": [
+      "The most important aim of science should be to improve people's lives.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Science has always been a driving force behind the progress of humanity, and I wholeheartedly agree that its most important aim should be to improve people's lives. From the moment the first tools were crafted to make hunting and gathering easier, science has been dedicated to enhancing the quality of human existence.",
+      "One of the most evident ways science has improved lives is through medical advancements. In the past, diseases like smallpox and polio were rampant, causing widespread death and disability. However, through scientific research, vaccines were developed. Smallpox, for instance, has been eradicated globally, saving countless lives. This is a testament to how science can directly address life-threatening issues and improve the well-being of people. In modern times, research into cancer treatments is ongoing, and each new discovery, whether it's a more effective chemotherapy drug or a revolutionary immunotherapy technique, gives hope to patients and their families, improving their quality of life even in the face of a serious illness.",
+      "Another area where science has had a profound impact on people's lives is in technology. The invention of the internet, a result of scientific and technological research, has transformed the way we communicate, access information, and conduct business. People from remote areas can now connect with the world, access educational resources, and find job opportunities. For example, students in rural villages can take online courses from top universities around the world, expanding their knowledge and future prospects. This connectivity has also improved the lives of the elderly, who can now stay in touch with their families living far away through video calls.",
+      "Moreover, science has played a key role in environmental protection, which in turn improves people's lives. Scientists study climate change and develop solutions to mitigate its effects. Renewable energy sources, such as solar and wind power, are being developed and implemented, reducing our reliance on fossil fuels and improving air quality. Cleaner air means fewer respiratory diseases, directly benefiting the health of the population. Additionally, sustainable farming practices, developed through scientific research, ensure food security while protecting the environment, which is essential for the well-being of current and future generations.",
+      "In conclusion, science has an immense potential to improve people's lives, and making this its primary goal is not only logical but also necessary. By focusing on medical, technological, and environmental advancements, science can continue to enhance the quality of life for all."
+    ]
+  }
+]

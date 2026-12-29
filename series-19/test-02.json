@@ -1,0 +1,33 @@
+[
+  {
+    "task": 1,
+    "title": "Changes of Porth Harbour from 2000 to Present",
+    "requirement": [
+      "The plans below show a harbour in 2000 and how it looks today.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a19/a19t2w1.webp",
+    "local_image": "images/a19/a19t2w1.webp",
+    "sample": [
+      "The two maps respectively depict the layout of Porth Harbour in 2000 and its current appearance.",
+      "In 2000, Porth Harbour had a clear division of areas. Along the main road, there were two car parks, one of which was adjacent to the showers and toilets. The marina for private yachts was located on the northwest side of the harbour. Fishing boats were moored in the southwest part. There was a dock near the public beach in the northeast, where passenger ferries were anchored. Besides, a lifeboat station was set on the road close to the disused castle, and another public beach was on the southern coast near the castle.",
+      "Currently, several changes have taken place. An extra set of showers and toilets has been built near the southern car park. The fishing boats' mooring area and the marina for private yachts have been swapped with each other. A row of cafés and shops has emerged along the road, replacing part of the previous open-space area. The disused castle has been transformed into a hotel, and the nearby public beach has become a private one for the hotel. In addition, the number of docks has also increased. Although the positions of the passenger ferries and lifeboat station remain largely the same, the overall functionality and appearance of the harbour have been significantly updated."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Case for a Shorter Working Week",
+    "requirement": [
+      "The working week should be shorter and workers should have a longer weekend.",
+      "Do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "A shorter working week, typically reducing the standard five-day work model to four or four-and-a-half days, is a proposal worth embracing. By allowing workers more time outside of employment, society can unlock dual benefits: fostering innovation that drives progress and enhancing personal well-being that strengthens family and community bonds.",
+      "First, a shorter workweek creates vital space for creativity and innovation. When people are not confined to repetitive job routines, they have the mental energy to explore new ideas, develop hobbies, or even pursue side projects. For example, many tech startups today encourage flexible hours or compressed workweeks, recognizing that employees generate their best solutions when they have time to recharge and engage in diverse activities. Kevin Systrom, a software engineer who balanced a full-time job with evenings and weekends of creative experimentation, used his spare time to develop a photo-sharing app, eventually refining it into Instagram, which revolutionized visual storytelling for millions. Innovations like this often stem from the freedom to explore beyond daily routines, whether through a four-day workweek or evenings outside office hours.",
+      "Equally important is the positive impact on personal and family life. Longer weekends allow individuals to prioritize physical health through regular exercise, which reduces the risk of work-related illnesses like burnout or chronic stress. They also provide opportunities for meaningful family interactions, such as shared meals, outings, or simply quality time that strengthens relationships. A study by the Families and Work Institute in the United States found that in companies that implemented a four-day workweek, employees reported a 25% increase in the amount of time they spent on family activities during non-work hours. This not only enhanced the employees' sense of well-being but also contributed to closer family bonds and a more engaged society.",
+      "Critics may argue that reducing work hours could lower productivity, but evidence often contradicts this. Companies that implement shorter weeks usually focus on optimizing efficiency during working hours, leading to better output without compromising results. Ultimately, a shorter workweek is not just about less work; it's about smarter work that values human potential beyond the office. By investing in workers' ability to innovate and thrive personally, societies can build a more balanced and forward-looking future."
+    ]
+  }
+]

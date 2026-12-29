@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Water Use Worldwide and Consumption in Two Countries",
+    "requirement": [
+      "The graph and table below give information about water use worldwide and water consumption in two different countries.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a6/a6t1w1.webp",
+    "local_image": "images/a6/a6t1w1.webp",
+    "sample": [
+      "The line graph illustrates global water usage across sectors from 1900 to 2000, while the table compares water consumption in Brazil and the Democratic Republic of Congo in 2000.",
+      "Globally, agricultural water use dominates, rising sharply from around 500 km³ in 1900 to nearly 3,000 km³ by 2000. Industrial and domestic uses also increase, but more moderately, with industrial use reaching approximately 1,200 km³ and domestic use staying below 500 km³ by 2000.",
+      "In the table, Brazil, with a population of 176 million and 26,500 km² of irrigated land, has a per-person water consumption of 359 m³. In contrast, the Democratic Republic of Congo, with a population of 5.2 million and only 100 km² of irrigated land, has a far lower consumption of 8 m³ per person. The stark difference in irrigated land - critical for agricultural water use - explains Brazil's much higher per capita consumption.",
+      "Overall, agriculture is the largest global water user, and within the country comparison, Brazil's extensive agricultural irrigation correlates with significantly higher water consumption compared to the Congo."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "High Sales of Consumer Goods: Advertising Power or Real Social Needs?",
+    "requirement": [
+      "Today, the high sales of popular consumer goods reflect the power of advertising and not the real needs of the society in which they are sold.",
+      "To what extent do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The influence of advertising on consumer behavior has become a cornerstone of modern capitalism. While I acknowledge that marketing strategies significantly drive product sales, I disagree with the notion that consumer needs play a negligible role in purchasing decisions. This complex relationship between promotion and necessity requires balanced examination.",
+      "Undeniably, advertising possesses transformative power in shaping market trends. Psychological techniques like emotional storytelling and social proof often create artificial demand for non-essential items. The global success of energy drink brands exemplifies this phenomenon. Through aggressive campaigns associating their products with extreme sports and youthful rebellion, companies have convinced millions to regularly consume beverages containing potentially harmful caffeine levels. Similarly, fast fashion retailers like Zara sustain high sales through relentless advertising that equates frequent wardrobe changes with social status, despite growing environmental concerns about textile waste.",
+      "However, dismissing all popular products as mere advertising triumphs overlooks genuine societal needs. The COVID-19 pandemic demonstrated how essential items naturally dominate markets during crises. When face masks and sanitizers became bestsellers globally, this reflected urgent health requirements rather than marketing influence. Pharmaceutical companies like Pfizer achieve record sales for vaccines and medications because they address fundamental human needs for survival and well-being, not through advertising campaigns.",
+      "The reality lies in the coexistence of both factors. Smartphone adoption illustrates this balance. While Apple's iconic \"Think Different\" campaigns undoubtedly boosted iPhone popularity, the devices ultimately succeeded by fulfilling evolving communication needs in our digital era. Advertising might initiate consumer interest, but sustained sales require authentic value. Modern markets operate through this dual mechanism where promotional strategies amplify existing needs while occasionally inventing new ones. Responsible consumption emerges when individuals critically evaluate whether products serve genuine purposes or manufactured desires."
+    ]
+  }
+]

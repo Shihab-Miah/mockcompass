@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Tourist Numbers on a Caribbean Island (2010 - 2017)",
+    "requirement": [
+      "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a15/a15t2w1.webp",
+    "local_image": "images/a15/a15t2w1.webp",
+    "sample": [
+      "The line graph illustrates the number of tourists visiting a Caribbean island from 2010 to 2017, categorized into those staying on cruise ships, those staying on the island, and the total number of visitors.",
+      "Overall, the total number of tourists showed a steady upward trend throughout the period. In 2010, it started at about 1 million and increased significantly to around 3.5 million by 2017.",
+      "The number of visitors staying on the island had a more stable pattern. It began at around 0.75 million in 2010, slowly increased from 2011 to 1.5 million in 2013, and remained at approximately 1.5 million from 2013 to 2015. It slightly dropped to around 1.2 million in 2016 before rebounded to 1.5 million in 2017.",
+      "The number of tourists staying on cruise ships had a more erratic growth. Starting at a low of about 0.25 million in 2010, it first rose to around 0.5 million in 2011, dropped back to the 2010 level in 2012, then grew steadily, reaching about 2 million in 2017.",
+      "Comparatively, the growth rate of cruise-ship visitors was much more variable compared to those staying on the island, but both contributed to the overall increase in the total number of tourists to the island."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Will Printed Newspapers and Books Disappear Due to Free Online Reading?",
+    "requirement": [
+      "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "While digital reading platforms continue gaining popularity, I disagree with the assertion that printed materials will completely disappear from consumer markets. Physical books and newspapers will likely retain niche appeal despite the dominance of online content, particularly for their cultural significance and sensory value.",
+      "Undeniably, online accessibility has transformed reading habits. Most news consumers now prefer real-time updates through apps like Google News over waiting for morning papers. Educational institutions increasingly adopt e-books to reduce costs and backpack weight, as seen in Japan's digital textbook initiative across 200 schools. Environmental concerns also drive this shift, with many European publishers committing to carbon-neutral digital operations by 2030.",
+      "However, printed materials maintain irreplaceable qualities. Limited-edition books persist as cultural artifacts - consider the enduring demand for Tolkien's \"Lord of the Rings\" collector's editions, which appreciate in value annually. Print newspapers retain ceremonial importance in certain contexts; British households traditionally keep Sunday papers for relaxed weekend reading, while New York Times' special anniversary prints become family heirlooms. Neuroscientific studies from Cambridge University further confirm that physical reading enhances information retention through tactile engagement.",
+      "Moreover, demographic factors ensure print's survival. Elderly populations in countries like Italy and Portugal show strong preference for familiar newspaper formats, with 68% resisting digital transition according to EU media reports. Independent bookstores in cities like Paris and Buenos Aires thrive by curating rare prints and hosting author events, creating communities around physical books.",
+      "In conclusion, while digital platforms will dominate practical reading needs, printed materials will endure as cultural symbols and luxury items. Their survival mirrors how vinyl records coexist with streaming services - valued not for convenience, but for the irreplicable experiences they provide discerning users."
+    ]
+  }
+]

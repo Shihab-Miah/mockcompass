@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "The Life Cycle of Salmon",
+    "requirement": [
+      "The diagrams below show the life cycle of a species of large fish called the salmon.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a10/a10t4w1.webp",
+    "local_image": "images/a10/a10t4w1.webp",
+    "sample": [
+      "The diagrams illustrate the life cycle of salmon, a process spanning several stages across different environments.",
+      "It begins in the upper river, where salmon eggs are laid among reeds and small stones in slow-moving water. This stage lasts approximately 5-6 months until the eggs hatch into \"fry\", measuring 3-8 cm.",
+      "Next, the fry migrate to the lower river, characterized by fast-flowing water. Here, they develop into \"smolt\" (12-15 cm) over four years. The smolt then journey to the open sea, where they spend about five years maturing into adult salmon, reaching 70-76 cm in length. Finally, the adult salmon return to the upper river, completing the cycle by laying eggs in the same slow-moving, reed-filled environment where their life began.",
+      "Each stage involves significant growth and habitat transition, highlighting the salmon's adaptation to varied water conditions - from the calm upper river to the dynamic lower river and expansive sea - throughout their life cycle."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Museum Admission: Charge or Free?",
+    "requirement": [
+      "Many museums charge for admission while others are free.",
+      "Do you think the advantages of charging people for admission to museums outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate around museum entrance fees involves balancing cultural accessibility with institutional sustainability. While free admission democratizes access to knowledge, charging reasonable fees ultimately creates more sustainable cultural institutions that better serve public interests through improved services and preservation efforts.",
+      "Charging admission fees enables museums to fulfill their educational missions more effectively. Operating costs for climate-controlled galleries, artifact conservation, and interactive exhibits require substantial funding. The Louvre in Paris, which charges €17 per ticket, uses these resources to maintain its vast collection while offering free audio guides and educational workshops. This financial model allows continuous upgrades like virtual reality tours that enhance visitor experiences. Conversely, completely free museums often rely on unpredictable government funding or donations, which can lead to neglected facilities and outdated exhibitions as seen in some underfunded municipal museums across Europe.",
+      "However, the exclusion of low-income visitors remains a valid concern. London's free museums like the British Museum demonstrate how philanthropic endowments and voluntary donations can support operations without mandatory fees. Yet this model works best in wealthy cities with strong donor cultures. For most museums globally, moderate entrance fees combined with free access schemes create a balanced solution. New York's Metropolitan Museum of Art implements \"pay-what-you-wish\" admission for state residents while charging tourists, ensuring both accessibility and financial viability.",
+      "The key lies in implementing equitable pricing strategies rather than blanket free entry. Many institutions now offer free admission during off-peak hours or cultural heritage days, as practiced by Amsterdam's Rijksmuseum. This approach maintains revenue streams while fulfilling social responsibilities. When managed transparently, entrance fees transform museums from passive repositories into dynamic educational hubs capable of preserving humanity's shared heritage for future generations."
+    ]
+  }
+]

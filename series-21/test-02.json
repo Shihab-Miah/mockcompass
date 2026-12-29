@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Redesign of a College Café Layout",
+    "requirement": [
+      "The plans below show a college café before it was redesigned and how it looks now.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a21/a21t2w1.webp",
+    "local_image": "images/a21/a21t2w1.webp",
+    "sample": [
+      "The two diagrams illustrate the layout changes in a college cafe before and after its redesign.",
+      "Overall, the cafe has been reconfigured to improve functionality and customer flow, with a shift from staff-focused spaces to more diverse customer services and expanded outdoor seating.",
+      "In the original layout, the kitchen was adjacent to a single serving area handling all food and drink, while staff dining rooms occupied a central position near the main seating zone. Toilets and a bin were placed at opposite ends.",
+      "After redesign, the serving area is replaced by specialised zones: a hot meals counter, a salad bar, a coffee bar, and a dedicated take-away food section - indicating a move toward self-service and efficiency. The staff dining rooms are eliminated entirely. A new barbecue area is added outside, and outdoor seating is significantly expanded (five sets shown, versus none previously). Additionally, the bin is replaced by a clearly labelled recycling bin, reflecting updated environmental practices.",
+      "Crucially, the main tables-and-chairs area remains central but is now more open and accessible, supporting both indoor and outdoor dining integration."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Importance of Theatres and Cinemas in the Digital Age",
+    "requirement": [
+      "Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online. Others argue that theatres and cinemas are still important both economically and culturally.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The proliferation of streaming platforms has led some to contend that physical theatres and cinemas are obsolete, as digital content offers unparalleled convenience. However, others maintain that these venues retain indispensable economic and cultural value. I firmly align with the latter view, believing that while online entertainment dominates daily consumption, physical venues fulfill irreplaceable societal functions.",
+      "Critics of traditional venues rightly highlight the advantages of digital access. Streaming services provide vast libraries of content at minimal cost, accessible anytime without geographical or temporal constraints. For many, this has rendered occasional cinema trips or theatre visits seem redundant, especially when high-quality productions are available on personal screens. The pandemic further accelerated this shift, normalising home-based entertainment and reducing footfall in cultural districts. Consequently, from a purely utilitarian perspective, physical venues appear less essential than they once were.",
+      "Nevertheless, theatres and cinemas remain vital for reasons beyond mere content delivery. Culturally, they serve as communal spaces where shared emotional experiences foster social cohesion - an aspect algorithms cannot replicate. The collective laughter in a comedy club or the hushed tension during a live play creates a sense of belonging that solitary viewing lacks. Economically, these venues anchor local ecosystems: they generate employment not only for performers and technicians but also for adjacent hospitality and retail businesses. A thriving theatre district attracts tourism and stimulates urban regeneration, whereas streaming revenue rarely circulates within local communities. Moreover, live performance preserves intangible cultural heritage, nurturing artistic innovation through direct audience feedback - a dynamic absent in pre-recorded digital content.",
+      "In my view, digital and physical entertainment are complementary rather than competitive. While streaming satisfies individual convenience, theatres and cinemas sustain the communal, economic, and cultural fabric of society. Their continued relevance lies not in competing with screens, but in offering what screens fundamentally cannot: embodied human connection and place-based cultural vitality. Therefore, supporting these venues remains crucial even in the digital age."
+    ]
+  }
+]

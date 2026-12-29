@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Leisure Time of Men and Women by Employment Status",
+    "requirement": [
+      "The chart below shows the amount of leisure time enjoyed by men and women of different employment status.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a2/a2t2w1.webp",
+    "local_image": "images/a2/a2t2w1.webp",
+    "sample": [
+      "The bar chart illustrates the weekly leisure time of men and women across different employment statuses in 1998-99. Unemployed and retired individuals had the most leisure time, while those employed full-time had the least.",
+      "Unemployed men enjoyed about 85 hours of leisure, more than unemployed women (around 75 hours). Similarly, retired men had slightly over 80 hours, compared to nearly 75 hours for retired women. Housewives (exclusively women) had 50 hours. Among the employed, full-time working men had approximately 45 hours, surpassing full-time working women (roughly 38 hours). Part-time employment showed women with 40 hours, while data for part-time working men was not available in the chart.",
+      "Overall, men generally had more leisure time than women in shared categories (unemployed, retired, employed). Non-employed groups (unemployed, retired) had significantly more leisure time, highlighting the strong link between employment status and free time. Housewives, a female-exclusive category, had moderate leisure time, distinct from other groups. The data clearly reflects how employment status and gender shape leisure time distribution."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Should a Large Proportion of Health Budget Be Shifted to Education and Prevention?",
+    "requirement": [
+      "\"Prevention is better than cure.\"",
+      "Out of a country's health budget, a large proportion should be diverted from treatment to spending on health education and preventative measures.",
+      "To what extent do you agree or disagree with this statement?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "I strongly agree that reallocating health funds towards prevention and education yields greater long-term benefits than focusing predominantly on treatment. While emergency medical care remains essential, prioritizing proactive health strategies addresses root causes rather than symptoms, ultimately reducing disease burdens more effectively.",
+      "Preventative measures have historically proven successful in combating infectious diseases. Vaccination programs eradicated smallpox globally and reduced polio cases by 99% since 1988, according to WHO data. Similarly, mosquito net distribution in malaria-prone regions like sub-Saharan Africa prevented countless infections through simple environmental interventions. These examples demonstrate how modest investments in prevention can achieve what expensive treatments often cannot - complete disease elimination.",
+      "Chronic illness management further underscores prevention's value. Sweden's national dietary guidelines and cycling infrastructure reduced obesity rates by 12% over a decade, directly lowering diabetes and heart disease incidence. Contrast this with treatment-focused systems where hospitals manage endless streams of preventable conditions. A 2020 OECD report revealed that lifestyle-related diseases consume 70-80% of healthcare budgets in industrialized nations, indicating systemic failure to address behavioral health determinants.",
+      "Critics argue that cutting treatment budgets risks compromising acute care quality. However, strategic reallocation needn't eliminate vital services. New Zealand's \"Wellness Zones\" initiative illustrates balanced reform - redirecting 15% of hospital funds to community nutrition programs and free health screenings in low-income neighborhoods reduced emergency admissions by 18% within five years while maintaining trauma care standards.",
+      "Ultimately, shifting focus from disease management to health preservation creates sustainable systems. Like maintaining machinery to prevent breakdowns, investing in public health education and preventive infrastructure ensures populations remain productive with reduced medical intervention. This approach not only saves lives but preserves economic stability by minimizing workforce health crises."
+    ]
+  }
+]

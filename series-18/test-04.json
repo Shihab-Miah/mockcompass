@@ -1,0 +1,39 @@
+[
+  {
+    "task": 1,
+    "title": "Average Monthly Price Changes of Three Metals in 2014",
+    "requirement": [
+      "The graph below shows the average monthly change in the prices of three metals during 2014.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a18/a18t4w1.webp",
+    "local_image": "images/a18/a18t4w1.webp",
+    "sample": [
+      "The line graph illustrates the average monthly percentage changes in the prices of copper, nickel, and zinc throughout 2014. Overall, all three metals experienced significant price volatility, with nickel showing the widest range of fluctuations.",
+      "In January, nickel witnessed a dramatic 6% price surge, the most substantial increase among the three metals during the year. Copper and zinc also saw price hikes of 2% and 1% respectively. In February, the upward trend continued for all metals, with nickel leading the way with a 4% increase.",
+      "From March to April, the prices of all metals continued to rise, albeit at a slower pace. Zinc recorded the largest increase during this period. However, in May, copper's price dipped by approximately 0.5%, while nickel and zinc maintained their upward movement, but more moderately.",
+      "June brought a decline in the prices of all metals, with nickel experiencing the most significant drop of 3%. From July to September, copper's price rebounded steadily, increasing by 1% each month, while nickel and zinc suffered price reductions.",
+      "In November, there was a turnaround as all metals saw price increases. Zinc led the upswing with an approximate 1.5% increase. This upward trend continued into December, with zinc registering the most substantial increase of around 2%.",
+      "When comparing the overall price movements, nickel demonstrated the most erratic behavior with large fluctuations, copper exhibited a more balanced pattern of rises and falls, and zinc, while showing relatively stable overall volatility compared to nickel, experienced notable price surges in specific periods such as November and December."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "The Impact of an Ageing Population: Balancing Benefits and Challenges",
+    "requirement": [
+      "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people.",
+      "To what extent do the advantages of having an ageing population outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "In recent decades, global life expectancy has risen due to medical advancements and improved living conditions. While some view ageing populations as a financial strain, others emphasize their potential societal contributions. This essay argues that, despite challenges, the advantages of an older workforce and family support systems outweigh the economic costs.",
+      "One key benefit is the retention of experienced workers. For instance, many countries allow flexible retirement policies, enabling older adults to work part-time. This helps industries facing labor shortages, such as healthcare and education. In the United States, retired nurses often return to hospitals on a contractual basis, addressing staffing gaps while sharing their expertise.",
+      "Elderly family members also provide crucial social support. Grandparents frequently assist with childcare, allowing parents to remain employed. In Canada, government surveys show that 30% of dual-income families rely on grandparents for daily childcare, reducing reliance on costly formal services. This strengthens family relationships and community stability.",
+      "Moreover, an ageing population drives innovation. As older adults require specialized care, industries develop new products and services. For example, companies now produce user-friendly medical devices like voice-controlled pill dispensers, which benefit both the elderly and people with disabilities. This innovation creates jobs and economic growth.",
+      "However, critics highlight financial pressures. Rising pension and healthcare costs can strain government budgets. In Greece, for instance, pension spending accounts for 12% of GDP, contributing to debt issues. Additionally, shrinking workforces in countries like Japan reduce tax revenues, making it harder to fund public services.",
+      "To address these issues, governments can implement reforms. Australia's \"JobSeeker\" program offers training for older workers to transition into new industries, while Israel's \"Elderly Entrepreneurship\" initiative supports retirees starting small businesses. These measures help maintain economic productivity.",
+      "In conclusion, while ageing populations pose fiscal challenges, their contributions to labor markets, families, and innovation are invaluable. With adaptive policies, societies can leverage these strengths to ensure sustainable development. Thus, the benefits of an ageing population exceed its drawbacks when managed effectively."
+    ]
+  }
+]

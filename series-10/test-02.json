@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Sales of Fairtrade-labelled Coffee and Bananas in Five European Countries (1999 - 2004)",
+    "requirement": [
+      "The tables below give information about sales of Fairtrade*-labelled coffee and bananas in 1999 and 2004 in five European countries.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a10/a10t2w1.webp",
+    "local_image": "images/a10/a10t2w1.webp",
+    "sample": [
+      "The tables illustrate the sales of Fairtrade-labelled coffee and bananas in five European countries in 1999 and 2004. Overall, most countries saw increased sales for both products, with notable growth in specific markets.",
+      "For coffee, the UK demonstrated the most dramatic rise, soaring from 1.5 million euros in 1999 to 20 million in 2004. Switzerland also showed steady growth, increasing from 3 million to 6 million. Other countries - Denmark (1.8M to 2M), Belgium (1M to 1.7M), and Sweden (0.8M to 1M) - had more modest increases.",
+      "In banana sales, Switzerland led with a substantial jump from 15 million to 47 million euros. The UK and Belgium also experienced significant growth: the UK rose from 1 million to 5.5 million, while Belgium increased from 0.6 million to 4 million. Conversely, Sweden's sales dropped slightly from 1.8 million to 1 million, and Denmark's fell from 2 million to 0.9 million."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "University Students' Subject Choice: Personal Interest vs. Future Usefulness",
+    "requirement": [
+      "Some people think that all university students should study whatever they like. Others believe that they should only be allowed to study subjects that will be useful in the future, such as those related to science and technology.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over university curriculum choices centers on balancing personal fulfillment with societal needs. While some advocate for unrestricted academic freedom, others prioritize practical disciplines that address workforce demands. Both perspectives hold merit but require careful examination.",
+      "Proponents of free choice argue that intellectual curiosity drives meaningful learning. When students pursue passions, they develop deeper engagement and creativity. History's greatest innovators often combined multiple disciplines - Leonardo da Vinci's artistic and scientific inquiries revolutionized both fields. Modern universities encouraging interdisciplinary studies, like Stanford's design thinking programs, demonstrate how self-directed learning fosters breakthrough innovations. Additionally, forcing students into disliked fields may result in high dropout rates and psychological distress, wasting educational resources.",
+      "Conversely, focusing on future-proof disciplines addresses pressing global challenges. Healthcare workers trained during pandemics, renewable energy engineers combating climate change, and AI specialists shaping technological progress all exemplify how targeted education serves collective needs. Countries like Germany successfully align academic programs with industry requirements through vocational universities, maintaining low youth unemployment. However, this approach risks creating skill imbalances - Japan's 1990s overproduction of engineering graduates left many unemployed during economic downturns.",
+      "In my view, universities should adopt a hybrid model. Core programs could focus on evolving societal needs like environmental science or digital literacy, while offering elective modules for personal interests. A computer science student might take philosophy courses to enhance ethical reasoning, combining technical skills with critical thinking. This approach mirrors Singapore's recent educational reforms where STEM students must complete arts modules, producing graduates who innovate in technology while considering humanistic implications.",
+      "Ultimately, education should empower individuals to thrive personally while contributing to society. Structured flexibility in curriculum design offers a balanced solution, preparing students not just for jobs, but for adaptable, meaningful lives in our rapidly changing world."
+    ]
+  }
+]

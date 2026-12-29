@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Average House Price Changes in Five Cities (1990 - 2002 vs 1989)",
+    "requirement": [
+      "The chart below shows information about changes in average house prices in five different cities between 1990 and 2002 compared with the average house prices in 1989.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a7/a7t3w1.webp",
+    "local_image": "images/a7/a7t3w1.webp",
+    "sample": [
+      "The bar chart illustrates the percentage change in average house prices from 1989 in five cities across two periods: 1990-1995 and 1996-2002. London stands out for its significant growth, while Tokyo experienced consistent declines.",
+      "During 1990-1995, New York and Tokyo saw price drops (approximately -5% and -7%, respectively), while Madrid and Frankfurt had minor increases (2% and 1%). London also declined by around 7%. In the 1996-2002 period, trends shifted: London's prices surged by 12%, the highest among all cities. New York and Madrid rose moderately (nearly 5% and 4%), while Frankfurt showed a slight increase. Tokyo continued to decline, though less severely (-5% compared to -7% earlier).",
+      "A key contrast emerges: London's remarkable recovery and growth in the later period, versus Tokyo's sustained downward trend. Other cities like New York and Madrid demonstrated resilience with price rebounds, while Frankfurt's changes remained marginal across both periods."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Factors of Job Satisfaction and Its Realistic Expectation",
+    "requirement": [
+      "As most people spend a major part of their adult life at work, job satisfaction is an important element of individual wellbeing.",
+      "What factors contribute to job satisfaction?",
+      "How realistic is the expectation of job satisfaction for all workers?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Job satisfaction remains a fundamental human need that significantly impacts quality of life. While its components vary across professions and cultures, three universal factors emerge as critical: alignment of work with personal values, opportunities for growth, and workplace relationships.",
+      "The primary driver lies in whether employees perceive their work as meaningful. A nurse treating patients during health crises or a teacher shaping young minds often experiences fulfillment through service-oriented roles. Conversely, repetitive factory tasks might feel disconnected from personal aspirations unless workers recognize their contribution to larger production chains. Professional development opportunities also play vital roles - tech companies like Spotify that offer skill-upgrading programs typically report higher staff retention rates. Equally crucial are interpersonal dynamics; supportive teams and respectful management consistently rank higher than salary in global employee surveys across Europe and North America.",
+      "However, expecting universal job satisfaction proves unrealistic due to economic constraints and occupational limitations. In developing nations like India or Brazil, many laborers prioritize survival needs over career fulfillment, accepting monotonous manufacturing jobs to sustain families. Even in affluent societies, essential but stressful professions - emergency responders or retail workers - face inherent dissatisfaction from irregular hours and public interactions. The gig economy further complicates this landscape, where food delivery riders in Southeast Asia work algorithm-controlled schedules with minimal benefits or job security.",
+      "Structural solutions could narrow this gap. Scandinavian countries demonstrate that government-enforced work-life balance policies and corporate profit-sharing models enhance satisfaction across income levels. While complete universal fulfillment remains idealistic, combining fair labor practices with individual adaptability makes substantial progress achievable. Ultimately, job satisfaction shouldn't be viewed as an entitlement but as an evolving negotiation between personal aspirations and socioeconomic realities."
+    ]
+  }
+]

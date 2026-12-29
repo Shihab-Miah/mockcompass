@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "University Library User Survey Results: Chart and Table Summary",
+    "requirement": [
+      "The chart and table below show the results of a survey of library users at a university.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a21/a21t4w1.webp",
+    "local_image": "images/a21/a21t4w1.webp",
+    "sample": [
+      "The two diagrams present information about the composition of library users and their levels of satisfaction with various services.",
+      "Overall, full-time undergraduates constitute the largest user group (44%), while academic staff are the smallest (7%). In terms of satisfaction, users are most pleased with staff helpfulness (95% very satisfied) and library opening hours (65% very satisfied), whereas journal availability and wi-fi reliability receive the lowest approval ratings.",
+      "Specifically, among user categories, full-time postgraduates account for 25%, followed by part-time postgraduates (16%) and distance learners (8%). The relatively small proportion of academic staff (7%) contrasts sharply with the dominance of undergraduate students.",
+      "Regarding satisfaction, the staff's helpfulness stands out as exceptionally well-regarded, with virtually all users (95%) reporting high satisfaction and none expressing dissatisfaction. Conversely, journal availability elicits the most negative response: only 45% are very satisfied, while 20% are not satisfied - a significantly higher dissatisfaction rate than for any other service. Similarly, wi-fi reliability shows notable discontent (19% not satisfied), despite nearly half (48%) being very satisfied. Book availability receives moderate feedback (50% very satisfied, 10% not satisfied), suggesting room for improvement but less urgency than journals or wi-fi."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Formal Learning and Play in Primary Education",
+    "requirement": [
+      "Some people argue that primary schools focus too much on formal learning.",
+      "To what extent do you agree with this opinion?",
+      "How important do you think it is for children to play as well as learn in the primary school classroom?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The contention that primary education places excessive emphasis on formal academic instruction is one I largely endorse. While foundational literacy and numeracy are undeniably essential, an overemphasis on structured learning often marginalises play, which is equally critical for holistic child development. I believe integrating purposeful play into the classroom is not merely beneficial but fundamental to effective early education.",
+      "Admittedly, formal learning provides necessary cognitive scaffolding. Standardised curricula ensure children acquire core knowledge and skills required for future academic success, particularly in increasingly competitive educational landscapes. However, when schools prioritise test scores and rigid timetables over experiential learning, they risk stifling creativity, social-emotional growth, and intrinsic motivation. Young children learn best through active engagement, yet many primary classrooms now resemble secondary ones, with prolonged seated instruction replacing hands-on exploration. This misalignment with developmental psychology can lead to disengagement, anxiety, and superficial understanding - outcomes that undermine the very goals formal education seeks to achieve.",
+      "Play, by contrast, serves as a vital pedagogical tool rather than a frivolous diversion. Through guided and unstructured play, children develop executive functions such as problem-solving, self-regulation, and collaboration. For instance, role-playing scenarios foster empathy and language skills, while construction activities enhance spatial reasoning and resilience through trial and error. Moreover, play accommodates diverse learning styles and paces, allowing children to internalise concepts at their own rhythm. Crucially, it nurtures curiosity and joy in learning - dispositions that sustain long-term academic engagement far more effectively than rote memorisation. Research consistently shows that play-rich environments correlate with stronger social competence, emotional well-being, and even improved academic outcomes in later years.",
+      "In my view, the dichotomy between \"learning\" and \"play\" is false; in early childhood, play is learning. Primary schools should therefore recalibrate their approach by embedding play-based methodologies within the curriculum - not as an add-on, but as a core instructional strategy. This does not mean abandoning academic rigour, but rather recognising that young minds require varied, embodied experiences to thrive. Ultimately, a balanced primary education that values play as much as formal instruction better prepares children not only for school, but for life."
+    ]
+  }
+]

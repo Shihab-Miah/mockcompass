@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Career Paths and Salaries of Anthropology Graduates from a Specific University",
+    "requirement": [
+      "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a15/a15t4w1.webp",
+    "local_image": "images/a15/a15t4w1.webp",
+    "sample": [
+      "The provided materials present data on the career paths and salaries of anthropology graduates from a specific university.",
+      "As depicted in the pie chart, the majority, 52%, of anthropology graduates secured full-time employment after finishing their undergraduate studies. Part-time work was chosen by 15% of them, while 8% pursued full-time postgraduate study. A small proportion, 5%, combined part-time work with postgraduate study. 12% of the graduates were unemployed, while an additional 8% had unknown destinations.",
+      "Regarding salaries after five years of work, as shown in the table, freelance consultants and those in the government sector had a relatively high proportion (40% and 50% respectively) earning over $100,000. In contrast, private company employees had a more even distribution across salary brackets, with 30% in the highest salary range.",
+      "Generally, it can be inferred that full-time employment is the most common choice for anthropology graduates, and different employment types lead to varied salary distributions."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Advantages and Disadvantages of Telling Children They Can Achieve Anything with Hard Work",
+    "requirement": [
+      "In some cultures, children are often told that they can achieve anything if they try hard enough.",
+      "What are the advantages and disadvantages of giving children this message?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The widespread belief that relentless effort guarantees any achievement carries both empowering and problematic implications for childhood development. While this mindset can foster valuable traits, its oversimplification risks creating unrealistic expectations in young minds.",
+      "On the positive side, this philosophy cultivates resilience and self-efficacy. Children taught to value persistent effort often demonstrate stronger problem-solving abilities when facing challenges. For instance, Thomas Edison's famous 1,000 unsuccessful attempts before inventing the light bulb serve as a timeless example of perseverance paying off. This narrative encourages students to approach academic difficulties as temporary obstacles rather than permanent failures. Moreover, it helps develop growth mindset - the understanding that abilities can be improved through dedication, which educational psychologists recognize as crucial for long-term learning success.",
+      "However, the \"you can achieve anything\" doctrine becomes problematic when it disregards practical limitations. Biological factors inevitably influence outcomes, as seen in athletic pursuits. A determined child measuring 160cm tall might train exhaustively for basketball, yet still face insurmountable challenges against naturally taller competitors. Similarly, tone-deaf individuals striving to become opera singers could waste years pursuing incompatible goals. More concerningly, this ideology often overlooks systemic barriers. A bright student from impoverished neighborhoods might work diligently yet still lack access to quality education resources available to wealthier peers, through no fault of their own.",
+      "The potential damage lies not in encouraging effort, but in framing it as the sole determinant of success. Children internalizing this message may blame themselves disproportionately for failures beyond their control, leading to diminished self-worth. A balanced approach would acknowledge effort's importance while teaching children to recognize external factors and adapt their goals accordingly. For example, educators could emphasize personal progress over absolute achievement, celebrating improved math scores regardless of final ranking. This nuanced perspective maintains motivation while preventing destructive self-criticism when reality doesn't match idealized expectations."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Site Comparison for New Supermarket in Garlsdon",
+    "requirement": [
+      "The map below is of the town of Garlsdon. A new supermarket (S) is planned for the town. The map shows two possible sites for the supermarket.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a5/a5t3w1.webp",
+    "local_image": "images/a5/a5t3w1.webp",
+    "sample": [
+      "Garlsdon, a town of 65,000 residents, has two proposed supermarket locations.",
+      "S1, situated in the northwestern countryside, benefits from proximity to the main road linking Garlsdon with Hindon (12 km, 10,000 inhabitants) and a railway line connecting to Cransdon (25 km, 29,000 residents). While this site offers convenient access for motorists and rail passengers, it is less accessible to southeastern housing districts and industrial zones. Moreover, residents of Bransdon (16 km, 15,000 inhabitants) in the southwest would face significant travel distances.",
+      "S2, positioned in the pedestrian-only town center, provides direct service to local residents surrounded by urban housing. However, its location within the traffic-restricted zone complicates commercial deliveries. Although the town center connects to Hindon, Bransdon, and Cransdon via main roads, vehicular access remains limited for residents of these satellite towns.",
+      "In summary, S1 prioritizes automotive and rail accessibility for Garlsdon and Hindon populations, whereas S2 emphasizes hyper-local convenience despite logistical constraints. This contrast highlights the trade-off between regional connectivity (S1) and pedestrian-oriented urban functionality (S2)."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Competition or Cooperation for Children?",
+    "requirement": [
+      "Some people think that a sense of competition in children should be encouraged. Others believe that children who are taught to co-operate rather than compete become more useful adults.",
+      "Discuss both these views and give your own opinion."
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate over whether fostering competitiveness or cooperation in children yields more beneficial outcomes remains contentious. While healthy rivalry can drive personal growth, prioritizing collaborative skills better equips young people for modern societal challenges. Both perspectives merit careful examination before reaching a balanced conclusion.",
+      "Proponents of competition argue that it builds resilience and ambition. School sports tournaments or academic ranking systems, for instance, teach children to handle setbacks and strive for excellence. A child who experiences both victory and defeat in chess competitions develops strategic thinking and emotional maturity. However, excessive emphasis on outperforming others may breed anxiety and undermine peer relationships, as seen in cases where students develop test-related stress disorders in highly competitive educational systems.",
+      "Conversely, cooperation advocates emphasize its relevance in contemporary professional and social contexts. Classroom group projects that require consensus-building mirror real workplace dynamics, where tech companies like Google prioritize team-based problem-solving over individual brilliance. Children managing shared responsibilities in school gardening initiatives learn conflict resolution and task delegation - skills directly transferable to community projects or corporate teamwork. Notably, medical professionals saving lives through coordinated efforts in emergency rooms demonstrate how collaborative competence outweighs individual competitiveness in critical situations.",
+      "In my view, while controlled competitive environments have developmental value, cooperation should form the educational foundation. Modern global issues like climate change and public health crises require collective action rather than isolated achievements. Students trained through cooperative learning models, such as international youth programs tackling environmental cleanups, develop the empathy and negotiation skills needed to address complex societal problems. Competition serves best when channeled into self-improvement rather than rivalrous comparisons.",
+      "Ultimately, blending both approaches proves most effective. Schools might design science fairs where teams cooperate to create innovations while competing for sustainable solutions awards. This balanced approach cultivates determined yet socially responsible individuals prepared for diverse real-world challenges."
+    ]
+  }
+]

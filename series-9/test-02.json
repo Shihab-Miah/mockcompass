@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "UK Telephone Call Minutes by Category (1995 - 2002)",
+    "requirement": [
+      "The chart below shows the total number of minutes (in billions) of telephone calls in the UK, divided into three categories, from 1995-2002.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a9/a9t2w1.webp",
+    "local_image": "images/a9/a9t2w1.webp",
+    "sample": [
+      "The bar chart illustrates the total minutes of UK telephone calls across three categories - local fixed line, national/international fixed line, and mobile calls - from 1995 to 2002. Overall, local fixed-line calls dominated throughout the period, while mobile calls showed exponential growth.",
+      "Local fixed-line calls peaked at 90 billion minutes in 1999, after rising from about 72 billion in 1995. However, usage declined afterward, dropping back to around 72 billion by 2002. National and international fixed-line calls demonstrated steady growth, increasing from approximately 38 billion minutes in 1995 to marginally above 61 billion in 2002. Mobile calls, starting from a negligible amount of roughly 2 billion minutes in 1995, surged dramatically to nearly 45 billion minutes in 2002, reflecting a rapid shift toward mobile communication.",
+      "A key contrast emerges: while fixed-line calls (both local and national/international) dominated the early years, mobile usage experienced significant growth. Although mobile calls had not overtaken fixed-line calls by 2002, their growth rate far exceeded that of fixed-line calls after 1999. Local fixed-line calls, despite initial dominance, faced a decline post-1999, highlighting evolving communication preferences toward mobile technology."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Compulsory Unpaid Community Service in High School Programmes",
+    "requirement": [
+      "Some people believe that unpaid community service should be a compulsory part of high school programmes (for example working for a charity, improving the neighbourhood or teaching sports to younger children).",
+      "To what extent do you agree or disagree?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "Mandatory community service in high schools could significantly benefit both students and society, provided that programs maintain flexibility. While requiring unpaid work raises valid concerns about individual freedom, structured volunteer programs can cultivate civic responsibility and practical skills when thoughtfully implemented.",
+      "Compulsory service exposes teenagers to social realities beyond classroom walls. Tutoring underprivileged children in reading programs, for instance, develops empathy while reinforcing academic knowledge through teaching. Environmental clean-up projects transform abstract ecological concepts into tangible actions, as seen in German schools where students maintain urban green spaces. Such experiences often spark lasting community engagement - a 2020 OECD report noted that 68% of participants in school-based volunteering continued similar activities post-graduation.",
+      "Critics rightly argue that forced volunteering might breed resentment. However, this risk diminishes when students choose service areas aligning with personal interests. A tech-savvy student could assist seniors with digital literacy, while aspiring healthcare workers might volunteer at animal shelters. Canadian schools successfully employ this approach through \"passion projects,\" where students design service initiatives related to their career aspirations. This autonomy transforms obligation into meaningful participation.",
+      "Potential academic interference remains a legitimate concern, yet properly scheduled programs enhance rather than hinder education. Weekend beach clean-ups or after-school mentoring sessions complement rather than replace curricular activities. Singaporean schools integrate service hours within existing co-curricular time slots, demonstrating how logistical planning prevents academic disruption. Moreover, the time management skills gained through balancing studies and service prove valuable for university life.",
+      "When designed with student input and schedule considerations, mandatory community service becomes an investment in societal cohesion. By connecting classroom learning to real-world applications and fostering intergenerational understanding, such programs prepare students not just for exams, but for active citizenship. Schools should implement these requirements with sufficient options and support systems to maximize positive outcomes."
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "task": 1,
+    "title": "Education and Science Participation in Developing and Industrialised Countries (1980 - 1990)",
+    "requirement": [
+      "The charts below show the levels of participation in education and science in developing and industrialised countries in 1980 and 1990.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a3/a3t3w1.webp",
+    "local_image": "images/a3/a3t3w1.webp",
+    "sample": [
+      "The three charts compare participation in education and science between developing and industrialised countries in 1980 and 1990. Overall, industrialised countries consistently outperformed developing ones across all metrics.",
+      "In average years of schooling, industrialised nations showed significant progress. In 1980, their citizens averaged about 8 years of schooling, rising to over 10 years by 1990. Developing countries, however, remained stagnant, with only around 3 years of schooling in both years.",
+      "Regarding scientists and technicians, industrialised countries had roughly 40 per 1,000 people in 1980, a number that surged to approximately 70 by 1990. Developing countries lagged drastically, with just nearly 10 per 1,000 in 1980 - marginally increasing to approaching 20 in 1990.",
+      "Spending on Research & Development (R&D) highlighted the starkest gap. Industrialised nations invested over $150 million in 1980, which nearly tripled to $400 million by 1990. Developing countries, conversely, spent a mere $50 million in 1980, with expenditures surprisingly decreasing to under $50 million by 1990.",
+      "In summary, industrialised countries demonstrated continuous advancement in education and science, while developing nations showed minimal progress or even regression, underscoring a persistent divide between the two groups over the decade."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Children's Paid Work: Wrong or Valuable?",
+    "requirement": [
+      "In many countries children are engaged in some kind of paid work. Some people regard this as completely wrong, while others consider it as valuable work experience, important for learning and taking responsibility.",
+      "What are your opinions on this?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The debate around children participating in paid work involves balancing practical life skills against potential harm to childhood development. While moderate work under proper regulations can foster responsibility, systemic exploitation or excessive labor demands must be universally condemned.",
+      "Reasonable work opportunities help young people develop transferable skills. Many teenagers in Western countries take part-time roles like supermarket assistants or café servers, which teach punctuality, money management, and customer interaction. In agricultural regions like New Zealand's farming communities, children often assist with seasonal harvests under parental supervision, gaining hands-on understanding of food production cycles. These controlled environments allow minors to appreciate labor's value without compromising education or health.",
+      "However, the line between constructive experience and exploitation often blurs in economically strained regions. India's informal sector frequently employs underage workers in hazardous industries like fireworks manufacturing, where long hours and dangerous conditions stunt both physical growth and educational progress. Similarly, street vendors in Brazil's urban centers sometimes involve children in exhausting 10-hour shifts selling goods, replacing classroom learning with survival-driven labor. Such cases represent societal failures rather than legitimate skill-building.",
+      "Effective solutions require context-specific policies. Scandinavian countries demonstrate how balanced systems work: students aged 13+ may work limited hours in safe sectors like tutoring younger peers or organizing library events, with earnings capped to prioritize schooling. Meanwhile, developing nations need stricter enforcement of anti-child-labor laws paired with subsidized education programs to reduce families' economic dependence on minors' income.",
+      "Ultimately, childhood work becomes beneficial only when governments ensure it remains optional, age-appropriate, and secondary to education. Societies must protect children's right to grow while allowing measured exposure to real-world responsibilities."
+    ]
+  }
+]

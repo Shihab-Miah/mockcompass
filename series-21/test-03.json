@@ -1,0 +1,34 @@
+[
+  {
+    "task": 1,
+    "title": "Formation of a Rain-Shadow Desert",
+    "requirement": [
+      "The diagram below shows how one type of desert, known as a rain-shadow desert, is formed.",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a21/a21t3w1.webp",
+    "local_image": "images/a21/a21t3w1.webp",
+    "sample": [
+      "The diagram illustrates the step-by-step process by which a rain-shadow desert forms on the leeward side of a mountain range, as moist air from the sea is intercepted and depleted of moisture.",
+      "Overall, the formation involves seven sequential stages: moist maritime air is forced upward over mountains, leading to condensation, rainfall on the windward slope, and subsequent drying of the air as it descends the opposite side - creating arid conditions inland.",
+      "Initially, winds carrying moisture approach the coast (1) and are pushed upward along the mountain’s windward slope (2). As the air rises, it cools adiabatically, causing water vapour to condense into clouds (3 to 4). This results in heavy precipitation on the windward side (5), saturating the atmosphere. By contrast, the now-dry air continues over the mountain crest (6) and descends the leeward slope, warming and absorbing moisture from the land below. Consequently, the inland areas receive little to no rainfall, forming a rain-shadow desert (7), located thousands of kilometres from the coast.",
+      "Notably, the stark contrast between the wet windward side and the arid leeward side highlights the orographic effect’s decisive role in regional climate differentiation."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Advantages and Disadvantages of Requiring Study or Work Placement Abroad for All Undergraduate Courses",
+    "requirement": [
+      "All university undergraduate courses should include a period of time spent studying abroad or doing a work placement.",
+      "Do you think the advantages of this would outweigh the disadvantages?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "The proposal to mandate international study or work placements for all undergraduates is increasingly advocated as a means to enhance graduate employability and global awareness. While such requirements entail significant logistical and financial challenges, I believe the long-term educational and professional benefits substantially outweigh these drawbacks, provided institutions implement equitable support mechanisms.",
+      "Admittedly, compulsory mobility programmes present notable disadvantages. Financially, they risk exacerbating inequality; students from low-income backgrounds may struggle with travel, accommodation, or lost part-time income, potentially forcing them into debt or discouraging enrolment altogether. Academically, integrating external placements into rigid curricula can disrupt course coherence, particularly in specialised fields like medicine or engineering where sequential learning is critical. Additionally, administrative burdens on universities - such as securing quality host organisations and ensuring academic credit transfer - can strain resources and compromise programme standards if scaled universally without adequate funding.",
+      "Nevertheless, the advantages are profound and multifaceted. Professionally, immersive experiences cultivate adaptability, cross-cultural communication, and problem-solving skills that classroom learning rarely replicates. Employers consistently value graduates with real-world exposure, as evidenced by higher employment rates and starting salaries among mobile students. Educationally, studying or working abroad fosters intellectual independence and exposes learners to diverse pedagogical or industry practices, enriching their disciplinary understanding. On a societal level, widespread mobility promotes intercultural empathy and global citizenship - qualities essential in an interconnected world facing transnational challenges like climate change and public health crises. Crucially, these benefits align with the core mission of higher education: to develop well-rounded individuals capable of contributing beyond national borders.",
+      "In conclusion, while mandatory placements pose implementation hurdles, their transformative impact on student development and societal progress justifies their inclusion. The key lies not in abandoning the idea due to its challenges, but in designing inclusive frameworks - through scholarships, flexible scheduling, and virtual alternatives - that ensure equity without sacrificing quality. Thus, the advantages decisively outweigh the disadvantages when approached thoughtfully."
+    ]
+  }
+]

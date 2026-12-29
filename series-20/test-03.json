@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "title": "Little Chalfont Library: A Snapshot of Membership, Loans, and Trends",
+    "requirement": [
+      "The charts below give information about a public library in a town called Little Chalfont. ",
+      "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    ],
+    "image_ref": "/resource/exam/ielts/image/a20/a20t3w1.webp",
+    "local_image": "images/a20/a20t3w1.webp",
+    "sample": [
+      "The charts present data on Little Chalfont Library in 2016, covering member ages, loan categories, and loan trends from 2007 to 2016.",
+      "Regarding member ages, Adults 18 - 64 are the largest group, making up 51%. Children follow at 22%, then Young adults (13 - 17) at 15%, and Adults 65+ at 12%.",
+      "In terms of 2016 loan categories, Children's fiction and Adult fiction are the most popular, each accounting for 38%. Adult non-fiction takes 13%, while Children's non-fiction, Young adults, and Adult audio books have smaller shares (6%, 2%, 2% respectively), and Children's DVDs are the least borrowed at 1%.",
+      "From 2007 - 2016, total loans show an overall upward trend. Starting at around 15,000 in 2007, they rise, with a slight dip in 2013 but reaching over 20,000 by 2016.",
+      "In summary, Adults 18 - 64 dominate membership, fiction is highly borrowed, and loan numbers have generally increased over the decade."
+    ]
+  },
+  {
+    "task": 2,
+    "title": "Environmental Benefits vs. Disadvantages of Reducing Flying",
+    "requirement": [
+      "Some people have decided to reduce the number of times they fly every year or to stop flying altogether. ",
+      "Do you think the environmental benefits of this development outweigh the disadvantages for individuals and businesses?"
+    ],
+    "image_ref": null,
+    "local_image": null,
+    "sample": [
+      "In an era of growing climate awareness, many people are choosing to fly less or stop altogether, aiming to reduce environmental harm. While this brings challenges for individuals and businesses, its environmental benefits ultimately outweigh the drawbacks.",
+      "Aviation is widely recognized as a significant contributor to global carbon emissions, with its impact growing as air travel becomes more popular. Each flight releases large amounts of greenhouse gases, which accelerate climate change. By cutting down on flying, people directly reduce their own contribution to this problem. For instance, long-distance flights, even with a single passenger, generate far more emissions than other transport options. Choosing trains for shorter trips or online meetings instead of in-person ones can make a real difference in lowering one's environmental footprint. Such choices support global efforts to tackle climate change, which requires reducing high-carbon activities.",
+      "Critics say less flying limits personal mobility and hurts businesses, especially those needing international links. Professionals might miss face-to-face meetings, and tourism industries could lose income. But alternatives are improving: high-speed trains in many regions offer good substitutes for short flights, and digital tools make virtual teamwork easier. More importantly, the costs of ignoring climate change - including extreme weather disasters, crop failures, and collapsed ecosystems - dwarf the short-term economic and logistical costs of adjusting to less flying.",
+      "In the end, reducing flights is more than a lifestyle tweak - it's a vital step in confronting our planet's most pressing threat. Short-term inconveniences for individuals and businesses pale beside the urgency of securing a sustainable future. Choosing the environment over ease isn't just a duty; it's an act of hope. It trades momentary convenience for the enduring promise of a world where life thrives, not just survives."
+    ]
+  }
+]
