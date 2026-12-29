@@ -40,18 +40,17 @@ const BAND_MOTIVATION: Record<string, string> = {
   '9.0': 'Expert precision — command every passage, accent & essay rubric.',
 };
 
-const SKILL_PART_META: Array<{
+const SKILL_BUTTON_META: Array<{
   id: SkillId;
   label: string;
-  partPrefix: 'P' | 'T';
-  parts: number[];
+  icon: typeof Headphones;
   bg: string;
   color: string;
 }> = [
-  { id: 'listening', label: 'Listening', partPrefix: 'P', parts: [1, 2, 3, 4], bg: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' },
-  { id: 'reading', label: 'Reading', partPrefix: 'P', parts: [1, 2, 3], bg: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' },
-  { id: 'writing', label: 'Writing', partPrefix: 'T', parts: [1, 2], bg: 'var(--mc-writing-soft)', color: 'var(--mc-writing)' },
-  { id: 'speaking', label: 'Speaking', partPrefix: 'P', parts: [1, 2, 3], bg: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' },
+  { id: 'listening', label: 'Listening', icon: Headphones, bg: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' },
+  { id: 'reading', label: 'Reading', icon: BookOpen, bg: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' },
+  { id: 'writing', label: 'Writing', icon: PenLine, bg: 'var(--mc-writing-soft)', color: 'var(--mc-writing)' },
+  { id: 'speaking', label: 'Speaking', icon: Mic, bg: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' },
 ];
 
 export function makeVisitedKey(series: number, test: number, skill: SkillId, part: number): string {
@@ -111,6 +110,16 @@ export function HomeView({
   }, []);
 
   const summary = useMemo(() => computeDashboardSummary(attempts), [attempts]);
+
+  // O(1) lookup for whether any part of a Test+Skill has been visited
+  const visitedSkillKeys = useMemo(() => {
+    const set = new Set<string>();
+    for (const key of visitedParts) {
+      const idx = key.lastIndexOf('-p');
+      set.add(idx > 0 ? key.slice(0, idx) : key);
+    }
+    return set;
+  }, [visitedParts]);
 
   // Goal Ring: unique sentence per selected band + honest progress without fake "+3.0" deficit
   const skillsWithAttempts = (['listening', 'reading', 'writing', 'speaking'] as SkillId[]).filter(
@@ -420,7 +429,7 @@ export function HomeView({
         <div>
           <h2 className="font-display text-2xl font-bold">Academic IELTS Series Library</h2>
           <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
-            All 4 tests visible per book — tap any Listening, Reading, Writing, or Speaking part to jump straight in.
+            All 4 tests visible per book — open Listening, Reading, Writing, or Speaking in one tap.
           </p>
         </div>
 
@@ -497,7 +506,7 @@ export function HomeView({
                   )}
                 </div>
 
-                {/* Jumpinto-inspired 2×2 Test Grid (Test 1 | Test 2 over Test 3 | Test 4) with Part Tiles */}
+                {/* Jumpinto-inspired 2×2 Test Grid (Test 1 | Test 2 over Test 3 | Test 4) with balanced 4-skill buttons */}
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {[1, 2, 3, 4].map((tNum) => {
                     const isActiveTest = seriesNum === selectedSeries && tNum === selectedTest;
@@ -524,49 +533,40 @@ export function HomeView({
                           )}
                         </div>
 
-                        <div className="space-y-1.5">
-                          {SKILL_PART_META.map((sk) => (
-                            <div key={sk.id} className="flex items-center gap-1.5">
-                              <span
-                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold"
-                                style={{ backgroundColor: sk.bg, color: sk.color }}
-                                title={sk.label}
-                              >
-                                {sk.label[0]}
-                              </span>
-                              <div className="flex flex-wrap gap-1">
-                                {sk.parts.map((pNum) => {
-                                  const visited = visitedParts.has(makeVisitedKey(seriesNum, tNum, sk.id, pNum));
-                                  return (
-                                    <button
-                                      key={pNum}
-                                      type="button"
-                                      aria-label={`Open Academic ${seriesNum} Test ${tNum} ${sk.label} ${sk.partPrefix === 'T' ? 'Task' : 'Part'} ${pNum}${visited ? ' (visited)' : ''}`}
-                                      onClick={() => onLaunchSeriesPart(seriesNum, tNum, sk.id, pNum)}
-                                      className="font-mono-num inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[10px] font-bold transition hover:scale-[1.05]"
-                                      style={
-                                        visited
-                                          ? {
-                                              backgroundColor: 'var(--mc-visited-bg)',
-                                              borderColor: 'var(--mc-visited-border)',
-                                              color: 'var(--mc-visited-ink)',
-                                            }
-                                          : {
-                                              backgroundColor: 'var(--mc-surface)',
-                                              borderColor: 'var(--mc-border)',
-                                              color: 'var(--mc-text)',
-                                            }
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {SKILL_BUTTON_META.map((sk) => {
+                            const Icon = sk.icon;
+                            const visited = visitedSkillKeys.has(`ac-s${seriesNum}-t${tNum}-${sk.id}`);
+                            return (
+                              <button
+                                key={sk.id}
+                                type="button"
+                                aria-label={`Open Academic ${seriesNum} Test ${tNum} ${sk.label}${visited ? ' (visited)' : ''}`}
+                                onClick={() => onLaunchSeriesPart(seriesNum, tNum, sk.id, 1)}
+                                className="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                                style={
+                                  visited
+                                    ? {
+                                        backgroundColor: 'var(--mc-visited-bg)',
+                                        borderColor: 'var(--mc-visited-border)',
+                                        color: 'var(--mc-visited-ink)',
                                       }
-                                    >
-                                      {visited && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
-                                      {sk.partPrefix}
-                                      {pNum}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          ))}
+                                    : {
+                                        backgroundColor: sk.bg,
+                                        borderColor: `color-mix(in srgb, ${sk.color} 22%, transparent)`,
+                                        color: sk.color,
+                                      }
+                                }
+                              >
+                                {visited ? (
+                                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
+                                ) : (
+                                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                                )}
+                                <span className="truncate">{sk.label}</span>
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
                     );

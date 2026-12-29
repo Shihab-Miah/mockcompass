@@ -83,29 +83,7 @@ export function Header({
   onOpenShortcuts,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [dockScales, setDockScales] = useState<number[]>(() => CORE_DOCK_ITEMS.map(() => 1));
   const menuRef = useRef<HTMLDivElement>(null);
-  const dockRef = useRef<HTMLElement>(null);
-  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  function handleDockMove(e: React.MouseEvent<HTMLElement>) {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const maxDist = 140;
-    const next = CORE_DOCK_ITEMS.map((_, idx) => {
-      const el = itemRefs.current[idx];
-      if (!el) return 1;
-      const r = el.getBoundingClientRect();
-      const dist = Math.abs(e.clientX - (r.left + r.width / 2));
-      if (dist >= maxDist) return 1;
-      const falloff = Math.cos((dist / maxDist) * (Math.PI / 2));
-      return Number((1 + falloff * 0.26).toFixed(3));
-    });
-    setDockScales(next);
-  }
-
-  function resetDock() {
-    setDockScales(CORE_DOCK_ITEMS.map(() => 1));
-  }
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -149,41 +127,27 @@ export function Header({
           </span>
         </button>
 
-        {/* Desktop Minimal Dock Nav (5 Core Views · macOS Cosine-Falloff Magnification) */}
+        {/* Desktop Minimal Pill Nav (5 Core Views · Calm Hover) */}
         <nav
-          ref={dockRef}
           aria-label="Primary"
-          onMouseMove={handleDockMove}
-          onMouseLeave={resetDock}
-          className="hidden min-w-0 items-end gap-1 rounded-full border px-2 py-1 md:flex"
+          className="hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 md:flex"
           style={{
             backgroundColor: 'var(--mc-surface-muted)',
             borderColor: 'var(--mc-border)',
           }}
         >
-          {CORE_DOCK_ITEMS.map((item, idx) => {
+          {CORE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
-            const scale = dockScales[idx] ?? 1;
-            const lift = (scale - 1) * -14;
             return (
               <button
                 key={item.id}
-                ref={(el) => {
-                  itemRefs.current[idx] = el;
-                }}
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={active ? 'page' : undefined}
+                data-active={active ? 'true' : 'false'}
                 title={item.label}
-                className="mc-dock-item flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold lg:text-sm"
-                style={{
-                  transform: `translateY(${lift.toFixed(1)}px) scale(${scale})`,
-                  backgroundColor: active ? 'var(--mc-brand)' : scale > 1.05 ? 'var(--mc-surface)' : 'transparent',
-                  color: active ? '#fff' : item.accent && scale > 1.05 ? item.accent : 'var(--mc-muted)',
-                  boxShadow: scale > 1.05 && !active ? 'var(--mc-shadow-sm)' : undefined,
-                  zIndex: Math.round(scale * 10),
-                }}
+                className="mc-nav-pill flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold lg:text-sm"
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="hidden lg:inline">{item.label}</span>
@@ -228,21 +192,6 @@ export function Header({
 
           <button
             type="button"
-            onClick={onToggleSound}
-            aria-pressed={soundEnabled}
-            aria-label={soundEnabled ? 'Mute UI cues' : 'Enable subtle UI sound cues'}
-            title={soundEnabled ? 'UI sound cues ON' : 'UI sound cues OFF (muted)'}
-            className="hidden h-9 w-9 items-center justify-center rounded-lg border transition sm:flex"
-            style={{
-              borderColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-border)',
-              color: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-muted)',
-            }}
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
             onClick={onOpenShortcuts}
             aria-label="Keyboard shortcuts"
             title="Keyboard shortcuts"
@@ -280,9 +229,9 @@ export function Header({
               >
                 <div className="mb-3 sm:hidden">
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-                    Test Mode &amp; Sound
+                    Test Mode
                   </p>
-                  <div className="grid grid-cols-3 gap-1.5">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {(['practice', 'exam'] as const).map((m) => (
                       <button
                         key={m}
@@ -299,18 +248,6 @@ export function Header({
                         {m}
                       </button>
                     ))}
-                    <button
-                      type="button"
-                      aria-pressed={soundEnabled}
-                      onClick={onToggleSound}
-                      className="rounded-lg border py-1.5 text-[11px] font-bold"
-                      style={{
-                        borderColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-border)',
-                        color: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-muted)',
-                      }}
-                    >
-                      {soundEnabled ? 'SFX On' : 'Muted'}
-                    </button>
                   </div>
                 </div>
 
@@ -344,6 +281,37 @@ export function Header({
                       </button>
                     );
                   })}
+                </div>
+
+                <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--mc-border)' }}>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+                    UI Sound Cues
+                  </p>
+                  <button
+                    type="button"
+                    aria-pressed={soundEnabled}
+                    onClick={onToggleSound}
+                    className="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition"
+                    style={{
+                      borderColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-border)',
+                      backgroundColor: soundEnabled ? 'var(--mc-brand-soft)' : 'transparent',
+                      color: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-text)',
+                    }}
+                  >
+                    <span className="flex items-center gap-2">
+                      {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                      <span>{soundEnabled ? 'Sound cues enabled' : 'Sound cues muted'}</span>
+                    </span>
+                    <span
+                      className="rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase"
+                      style={{
+                        backgroundColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-surface-muted)',
+                        color: soundEnabled ? '#fff' : 'var(--mc-muted)',
+                      }}
+                    >
+                      {soundEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  </button>
                 </div>
 
                 <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--mc-border)' }}>

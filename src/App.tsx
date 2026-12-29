@@ -50,7 +50,7 @@ export function App() {
   const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
   const [practiceMode, setPracticeMode] = usePersistentState<PracticeMode>('mockcompass:v2:practice-mode', 'practice');
-  const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', false);
+  const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', true);
   const [targetBand, setTargetBand] = usePersistentState<number>('mockcompass:v2:target-band', 7.5);
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
   const [notes, setNotes] = usePersistentState<StudyNote[]>('mockcompass:v2:notes', []);

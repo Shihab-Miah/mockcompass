@@ -425,15 +425,24 @@ textarea:user-invalid {
   box-shadow: 0 0 12px rgba(255, 190, 11, 0.55);
 }
 
-/* macOS Dock magnification item */
-.mc-dock-item {
-  transform-origin: center bottom;
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
-  will-change: transform;
+/* Calm pill nav items (simple background + color hover) */
+.mc-nav-pill {
+  background-color: transparent;
+  color: var(--mc-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.mc-nav-pill[data-active="true"] {
+  background-color: var(--mc-brand);
+  color: #ffffff;
+}
+:root[data-contrast="yellow-on-black"] .mc-nav-pill[data-active="true"] {
+  color: #050505;
+}
+@media (hover: hover) {
+  .mc-nav-pill[data-active="false"]:hover {
+    background-color: var(--mc-surface);
+    color: var(--mc-text);
+  }
 }
 
 /* Right-edge auto-hiding study tools rail */
@@ -474,7 +483,7 @@ textarea:user-invalid {
   .mc-scroll-hint-arrow {
     animation: none;
   }
-  .mc-dock-item,
+  .mc-nav-pill,
   .mc-right-rail {
     transition: none;
   }

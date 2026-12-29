@@ -1,11 +1,16 @@
-# Build Manifest — `MockCompass_V0.5.0_20261229_2235`
+# Build Manifest — `MockCompass_V0.5.3_20261229_2312`
 
 - **Project Path**: `/data/user/0/ai.antigem/files/home/🛸 Home/MockCompass`
 - **Remote**: `https://github.com/Shihab-Miah/mockcompass` (currently `PUBLIC` on GitHub — local-only commit, **NOT pushed**)
 - **Stack**: React 19.1, Vite 6.4.6, TypeScript 5.8, Tailwind CSS v4.1, `lucide-react`, `pnpm` (`pnpm` ONLY).
 - **Default Theme**: **Classic Citrus + Ocean Blue** (`data-palette="citrus-ocean"`, Light default, extensible `src/config/palettes.ts` registry ready for Settings switching later, both CD-IELTS high-contrast modes preserved).
 - **Storage Schema Version**: `v2` (`BUILD_META.storageSchemaVersion = 2`).
-- **v0.5.0 UX Redesign**:
+- **v0.5.3 Polish**:
+  - **UI Sound Cues (`App.tsx`, `Header.tsx`)**: Defaulted `mockcompass:v2:sound-enabled` to `true` (ON by default). Removed the standalone top-bar Sound button and mobile `SFX On/Muted` duplicate; moved the **UI Sound Cues** (`ON` / `OFF`) toggle inside the Display Settings popover right below Color Theme (desktop & mobile).
+  - **Calm Top Nav Hover (`Header.tsx`, `index.css`)**: Removed macOS Dock cosine magnification (`dockScales`, `handleDockMove`, `mc-dock-item` scale/lift). Replaced with `.mc-nav-pill` simple `background-color` / `color` hover transition (`150ms ease`, plus `#050505` active text contrast in CD-IELTS `yellow-on-black`).
+  - **Balanced 4-Skill Test Cards (`HomeView.tsx`)**: Replaced cluttered `P1–P4` / `T1–T2` links inside each `Test 1–4` box of the 2×2 Academic series grid with a symmetrical 2×2 grid of 4 skill buttons (`Listening`, `Reading`, `Writing`, `Speaking`). Preserved Warm Sunlit Gold (`#FFF1B8` / `#D99A00` / `#5C3B00` + `Check`) highlight whenever any part of that Test+Skill exists in `visitedParts` (O(1) `visitedSkillKeys` lookup).
+  - **v0.5.3 Verification**: `pnpm test:unit` **`20 / 20 PASS`**, `pnpm typecheck && pnpm build` exit `0` (`9.66s`, `dist/assets/index-Bhk_Pdx2.js 323.32 kB | gzip 100.11 kB`), `0` `nvapi-` matches, `0` dock refs. Live Browser QA (`1280px` desktop & `392px` mobile): `overflowX: false`, `0` console errors, `0` clipped buttons, `0` `P1–P4`/`T1–T2` buttons, identical `111×32px` (desktop) / `150×32px` (mobile) skill tiles, visited Sunlit Gold verified via `ac-s21-t2-listening-p3`.
+- **v0.5.0–v0.5.2 UX Redesign**:
   - **Top Bar (`Header.tsx`)**: Minimal 5-item pill dock (`Home`, `Listening`, `Reading`, `Writing`, `Speaking`) with GPU-composited **macOS cosine-falloff magnification hover** (`scale 1.0 → 1.26` + upward lift, icons-only on `md` tablet, full labels on `lg+`).
   - **Right-Edge Auto-Hide Study Rail (`RightToolRail.tsx`)**: Desktop/laptop only, exact order **`Progress → Notes → Vocab → BandCalc`**. Verified live timing: **`active → faded (3s) → collapsed (5s)`** with minimal edge `TOOLS` handle; mobile keeps all 4 in Header Settings → **More Tools**.
   - **Student Study Notes (`NotesView.tsx`)**: New local workspace (`mockcompass:v2:notes`, `2.44 kB` gzip lazy chunk) with create/edit/pin/delete, skill tags (`General/L/R/W/S`), search, word count, and autosave.
