@@ -414,3 +414,14 @@ test('real-shape adapters collapse <input[]> pairs & <input[3]> groups and parse
   assert.deepEqual(g2.questions.map((q) => q.number), [21]);
   assert.equal(g2.questions[0].acceptedRaw, '10 & 20 & 30');
 });
+
+test('gradeAnswer accepts unordered & pairs, trailing decimal zeros, currency signs, and pipe variants', () => {
+  assert.equal(gradeAnswer('history & economics', { accepted: ['history & economics'], maxWords: 2 }).isCorrect, true);
+  assert.equal(gradeAnswer('economics and history', { accepted: ['history & economics'], maxWords: 2 }).isCorrect, true);
+  assert.equal(gradeAnswer('history and economics', { accepted: ['history & economics'] }).isCorrect, true);
+  assert.equal(gradeAnswer('67.5', { accepted: ['67.50', 'sixty-seven fifty'] }).isCorrect, true);
+  assert.equal(gradeAnswer('£67.50', { accepted: ['67.50', 'sixty-seven fifty'] }).isCorrect, true);
+  assert.equal(gradeAnswer('give a small talk', { accepted: ['talk', 'give a talk', 'give a small talk'], maxWords: 2 }).isCorrect, true);
+  assert.equal(gradeAnswer('13.1', { accepted: ['13 January', '13th of January', '13.01'] }).isCorrect, true);
+  assert.equal(gradeAnswer('wrong answer', { accepted: ['history & economics'] }).isCorrect, false);
+});

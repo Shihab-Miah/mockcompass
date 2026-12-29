@@ -477,6 +477,7 @@ export function App() {
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleListeningUpdate}
                     onPartVisit={handleListeningVisit}
+                    onGoToReading={() => handleLaunchSeriesPart(selectedSeries, selectedTest, 'reading', 1)}
                   />
                 )
             : (
@@ -488,6 +489,10 @@ export function App() {
                   soundEnabled={soundEnabled}
                   onRecordAttempt={handleRecordAttempt}
                   onSessionUpdate={handleListeningUpdate}
+                  onGoToReading={() => {
+                    setLaunchPart(1);
+                    navigate('reading', 'player');
+                  }}
                 />
               ))}
 

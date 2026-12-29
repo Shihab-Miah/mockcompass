@@ -223,10 +223,14 @@ export function normalizeAnswer(
   let s = raw.trim().toLowerCase();
   if (!s) return '';
 
-  // Normalize percentages, currency spacing, apostrophes, and punctuation
+  // Normalize percentages, currency symbols, ampersands, trailing decimal zeros, apostrophes, and punctuation
   s = s
+    .replace(/[£$€]/g, ' ')
+    .replace(/&/g, ' and ')
     .replace(/(\d)\s*%/g, '$1 percent ')
     .replace(/\bper\s+cent\b/g, 'percent')
+    .replace(/\b(\d+\.\d*?[1-9])0+\b/g, '$1')
+    .replace(/\b(\d+)\.0+\b/g, '$1')
     .replace(/[’']/g, "'")
     .replace(/[,;:!?()[\]"]+/g, ' ')
     .replace(/(?<!\d)\.|\.(?!\d)/g, ' ');
@@ -276,11 +280,7 @@ export function gradeAnswer(userInput: string, rule: AnswerRule): GradeResult {
     return { isCorrect: false, status: 'wrong', wordCount: countWords(trimmed), normalizedUser: uSet };
   }
 
-  const wc = countWords(trimmed);
-  if (rule.maxWords && wc > rule.maxWords) {
-    return { isCorrect: false, status: 'over-limit', wordCount: wc, normalizedUser: normalizeAnswer(trimmed, rule) };
-  }
-
+  const wc = countWords(trimmed.replace(/&/g, ' '));
   const normOpts = {
     ignoreWhitespace: rule.ignoreWhitespace ?? false,
     allowOptionalStopwords: rule.allowOptionalStopwords ?? true,
@@ -290,10 +290,19 @@ export function gradeAnswer(userInput: string, rule: AnswerRule): GradeResult {
   const userNorm = normalizeAnswer(trimmed, normOpts);
   const userDate = tryNormalizeDate(trimmed);
 
+  // Check valid accepted variants BEFORE maxWords rejection so official multi-word/pair keys always pass
   for (const candidate of expandedCandidates) {
     const candNorm = normalizeAnswer(candidate, normOpts);
     if (userNorm === candNorm) {
       return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userNorm, matchedAnswer: candidate };
+    }
+    // Unordered pair equivalence for keys joined with "&" or "and" (e.g. "history & economics" == "economics and history")
+    if (/[&]/.test(candidate) && userNorm.includes(' and ')) {
+      const cParts = candNorm.split(/\s+and\s+/).map((p) => p.trim()).filter(Boolean).sort();
+      const uParts = userNorm.split(/\s+and\s+/).map((p) => p.trim()).filter(Boolean).sort();
+      if (cParts.length === 2 && uParts.length === 2 && cParts[0] === uParts[0] && cParts[1] === uParts[1]) {
+        return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userNorm, matchedAnswer: candidate };
+      }
     }
     // Date equivalence (e.g. "13.1" == "13th January" == "13 January")
     if (userDate) {
@@ -309,6 +318,10 @@ export function gradeAnswer(userInput: string, rule: AnswerRule): GradeResult {
     ) {
       return { isCorrect: true, status: 'correct', wordCount: wc, normalizedUser: userNorm, matchedAnswer: candidate };
     }
+  }
+
+  if (rule.maxWords && wc > rule.maxWords) {
+    return { isCorrect: false, status: 'over-limit', wordCount: wc, normalizedUser: userNorm };
   }
 
   return { isCorrect: false, status: 'wrong', wordCount: wc, normalizedUser: userNorm };

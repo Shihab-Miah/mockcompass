@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   Clock,
+  ClipboardCheck,
   Eye,
   Headphones,
   Loader2,
@@ -18,9 +20,8 @@ import type { NormalizedListeningPart, PracticeMode, ReviewItem } from '../types
 import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
-import { QuestionPalette } from './QuestionPalette';
+import { ListeningReviewDrawer } from './ListeningReviewDrawer';
 import { QuestionGroupRenderer } from './QuestionRenderer';
-import { ReviewDashboard } from './ReviewDashboard';
 
 interface ListeningPlayerProps {
   parts: NormalizedListeningPart[];
@@ -31,6 +32,7 @@ interface ListeningPlayerProps {
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
   onPartVisit?: (part: number) => void;
+  onGoToReading?: () => void;
 }
 
 function fmtSec(sec: number): string {
@@ -38,7 +40,7 @@ function fmtSec(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onSessionUpdate, onPartVisit }: ListeningPlayerProps) {
+export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const programScrollRef = useRef(false);
@@ -64,6 +66,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const [guidedMode, setGuidedMode] = useState(mode === 'practice');
   const [autoFollow, setAutoFollow] = useState(true);
   const [activeQ, setActiveQ] = useState(1);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'questions' | 'transcript'>('questions');
 
   useEffect(() => {
@@ -270,7 +273,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     }, 60);
   }
 
-  function submitListening() {
+  function submitListening(opts?: { openReview?: boolean; goReading?: boolean }) {
     setConfirmSubmit(false);
     setSubmitted(true);
     playSoftCue('submit', soundEnabled);
@@ -302,12 +305,18 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
       durationSec: Math.max(60, 30 * 60 - secondsLeft),
       questionTypes: Array.from(typeMap.values()),
     });
+    if (opts?.openReview) {
+      setReviewOpen(true);
+    } else if (opts?.goReading && onGoToReading) {
+      onGoToReading();
+    }
   }
 
   function resetAll() {
     setAnswers({});
     setFlaggedList([]);
     setSubmitted(false);
+    setReviewOpen(false);
     setSecondsLeft(30 * 60);
     setConfirmSubmit(false);
     seekToSec(0);
@@ -317,6 +326,26 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const ss = String(secondsLeft % 60).padStart(2, '0');
   const lowTime = secondsLeft < 120 && !submitted;
   const warnTime = secondsLeft < 600 && !lowTime && !submitted;
+
+  const partNums = parts.map((p) => p.partNumber);
+  const currentIdx = partNums.indexOf(activePartNum);
+  const nextPartNum = currentIdx >= 0 && currentIdx < partNums.length - 1 ? partNums[currentIdx + 1] : null;
+  const isLastPart = nextPartNum === null;
+
+  const partQNums = (part?.questions ?? []).map((q) => q.number);
+  const firstQ = partQNums.length > 0 ? Math.min(...partQNums) : 1;
+  const lastQ = partQNums.length > 0 ? Math.max(...partQNums) : firstQ;
+
+  const totalCorrect = submitted ? reviewItems.filter((i) => i.isCorrect).length : 0;
+  const totalBand = submitted ? scaledRawToBand(totalCorrect, allQuestions.length, 'listening') : 0;
+
+  function goToPart(nextPart: number) {
+    setActivePartNum(nextPart);
+    const targetObj = parts.find((p) => p.partNumber === nextPart);
+    if (targetObj?.questions[0]) setActiveQ(targetObj.questions[0].number);
+    setMobileTab('questions');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col">
@@ -359,40 +388,26 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
       )}
 
       <div className="mx-auto w-full max-w-7xl flex-1 px-3 py-5 sm:px-6">
-        {/* Top Part Tabs & Timer */}
+        {/* Clean Part Banner: ONLY "Part X" above, "Listen and answer questions X to Y" below */}
         <section
           className="rounded-2xl border p-4"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex items-start gap-2.5">
               <span
-                className="flex h-8 w-8 items-center justify-center rounded-lg"
+                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                 style={{ backgroundColor: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' }}
               >
-                <Headphones className="h-4 w-4" />
+                <Headphones className="h-4.5 w-4.5" />
               </span>
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Listening parts">
-                {parts.map((p) => {
-                  const active = p.partNumber === activePartNum;
-                  return (
-                    <button
-                      key={p.partNumber}
-                      role="tab"
-                      type="button"
-                      aria-selected={active}
-                      onClick={() => setActivePartNum(p.partNumber)}
-                      className="rounded-lg border px-3 py-1 text-xs font-bold transition"
-                      style={{
-                        borderColor: active ? 'var(--mc-listening)' : 'var(--mc-border)',
-                        backgroundColor: active ? 'var(--mc-listening-soft)' : 'transparent',
-                        color: active ? 'var(--mc-listening)' : 'var(--mc-muted)',
-                      }}
-                    >
-                      Part {p.partNumber}
-                    </button>
-                  );
-                })}
+              <div>
+                <h1 className="font-display text-2xl font-extrabold leading-tight" style={{ color: 'var(--mc-text)' }}>
+                  Part {activePartNum}
+                </h1>
+                <p className="mt-0.5 text-xs font-semibold sm:text-sm" style={{ color: 'var(--mc-muted)' }}>
+                  Listen and answer questions {firstQ} to {lastQ}
+                </p>
               </div>
             </div>
 
@@ -431,10 +446,6 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               )}
             </div>
           </div>
-
-          <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
-            {part.title}
-          </p>
 
           {/* Audio Controls Bar */}
           {hasAudio ? (
@@ -599,18 +610,40 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           ))}
         </div>
 
-        {/* Post-Submit Review Dashboard */}
+        {/* Compact Submitted Score Strip (re-opens the Answer Review Side Panel anytime) */}
         {submitted && (
-          <div className="mt-5">
-            <ReviewDashboard
-              skill="listening"
-              items={reviewItems}
-              onJumpToEvidence={(pNum, qNum, gid) => {
-                if (gid) handleLocateEvidence(qNum, gid, pNum);
-              }}
-              onRetry={resetAll}
-              accentVar="var(--mc-listening)"
-            />
+          <div
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3"
+            style={{
+              backgroundColor: 'rgba(22,163,74,0.08)',
+              borderColor: '#16a34a',
+            }}
+          >
+            <p className="font-mono-num text-sm font-extrabold" style={{ color: 'var(--mc-text)' }}>
+              Submitted: {totalCorrect}/{allQuestions.length} Correct · Est. Band {totalBand.toFixed(1)}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setReviewOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white"
+                style={{ backgroundColor: 'var(--mc-listening)' }}
+              >
+                <ClipboardCheck className="h-3.5 w-3.5" />
+                Open Review Panel
+              </button>
+              {onGoToReading && (
+                <button
+                  type="button"
+                  onClick={onGoToReading}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white"
+                  style={{ backgroundColor: 'var(--mc-reading)' }}
+                >
+                  Go to Reading Section
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         )}
 
@@ -759,40 +792,158 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             ))}
           </section>
         </div>
+        {/* Bottom 2×2 Parts Question Grid (Parts 1 | 2 over 3 | 4) + Circular Next Arrow / Part 4 Submit */}
+        <section
+          aria-label="Listening part and question navigation"
+          className="mt-6 rounded-2xl border p-4 sm:p-5"
+          style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
+        >
+          <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {parts.map((p) => {
+                const isActivePart = p.partNumber === activePartNum;
+                return (
+                  <div
+                    key={p.partNumber}
+                    className="rounded-xl border p-3"
+                    style={{
+                      backgroundColor: 'var(--mc-bg)',
+                      borderColor: isActivePart ? 'var(--mc-listening)' : 'var(--mc-border)',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => goToPart(p.partNumber)}
+                      className="mb-2 flex w-full items-center justify-between text-left"
+                    >
+                      <span
+                        className="text-xs font-extrabold uppercase tracking-wide"
+                        style={{ color: isActivePart ? 'var(--mc-listening)' : 'var(--mc-text)' }}
+                      >
+                        Part {p.partNumber}
+                      </span>
+                      <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+                        {p.questions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length}/{p.questions.length}
+                      </span>
+                    </button>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.questions.map((q) => {
+                        const answered = Boolean((answers[q.number] ?? '').trim());
+                        const isCurrent = activeQ === q.number && activePartNum === p.partNumber;
+                        let bg = 'var(--mc-surface)';
+                        let border = 'var(--mc-border)';
+                        let color = 'var(--mc-muted)';
+
+                        if (submitted) {
+                          const res = gradeAnswer(answers[q.number] ?? '', {
+                            accepted: q.acceptedVariants,
+                            maxWords: q.maxWords,
+                            isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
+                          });
+                          bg = res.isCorrect ? '#16a34a' : '#dc2626';
+                          border = res.isCorrect ? '#15803d' : '#b91c1c';
+                          color = '#ffffff';
+                        } else if (answered) {
+                          bg = '#16a34a';
+                          border = '#15803d';
+                          color = '#ffffff';
+                        }
+
+                        return (
+                          <button
+                            key={q.number}
+                            type="button"
+                            data-touch-target="true"
+                            onClick={() => handlePaletteSelect(p.partNumber, q.number)}
+                            aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}`}
+                            aria-current={isCurrent ? 'step' : undefined}
+                            className="font-mono-num flex h-8 min-w-8 items-center justify-center rounded-md border px-1 text-xs font-bold transition hover:opacity-90"
+                            style={{
+                              backgroundColor: bg,
+                              borderColor: border,
+                              color,
+                              boxShadow: isCurrent ? '0 0 0 2px var(--mc-listening)' : undefined,
+                            }}
+                          >
+                            {q.number}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right-side Action Circle (next part arrow on Parts 1–3) OR Part 4 Submit Buttons */}
+            <div className="flex flex-col items-center justify-center gap-2.5 lg:min-w-[210px] lg:border-l lg:pl-5" style={{ borderColor: 'var(--mc-border)' }}>
+              {!isLastPart ? (
+                <button
+                  type="button"
+                  onClick={() => goToPart(nextPartNum)}
+                  className="group flex flex-col items-center gap-2 rounded-2xl p-2 text-center transition hover:opacity-90"
+                >
+                  <span
+                    className="flex h-14 w-14 items-center justify-center rounded-full text-white shadow-md transition group-hover:scale-105"
+                    style={{ backgroundColor: 'var(--mc-listening)' }}
+                  >
+                    <ArrowRight className="h-6 w-6" strokeWidth={2.5} />
+                  </span>
+                  <span className="max-w-[160px] text-xs font-extrabold leading-snug" style={{ color: 'var(--mc-listening)' }}>
+                    Move onto next Part {nextPartNum}
+                  </span>
+                </button>
+              ) : (
+                <div className="flex w-full flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => submitListening({ goReading: true })}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-reading)' }}
+                  >
+                    <span>Submit &amp; Go to Reading Section</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => (submitted ? setReviewOpen(true) : submitListening({ openReview: true }))}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-extrabold transition hover:opacity-90"
+                    style={{
+                      backgroundColor: 'var(--mc-listening)',
+                      borderColor: 'var(--mc-listening)',
+                      color: '#ffffff',
+                    }}
+                  >
+                    <ClipboardCheck className="h-4 w-4 shrink-0" />
+                    <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
+                  </button>
+                  {submitted && (
+                    <button
+                      type="button"
+                      onClick={resetAll}
+                      className="rounded-xl border px-4 py-1.5 text-xs font-bold"
+                      style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
+                    >
+                      Reset Test
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* Bottom Question Palette */}
-      <QuestionPalette
-        parts={parts.map((p) => ({ partNumber: p.partNumber, label: `P${p.partNumber}`, questions: p.questions }))}
-        answers={answers}
-        flagged={flagged}
-        activePart={activePartNum}
-        activeQ={activeQ}
-        submitted={submitted}
-        onSelectQuestion={handlePaletteSelect}
-        accentVar="var(--mc-listening)"
-        softVar="var(--mc-listening-soft)"
-        actionButton={
-          submitted ? (
-            <button
-              type="button"
-              onClick={resetAll}
-              className="rounded-xl border px-4 py-1.5 text-xs font-bold"
-              style={{ borderColor: 'var(--mc-border)' }}
-            >
-              Reset
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => (isExamLocked ? setConfirmSubmit(true) : submitListening())}
-              className="rounded-xl px-4 py-1.5 text-xs font-bold text-white sm:text-sm"
-              style={{ backgroundColor: 'var(--mc-listening)' }}
-            >
-              Submit &amp; Score
-            </button>
-          )
-        }
+      <ListeningReviewDrawer
+        open={reviewOpen}
+        items={reviewItems}
+        onClose={() => setReviewOpen(false)}
+        onJumpToEvidence={(pNum, qNum, gid) => {
+          if (gid) handleLocateEvidence(qNum, gid, pNum);
+        }}
+        onGoToReading={onGoToReading}
+        onRetry={resetAll}
       />
 
       {/* Exam Mode Submit Confirmation */}
@@ -820,7 +971,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               </button>
               <button
                 type="button"
-                onClick={submitListening}
+                onClick={() => submitListening({ openReview: true })}
                 className="rounded-lg px-4 py-1.5 text-xs font-bold text-white"
                 style={{ backgroundColor: 'var(--mc-listening)' }}
               >
