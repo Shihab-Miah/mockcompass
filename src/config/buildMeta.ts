@@ -110,6 +110,14 @@ export function resolveAudioUrl(audioKey: string | null | undefined, baseOverrid
   if (AUDIO_CDN_BASE) {
     return `${AUDIO_CDN_BASE.replace(/\/+$/, '')}/${cleanKey}`;
   }
+
+  if (audioSource === 'github') {
+    const branch = resolveGithubAudioBranch(cleanKey);
+    if (branch) {
+      return `https://raw.githubusercontent.com/${GITHUB_AUDIO_REPO}/${branch}/${encodeAudioKeyPath(cleanKey)}`;
+    }
+  }
+
   return `/audio/${cleanKey}`;
 }
 
