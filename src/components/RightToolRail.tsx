@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, Calculator, Home, Layers, Menu, StickyNote, X } from 'lucide-react';
+import { BarChart3, Calculator, Home, Keyboard, Layers, Menu, StickyNote, X } from 'lucide-react';
 import type { AppView } from './Header';
 
 interface RightToolRailProps {
   activeView: AppView;
   onNavigate: (view: AppView) => void;
+  onOpenTypingTest: () => void;
   notesCount: number;
   vocabCount: number;
 }
 
 /**
- * Right-edge expandable Study Tools sidebar (desktop/laptop only).
- * Order: Home -> Progress -> Notes -> Vocab -> BandCalc.
+ * Right-edge expandable TOOLS sidebar (desktop/laptop only).
+ * Order: Home -> Progress -> Notes -> Vocab -> Typing Skill -> BandCalc.
  *  - Upright stacked "TOOLS" pill with subtle ~3x/min breathing pulse when collapsed.
  *  - Explicit × close button inside the expanded drawer.
  *  - Clicking outside the drawer border (or pressing Escape) shrinks it right back.
  */
-export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }: RightToolRailProps) {
+export function RightToolRail({ activeView, onNavigate, onOpenTypingTest, notesCount, vocabCount }: RightToolRailProps) {
   const [open, setOpen] = useState(false);
   const drawerRef = useRef<HTMLElement>(null);
 
@@ -38,11 +39,12 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
     };
   }, [open]);
 
-  const tools: Array<{ id: AppView; label: string; icon: typeof BarChart3; badge?: number }> = [
+  const tools: Array<{ id: AppView | 'typing'; label: string; icon: typeof BarChart3; badge?: number }> = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'progress', label: 'Progress', icon: BarChart3 },
     { id: 'notes', label: 'Notes', icon: StickyNote, badge: notesCount > 0 ? notesCount : undefined },
     { id: 'vocab', label: 'Vocab', icon: Layers, badge: vocabCount > 0 ? vocabCount : undefined },
+    { id: 'typing', label: 'Typing Skill', icon: Keyboard },
     { id: 'calculator', label: 'BandCalc', icon: Calculator },
   ];
 
@@ -102,14 +104,15 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
 
           <nav className="space-y-1">
             {tools.map(({ id, label, icon: Icon, badge }) => {
-              const active = activeView === id;
+              const active = id !== 'typing' && activeView === id;
               return (
                 <button
                   key={id}
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => {
-                    onNavigate(id);
+                    if (id === 'typing') onOpenTypingTest();
+                    else onNavigate(id);
                     setOpen(false);
                   }}
                   className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-bold transition hover:translate-x-[-2px]"

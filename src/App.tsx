@@ -421,6 +421,7 @@ export function App() {
       <RightToolRail
         activeView={activeView}
         onNavigate={navigate}
+        onOpenTypingTest={() => setTypingTestOpen(true)}
         notesCount={notes.length}
         vocabCount={vocabCards.length}
       />
