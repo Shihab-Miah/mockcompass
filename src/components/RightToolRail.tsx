@@ -47,18 +47,22 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
 
   return (
     <div className="hidden md:block">
-      {/* Crisp Horizontal Floating Pill (easy to read, ~3x/min subtle breathe) */}
+      {/* Upright stacked Tools pill near the right wall (readable, ~3x/min subtle breathe) */}
       {!open && (
         <button
           type="button"
           aria-label="Open study tools sidebar"
           aria-expanded={false}
           onClick={() => setOpen(true)}
-          className="mc-tools-fab fixed right-3 top-1/2 z-40 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-white/35 px-4 py-2.5 text-xs font-extrabold tracking-wide text-white shadow-xl transition hover:opacity-95"
+          className="mc-tools-fab fixed right-1.5 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-3 text-[11px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95"
           style={{ backgroundColor: 'var(--mc-brand)' }}
         >
-          <Menu className="h-4 w-4" />
-          <span>Tools</span>
+          <Menu className="mb-1 h-4 w-4 shrink-0" />
+          <span aria-hidden="true" className="flex flex-col items-center gap-[3px]">
+            {'Tools'.split('').map((ch, i) => (
+              <span key={i}>{ch}</span>
+            ))}
+          </span>
         </button>
       )}
 
@@ -68,7 +72,7 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
           ref={drawerRef}
           aria-label="Quick study tools"
           data-state="active"
-          className="mc-right-rail fixed right-3 top-1/2 z-50 w-48 -translate-y-1/2 rounded-2xl border p-2.5 shadow-2xl"
+          className="mc-right-rail fixed right-1.5 top-1/2 z-50 w-48 -translate-y-1/2 rounded-2xl border p-2.5 shadow-2xl"
           style={{
             backgroundColor: 'var(--mc-surface)',
             borderColor: 'var(--mc-border)',

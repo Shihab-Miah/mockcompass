@@ -458,10 +458,20 @@ textarea:user-invalid {
   animation: mc-tools-breathe 20s ease-in-out infinite;
 }
 
+/* Gentle glass scroll-down hint arrow after 10s idle on Home */
+@keyframes mc-scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.mc-scroll-hint-arrow {
+  animation: mc-scroll-bob 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
   .mc-fire-fill,
-  .mc-tools-fab {
+  .mc-tools-fab,
+  .mc-scroll-hint-arrow {
     animation: none;
   }
   .mc-dock-item,

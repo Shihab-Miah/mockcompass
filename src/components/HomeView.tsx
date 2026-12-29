@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Check,
+  ChevronsDown,
   Headphones,
   Mic,
   PenLine,
@@ -76,9 +77,38 @@ export function HomeView({
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllBooks, setShowAllBooks] = useState(false);
-  const [testChoiceByBook, setTestChoiceByBook] = useState<Record<number, number>>(() => ({
-    [selectedSeries]: selectedTest,
-  }));
+  const [showScrollHint, setShowScrollHint] = useState(false);
+  const libraryRef = useRef<HTMLElement>(null);
+
+  // Show frosted-glass scroll-down arrow after 10s of inactivity near the top of Home
+  useEffect(() => {
+    let idleTimer: number | null = null;
+    const arm = () => {
+      if (idleTimer !== null) window.clearTimeout(idleTimer);
+      setShowScrollHint(false);
+      if (window.scrollY > 180) return;
+      idleTimer = window.setTimeout(() => {
+        const hasMoreBelow = document.documentElement.scrollHeight > window.innerHeight + 120;
+        if (hasMoreBelow && window.scrollY <= 180) {
+          setShowScrollHint(true);
+        }
+      }, 10_000);
+    };
+
+    const onActivity = () => arm();
+    arm();
+    window.addEventListener('scroll', onActivity, { passive: true });
+    window.addEventListener('mousemove', onActivity, { passive: true });
+    window.addEventListener('keydown', onActivity, { passive: true });
+    window.addEventListener('touchstart', onActivity, { passive: true });
+    return () => {
+      if (idleTimer !== null) window.clearTimeout(idleTimer);
+      window.removeEventListener('scroll', onActivity);
+      window.removeEventListener('mousemove', onActivity);
+      window.removeEventListener('keydown', onActivity);
+      window.removeEventListener('touchstart', onActivity);
+    };
+  }, []);
 
   const summary = useMemo(() => computeDashboardSummary(attempts), [attempts]);
 
@@ -385,26 +415,13 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Academic IELTS Series Library (Option 3: Test Tabs + Part Tiles + Visited Highlight!) */}
-      <section className="mt-7">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-2xl font-bold">Academic IELTS Series Library</h2>
-            <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
-              Pick a test tab, then jump straight into any Listening, Reading, Writing, or Speaking part.
-            </p>
-          </div>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold"
-            style={{
-              backgroundColor: 'var(--mc-visited-bg)',
-              borderColor: 'var(--mc-visited-border)',
-              color: 'var(--mc-visited-ink)',
-            }}
-          >
-            <Check className="h-3 w-3" strokeWidth={3} />
-            Visited part color
-          </span>
+      {/* Academic IELTS Series Library (2×2 Test 1–4 Grid with Part Tiles & Visited Highlight) */}
+      <section ref={libraryRef} id="mc-series-library" className="mt-7">
+        <div>
+          <h2 className="font-display text-2xl font-bold">Academic IELTS Series Library</h2>
+          <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
+            All 4 tests visible per book — tap any Listening, Reading, Writing, or Speaking part to jump straight in.
+          </p>
         </div>
 
         {/* Clean Toolbar: Larger Wider Search Bar + All / Latest / Classic */}
@@ -455,112 +472,108 @@ export function HomeView({
           </div>
         </div>
 
-        {/* Series Cards: Option 3 — Clear Test 1..4 Tabs + 4 Skill Part Tiles */}
+        {/* Series Cards: 2×2 Test Grid (Test 1 | Test 2 / Test 3 | Test 4) with 4-Skill Part Tiles inside */}
         {filteredBooks.length === 0 ? (
           <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
             No Academic series matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
           </div>
         ) : (
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {visibleBooks.map((seriesNum) => {
-              const chosenTest = testChoiceByBook[seriesNum] ?? (seriesNum === selectedSeries ? selectedTest : 1);
-              return (
-                <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold">Academic {seriesNum}</h3>
-                    {seriesNum >= 20 ? (
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
-                        style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
-                      >
-                        {seriesNum === 21 ? 'New · Latest' : 'Popular'}
-                      </span>
-                    ) : (
-                      <span className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
-                        4 Tests · 12 Parts
-                      </span>
-                    )}
-                  </div>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {visibleBooks.map((seriesNum) => (
+              <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-bold">Academic {seriesNum}</h3>
+                  {seriesNum >= 20 ? (
+                    <span
+                      className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
+                      style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
+                    >
+                      {seriesNum === 21 ? 'New · Latest' : 'Popular'}
+                    </span>
+                  ) : (
+                    <span className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                      4 Tests
+                    </span>
+                  )}
+                </div>
 
-                  {/* Unmistakable Segmented Test 1–4 Tabs */}
-                  <div
-                    role="tablist"
-                    aria-label={`Select test for Academic ${seriesNum}`}
-                    className="grid grid-cols-4 gap-1 rounded-xl border p-1"
-                    style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
-                  >
-                    {[1, 2, 3, 4].map((tNum) => {
-                      const active = chosenTest === tNum;
-                      return (
-                        <button
-                          key={tNum}
-                          role="tab"
-                          type="button"
-                          aria-selected={active}
-                          onClick={() => setTestChoiceByBook((prev) => ({ ...prev, [seriesNum]: tNum }))}
-                          className="rounded-lg py-1.5 text-xs font-extrabold transition"
-                          style={{
-                            backgroundColor: active ? 'var(--mc-surface)' : 'transparent',
-                            color: active ? 'var(--mc-brand)' : 'var(--mc-muted)',
-                            boxShadow: active ? '0 1px 4px rgba(0,0,0,0.1)' : undefined,
-                          }}
-                        >
-                          Test {tNum}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* 4 Skill Part Tiles with Distinct Sunlit Gold Visited State */}
-                  <div className="grid grid-cols-2 gap-2">
-                    {SKILL_PART_META.map((sk) => (
+                {/* Jumpinto-inspired 2×2 Test Grid (Test 1 | Test 2 over Test 3 | Test 4) with Part Tiles */}
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {[1, 2, 3, 4].map((tNum) => {
+                    const isActiveTest = seriesNum === selectedSeries && tNum === selectedTest;
+                    return (
                       <div
-                        key={sk.id}
-                        className="rounded-xl p-2.5"
-                        style={{ backgroundColor: sk.bg }}
+                        key={tNum}
+                        className="rounded-xl border p-2.5"
+                        style={{
+                          backgroundColor: 'var(--mc-bg)',
+                          borderColor: isActiveTest ? 'var(--mc-pop)' : 'var(--mc-border)',
+                        }}
                       >
-                        <div className="mb-1.5 flex items-center justify-between gap-1">
-                          <span className="text-[11px] font-extrabold" style={{ color: sk.color }}>
-                            {sk.label}
+                        <div className="mb-2 flex items-center justify-between gap-1">
+                          <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                            Test {tNum}
                           </span>
+                          {seriesNum >= 20 && tNum === 1 && (
+                            <span
+                              className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
+                              style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
+                            >
+                              Recommended
+                            </span>
+                          )}
                         </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {sk.parts.map((pNum) => {
-                            const visited = visitedParts.has(makeVisitedKey(seriesNum, chosenTest, sk.id, pNum));
-                            return (
-                              <button
-                                key={pNum}
-                                type="button"
-                                aria-label={`Open Academic ${seriesNum} Test ${chosenTest} ${sk.label} ${sk.partPrefix === 'T' ? 'Task' : 'Part'} ${pNum}${visited ? ' (visited)' : ''}`}
-                                onClick={() => onLaunchSeriesPart(seriesNum, chosenTest, sk.id, pNum)}
-                                className="font-mono-num inline-flex items-center gap-0.5 rounded-lg border px-2 py-1 text-[11px] font-bold transition hover:scale-[1.04]"
-                                style={
-                                  visited
-                                    ? {
-                                        backgroundColor: 'var(--mc-visited-bg)',
-                                        borderColor: 'var(--mc-visited-border)',
-                                        color: 'var(--mc-visited-ink)',
-                                      }
-                                    : {
-                                        backgroundColor: 'var(--mc-surface)',
-                                        borderColor: 'color-mix(in srgb, var(--mc-border) 90%, transparent)',
-                                        color: 'var(--mc-text)',
-                                      }
-                                }
+
+                        <div className="space-y-1.5">
+                          {SKILL_PART_META.map((sk) => (
+                            <div key={sk.id} className="flex items-center gap-1.5">
+                              <span
+                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold"
+                                style={{ backgroundColor: sk.bg, color: sk.color }}
+                                title={sk.label}
                               >
-                                {visited && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
-                                {sk.partPrefix}
-                                {pNum}
-                              </button>
-                            );
-                          })}
+                                {sk.label[0]}
+                              </span>
+                              <div className="flex flex-wrap gap-1">
+                                {sk.parts.map((pNum) => {
+                                  const visited = visitedParts.has(makeVisitedKey(seriesNum, tNum, sk.id, pNum));
+                                  return (
+                                    <button
+                                      key={pNum}
+                                      type="button"
+                                      aria-label={`Open Academic ${seriesNum} Test ${tNum} ${sk.label} ${sk.partPrefix === 'T' ? 'Task' : 'Part'} ${pNum}${visited ? ' (visited)' : ''}`}
+                                      onClick={() => onLaunchSeriesPart(seriesNum, tNum, sk.id, pNum)}
+                                      className="font-mono-num inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[10px] font-bold transition hover:scale-[1.05]"
+                                      style={
+                                        visited
+                                          ? {
+                                              backgroundColor: 'var(--mc-visited-bg)',
+                                              borderColor: 'var(--mc-visited-border)',
+                                              color: 'var(--mc-visited-ink)',
+                                            }
+                                          : {
+                                              backgroundColor: 'var(--mc-surface)',
+                                              borderColor: 'var(--mc-border)',
+                                              color: 'var(--mc-text)',
+                                            }
+                                      }
+                                    >
+                                      {visited && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                                      {sk.partPrefix}
+                                      {pNum}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
           </div>
         )}
 
@@ -584,6 +597,27 @@ export function HomeView({
         </p>
         <p className="mt-1">{BUILD_META.disclaimer}</p>
       </footer>
+
+      {/* Frosted-Glass Scroll-Down Hint Arrow (appears after 10s idle near top) */}
+      {showScrollHint && (
+        <button
+          type="button"
+          aria-label="Scroll down to view Academic IELTS series"
+          onClick={() => {
+            setShowScrollHint(false);
+            libraryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          className="fixed bottom-16 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold shadow-lg backdrop-blur-md transition hover:scale-105 md:bottom-5"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--mc-surface) 74%, transparent)',
+            borderColor: 'color-mix(in srgb, var(--mc-border) 85%, white)',
+            color: 'var(--mc-brand)',
+          }}
+        >
+          <ChevronsDown className="mc-scroll-hint-arrow h-4 w-4" />
+          <span>More below</span>
+        </button>
+      )}
     </div>
   );
 }
