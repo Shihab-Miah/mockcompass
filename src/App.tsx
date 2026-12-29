@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, RefreshCw } from 'lucide-react';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
@@ -25,6 +25,7 @@ const ListeningPlayer = lazy(() => import('./components/ListeningPlayer').then((
 const NotesView = lazy(() => import('./components/NotesView').then((m) => ({ default: m.NotesView })));
 const ProgressView = lazy(() => import('./components/ProgressView').then((m) => ({ default: m.ProgressView })));
 const ReadingPlayer = lazy(() => import('./components/ReadingPlayer').then((m) => ({ default: m.ReadingPlayer })));
+const SkillLibraryView = lazy(() => import('./components/SkillLibraryView').then((m) => ({ default: m.SkillLibraryView })));
 const SpeakingSimulator = lazy(() => import('./components/SpeakingSimulator').then((m) => ({ default: m.SpeakingSimulator })));
 const VocabNotebook = lazy(() => import('./components/VocabNotebook').then((m) => ({ default: m.VocabNotebook })));
 const WritingWorkspace = lazy(() => import('./components/WritingWorkspace').then((m) => ({ default: m.WritingWorkspace })));
@@ -46,6 +47,7 @@ const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaki
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('home');
+  const [skillPageMode, setSkillPageMode] = useState<'library' | 'player'>('library');
   const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'light');
   const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
@@ -79,9 +81,9 @@ export function App() {
   const activeTestId = useLiveGithub ? `ac-s${selectedSeries}-t${selectedTest}` : ORIGINAL_FULL_TEST.id;
   const activeTestLabel = useLiveGithub ? `Academic ${selectedSeries} Test ${selectedTest}` : 'Demo Pack';
 
-  // Fetch ONLY the single active skill's JSON when viewing that skill in Live GitHub mode
+  // Fetch ONLY the single active skill's JSON when viewing the actual player in Live GitHub mode
   useEffect(() => {
-    if (!useLiveGithub || !SKILL_VIEWS.has(activeView)) {
+    if (!useLiveGithub || !SKILL_VIEWS.has(activeView) || skillPageMode !== 'player') {
       setSkillError(null);
       setSkillLoading(false);
       return;
@@ -125,33 +127,16 @@ export function App() {
       cancelled = true;
       controller.abort();
     };
-  }, [activeView, useLiveGithub, selectedSeries, selectedTest, reloadTick]);
+  }, [activeView, skillPageMode, useLiveGithub, selectedSeries, selectedTest, reloadTick]);
 
-  // Smooth SPA View Transitions API with progressive enhancement fallback
-  const navigate = useCallback((view: AppView) => {
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => {
-        ready?: Promise<void>;
-        finished?: Promise<void>;
-        updateCallbackDone?: Promise<void>;
-      };
-    };
-    const update = () => {
-      setActiveView(view);
-      window.scrollTo({ top: 0 });
-    };
-    if (typeof doc.startViewTransition === 'function') {
-      try {
-        const vt = doc.startViewTransition(update);
-        vt?.ready?.catch(() => {});
-        vt?.finished?.catch(() => {});
-        vt?.updateCallbackDone?.catch(() => {});
-      } catch {
-        update();
-      }
-    } else {
-      update();
+  // Instant, zero-stall view navigation (replaces startViewTransition which stalled >4s on Android WebView).
+  // Clicking any skill pill/card opens that skill's dedicated Academic Series Library by default.
+  const navigate = useCallback((view: AppView, nextSkillMode: 'library' | 'player' = 'library') => {
+    if (SKILL_VIEWS.has(view)) {
+      setSkillPageMode(nextSkillMode);
     }
+    setActiveView(view);
+    window.scrollTo({ top: 0 });
   }, []);
 
   // Sync <meta name="color-scheme">
@@ -219,10 +204,22 @@ export function App() {
       setSelectedTest(test);
       setLaunchPart(part);
       markPartVisited(series, test, skill, part);
-      navigate(skill);
+      navigate(skill, 'player');
     },
     [navigate, setSelectedSeries, setSelectedTest, setSourceMode, markPartVisited]
   );
+
+  const handleResumeSession = useCallback(() => {
+    if (!lastSession) return;
+    const match = /^ac-s(\d+)-t(\d+)$/.exec(lastSession.testId ?? '');
+    if (match && HAS_LIVE_DATA_BRANCHES) {
+      setSourceMode('github');
+      setSelectedSeries(Number(match[1]));
+      setSelectedTest(Number(match[2]));
+    }
+    setLaunchPart(lastSession.part || 1);
+    navigate(lastSession.skill, 'player');
+  }, [lastSession, navigate, setSelectedSeries, setSelectedTest, setSourceMode]);
 
   const handleListeningVisit = useCallback(
     (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'listening', p); },
@@ -322,21 +319,37 @@ export function App() {
     setReloadTick((n) => n + 1);
   }, []);
 
-  const skillToolbar = SKILL_VIEWS.has(activeView) ? (
-    <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
-      <SeriesSwitcher
-        compact
-        loading={skillLoading}
-        sourceMode={sourceMode}
-        onChangeSourceMode={setSourceMode}
-        series={selectedSeries}
-        test={selectedTest}
-        onChangeSeries={setSelectedSeries}
-        onChangeTest={setSelectedTest}
-        onRefresh={handleRefreshActive}
-      />
-    </div>
-  ) : null;
+  const skillToolbar =
+    SKILL_VIEWS.has(activeView) && skillPageMode === 'player' ? (
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 pt-3 sm:flex-row sm:items-center sm:px-6">
+        <button
+          type="button"
+          onClick={() => navigate(activeView, 'library')}
+          className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition hover:opacity-90"
+          style={{
+            borderColor: 'var(--mc-border)',
+            backgroundColor: 'var(--mc-surface)',
+            color: 'var(--mc-text)',
+          }}
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All Academic {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
+        </button>
+        <div className="min-w-0 flex-1">
+          <SeriesSwitcher
+            compact
+            loading={skillLoading}
+            sourceMode={sourceMode}
+            onChangeSourceMode={setSourceMode}
+            series={selectedSeries}
+            test={selectedTest}
+            onChangeSeries={setSelectedSeries}
+            onChangeTest={setSelectedTest}
+            onRefresh={handleRefreshActive}
+          />
+        </div>
+      </div>
+    ) : null;
 
   const loadingSkeleton = (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6" aria-live="polite" aria-busy="true">
@@ -418,6 +431,7 @@ export function App() {
         {activeView === 'home' && (
           <HomeView
             onNavigate={navigate}
+            onResumeSession={handleResumeSession}
             lastSession={lastSession}
             attempts={attempts}
             targetBand={targetBand}
@@ -429,9 +443,21 @@ export function App() {
           />
         )}
 
+        {SKILL_VIEWS.has(activeView) && skillPageMode === 'library' && (
+          <SkillLibraryView
+            skill={activeView as SkillId}
+            selectedSeries={selectedSeries}
+            selectedTest={selectedTest}
+            visitedParts={visitedPartsSet}
+            onBackHome={() => navigate('home')}
+            onLaunchPart={handleLaunchSeriesPart}
+          />
+        )}
+
         {skillToolbar}
 
         {activeView === 'listening' &&
+          skillPageMode === 'player' &&
           (useLiveGithub
             ? skillLoading || (!liveListening && !skillError)
               ? loadingSkeleton
@@ -461,6 +487,7 @@ export function App() {
               ))}
 
         {activeView === 'reading' &&
+          skillPageMode === 'player' &&
           (useLiveGithub
             ? skillLoading || (!liveReading && !skillError)
               ? loadingSkeleton
@@ -494,6 +521,7 @@ export function App() {
               ))}
 
         {activeView === 'writing' &&
+          skillPageMode === 'player' &&
           (useLiveGithub
             ? skillLoading || (!liveWriting && !skillError)
               ? loadingSkeleton
@@ -527,6 +555,7 @@ export function App() {
               ))}
 
         {activeView === 'speaking' &&
+          skillPageMode === 'player' &&
           (useLiveGithub
             ? skillLoading || (!liveSpeaking && !skillError)
               ? loadingSkeleton

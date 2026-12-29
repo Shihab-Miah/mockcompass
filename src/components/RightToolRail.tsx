@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, Calculator, Layers, Menu, StickyNote, X } from 'lucide-react';
+import { BarChart3, Calculator, Home, Layers, Menu, StickyNote, X } from 'lucide-react';
 import type { AppView } from './Header';
 
 interface RightToolRailProps {
@@ -11,8 +11,8 @@ interface RightToolRailProps {
 
 /**
  * Right-edge expandable Study Tools sidebar (desktop/laptop only).
- * Order: Progress -> Notes -> Vocab -> BandCalc.
- *  - Readable horizontal "Tools" pill with subtle ~3x/min breathing pulse when collapsed.
+ * Order: Home -> Progress -> Notes -> Vocab -> BandCalc.
+ *  - Upright stacked "TOOLS" pill with subtle ~3x/min breathing pulse when collapsed.
  *  - Explicit × close button inside the expanded drawer.
  *  - Clicking outside the drawer border (or pressing Escape) shrinks it right back.
  */
@@ -39,6 +39,7 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
   }, [open]);
 
   const tools: Array<{ id: AppView; label: string; icon: typeof BarChart3; badge?: number }> = [
+    { id: 'home', label: 'Home', icon: Home },
     { id: 'progress', label: 'Progress', icon: BarChart3 },
     { id: 'notes', label: 'Notes', icon: StickyNote, badge: notesCount > 0 ? notesCount : undefined },
     { id: 'vocab', label: 'Vocab', icon: Layers, badge: vocabCount > 0 ? vocabCount : undefined },
@@ -47,11 +48,11 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
 
   return (
     <div className="hidden md:block">
-      {/* Upright stacked Tools pill near the right wall (readable, ~3x/min subtle breathe) */}
+      {/* Upright stacked TOOLS pill near the right wall (readable, ~3x/min subtle breathe) */}
       {!open && (
         <button
           type="button"
-          aria-label="Open study tools sidebar"
+          aria-label="Open TOOLS sidebar"
           aria-expanded={false}
           onClick={() => setOpen(true)}
           className="mc-tools-fab fixed right-1.5 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-3 text-[11px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95"
@@ -59,18 +60,18 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
         >
           <Menu className="mb-1 h-4 w-4 shrink-0" />
           <span aria-hidden="true" className="flex flex-col items-center gap-[3px]">
-            {'Tools'.split('').map((ch, i) => (
+            {'TOOLS'.split('').map((ch, i) => (
               <span key={i}>{ch}</span>
             ))}
           </span>
         </button>
       )}
 
-      {/* Expanded Floating Study Tools Drawer */}
+      {/* Expanded Floating TOOLS Drawer */}
       {open && (
         <aside
           ref={drawerRef}
-          aria-label="Quick study tools"
+          aria-label="TOOLS"
           data-state="active"
           className="mc-right-rail fixed right-1.5 top-1/2 z-50 w-48 -translate-y-1/2 rounded-2xl border p-2.5 shadow-2xl"
           style={{
@@ -86,11 +87,11 @@ export function RightToolRail({ activeView, onNavigate, notesCount, vocabCount }
               className="text-[11px] font-extrabold uppercase tracking-wider"
               style={{ color: 'var(--mc-muted)' }}
             >
-              Study Tools
+              TOOLS
             </span>
             <button
               type="button"
-              aria-label="Close study tools"
+              aria-label="Close TOOLS"
               onClick={() => setOpen(false)}
               className="flex h-6 w-6 items-center justify-center rounded-lg border transition hover:opacity-80"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}

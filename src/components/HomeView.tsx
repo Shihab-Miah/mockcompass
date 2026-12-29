@@ -17,6 +17,7 @@ import type { AppView } from './Header';
 
 interface HomeViewProps {
   onNavigate: (view: AppView) => void;
+  onResumeSession?: () => void;
   lastSession: LastSessionRecord | null;
   attempts: AttemptRecord[];
   targetBand: number;
@@ -64,6 +65,7 @@ function formatResumePart(skill: SkillId, part: number): string {
 
 export function HomeView({
   onNavigate,
+  onResumeSession,
   lastSession,
   attempts,
   targetBand,
@@ -203,7 +205,7 @@ export function HomeView({
             {lastSession ? (
               <button
                 type="button"
-                onClick={() => onNavigate(lastSession.skill)}
+                onClick={() => (onResumeSession ? onResumeSession() : onNavigate(lastSession.skill))}
                 className="inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-2xl border px-3 py-2 text-left transition hover:opacity-95"
                 style={{
                   backgroundColor: 'var(--mc-bg)',

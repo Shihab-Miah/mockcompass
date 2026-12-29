@@ -1,0 +1,339 @@
+import { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  BookOpen,
+  Check,
+  Headphones,
+  Mic,
+  PenLine,
+  Search,
+} from 'lucide-react';
+import type { SkillId } from '../types/ielts';
+import { makeVisitedKey } from './HomeView';
+
+interface SkillLibraryViewProps {
+  skill: SkillId;
+  selectedSeries: number;
+  selectedTest: number;
+  visitedParts: Set<string>;
+  onBackHome: () => void;
+  onLaunchPart: (series: number, test: number, skill: SkillId, part: number) => void;
+}
+
+const ALL_SERIES_DESC = Array.from({ length: 21 }, (_, i) => 21 - i);
+
+const SKILL_CONFIG: Record<
+  SkillId,
+  {
+    label: string;
+    partLabel: 'Part' | 'Task';
+    parts: number[];
+    gridCols: string;
+    badge: string;
+    subtitle: string;
+    icon: typeof Headphones;
+    color: string;
+    soft: string;
+  }
+> = {
+  listening: {
+    label: 'Listening',
+    partLabel: 'Part',
+    parts: [1, 2, 3, 4],
+    gridCols: 'grid-cols-2',
+    badge: '4 Parts / Test',
+    subtitle: 'Multi-accent audio, synced transcripts, and HD map diagrams across Academic IELTS 1–21.',
+    icon: Headphones,
+    color: 'var(--mc-listening)',
+    soft: 'var(--mc-listening-soft)',
+  },
+  reading: {
+    label: 'Reading',
+    partLabel: 'Part',
+    parts: [1, 2, 3],
+    gridCols: 'grid-cols-3',
+    badge: '3 Passages / Test',
+    subtitle: 'Split-pane serif passages, evidence highlights, and BN/HI/UR glossary across Academic IELTS 1–21.',
+    icon: BookOpen,
+    color: 'var(--mc-reading)',
+    soft: 'var(--mc-reading-soft)',
+  },
+  writing: {
+    label: 'Writing',
+    partLabel: 'Task',
+    parts: [1, 2],
+    gridCols: 'grid-cols-2',
+    badge: '2 Tasks / Test',
+    subtitle: 'Spellcheck-off exam editor, Task 1 HD charts, model essays, and AI rubric grading across Academic 1–21.',
+    icon: PenLine,
+    color: 'var(--mc-writing)',
+    soft: 'var(--mc-writing-soft)',
+  },
+  speaking: {
+    label: 'Speaking',
+    partLabel: 'Part',
+    parts: [1, 2, 3],
+    gridCols: 'grid-cols-3',
+    badge: '3 Parts / Test',
+    subtitle: 'Examiner audio, Part 2 cue cards (1m prep → 2m speak), live transcript & Band 8 coaching across Academic 1–21.',
+    icon: Mic,
+    color: 'var(--mc-speaking)',
+    soft: 'var(--mc-speaking-soft)',
+  },
+};
+
+export function SkillLibraryView({
+  skill,
+  selectedSeries,
+  selectedTest,
+  visitedParts,
+  onBackHome,
+  onLaunchPart,
+}: SkillLibraryViewProps) {
+  const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAllBooks, setShowAllBooks] = useState(false);
+
+  const cfg = SKILL_CONFIG[skill];
+  const Icon = cfg.icon;
+  const totalParts = 21 * 4 * cfg.parts.length;
+
+  const visitedSkillCount = useMemo(() => {
+    const marker = `-${skill}-p`;
+    let count = 0;
+    for (const k of visitedParts) {
+      if (k.includes(marker)) count += 1;
+    }
+    return count;
+  }, [visitedParts, skill]);
+
+  const filteredBooks = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return ALL_SERIES_DESC.filter((s) => {
+      if (libraryFilter === 'latest' && s < 17) return false;
+      if (libraryFilter === 'classic' && s >= 17) return false;
+      if (
+        q &&
+        !`academic ${s}`.includes(q) &&
+        !`ielts ${s}`.includes(q) &&
+        !`academic ${s} ${cfg.label.toLowerCase()}`.includes(q) &&
+        !String(s).includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [libraryFilter, searchQuery, cfg.label]);
+
+  const visibleBooks = showAllBooks || searchQuery.trim() ? filteredBooks : filteredBooks.slice(0, 6);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+      {/* Compact Skill Header Banner */}
+      <section
+        className="mc-card mc-enter flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:p-5"
+        style={{
+          backgroundImage: `radial-gradient(circle at 90% 18%, color-mix(in srgb, ${cfg.color} 16%, transparent), transparent 55%)`,
+          borderColor: `color-mix(in srgb, ${cfg.color} 28%, var(--mc-border))`,
+        }}
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition hover:opacity-85"
+              style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
+            >
+              <ArrowLeft className="h-3 w-3" />
+              Home
+            </button>
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+              style={{ backgroundColor: cfg.soft, color: cfg.color }}
+            >
+              <Icon className="h-3 w-3" />
+              {cfg.badge}
+            </span>
+          </div>
+
+          <h1 className="font-display mt-2.5 text-2xl font-bold leading-tight sm:text-3xl">
+            Academic <span style={{ color: cfg.color }}>{cfg.label}</span>
+          </h1>
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--mc-muted)' }}>
+            {cfg.subtitle}
+          </p>
+        </div>
+
+        <div
+          className="flex shrink-0 flex-col items-center rounded-2xl border px-4 py-2.5 text-center"
+          style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+        >
+          <span className="font-mono-num text-xl font-extrabold leading-none" style={{ color: cfg.color }}>
+            {visitedSkillCount}
+          </span>
+          <span className="font-mono-num mt-1 text-[10px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+            / {totalParts} {cfg.partLabel.toLowerCase()}s visited
+          </span>
+        </div>
+      </section>
+
+      {/* Search & Filter Toolbar */}
+      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+        <div className="relative min-w-[230px] flex-1">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+            style={{ color: 'var(--mc-muted)' }}
+          />
+          <input
+            type="search"
+            aria-label={`Search Academic ${cfg.label} series`}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Search Academic ${cfg.label} series (e.g. 21, 18, 1)…`}
+            className="h-11 w-full rounded-full border pl-10 pr-4 text-sm font-semibold shadow-sm outline-none transition focus:ring-2"
+            style={{
+              borderColor: 'var(--mc-border)',
+              backgroundColor: 'var(--mc-surface)',
+              color: 'var(--mc-text)',
+            }}
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {([
+            { id: 'all', label: 'All (21)' },
+            { id: 'latest', label: 'Latest (17–21)' },
+            { id: 'classic', label: 'Classic (1–16)' },
+          ] as const).map((chip) => {
+            const active = libraryFilter === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setLibraryFilter(chip.id)}
+                className="h-10 rounded-full border px-3.5 text-xs font-bold transition"
+                style={{
+                  borderColor: active ? cfg.color : 'var(--mc-border)',
+                  backgroundColor: active ? cfg.color : 'var(--mc-surface)',
+                  color: active ? '#fff' : 'var(--mc-muted)',
+                }}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Skill-Only Series Cards (2×2 Test 1–4 Grid with ONLY this skill's Parts/Tasks) */}
+      {filteredBooks.length === 0 ? (
+        <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
+          No Academic {cfg.label} series matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+        </div>
+      ) : (
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {visibleBooks.map((seriesNum) => (
+            <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-display flex items-center gap-2 text-lg font-bold sm:text-xl">
+                  <span>
+                    Academic {seriesNum} <span style={{ color: cfg.color }}>{cfg.label}</span>
+                  </span>
+                </h2>
+                {seriesNum >= 20 ? (
+                  <span
+                    className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
+                    style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
+                  >
+                    {seriesNum === 21 ? 'New · Latest' : 'Popular'}
+                  </span>
+                ) : (
+                  <span className="font-mono-num shrink-0 text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                    4 Tests
+                  </span>
+                )}
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {[1, 2, 3, 4].map((tNum) => {
+                  const isActiveTest = seriesNum === selectedSeries && tNum === selectedTest;
+                  return (
+                    <div
+                      key={tNum}
+                      className="rounded-xl border p-2.5"
+                      style={{
+                        backgroundColor: 'var(--mc-bg)',
+                        borderColor: isActiveTest ? cfg.color : 'var(--mc-border)',
+                      }}
+                    >
+                      <div className="mb-2 flex items-center justify-between gap-1">
+                        <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                          Test {tNum}
+                        </span>
+                        {seriesNum >= 20 && tNum === 1 && (
+                          <span
+                            className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
+                            style={{ backgroundColor: cfg.soft, color: cfg.color }}
+                          >
+                            Recommended
+                          </span>
+                        )}
+                      </div>
+
+                      <div className={`grid ${cfg.gridCols} gap-1.5`}>
+                        {cfg.parts.map((pNum) => {
+                          const visited = visitedParts.has(makeVisitedKey(seriesNum, tNum, skill, pNum));
+                          return (
+                            <button
+                              key={pNum}
+                              type="button"
+                              aria-label={`Open Academic ${seriesNum} Test ${tNum} ${cfg.label} ${cfg.partLabel} ${pNum}${visited ? ' (visited)' : ''}`}
+                              onClick={() => onLaunchPart(seriesNum, tNum, skill, pNum)}
+                              className="flex items-center justify-center gap-1 rounded-lg border px-1.5 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                              style={
+                                visited
+                                  ? {
+                                      backgroundColor: 'var(--mc-visited-bg)',
+                                      borderColor: 'var(--mc-visited-border)',
+                                      color: 'var(--mc-visited-ink)',
+                                    }
+                                  : {
+                                      backgroundColor: cfg.soft,
+                                      borderColor: `color-mix(in srgb, ${cfg.color} 22%, transparent)`,
+                                      color: cfg.color,
+                                    }
+                              }
+                            >
+                              {visited && <Check className="h-3 w-3 shrink-0" strokeWidth={3} />}
+                              <span className="truncate">
+                                {cfg.partLabel} {pNum}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {!searchQuery.trim() && filteredBooks.length > 6 && (
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAllBooks((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl border px-5 py-2 text-xs font-bold transition hover:opacity-90"
+            style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: cfg.color }}
+          >
+            {showAllBooks ? 'Show fewer series' : `Show all ${filteredBooks.length} Academic ${cfg.label} series`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
