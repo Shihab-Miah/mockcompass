@@ -296,6 +296,14 @@ export function App() {
     [setVocabCards]
   );
 
+  const handleRemoveVocabByWord = useCallback(
+    (word: string) => {
+      const target = word.toLowerCase();
+      setVocabCards((prev) => prev.filter((c) => c.word.toLowerCase() !== target));
+    },
+    [setVocabCards]
+  );
+
   const handleListeningUpdate = useCallback(
     (p: number, a: number, t: number) => updateSession('listening', `Listening · ${activeTestLabel}`, p, a, t),
     [updateSession, activeTestLabel]
@@ -496,10 +504,12 @@ export function App() {
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     onAddVocab={handleAddVocab}
+                    onRemoveVocab={handleRemoveVocabByWord}
                     starredWords={starredWords}
                     onRecordAttempt={handleRecordAttempt}
                     onSessionUpdate={handleReadingUpdate}
                     onPartVisit={handleReadingVisit}
+                    onGoToWriting={() => handleLaunchSeriesPart(selectedSeries, selectedTest, 'writing', 1)}
                   />
                 )
             : (
@@ -510,9 +520,14 @@ export function App() {
                   mode={practiceMode}
                   soundEnabled={soundEnabled}
                   onAddVocab={handleAddVocab}
+                  onRemoveVocab={handleRemoveVocabByWord}
                   starredWords={starredWords}
                   onRecordAttempt={handleRecordAttempt}
                   onSessionUpdate={handleReadingUpdate}
+                  onGoToWriting={() => {
+                    setLaunchPart(1);
+                    navigate('writing', 'player');
+                  }}
                 />
               ))}
 

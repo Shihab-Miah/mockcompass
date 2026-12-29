@@ -258,16 +258,38 @@ body {
   }
 }
 
-/* Resizable split handle */
+/* Tactile extendable split handle between Reading & Questions panes */
 .mc-splitter {
   cursor: col-resize;
   touch-action: none;
   user-select: none;
-  background-color: var(--mc-border);
+  background-color: transparent;
 }
-.mc-splitter:hover,
+.mc-splitter-line {
+  background-color: var(--mc-border);
+  transition: background-color 150ms ease, width 150ms ease;
+}
+.mc-splitter-grip {
+  background-color: var(--mc-surface);
+  border-color: var(--mc-border);
+  color: var(--mc-muted);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.mc-splitter:hover .mc-splitter-line,
+.mc-splitter:focus-visible .mc-splitter-line,
+.mc-splitter[data-dragging="true"] .mc-splitter-line {
+  background-color: var(--mc-reading);
+  width: 3px;
+}
+.mc-splitter:hover .mc-splitter-grip,
+.mc-splitter:focus-visible .mc-splitter-grip,
+.mc-splitter[data-dragging="true"] .mc-splitter-grip {
+  background-color: var(--mc-reading);
+  border-color: var(--mc-reading);
+  color: #ffffff;
+  transform: scale(1.06);
+}
 .mc-splitter:focus-visible {
-  background-color: var(--mc-brand);
   outline: none;
 }
 

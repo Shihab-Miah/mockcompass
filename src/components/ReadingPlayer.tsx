@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BookMarked,
+  ArrowLeft,
+  ArrowRight,
+  BookmarkPlus,
+  Check,
+  ClipboardCheck,
   Clock,
-  Eye,
+  Flag,
+  GripVertical,
   Highlighter,
-  Lock,
-  Star,
-  StickyNote,
+  Trash2,
   X,
 } from 'lucide-react';
 import { MINI_DICTIONARY } from '../data/demoTests';
@@ -20,9 +23,8 @@ import type {
 import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
-import { QuestionPalette } from './QuestionPalette';
 import { QuestionGroupRenderer } from './QuestionRenderer';
-import { ReviewDashboard } from './ReviewDashboard';
+import { ReadingReviewDrawer } from './ReadingReviewDrawer';
 
 interface ReadingPlayerProps {
   parts: NormalizedReadingPart[];
@@ -31,18 +33,21 @@ interface ReadingPlayerProps {
   mode: PracticeMode;
   soundEnabled: boolean;
   onAddVocab: (card: Omit<VocabCard, 'intervalDays' | 'ease' | 'reps' | 'dueAt'>) => void;
+  onRemoveVocab?: (word: string) => void;
   starredWords: Set<string>;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
   onPartVisit?: (part: number) => void;
+  onGoToWriting?: () => void;
 }
 
-interface WordPopupState {
-  word: string;
+interface VocabPopupState {
+  displayWord: string;
   cleanWord: string;
-  wordGids: string[];
   sentenceText: string;
 }
+
+const DEFAULT_HL_COLOR: HighlightColor = 'blue';
 
 export function ReadingPlayer({
   parts,
@@ -51,37 +56,63 @@ export function ReadingPlayer({
   mode,
   soundEnabled,
   onAddVocab,
+  onRemoveVocab,
   starredWords,
   onRecordAttempt,
   onSessionUpdate,
   onPartVisit,
+  onGoToWriting,
 }: ReadingPlayerProps) {
   const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:r-answers`, {});
   const [flaggedList, setFlaggedList] = usePersistentState<number[]>(`mc:v2:${testId}:r-flags`, []);
   const [highlights, setHighlights] = usePersistentState<Record<string, HighlightColor>>(`mc:v2:${testId}:r-highlights`, {});
-  const [notes, setNotes] = usePersistentState<Record<string, string>>(`mc:v2:${testId}:r-notes`, {});
   const [submitted, setSubmitted] = usePersistentState<boolean>(`mc:v2:${testId}:r-submitted`, false);
   const [secondsLeft, setSecondsLeft] = usePersistentState<number>(`mc:v2:${testId}:r-timer`, 60 * 60);
 
   const [splitPct, setSplitPct] = useState(50);
-  const [hlColor, setHlColor] = useState<HighlightColor>('yellow');
-  const [toolMode, setToolMode] = useState<'dict' | 'highlight' | 'note'>('dict');
-  const [guidedMode, setGuidedMode] = useState(mode === 'practice');
-  const [glossaryLang, setGlossaryLang] = useState<'bn' | 'hi' | 'ur'>('bn');
-  const [fontSize, setFontSize] = usePersistentState<'sm' | 'md' | 'lg' | 'xl'>('mc:v2:reading-size', 'md');
-  const [fontFamily, setFontFamily] = usePersistentState<'serif' | 'sans'>('mc:v2:reading-font', 'serif');
-  const [relaxedLeading, setRelaxedLeading] = usePersistentState<boolean>('mc:v2:reading-leading', true);
+  const [isDragging, setIsDragging] = useState(false);
+  const [highlightEnabled, setHighlightEnabled] = useState(true);
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
   const [mobileTab, setMobileTab] = useState<'passage' | 'questions'>('passage');
-  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [highlightedEvidenceGid, setHighlightedEvidenceGid] = useState<string | null>(null);
 
-  const [popup, setPopup] = useState<WordPopupState | null>(null);
+  const [vocabPopup, setVocabPopup] = useState<VocabPopupState | null>(null);
+  const [meaningDraft, setMeaningDraft] = useState('');
+  const [vocabToast, setVocabToast] = useState<string | null>(null);
   const [selectionBar, setSelectionBar] = useState<{ gids: string[]; text: string } | null>(null);
-  const [noteDraft, setNoteDraft] = useState('');
+
+  const [isMdUp, setIsMdUp] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const passageRef = useRef<HTMLElement>(null);
+  const questionsRef = useRef<HTMLElement>(null);
   const draggingRef = useRef(false);
+  const singleClickTimerRef = useRef<number | null>(null);
+  const touchSelTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMdUp(e.matches);
+    setIsMdUp(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (singleClickTimerRef.current) window.clearTimeout(singleClickTimerRef.current);
+      if (touchSelTimerRef.current) window.clearTimeout(touchSelTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const nextPart = initialPart && parts.some((p) => p.partNumber === initialPart) ? initialPart : (parts[0]?.partNumber ?? 1);
@@ -94,39 +125,56 @@ export function ReadingPlayer({
     onPartVisit?.(activePartNum);
   }, [activePartNum, onPartVisit]);
 
+  // Close Vocab modal on Escape
+  useEffect(() => {
+    if (!vocabPopup) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVocabPopup(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [vocabPopup]);
+
   const part = parts.find((p) => p.partNumber === activePartNum) ?? parts[0];
   const allQuestions = useMemo(() => parts.flatMap((p) => p.questions), [parts]);
   const flagged = useMemo(() => new Set(flaggedList), [flaggedList]);
-  const isExamLocked = mode === 'exam' && !submitted;
-
-  useEffect(() => {
-    if (isExamLocked) setGuidedMode(false);
-  }, [isExamLocked]);
 
   useEffect(() => {
     if (submitted) return;
     const id = window.setInterval(() => {
-      setSecondsLeft((s) => {
-        if (s > 1) return s - 1;
-        if (mode === 'exam') {
-          setSubmitted(true);
-          return 0;
-        }
-        return 0;
-      });
+      setSecondsLeft((s) => (s > 1 ? s - 1 : 0));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [submitted, mode, setSecondsLeft, setSubmitted]);
+  }, [submitted, setSecondsLeft]);
 
   useEffect(() => {
     const answered = allQuestions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
     onSessionUpdate?.(activePartNum, answered, allQuestions.length);
   }, [activePartNum, answers, allQuestions, onSessionUpdate]);
 
+  // All word GIDs belonging to the currently visible passage (for scoped Clear)
+  const currentPassageWordGids = useMemo(() => {
+    const list: string[] = [];
+    for (const para of part?.paragraphs ?? []) {
+      for (const sent of para.sentences) {
+        if (sent.imageUrl) continue;
+        const count = sent.text.split(/\s+/).filter(Boolean).length;
+        for (let i = 0; i < count; i++) list.push(`${sent.gid}-w${i}`);
+      }
+    }
+    return list;
+  }, [part]);
+
+  const currentPassageHighlightCount = useMemo(
+    () => currentPassageWordGids.filter((g) => Boolean(highlights[g])).length,
+    [currentPassageWordGids, highlights]
+  );
+
   const activeEvidenceGid = useMemo(() => {
-    if ((!guidedMode || isExamLocked) && !submitted) return null;
+    if (!submitted && !highlightedEvidenceGid) return null;
+    if (highlightedEvidenceGid) return highlightedEvidenceGid;
     return allQuestions.find((q) => q.number === activeQ)?.evidenceGid ?? null;
-  }, [guidedMode, isExamLocked, submitted, activeQ, allQuestions]);
+  }, [submitted, highlightedEvidenceGid, activeQ, allQuestions]);
 
   const reviewItems: ReviewItem[] = useMemo(() => {
     if (!submitted) return [];
@@ -154,24 +202,35 @@ export function ReadingPlayer({
     });
   }, [submitted, allQuestions, answers, flagged]);
 
+  function showToast(msg: string) {
+    setVocabToast(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setVocabToast(null), 2200);
+  }
+
   function startDrag(e: React.PointerEvent) {
+    e.preventDefault();
     draggingRef.current = true;
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
   function onDrag(e: React.PointerEvent) {
     if (!draggingRef.current || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    setSplitPct(Math.max(30, Math.min(70, pct)));
+    setSplitPct(Math.max(22, Math.min(78, pct)));
   }
   function stopDrag() {
+    if (!draggingRef.current) return;
     draggingRef.current = false;
+    setIsDragging(false);
   }
 
-  /** Mouse & touch text-selection capture -> collects all `data-word-gid` tokens in selection. */
+  /** Mouse & touch text-selection capture scoped strictly to the passage container. */
   function handleSelectionEnd() {
     const sel = window.getSelection();
-    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0 || !passageRef.current) {
       setSelectionBar(null);
       return;
     }
@@ -181,7 +240,7 @@ export function ReadingPlayer({
       return;
     }
     const range = sel.getRangeAt(0);
-    const words = Array.from(document.querySelectorAll('[data-word-gid]'));
+    const words = Array.from(passageRef.current.querySelectorAll('[data-word-gid]'));
     const gids: string[] = [];
     for (const el of words) {
       try {
@@ -198,10 +257,10 @@ export function ReadingPlayer({
     }
   }
 
-  function applyHighlight(gids: string[], color: HighlightColor) {
+  function applyBlueHighlight(gids: string[]) {
     setHighlights((prev) => {
       const next = { ...prev };
-      for (const g of gids) next[g] = color;
+      for (const g of gids) next[g] = DEFAULT_HL_COLOR;
       return next;
     });
     setSelectionBar(null);
@@ -218,40 +277,90 @@ export function ReadingPlayer({
     window.getSelection()?.removeAllRanges();
   }
 
-  function handleWordClick(rawWord: string, wordGid: string, sentenceText: string) {
-    const sel = window.getSelection();
-    if (sel && !sel.isCollapsed) return; // Let multi-word selection bar handle it!
-    const cleanWord = rawWord.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, '');
-    if (!cleanWord) return;
+  function cleanToken(raw: string): string {
+    return raw.trim().replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+  }
 
-    if (toolMode === 'highlight') {
+  function openVocabModal(displayText: string, sentenceText: string) {
+    const cleaned = cleanToken(displayText).toLowerCase();
+    if (!cleaned) return;
+    const entry = MINI_DICTIONARY[cleaned];
+    setMeaningDraft(entry?.definition ?? '');
+    setVocabPopup({
+      displayWord: cleanToken(displayText) || displayText.trim(),
+      cleanWord: cleaned,
+      sentenceText,
+    });
+    setSelectionBar(null);
+    window.getSelection()?.removeAllRanges();
+  }
+
+  function handleWordClick(wordGid: string) {
+    if (!highlightEnabled) return;
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    if (singleClickTimerRef.current) window.clearTimeout(singleClickTimerRef.current);
+    // Short debounce so double-click to Add to Vocab never flickers the highlight state
+    singleClickTimerRef.current = window.setTimeout(() => {
       setHighlights((prev) => {
         const next = { ...prev };
         if (next[wordGid]) delete next[wordGid];
-        else next[wordGid] = hlColor;
+        else next[wordGid] = DEFAULT_HL_COLOR;
         return next;
       });
-      return;
+    }, 200);
+  }
+
+  function handleWordDoubleClick(rawWord: string, sentenceText: string) {
+    if (singleClickTimerRef.current) {
+      window.clearTimeout(singleClickTimerRef.current);
+      singleClickTimerRef.current = null;
     }
-    if (isExamLocked && toolMode === 'dict') {
-      // Exam Mode disables dictionary lookup, keeps highlighting & notes!
-      setPopup({ word: rawWord, cleanWord, wordGids: [wordGid], sentenceText });
-      setNoteDraft(notes[wordGid] ?? '');
-      return;
-    }
-    setPopup({ word: rawWord, cleanWord, wordGids: [wordGid], sentenceText });
-    setNoteDraft(notes[wordGid] ?? '');
+    openVocabModal(rawWord, sentenceText);
+  }
+
+  function handleAddToVocab() {
+    if (!vocabPopup) return;
+    const entry = MINI_DICTIONARY[vocabPopup.cleanWord];
+    onAddVocab({
+      id: `vocab-${vocabPopup.cleanWord.replace(/\s+/g, '-')}`,
+      word: vocabPopup.cleanWord,
+      contextSentence: vocabPopup.sentenceText,
+      sourceLabel: `Reading Passage ${part.partNumber}`,
+      pos: entry?.pos,
+      definition: meaningDraft.trim() || entry?.definition || 'Saved from Reading passage.',
+      bn: entry?.bn,
+      hi: entry?.hi,
+      ur: entry?.ur,
+    });
+    playSoftCue('tick', soundEnabled);
+    showToast(`Added "${vocabPopup.displayWord}" to Tools → Vocab`);
+    setVocabPopup(null);
+  }
+
+  function goToPassage(nextPart: number) {
+    setActivePartNum(nextPart);
+    const targetObj = parts.find((p) => p.partNumber === nextPart);
+    if (targetObj?.questions[0]) setActiveQ(targetObj.questions[0].number);
+    setHighlightedEvidenceGid(null);
+    setSelectionBar(null);
+    setMobileTab('passage');
+    if (passageRef.current) passageRef.current.scrollTop = 0;
+    if (questionsRef.current) questionsRef.current.scrollTop = 0;
   }
 
   function jumpToEvidence(partNum: number, qNum: number, gid?: string) {
     setActivePartNum(partNum);
     setActiveQ(qNum);
+    setHighlightedEvidenceGid(gid ?? null);
     setMobileTab('passage');
     window.setTimeout(() => {
-      if (gid) {
-        document.querySelector(`[data-sentence-gid="${gid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (gid && passageRef.current) {
+        passageRef.current
+          .querySelector(`[data-sentence-gid="${gid}"]`)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-    }, 80);
+    }, 90);
   }
 
   function handlePaletteSelect(partNum: number, qNum: number) {
@@ -263,8 +372,7 @@ export function ReadingPlayer({
     }, 60);
   }
 
-  function submitReading() {
-    setConfirmSubmit(false);
+  function submitReading(opts?: { openReview?: boolean; goWriting?: boolean }) {
     setSubmitted(true);
     playSoftCue('submit', soundEnabled);
     const results = allQuestions.map((q) => {
@@ -295,30 +403,62 @@ export function ReadingPlayer({
       durationSec: Math.max(60, 60 * 60 - secondsLeft),
       questionTypes: Array.from(typeMap.values()),
     });
+    if (opts?.openReview) {
+      setReviewOpen(true);
+    } else if (opts?.goWriting && onGoToWriting) {
+      onGoToWriting();
+    }
   }
 
   function resetAll() {
     setAnswers({});
     setFlaggedList([]);
     setSubmitted(false);
+    setReviewOpen(false);
+    setHighlightedEvidenceGid(null);
     setSecondsLeft(60 * 60);
-    setConfirmSubmit(false);
   }
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const ss = String(secondsLeft % 60).padStart(2, '0');
   const lowTime = secondsLeft < 120 && !submitted;
   const warnTime = secondsLeft < 600 && !lowTime && !submitted;
-  const sizeClass = fontSize === 'sm' ? 'text-[14px]' : fontSize === 'lg' ? 'text-[17px]' : fontSize === 'xl' ? 'text-[19px]' : 'text-[15.5px]';
-  const leadingClass = relaxedLeading ? 'leading-8' : 'leading-6';
+
+  const partNums = parts.map((p) => p.partNumber);
+  const currentIdx = partNums.indexOf(activePartNum);
+  const prevPartNum = currentIdx > 0 ? partNums[currentIdx - 1] : null;
+  const nextPartNum = currentIdx >= 0 && currentIdx < partNums.length - 1 ? partNums[currentIdx + 1] : null;
+  const isLastPart = nextPartNum === null;
+
+  const activePartQs = part?.questions ?? [];
+  const partAnsweredCount = activePartQs.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
+  const totalAnsweredCount = allQuestions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
+  const overallPct = allQuestions.length > 0 ? Math.round((totalAnsweredCount / allQuestions.length) * 100) : 0;
+
+  // Balanced active-part question grid (max 10 per row, symmetric split above 10 — zero ugly 10+3 orphans)
+  const desktopPartCols =
+    activePartQs.length <= 10 ? Math.max(1, activePartQs.length) : Math.ceil(activePartQs.length / 2);
+  const mobilePartCols =
+    activePartQs.length <= 6
+      ? Math.max(1, activePartQs.length)
+      : activePartQs.length <= 14
+        ? Math.ceil(activePartQs.length / 2)
+        : 5;
+
+  const totalCorrect = submitted ? reviewItems.filter((i) => i.isCorrect).length : 0;
+  const totalBand = submitted ? scaledRawToBand(totalCorrect, allQuestions.length, 'academic-reading') : 0;
+
+  const isWordStarred = vocabPopup ? starredWords.has(vocabPopup.cleanWord) : false;
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-col md:h-[calc(100vh-3.5rem)]">
-      {/* Toolbar */}
+    <div
+      className={`flex flex-col md:h-[calc(100dvh-6rem)] md:overflow-hidden ${isDragging ? 'select-none' : ''}`}
+    >
+      {/* Ultra-clean Reading Toolbar */}
       <div
         role="toolbar"
         aria-label="Reading tools"
-        className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-5"
+        className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-5"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Passage tabs">
@@ -329,7 +469,7 @@ export function ReadingPlayer({
                 key={p.partNumber}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setActivePartNum(p.partNumber)}
+                onClick={() => goToPassage(p.partNumber)}
                 className="rounded-lg border px-2.5 py-1 text-xs font-bold transition"
                 style={{
                   borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
@@ -337,10 +477,14 @@ export function ReadingPlayer({
                   color: active ? 'var(--mc-reading)' : 'var(--mc-muted)',
                 }}
               >
-                P{p.partNumber} · {p.rangeLabel}
+                <span className="sm:hidden">P{p.partNumber}</span>
+                <span className="hidden sm:inline">Passage {p.partNumber}</span> · {p.rangeLabel}
               </button>
             );
           })}
+        </div>
+
+        <div className="flex items-center gap-2">
           <span
             className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
             style={{
@@ -351,137 +495,61 @@ export function ReadingPlayer({
             <Clock className="h-3.5 w-3.5" />
             {mm}:{ss}
           </span>
-          <div className="hidden items-center gap-1 rounded-lg border px-1 py-0.5 lg:inline-flex" style={{ borderColor: 'var(--mc-border)' }} role="group" aria-label="Reading typography">
-            {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
-              <button
-                key={sz}
-                type="button"
-                aria-pressed={fontSize === sz}
-                onClick={() => setFontSize(sz)}
-                className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"
-                style={{
-                  backgroundColor: fontSize === sz ? 'var(--mc-reading-soft)' : 'transparent',
-                  color: fontSize === sz ? 'var(--mc-reading)' : 'var(--mc-muted)',
-                }}
-              >
-                {sz}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setFontFamily((f) => (f === 'serif' ? 'sans' : 'serif'))}
-              className="rounded border-l px-1.5 py-0.5 text-[10px] font-bold"
-              style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
-              title="Toggle Serif / Sans reading font"
-            >
-              {fontFamily === 'serif' ? 'Serif' : 'Sans'}
-            </button>
-            <button
-              type="button"
-              aria-pressed={relaxedLeading}
-              onClick={() => setRelaxedLeading((l) => !l)}
-              className="rounded px-1.5 py-0.5 text-[10px] font-bold"
-              style={{ color: relaxedLeading ? 'var(--mc-reading)' : 'var(--mc-muted)' }}
-              title="Toggle line height"
-            >
-              LH
-            </button>
-          </div>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Annotation tools">
-          {[
-            { id: 'dict' as const, label: 'Dictionary', Icon: BookMarked, disabled: isExamLocked },
-            { id: 'highlight' as const, label: 'Highlight', Icon: Highlighter, disabled: false },
-            { id: 'note' as const, label: 'Note', Icon: StickyNote, disabled: false },
-          ].map(({ id, label, Icon, disabled }) => {
-            const active = toolMode === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={active}
-                aria-disabled={disabled}
-                onClick={() => !disabled && setToolMode(id)}
-                className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition"
-                style={{
-                  opacity: disabled ? 0.45 : 1,
-                  borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
-                  backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
-                  color: active ? 'var(--mc-brand)' : 'var(--mc-muted)',
-                }}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{label}</span>
-              </button>
-            );
-          })}
-
-          {/* Highlight Color Swatches */}
-          <div className="inline-flex items-center gap-1 rounded-lg border px-1.5 py-1" style={{ borderColor: 'var(--mc-border)' }}>
-            {([
-              { id: 'yellow' as const, bg: '#fde047', label: 'Yellow highlight' },
-              { id: 'green' as const, bg: '#86efac', label: 'Green highlight' },
-              { id: 'blue' as const, bg: '#7dd3fc', label: 'Blue highlight' },
-            ]).map((sw) => (
-              <button
-                key={sw.id}
-                type="button"
-                aria-label={sw.label}
-                aria-pressed={hlColor === sw.id}
-                onClick={() => {
-                  setHlColor(sw.id);
-                  setToolMode('highlight');
-                }}
-                className="h-4 w-4 rounded-full border"
-                style={{
-                  backgroundColor: sw.bg,
-                  borderColor: hlColor === sw.id ? '#000' : 'transparent',
-                  boxShadow: hlColor === sw.id ? '0 0 0 1px var(--mc-brand)' : undefined,
-                }}
-              />
-            ))}
-          </div>
-
-          {!isExamLocked ? (
-            <>
-              <button
-                type="button"
-                aria-pressed={guidedMode}
-                onClick={() => setGuidedMode((g) => !g)}
-                className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold"
-                style={{
-                  borderColor: guidedMode ? 'var(--mc-reading)' : 'var(--mc-border)',
-                  backgroundColor: guidedMode ? 'var(--mc-reading-soft)' : 'transparent',
-                  color: guidedMode ? 'var(--mc-reading)' : 'var(--mc-muted)',
-                }}
-              >
-                <Eye className="h-3.5 w-3.5" />
-                Guided
-              </button>
-              <select
-                aria-label="Glossary language"
-                value={glossaryLang}
-                onChange={(e) => setGlossaryLang(e.target.value as 'bn' | 'hi' | 'ur')}
-                className="rounded-lg border px-2 py-1 text-xs font-semibold"
-                style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
-              >
-                <option value="bn">BN</option>
-                <option value="hi">HI</option>
-                <option value="ur">UR</option>
-              </select>
-            </>
-          ) : (
-            <span className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
-              <Lock className="h-3 w-3" />
-              Exam Mode
-            </span>
-          )}
+          <button
+            type="button"
+            aria-pressed={highlightEnabled}
+            onClick={() => setHighlightEnabled((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition"
+            style={{
+              borderColor: highlightEnabled ? '#0284c7' : 'var(--mc-border)',
+              backgroundColor: highlightEnabled ? 'var(--mc-hl-blue)' : 'transparent',
+              color: highlightEnabled ? '#0c4a6e' : 'var(--mc-muted)',
+            }}
+            title="Tap or select text to highlight in blue · Double-click any word to save to Vocab"
+          >
+            <Highlighter className="h-3.5 w-3.5" />
+            <span>Highlight</span>
+          </button>
         </div>
       </div>
 
+      {/* Compact Submitted Score Strip */}
+      {submitted && (
+        <div
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-5"
+          style={{ backgroundColor: 'rgba(22,163,74,0.08)', borderColor: '#16a34a' }}
+        >
+          <p className="font-mono-num text-xs font-extrabold sm:text-sm" style={{ color: 'var(--mc-text)' }}>
+            Submitted: {totalCorrect}/{allQuestions.length} Correct · Est. Band {totalBand.toFixed(1)}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setReviewOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold text-white"
+              style={{ backgroundColor: 'var(--mc-reading)' }}
+            >
+              <ClipboardCheck className="h-3.5 w-3.5" />
+              Open Review Panel
+            </button>
+            {onGoToWriting && (
+              <button
+                type="button"
+                onClick={onGoToWriting}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold text-white"
+                style={{ backgroundColor: 'var(--mc-writing)' }}
+              >
+                Go to Writing Section
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Mobile Passage / Questions Toggle */}
-      <div className="flex gap-2 border-b px-3 py-2 md:hidden" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
+      <div className="flex shrink-0 gap-2 border-b px-3 py-2 md:hidden" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
         {[
           { id: 'passage' as const, label: `Passage ${part.partNumber}` },
           { id: 'questions' as const, label: `Questions (${part.rangeLabel})` },
@@ -502,23 +570,42 @@ export function ReadingPlayer({
         ))}
       </div>
 
-      {/* Split Pane */}
+      {/* Resizable Split Pane */}
       <div
         ref={containerRef}
-        className="flex min-h-0 flex-1 flex-col md:flex-row"
+        className="relative flex min-h-0 flex-1 flex-col md:flex-row"
         onPointerMove={onDrag}
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
       >
+        {/* Live split ratio indicator (visible ONLY while actively dragging the divider) */}
+        {isDragging && isMdUp && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-[11px] font-extrabold shadow-lg"
+            style={{
+              backgroundColor: 'var(--mc-surface)',
+              borderColor: 'var(--mc-reading)',
+              color: 'var(--mc-reading)',
+            }}
+          >
+            {Math.round(splitPct)}% Reading · {Math.round(100 - splitPct)}% Questions
+          </div>
+        )}
+
         {/* Passage Pane */}
         <article
+          ref={passageRef}
           onMouseUp={handleSelectionEnd}
-          onTouchEnd={() => window.setTimeout(handleSelectionEnd, 120)}
+          onTouchEnd={() => {
+            if (touchSelTimerRef.current) window.clearTimeout(touchSelTimerRef.current);
+            touchSelTimerRef.current = window.setTimeout(handleSelectionEnd, 120);
+          }}
           className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full`}
-          style={{ flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 }}
+          style={isMdUp ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 } : undefined}
         >
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
-            {part.label} · {part.rangeLabel} · Select text to highlight or tap any word
+            {part.label} · {part.rangeLabel} · Tap to highlight blue · Double-click word to add to Vocab
           </p>
           <h1 className="font-display mt-2 text-2xl font-extrabold">{part.title}</h1>
           {part.subtitle && (
@@ -527,49 +614,38 @@ export function ReadingPlayer({
             </p>
           )}
 
-          {/* Multi-word Text Selection Action Bar */}
+          {/* Minimal Floating Selection Bar (Blue Highlight + Vocab + Clear) */}
           {selectionBar && (
             <div
               role="toolbar"
               aria-label="Selection actions"
               className="sticky top-2 z-20 mt-4 inline-flex flex-wrap items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-lg"
-              style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-brand)' }}
+              style={{ backgroundColor: 'var(--mc-surface)', borderColor: '#0284c7' }}
             >
               <span className="max-w-[140px] truncate" style={{ color: 'var(--mc-muted)' }}>
                 &ldquo;{selectionBar.text}&rdquo;
               </span>
-              {(['yellow', 'green', 'blue'] as HighlightColor[]).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => applyHighlight(selectionBar.gids, c)}
-                  className="rounded border px-2 py-0.5 capitalize"
-                  style={{
-                    borderColor: 'var(--mc-border)',
-                    backgroundColor: c === 'yellow' ? 'var(--mc-hl-user)' : c === 'green' ? 'var(--mc-hl-green)' : 'var(--mc-hl-blue)',
-                    color: '#0f172a',
-                  }}
-                >
-                  {c}
-                </button>
-              ))}
               <button
                 type="button"
-                onClick={() => {
-                  const first = selectionBar.gids[0];
-                  setPopup({
-                    word: selectionBar.text,
-                    cleanWord: selectionBar.text.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, ''),
-                    wordGids: selectionBar.gids,
-                    sentenceText: selectionBar.text,
-                  });
-                  setNoteDraft(notes[first] ?? '');
-                  setSelectionBar(null);
+                onClick={() => applyBlueHighlight(selectionBar.gids)}
+                className="inline-flex items-center gap-1 rounded border px-2 py-0.5"
+                style={{
+                  borderColor: '#0284c7',
+                  backgroundColor: 'var(--mc-hl-blue)',
+                  color: '#0c4a6e',
                 }}
-                className="rounded border px-2 py-0.5"
-                style={{ borderColor: 'var(--mc-border)' }}
               >
-                Note
+                <Highlighter className="h-3 w-3" />
+                Highlight
+              </button>
+              <button
+                type="button"
+                onClick={() => openVocabModal(selectionBar.text, selectionBar.text)}
+                className="inline-flex items-center gap-1 rounded border px-2 py-0.5"
+                style={{ borderColor: 'var(--mc-reading)', color: 'var(--mc-reading)' }}
+              >
+                <BookmarkPlus className="h-3 w-3" />
+                + Vocab
               </button>
               <button
                 type="button"
@@ -582,7 +658,7 @@ export function ReadingPlayer({
             </div>
           )}
 
-          <div className={`mt-6 space-y-5 break-words ${sizeClass} ${leadingClass} ${fontFamily === 'serif' ? 'font-reading-serif' : ''}`}>
+          <div className="font-reading-serif mt-6 space-y-5 break-words text-[15.5px] leading-8">
             {part.paragraphs.map((para, pIdx) => {
               // Partition paragraph sentences into text runs (<p>) and standalone image blocks (<figure>)
               // so <figure> is NEVER illegally nested inside <p>.
@@ -656,16 +732,14 @@ export function ReadingPlayer({
                                 {words.map((w, wIdx) => {
                                   const wordGid = `${sent.gid}-w${wIdx}`;
                                   const color = highlights[wordGid];
-                                  const hasNote = Boolean(notes[wordGid]);
                                   return (
                                     <span key={wordGid}>
                                       <span
                                         data-word-gid={wordGid}
                                         data-hl-color={color}
-                                        data-noted={hasNote ? 'true' : 'false'}
                                         className="mc-word"
-                                        title={hasNote ? `Note: ${notes[wordGid]}` : undefined}
-                                        onClick={() => handleWordClick(w, wordGid, sent.text)}
+                                        onClick={() => handleWordClick(wordGid)}
+                                        onDoubleClick={() => handleWordDoubleClick(w, sent.text)}
                                       >
                                         {w}
                                       </span>
@@ -694,50 +768,57 @@ export function ReadingPlayer({
             })}
           </div>
 
-          {Object.keys(highlights).length > 0 && (
+          {currentPassageHighlightCount > 0 && (
             <button
               type="button"
-              onClick={() => setHighlights({})}
+              onClick={() => removeHighlight(currentPassageWordGids)}
               className="mt-6 text-xs font-semibold underline"
               style={{ color: 'var(--mc-muted)' }}
             >
-              Clear {Object.keys(highlights).length} highlights
+              Clear {currentPassageHighlightCount} highlights in Passage {part.partNumber}
             </button>
           )}
         </article>
 
-        {/* Accessible Resizable Divider */}
+        {/* Tactile, Extendable Resizable Border (drag left or right; double-click to reset 50/50) */}
         <div
           role="separator"
           aria-orientation="vertical"
-          aria-label="Resize passage and questions panes"
+          aria-label="Drag left or right to resize passage and questions panels"
           aria-valuenow={Math.round(splitPct)}
-          aria-valuemin={30}
-          aria-valuemax={70}
+          aria-valuemin={22}
+          aria-valuemax={78}
           tabIndex={0}
+          data-dragging={isDragging ? 'true' : 'false'}
+          title="Drag left or right to resize · Double-click to reset 50/50"
           onPointerDown={startDrag}
+          onDoubleClick={() => setSplitPct(50)}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') setSplitPct((p) => Math.max(30, p - 3));
-            if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(70, p + 3));
+            if (e.key === 'ArrowLeft') setSplitPct((p) => Math.max(22, p - 4));
+            if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(78, p + 4));
+            if (e.key === 'Home') setSplitPct(50);
           }}
-          className="mc-splitter hidden w-1.5 shrink-0 md:block"
-        />
+          className="mc-splitter relative z-10 hidden w-3 shrink-0 items-center justify-center md:flex"
+        >
+          <span
+            aria-hidden="true"
+            className="mc-splitter-line pointer-events-none h-full w-[2px]"
+          />
+          <span
+            aria-hidden="true"
+            className="mc-splitter-grip pointer-events-none absolute flex h-12 w-4 items-center justify-center rounded-full border shadow-sm"
+          >
+            <GripVertical className="h-3.5 w-3.5" />
+          </span>
+        </div>
 
         {/* Questions Pane */}
         <section
-          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0`}
+          ref={questionsRef}
+          aria-label="Reading questions"
+          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0`}
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
-          {submitted && (
-            <ReviewDashboard
-              skill="reading"
-              items={reviewItems}
-              onJumpToEvidence={jumpToEvidence}
-              onRetry={resetAll}
-              accentVar="var(--mc-reading)"
-            />
-          )}
-
           <div className="space-y-4">
             {part.groups.map((grp) => (
               <QuestionGroupRenderer
@@ -753,7 +834,7 @@ export function ReadingPlayer({
                 onFocusQ={setActiveQ}
                 submitted={submitted}
                 mode={mode}
-                guidedMode={guidedMode}
+                guidedMode={false}
                 onLocateEvidence={(qNum, gid) => jumpToEvidence(part.partNumber, qNum, gid)}
                 accentVar="var(--mc-reading)"
                 softVar="var(--mc-reading-soft)"
@@ -763,188 +844,277 @@ export function ReadingPlayer({
         </section>
       </div>
 
-      {/* Bottom Question Palette */}
-      <QuestionPalette
-        parts={parts.map((p) => ({ partNumber: p.partNumber, label: `P${p.partNumber}`, questions: p.questions }))}
-        answers={answers}
-        flagged={flagged}
-        activePart={activePartNum}
-        activeQ={activeQ}
-        submitted={submitted}
-        onSelectQuestion={handlePaletteSelect}
-        accentVar="var(--mc-reading)"
-        softVar="var(--mc-reading-soft)"
-        actionButton={
-          submitted ? (
-            <button
-              type="button"
-              onClick={resetAll}
-              className="rounded-xl border px-4 py-1.5 text-xs font-bold"
-              style={{ borderColor: 'var(--mc-border)' }}
-            >
-              Reset
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => (isExamLocked ? setConfirmSubmit(true) : submitReading())}
-              className="rounded-xl px-4 py-1.5 text-xs font-bold text-white sm:text-sm"
-              style={{ backgroundColor: 'var(--mc-reading)' }}
-            >
-              Submit &amp; Score
-            </button>
-          )
-        }
+      {/* Slim Active-Passage Question Navigator (ONLY current passage's exact boxes; balanced <=10/row; zero mobile nav overlap) */}
+      <footer
+        aria-label="Reading passage and question navigation"
+        className="mt-2 shrink-0 overflow-hidden border-t md:mt-0"
+        style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
+      >
+        {/* Thin overall progress bar across all passages */}
+        <div className="h-1 w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
+          <div
+            className="h-full transition-all duration-300"
+            style={{ width: `${overallPct}%`, backgroundColor: '#16a34a' }}
+          />
+        </div>
+
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-3 py-3 sm:px-5 lg:flex-row lg:items-center lg:gap-4">
+          {/* Active passage label + counts */}
+          <div className="flex shrink-0 items-center justify-between gap-2 lg:min-w-[96px] lg:flex-col lg:items-start lg:gap-0.5">
+            <span className="text-sm font-extrabold" style={{ color: 'var(--mc-reading)' }}>
+              Passage {activePartNum}
+            </span>
+            <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
+            </span>
+          </div>
+
+          {/* Active passage's exact question boxes — balanced 2 rows whenever > 10 */}
+          <div
+            className="mc-part-qgrid min-w-0 flex-1"
+            style={{
+              ['--mc-part-cols-mobile' as string]: mobilePartCols,
+              ['--mc-part-cols' as string]: desktopPartCols,
+            }}
+          >
+            {activePartQs.map((q) => {
+              const answered = Boolean((answers[q.number] ?? '').trim());
+              const isFlagged = flagged.has(q.number);
+              const isCurrent = activeQ === q.number;
+              let bg = 'var(--mc-bg)';
+              let border = 'var(--mc-border)';
+              let color = 'var(--mc-muted)';
+
+              if (submitted) {
+                const res = gradeAnswer(answers[q.number] ?? '', {
+                  accepted: q.acceptedVariants,
+                  maxWords: q.maxWords,
+                  isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
+                });
+                bg = res.isCorrect ? '#16a34a' : '#dc2626';
+                border = res.isCorrect ? '#15803d' : '#b91c1c';
+                color = '#ffffff';
+              } else if (answered) {
+                bg = '#16a34a';
+                border = '#15803d';
+                color = '#ffffff';
+              }
+
+              return (
+                <button
+                  key={q.number}
+                  type="button"
+                  onClick={() => handlePaletteSelect(activePartNum, q.number)}
+                  aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}`}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className="font-mono-num relative flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-9"
+                  style={{
+                    backgroundColor: bg,
+                    borderColor: border,
+                    color,
+                    boxShadow: isCurrent ? '0 0 0 2px var(--mc-reading)' : undefined,
+                  }}
+                >
+                  {q.number}
+                  {isFlagged && (
+                    <Flag
+                      className="absolute -right-1 -top-1 h-2.5 w-2.5 text-amber-500"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Action Controls */}
+          <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+            {prevPartNum !== null && (
+              <button
+                type="button"
+                onClick={() => goToPassage(prevPartNum)}
+                className="inline-flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Passage {prevPartNum}</span>
+              </button>
+            )}
+
+            {!isLastPart ? (
+              <button
+                type="button"
+                onClick={() => goToPassage(nextPartNum)}
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                style={{ backgroundColor: 'var(--mc-reading)' }}
+              >
+                <span>Next · Passage {nextPartNum}</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                </span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => (submitted ? setReviewOpen(true) : submitReading({ openReview: true }))}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-reading)' }}
+                >
+                  <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
+                </button>
+                {onGoToWriting && (
+                  <button
+                    type="button"
+                    onClick={() => submitReading({ goWriting: true })}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-writing)' }}
+                  >
+                    <span>Submit &amp; Go to Writing Section</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                )}
+                {submitted && (
+                  <button
+                    type="button"
+                    onClick={resetAll}
+                    className="rounded-full border px-3 py-2 text-xs font-bold"
+                    style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
+                  >
+                    Reset
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      </footer>
+
+      <ReadingReviewDrawer
+        open={reviewOpen}
+        items={reviewItems}
+        onClose={() => setReviewOpen(false)}
+        onJumpToEvidence={(pNum, qNum, gid) => jumpToEvidence(pNum, qNum, gid)}
+        onGoToWriting={onGoToWriting}
+        onRetry={resetAll}
       />
 
-      {/* Word Glossary & Inline Note Modal */}
-      {popup && (
+      {/* Double-Click / Selection Quick Add-to-Vocab Modal */}
+      {vocabPopup && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-4 sm:items-center"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setPopup(null);
+            if (e.target === e.currentTarget) setVocabPopup(null);
           }}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`Word tools for ${popup.cleanWord}`}
-            className="w-full max-w-md rounded-2xl border p-5 shadow-2xl"
+            aria-label={`Add ${vocabPopup.displayWord} to Vocab`}
+            className="w-full max-w-sm rounded-2xl border p-5 shadow-2xl"
             style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="font-display text-xl font-extrabold">{popup.cleanWord || popup.word}</h3>
-                {!isExamLocked && MINI_DICTIONARY[popup.cleanWord] && (
-                  <span className="text-xs font-semibold italic" style={{ color: 'var(--mc-brand)' }}>
-                    {MINI_DICTIONARY[popup.cleanWord].pos}
-                  </span>
-                )}
+                <p className="text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
+                  Tools → Vocab Notebook
+                </p>
+                <h3 className="font-display mt-0.5 text-xl font-extrabold">{vocabPopup.displayWord}</h3>
               </div>
-              <button type="button" onClick={() => setPopup(null)} aria-label="Close">
+              <button type="button" onClick={() => setVocabPopup(null)} aria-label="Close">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {!isExamLocked && MINI_DICTIONARY[popup.cleanWord] && (
-              <div className="mt-3 space-y-2 text-sm">
-                <p>{MINI_DICTIONARY[popup.cleanWord].definition}</p>
-                <div className="grid grid-cols-3 gap-2 rounded-xl p-2.5 text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)' }}>
-                  <div><strong className="block" style={{ color: 'var(--mc-muted)' }}>Bangla</strong>{MINI_DICTIONARY[popup.cleanWord].bn}</div>
-                  <div><strong className="block" style={{ color: 'var(--mc-muted)' }}>Hindi</strong>{MINI_DICTIONARY[popup.cleanWord].hi}</div>
-                  <div><strong className="block" style={{ color: 'var(--mc-muted)' }}>Urdu</strong>{MINI_DICTIONARY[popup.cleanWord].ur}</div>
-                </div>
-              </div>
-            )}
+            <p
+              className="mt-2.5 line-clamp-2 rounded-lg border px-2.5 py-2 text-xs italic"
+              style={{
+                borderColor: 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-muted)',
+              }}
+            >
+              &ldquo;{vocabPopup.sentenceText}&rdquo;
+            </p>
 
-            <div className="mt-4">
-              <label className="mb-1 block text-xs font-bold" htmlFor="mc-word-note">
-                Inline Note (persisted locally)
+            <div className="mt-3">
+              <label className="mb-1 block text-xs font-bold" htmlFor="mc-vocab-meaning">
+                Meaning (optional)
               </label>
               <textarea
-                id="mc-word-note"
+                id="mc-vocab-meaning"
                 rows={2}
-                value={noteDraft}
-                onChange={(e) => setNoteDraft(e.target.value)}
-                placeholder="Write a synonym, trap reminder, or Bengali/Hindi/Urdu cue..."
-                className="w-full resize-y rounded-lg border p-2 text-xs"
+                value={meaningDraft}
+                onChange={(e) => setMeaningDraft(e.target.value)}
+                placeholder="Write a quick meaning, synonym, or reminder…"
+                className="w-full resize-none rounded-lg border p-2 text-xs"
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5">
-                {(['yellow', 'green', 'blue'] as HighlightColor[]).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => applyHighlight(popup.wordGids, c)}
-                    className="rounded-lg border px-2 py-1 text-[11px] font-bold capitalize"
-                    style={{ borderColor: 'var(--mc-border)' }}
-                  >
-                    {c}
-                  </button>
-                ))}
-                {!isExamLocked && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const entry = MINI_DICTIONARY[popup.cleanWord];
-                      onAddVocab({
-                        id: `vocab-${popup.cleanWord}`,
-                        word: popup.cleanWord,
-                        contextSentence: popup.sentenceText,
-                        sourceLabel: `Reading P${part.partNumber}`,
-                        pos: entry?.pos,
-                        definition: entry?.definition ?? 'Saved from Reading context.',
-                        bn: entry?.bn,
-                        hi: entry?.hi,
-                        ur: entry?.ur,
-                      });
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
-                    style={{
-                      borderColor: starredWords.has(popup.cleanWord) ? 'var(--mc-writing)' : 'var(--mc-border)',
-                      color: starredWords.has(popup.cleanWord) ? 'var(--mc-writing)' : 'var(--mc-text)',
-                    }}
-                  >
-                    <Star className="h-3 w-3" />
-                    {starredWords.has(popup.cleanWord) ? 'Starred' : 'Star'}
-                  </button>
-                )}
-              </div>
-
+            <div className="mt-4 flex items-center justify-end gap-2">
+              {isWordStarred && onRemoveVocab && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRemoveVocab(vocabPopup.cleanWord);
+                    showToast(`Removed "${vocabPopup.displayWord}" from Vocab`);
+                    setVocabPopup(null);
+                  }}
+                  className="mr-auto inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-bold text-rose-600"
+                  style={{ borderColor: 'var(--mc-border)' }}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Remove
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => {
-                  const first = popup.wordGids[0];
-                  const trimmed = noteDraft.trim();
-                  setNotes((prev) => {
-                    const next = { ...prev };
-                    if (!trimmed) delete next[first];
-                    else next[first] = trimmed;
-                    return next;
-                  });
-                  setPopup(null);
-                }}
-                className="rounded-lg px-4 py-1.5 text-xs font-bold text-white"
-                style={{ backgroundColor: 'var(--mc-brand)' }}
+                onClick={() => setVocabPopup(null)}
+                className="rounded-lg border px-3 py-1.5 text-xs font-bold"
+                style={{ borderColor: 'var(--mc-border)' }}
               >
-                Save Note
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isWordStarred}
+                onClick={handleAddToVocab}
+                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-bold text-white disabled:opacity-70"
+                style={{ backgroundColor: isWordStarred ? '#16a34a' : 'var(--mc-reading)' }}
+              >
+                {isWordStarred ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" />
+                    Saved in Vocab
+                  </>
+                ) : (
+                  <>
+                    <BookmarkPlus className="h-3.5 w-3.5" />
+                    Add to Vocab
+                  </>
+                )}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Exam Mode Submit Confirmation */}
-      {confirmSubmit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Confirm reading submission"
-            className="w-full max-w-sm rounded-2xl border p-5 shadow-2xl"
-            style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
-          >
-            <h3 className="font-display text-lg font-extrabold">Submit Reading Test?</h3>
-            <p className="mt-1.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
-              Submitting locks your answers and unlocks the review dashboard, question-type accuracy bars, and explanations.
-            </p>
-            <div className="mt-4 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmSubmit(false)} className="rounded-lg border px-3.5 py-1.5 text-xs font-bold" style={{ borderColor: 'var(--mc-border)' }}>
-                Keep Working
-              </button>
-              <button
-                type="button"
-                onClick={submitReading}
-                className="rounded-lg px-4 py-1.5 text-xs font-bold text-white"
-                style={{ backgroundColor: 'var(--mc-reading)' }}
-              >
-                Submit Now
-              </button>
-            </div>
-          </div>
+      {/* Brief confirmation toast when a word is added/removed from Vocab */}
+      {vocabToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-1.5 text-xs font-bold shadow-lg md:bottom-6"
+          style={{
+            backgroundColor: 'var(--mc-surface)',
+            borderColor: 'var(--mc-reading)',
+            color: 'var(--mc-reading)',
+          }}
+        >
+          {vocabToast}
         </div>
       )}
     </div>
