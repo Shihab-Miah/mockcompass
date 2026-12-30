@@ -683,3 +683,30 @@ textarea:user-invalid {
     transition: none;
   }
 }
+
+/* Android Developer Mode style Layout Bounds (toggled via Developer Testing Lab) */
+html[data-dev-bounds="on"] section:not([data-dev-hud="true"]),
+html[data-dev-bounds="on"] aside:not([data-dev-hud="true"]),
+html[data-dev-bounds="on"] article:not([data-dev-hud="true"]),
+html[data-dev-bounds="on"] main:not([data-dev-hud="true"]) {
+  outline: 1.5px solid rgba(14, 165, 233, 0.72) !important;
+  outline-offset: -1px;
+}
+html[data-dev-bounds="on"] div:not([data-dev-hud="true"] *):not([data-dev-hud="true"]) {
+  outline: 1px dashed rgba(139, 92, 246, 0.38) !important;
+  outline-offset: -1px;
+}
+html[data-dev-bounds="on"] button:not([data-dev-hud="true"] *),
+html[data-dev-bounds="on"] a:not([data-dev-hud="true"] *),
+html[data-dev-bounds="on"] input:not([data-dev-hud="true"] *),
+html[data-dev-bounds="on"] select:not([data-dev-hud="true"] *),
+html[data-dev-bounds="on"] textarea:not([data-dev-hud="true"] *) {
+  outline: 1.5px solid rgba(245, 158, 11, 0.78) !important;
+  outline-offset: -1px;
+}
+html[data-dev-bounds="on"] h1,
+html[data-dev-bounds="on"] h2,
+html[data-dev-bounds="on"] h3,
+html[data-dev-bounds="on"] p {
+  outline: 1px dotted rgba(16, 185, 129, 0.5) !important;
+}

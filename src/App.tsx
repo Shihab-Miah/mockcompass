@@ -26,6 +26,9 @@ const ReadingPlayer = lazy(() => import('./components/ReadingPlayer').then((m) =
 const SkillLibraryView = lazy(() => import('./components/SkillLibraryView').then((m) => ({ default: m.SkillLibraryView })));
 const SpeakingSimulator = lazy(() => import('./components/SpeakingSimulator').then((m) => ({ default: m.SpeakingSimulator })));
 const TypingTestModal = lazy(() => import('./components/TypingTestModal').then((m) => ({ default: m.TypingTestModal })));
+const DevLabModal = lazy(() => import('./components/DevLab').then((m) => ({ default: m.DevLabModal })));
+const DevBoundsOverlay = lazy(() => import('./components/DevLab').then((m) => ({ default: m.DevBoundsOverlay })));
+const DevNetworkDrawer = lazy(() => import('./components/DevLab').then((m) => ({ default: m.DevNetworkDrawer })));
 const VocabNotebook = lazy(() => import('./components/VocabNotebook').then((m) => ({ default: m.VocabNotebook })));
 const WritingWorkspace = lazy(() => import('./components/WritingWorkspace').then((m) => ({ default: m.WritingWorkspace })));
 import type {
@@ -82,7 +85,18 @@ export function App() {
   const [skillError, setSkillError] = useState<string | null>(null);
 
   const [typingTestOpen, setTypingTestOpen] = useState(false);
+  const [devLabOpen, setDevLabOpen] = useState(false);
+  const [devBoundsOn, setDevBoundsOn] = useState(false);
+  const [devInspectorOn, setDevInspectorOn] = useState(false);
+  const [cheatToast, setCheatToast] = useState<string | null>(null);
+  const cheatTimerRef = useRef<number | null>(null);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
+
+  const triggerCheatToast = useCallback((msg: string) => {
+    setCheatToast(msg);
+    if (cheatTimerRef.current) window.clearTimeout(cheatTimerRef.current);
+    cheatTimerRef.current = window.setTimeout(() => setCheatToast(null), 2800);
+  }, []);
 
   // Global copy guard across ALL readable text on the site:
   // 1st attempt is blocked ("Can't copy content"); 2nd+ attempt IS ALLOWED with a study-only warning.
@@ -472,6 +486,8 @@ export function App() {
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((s) => !s)}
         onOpenTypingTest={handleOpenTypingTest}
+        onOpenDevLab={() => setDevLabOpen(true)}
+        devActive={devBoundsOn || devInspectorOn}
         isInTest={SKILL_VIEWS.has(activeView) && skillPageMode === 'player'}
       />
 
@@ -693,6 +709,93 @@ export function App() {
             soundEnabled={soundEnabled}
           />
         </Suspense>
+      )}
+
+      {devLabOpen && (
+        <Suspense fallback={null}>
+          <DevLabModal
+            open
+            onClose={() => setDevLabOpen(false)}
+            boundsOn={devBoundsOn}
+            onToggleBounds={() => setDevBoundsOn((v) => !v)}
+            inspectorOn={devInspectorOn}
+            onToggleInspector={() => setDevInspectorOn((v) => !v)}
+            onCheatToast={triggerCheatToast}
+            cheats={{
+              setVisitDays,
+              setTargetBand,
+              setAttempts,
+              clearAttempts: () => setAttempts([]),
+              resetVisitDaysToToday: () => {
+                const now = new Date();
+                const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                setVisitDays([todayKey]);
+              },
+              addSampleNotesAndVocab: () => {
+                setNotes((prev) => [
+                  {
+                    id: `dev-note-${Date.now()}`,
+                    title: 'Task 1 Overview Tip',
+                    body: 'Always summarize main trends, peaks, and ties without listing every single number.',
+                    tag: 'writing',
+                    updatedAt: Date.now(),
+                  },
+                  ...prev,
+                ]);
+                setVocabCards((prev) =>
+                  prev.some((c) => c.word.toLowerCase() === 'trajectory')
+                    ? prev
+                    : [
+                        {
+                          id: `dev-vocab-${Date.now()}`,
+                          word: 'trajectory',
+                          definition: 'the path followed by a trend or figure over time',
+                          contextSentence: 'Healthcare showed an upward trajectory throughout the period.',
+                          sourceLabel: 'Dev Cheat',
+                          reps: 0,
+                          intervalDays: 0,
+                          ease: 2.5,
+                          dueAt: Date.now(),
+                        },
+                        ...prev,
+                      ]
+                );
+              },
+              unlockBook21Visited: () => {
+                setVisitedList((prev) => {
+                  const add = [
+                    'ac-s21-t1-listening-p1',
+                    'ac-s21-t1-reading-p1',
+                    'ac-s21-t1-writing-p1',
+                    'ac-s21-t1-speaking-p1',
+                  ];
+                  return Array.from(new Set([...prev, ...add]));
+                });
+              },
+            }}
+          />
+        </Suspense>
+      )}
+
+      {devBoundsOn && (
+        <Suspense fallback={null}>
+          <DevBoundsOverlay enabled onDisable={() => setDevBoundsOn(false)} />
+        </Suspense>
+      )}
+
+      {devInspectorOn && (
+        <Suspense fallback={null}>
+          <DevNetworkDrawer enabled onClose={() => setDevInspectorOn(false)} />
+        </Suspense>
+      )}
+
+      {cheatToast && (
+        <div
+          role="status"
+          className="fixed left-1/2 top-16 z-[80] -translate-x-1/2 rounded-xl border border-emerald-500 bg-slate-950/95 px-4 py-2 font-mono text-xs font-extrabold tracking-wider text-emerald-300 shadow-2xl"
+        >
+          {cheatToast}
+        </div>
       )}
 
       {/* Global Anti-Copy Popup (1st blocked, 2nd+ allowed with warning) */}

@@ -306,10 +306,112 @@ export function HomeView({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
-      {/* Top Split: Left = Hero + "Test Your Skills" 4 cards | Right = Vertical Monthly Streak Widget (exact top-to-bottom alignment!) */}
-      <div className="grid gap-4 lg:grid-cols-[1fr_296px] lg:items-stretch">
-        {/* Left Column */}
-        <div className="flex min-w-0 flex-col">
+      {/* Top Split: Left = Vertical Monthly Streak Widget | Right = Hero + "Test Your Skills" 4 cards (exact top-to-bottom alignment!) */}
+      <div className="grid gap-4 lg:grid-cols-[296px_1fr] lg:items-stretch">
+        {/* Left Column on PC/Laptop (stacks cleanly below on mobile): Vertical Duolingo-Style Streak Calendar */}
+        <aside
+          aria-label="Daily visit streak and monthly calendar"
+          className="mc-card mc-enter order-2 flex flex-col justify-between rounded-2xl p-4 lg:order-1"
+          style={{
+            backgroundImage:
+              'linear-gradient(165deg, var(--mc-surface) 0%, var(--mc-surface-muted) 56%, var(--mc-brass-soft) 100%)',
+            borderColor: 'color-mix(in srgb, var(--mc-brand) 32%, var(--mc-border))',
+          }}
+        >
+          {/* Top: Animated Compass Mascot + Days Visited Headline + Motivation */}
+          <div>
+            <div className="flex items-center gap-3">
+              <CompassMascotSvg />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-display text-3xl font-extrabold leading-none" style={{ color: '#9a2a00' }}>
+                    {calendarInfo.totalVisited}
+                  </span>
+                  <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: '#b45309' }}>
+                    {calendarInfo.totalVisited === 1 ? 'Day Visited' : 'Days Visited'}
+                  </span>
+                </div>
+                <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
+                  🔥 {calendarInfo.streak}-day streak
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-2.5 text-xs font-semibold leading-snug" style={{ color: 'var(--mc-text)' }}>
+              {calendarInfo.motivation}
+            </p>
+
+            {/* Daily Goal Ember Progress Bar */}
+            <div className="mt-3">
+              <div className="flex items-center justify-between font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+                <span>Today&apos;s goal</span>
+                <span>{summary.todayMinutes} / 60 min</span>
+              </div>
+              <div
+                className="mt-1 h-2.5 w-full overflow-hidden rounded-full p-0.5"
+                style={{ backgroundColor: '#3a1608', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}
+              >
+                <div className="mc-fire-fill h-full rounded-full transition-all duration-700" style={{ width: `${dailyGoalPct}%` }} />
+              </div>
+            </div>
+          </div>
+
+          {/* Middle: Monthly Calendar Grid (Fire on visited days, normal numbers otherwise) */}
+          <div
+            className="mt-3.5 rounded-xl border p-2.5"
+            style={{ backgroundColor: 'color-mix(in srgb, var(--mc-surface) 88%, transparent)', borderColor: 'var(--mc-border)' }}
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                {calendarInfo.monthName}
+              </span>
+              <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+                {calendarInfo.monthVisitedCount}/{calendarInfo.daysInMonth} days
+              </span>
+            </div>
+
+            <div className="grid grid-cols-7 gap-1 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              {DAY_LABELS.map((lbl, idx) => (
+                <span key={idx} className="pb-0.5">
+                  {lbl}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-0.5 grid grid-cols-7 gap-1 text-center">
+              {calendarInfo.cells.map((cell, idx) => {
+                if (!cell) return <span key={`empty-${idx}`} aria-hidden="true" className="h-7" />;
+                return (
+                  <div
+                    key={cell.key}
+                    title={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ' — Visited!' : ''}`}
+                    aria-label={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ', visited' : ''}`}
+                    className="font-mono-num flex h-7 items-center justify-center rounded-lg text-[11px] font-bold transition"
+                    style={{
+                      backgroundColor: cell.visited
+                        ? 'rgba(249, 115, 22, 0.14)'
+                        : cell.isToday
+                          ? 'var(--mc-surface-muted)'
+                          : 'transparent',
+                      border: cell.isToday ? '1.5px solid var(--mc-brand)' : '1px solid transparent',
+                      color: cell.isFuture ? 'color-mix(in srgb, var(--mc-muted) 48%, transparent)' : 'var(--mc-text)',
+                    }}
+                  >
+                    {cell.visited ? <MiniFlameSvg isToday={cell.isToday} /> : cell.day}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Footer Micro-Stat */}
+          <p className="mt-2.5 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            {summary.totalAttempts} module{summary.totalAttempts === 1 ? '' : 's'} completed · Fire marks every visit
+          </p>
+        </aside>
+
+        {/* Right Column on PC/Laptop (first on mobile) */}
+        <div className="order-1 flex min-w-0 flex-col lg:order-2">
           {/* Compact Sunrise Hero + Integrated Resume Session Pill + Motivating Goal Ring */}
           <section
             className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-5 xl:grid-cols-[1fr_auto] xl:items-center"
@@ -510,108 +612,6 @@ export function HomeView({
         />
       </section>
       </div>
-
-      {/* Right Column: Vertical Duolingo-Style Compass Mascot & Monthly Fire Calendar Widget */}
-      <aside
-        aria-label="Daily visit streak and monthly calendar"
-        className="mc-card mc-enter flex flex-col justify-between rounded-2xl p-4"
-        style={{
-          backgroundImage:
-            'linear-gradient(165deg, var(--mc-surface) 0%, var(--mc-surface-muted) 56%, var(--mc-brass-soft) 100%)',
-          borderColor: 'color-mix(in srgb, var(--mc-brand) 32%, var(--mc-border))',
-        }}
-      >
-        {/* Top: Animated Compass Mascot + Days Visited Headline + Motivation */}
-        <div>
-          <div className="flex items-center gap-3">
-            <CompassMascotSvg />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-display text-3xl font-extrabold leading-none" style={{ color: '#9a2a00' }}>
-                  {calendarInfo.totalVisited}
-                </span>
-                <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: '#b45309' }}>
-                  {calendarInfo.totalVisited === 1 ? 'Day Visited' : 'Days Visited'}
-                </span>
-              </div>
-              <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
-                🔥 {calendarInfo.streak}-day streak
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-2.5 text-xs font-semibold leading-snug" style={{ color: 'var(--mc-text)' }}>
-            {calendarInfo.motivation}
-          </p>
-
-          {/* Daily Goal Ember Progress Bar */}
-          <div className="mt-3">
-            <div className="flex items-center justify-between font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
-              <span>Today&apos;s goal</span>
-              <span>{summary.todayMinutes} / 60 min</span>
-            </div>
-            <div
-              className="mt-1 h-2.5 w-full overflow-hidden rounded-full p-0.5"
-              style={{ backgroundColor: '#3a1608', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}
-            >
-              <div className="mc-fire-fill h-full rounded-full transition-all duration-700" style={{ width: `${dailyGoalPct}%` }} />
-            </div>
-          </div>
-        </div>
-
-        {/* Middle: Monthly Calendar Grid (Fire on visited days, normal numbers otherwise) */}
-        <div
-          className="mt-3.5 rounded-xl border p-2.5"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--mc-surface) 88%, transparent)', borderColor: 'var(--mc-border)' }}
-        >
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
-              {calendarInfo.monthName}
-            </span>
-            <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-brand)' }}>
-              {calendarInfo.monthVisitedCount}/{calendarInfo.daysInMonth} days
-            </span>
-          </div>
-
-          <div className="grid grid-cols-7 gap-1 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
-            {DAY_LABELS.map((lbl, idx) => (
-              <span key={idx} className="pb-0.5">
-                {lbl}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-0.5 grid grid-cols-7 gap-1 text-center">
-            {calendarInfo.cells.map((cell, idx) => {
-              if (!cell) return <span key={`empty-${idx}`} aria-hidden="true" className="h-7" />;
-              return (
-                <div
-                  key={cell.key}
-                  title={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ' — Visited!' : ''}`}
-                  aria-label={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ', visited' : ''}`}
-                  className="font-mono-num flex h-7 items-center justify-center rounded-lg text-[11px] font-bold transition"
-                  style={{
-                    backgroundColor: cell.visited
-                      ? 'rgba(249, 115, 22, 0.14)'
-                      : cell.isToday
-                        ? 'var(--mc-surface-muted)'
-                        : 'transparent',
-                    border: cell.isToday ? '1.5px solid var(--mc-brand)' : '1px solid transparent',
-                    color: cell.isFuture ? 'color-mix(in srgb, var(--mc-muted) 48%, transparent)' : 'var(--mc-text)',
-                  }}
-                >
-                  {cell.visited ? <MiniFlameSvg isToday={cell.isToday} /> : cell.day}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Footer Micro-Stat */}
-        <p className="mt-2.5 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
-          {summary.totalAttempts} module{summary.totalAttempts === 1 ? '' : 's'} completed · Fire marks every visit
-        </p>
-      </aside>
       </div>
 
       {/* IELTS BOOK Library (2×2 Test 1–4 Grid with 4-Skill Tiles & Visited Highlight) */}

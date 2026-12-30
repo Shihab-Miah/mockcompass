@@ -11,6 +11,7 @@ import {
   PenLine,
   SlidersHorizontal,
   Sun,
+  Terminal,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -42,6 +43,8 @@ interface HeaderProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenTypingTest: () => void;
+  onOpenDevLab?: () => void;
+  devActive?: boolean;
   isInTest?: boolean;
 }
 
@@ -77,6 +80,8 @@ export function Header({
   soundEnabled,
   onToggleSound,
   onOpenTypingTest,
+  onOpenDevLab,
+  devActive = false,
   isInTest = false,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -263,6 +268,23 @@ export function Header({
           >
             <Keyboard className="h-4 w-4" />
           </button>
+
+          {onOpenDevLab && (
+            <button
+              type="button"
+              onClick={onOpenDevLab}
+              aria-label="Open developer testing lab"
+              title="Developer Testing Lab (Cheat codes, Layout Bounds & Network Inspector)"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-85"
+              style={{
+                borderColor: devActive ? '#0284c7' : 'var(--mc-border)',
+                color: devActive ? '#ffffff' : 'var(--mc-muted)',
+                backgroundColor: devActive ? '#0284c7' : 'transparent',
+              }}
+            >
+              <Terminal className="h-4 w-4" />
+            </button>
+          )}
 
           <div className="relative" ref={menuRef}>
             <button
