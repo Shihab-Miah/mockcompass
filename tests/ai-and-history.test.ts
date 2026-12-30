@@ -529,3 +529,34 @@ test('detectModelSampleCopy flags copied Band 8 model samples and sets task1 / b
     globalThis.fetch = origFetch;
   }
 });
+
+test('parseWritingEvaluation and parseSpeakingEvaluation fall back to official mean when overall_band is null or zero', () => {
+  const w = parseWritingEvaluation(
+    JSON.stringify({
+      overall_band: null,
+      criteria: {
+        grammatical_range_and_accuracy: { band: 8.0, feedback: 'Accurate.', evidence: [] },
+        lexical_resource: { band: 8.0, feedback: 'Wide range.', evidence: [] },
+        coherence_and_cohesion: { band: 8.0, feedback: 'Cohesive.', evidence: [] },
+        task_achievement_or_response: { band: 4.0, feedback: 'Wrong chart sector.', evidence: [] },
+      },
+    })
+  );
+  assert.equal(w.overall_band, 7.0); // (8+8+8+4)/4 = 7.0
+
+  const m = computeSpeakingMetrics('I really enjoy travelling because it exposes me to different perspectives.', 20);
+  const s = parseSpeakingEvaluation(
+    JSON.stringify({
+      overall_band: 0,
+      criteria: {
+        fluency_and_cohesion: { band: 7.5, feedback: '' },
+        fluency_and_coherence: { band: 7.5, feedback: 'Smooth.' },
+        lexical_resource: { band: 7.0, feedback: 'Good.' },
+        grammatical_range_and_accuracy: { band: 7.5, feedback: 'Strong.' },
+        pronunciation_estimated: { band: 7.0, feedback: 'Clear cues.' },
+      },
+    }),
+    m
+  );
+  assert.equal(s.overall_band, 7.5); // (7.5+7.0+7.5+7.0)/4 = 7.25 -> 7.5
+});

@@ -47,6 +47,9 @@ interface HeaderProps {
   onOpenDevLab?: () => void;
   devActive?: boolean;
   isInTest?: boolean;
+  testContextLabel?: string;
+  testContextAccent?: string;
+  testContextSoft?: string;
 }
 
 const CORE_DOCK_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
@@ -84,6 +87,9 @@ export function Header({
   onOpenDevLab,
   devActive = false,
   isInTest = false,
+  testContextLabel,
+  testContextAccent,
+  testContextSoft,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [scrolledCompact, setScrolledCompact] = useState(false);
@@ -161,7 +167,7 @@ export function Header({
       />
 
       <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-2">
-        <div className="flex min-w-0 shrink-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {/* Brand Logo stays at exact same position & size; floats in a refined glass pill when compact */}
           <button
             type="button"
@@ -203,22 +209,37 @@ export function Header({
             </span>
           </button>
 
-          {/* Jumpinto-style minimal "< Home" pill beside Logo when inside any active test */}
+          {/* Jumpinto-style minimal "< Home" pill + active Part/Passage/Task context pill beside Logo inside active tests */}
           {isInTest && (
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              aria-label="Back to Home"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-85"
-              style={{
-                borderColor: 'var(--mc-border)',
-                backgroundColor: 'var(--mc-surface-muted)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Home</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                aria-label="Back to Home"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-85"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-surface-muted)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Home</span>
+              </button>
+              {testContextLabel && (
+                <span
+                  title={testContextLabel}
+                  className="inline-flex min-w-0 max-w-[155px] shrink items-center truncate rounded-full border px-2.5 py-1 text-[11px] font-extrabold sm:max-w-[260px] sm:text-xs"
+                  style={{
+                    borderColor: testContextAccent ?? 'var(--mc-border)',
+                    backgroundColor: testContextSoft ?? 'var(--mc-surface-muted)',
+                    color: testContextAccent ?? 'var(--mc-text)',
+                  }}
+                >
+                  {testContextLabel}
+                </span>
+              )}
+            </>
           )}
         </div>
 

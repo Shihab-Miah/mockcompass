@@ -355,17 +355,17 @@ export function WritingWorkspace({
   const ringC = 2 * Math.PI * ringR;
   const ringOff = ringC - (ringPct / 100) * ringC;
 
-  const renderTaskSwitcher = (placement: 'top' | 'bottom') => (
+  const renderTaskSwitcher = () => (
     <div
       className="flex flex-wrap items-center gap-2"
       role="tablist"
-      aria-label={`Writing tasks (${placement})`}
+      aria-label="Writing tasks"
     >
       {tasks.map((t) => {
         const active = t.task === activeTaskNum;
         return (
           <button
-            key={`${placement}-${t.id}`}
+            key={`top-${t.id}`}
             role="tab"
             type="button"
             aria-selected={active}
@@ -385,10 +385,10 @@ export function WritingWorkspace({
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:pb-20">
       {/* Top Studio Toolbar: Task Switcher (always visible bg on both) + Auto-started Timer + Clear */}
       <div className="mc-card mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
-        {renderTaskSwitcher('top')}
+        {renderTaskSwitcher()}
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -706,122 +706,129 @@ export function WritingWorkspace({
               color: 'var(--mc-text)',
             }}
           />
-
-          {/* Compact Status + Task 1/2 Primary Action Buttons */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {aiResult && activeTaskNum === 1 && aiResult.meta && (
-                aiResult.meta.usedChartFacts || aiResult.meta.usedImage ? (
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
-                    style={{
-                      backgroundColor: 'var(--mc-reading-soft)',
-                      borderColor: 'var(--mc-reading)',
-                      color: 'var(--mc-reading)',
-                    }}
-                  >
-                    <CheckCircle2 className="h-3 w-3" />
-                    Chart verified
-                  </span>
-                ) : (
-                  <span
-                    title="Scored from the written prompt and essay."
-                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
-                    style={{
-                      backgroundColor: 'var(--mc-brass-soft)',
-                      borderColor: 'var(--mc-brass)',
-                      color: 'var(--mc-text)',
-                    }}
-                  >
-                    <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
-                    Prompt &amp; essay review
-                  </span>
-                )
-              )}
-              {aiLoading && (
-                <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-brand)' }}>
-                  Preparing review…
-                </span>
-              )}
-            </div>
-
-            <div className="ml-auto flex flex-wrap items-center gap-2">
-              {submitted ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={handleViewReview}
-                    className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
-                    style={{ backgroundColor: 'var(--mc-brand)' }}
-                  >
-                    <ClipboardCheck className="h-3.5 w-3.5" />
-                    <span>
-                      {aiResult ? `View Review (Band ${aiResult.overall_band.toFixed(1)})` : 'View Review'}
-                    </span>
-                  </button>
-                  {activeTaskNum === 1 && nextTask && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTaskNum(2)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-90"
-                      style={{
-                        borderColor: 'var(--mc-writing)',
-                        backgroundColor: 'var(--mc-writing-soft)',
-                        color: 'var(--mc-writing)',
-                      }}
-                    >
-                      <span>Go to Next Task</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </>
-              ) : activeTaskNum === 1 ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => handleSubmitAndRequestReview(false)}
-                    className="rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
-                    style={{ backgroundColor: 'var(--mc-writing)' }}
-                  >
-                    Unlock Review
-                  </button>
-                  {nextTask && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTaskNum(2)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-extrabold transition hover:opacity-90"
-                      style={{
-                        borderColor: 'var(--mc-border)',
-                        backgroundColor: 'var(--mc-surface-muted)',
-                        color: 'var(--mc-text)',
-                      }}
-                    >
-                      <span>Go to Next Task</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handleSubmitAndRequestReview(false)}
-                  className="rounded-xl px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
-                  style={{ backgroundColor: 'var(--mc-writing)' }}
-                >
-                  Submit
-                </button>
-              )}
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Bottom Task Switcher (always visible backgrounds on BOTH tasks) */}
-      <div className="mc-card mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
-        {renderTaskSwitcher('bottom')}
-        <p className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
-          Task {activeTaskNum} of {tasks.length} · {words} words written
-        </p>
+      {/* Slim Pinned Bottom Action Dock (mirrors Listening & Reading docks on desktop; duplicate Task 1/2 removed) */}
+      <div
+        role="region"
+        aria-label="Writing review and task actions"
+        className="mt-4 rounded-2xl border backdrop-blur-md md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:rounded-none md:border-x-0 md:border-b-0 md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--mc-surface) 96%, transparent)',
+          borderColor: 'var(--mc-border)',
+        }}
+      >
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              Task {activeTaskNum} of {tasks.length} · {words} words written
+            </span>
+
+            {aiResult && activeTaskNum === 1 && aiResult.meta && (
+              aiResult.meta.usedChartFacts || aiResult.meta.usedImage ? (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--mc-reading-soft)',
+                    borderColor: 'var(--mc-reading)',
+                    color: 'var(--mc-reading)',
+                  }}
+                >
+                  <CheckCircle2 className="h-3 w-3" />
+                  Chart verified
+                </span>
+              ) : (
+                <span
+                  title="Scored from the written prompt and essay."
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--mc-brass-soft)',
+                    borderColor: 'var(--mc-brass)',
+                    color: 'var(--mc-text)',
+                  }}
+                >
+                  <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
+                  Prompt &amp; essay review
+                </span>
+              )
+            )}
+
+            {aiLoading && (
+              <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+                Preparing review…
+              </span>
+            )}
+          </div>
+
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            {submitted ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleViewReview}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-brand)' }}
+                >
+                  <ClipboardCheck className="h-3.5 w-3.5" />
+                  <span>
+                    {aiResult ? `View Review (Band ${aiResult.overall_band.toFixed(1)})` : 'View Review'}
+                  </span>
+                </button>
+                {activeTaskNum === 1 && nextTask && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTaskNum(2)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition hover:opacity-90"
+                    style={{
+                      borderColor: 'var(--mc-writing)',
+                      backgroundColor: 'var(--mc-writing-soft)',
+                      color: 'var(--mc-writing)',
+                    }}
+                  >
+                    <span>Go to Next Task</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </>
+            ) : activeTaskNum === 1 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleSubmitAndRequestReview(false)}
+                  className="rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-writing)' }}
+                >
+                  Unlock Review
+                </button>
+                {nextTask && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTaskNum(2)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-1.5 text-xs font-extrabold transition hover:opacity-90"
+                    style={{
+                      borderColor: 'var(--mc-border)',
+                      backgroundColor: 'var(--mc-surface-muted)',
+                      color: 'var(--mc-text)',
+                    }}
+                  >
+                    <span>Go to Next Task</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleSubmitAndRequestReview(false)}
+                className="rounded-xl px-5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                style={{ backgroundColor: 'var(--mc-writing)' }}
+              >
+                Submit
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Task 1 Chart Zoom Lightbox (with + / - controls too) */}

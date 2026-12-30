@@ -6,6 +6,7 @@
  * Works identically in Node (Vite proxy + tests), Edge/Workers, and Browser UI.
  */
 
+export const AI_TEXT_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b';
 export const AI_PRIMARY_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 export const AI_FALLBACK_TEXT_MODEL = 'nvidia/nemotron-3.5-lightning-30b-a3b';
 
@@ -303,7 +304,13 @@ export function parseWritingEvaluation(rawText: string): WritingEvaluationResult
   const gra = readCrit('grammatical_range_and_accuracy');
 
   const computedOverall = roundOfficialBandAverage([ta.band, cc.band, lr.band, gra.band]);
-  const reportedOverall = obj.overall_band !== undefined ? clampHalfBand(obj.overall_band, computedOverall) : computedOverall;
+  const hasReportedOverall =
+    obj.overall_band !== null &&
+    obj.overall_band !== undefined &&
+    obj.overall_band !== '' &&
+    Number.isFinite(Number(obj.overall_band)) &&
+    Number(obj.overall_band) > 0;
+  const reportedOverall = hasReportedOverall ? clampHalfBand(obj.overall_band, computedOverall) : computedOverall;
 
   const rawCorrections = Array.isArray(obj.line_by_line_corrections) ? obj.line_by_line_corrections : [];
   const lineByLine: WritingCorrection[] = rawCorrections
@@ -374,7 +381,13 @@ export function parseSpeakingEvaluation(
   );
 
   const computedOverall = roundOfficialBandAverage([fc.band, lr.band, gra.band, pr.band]);
-  const reportedOverall = obj.overall_band !== undefined ? clampHalfBand(obj.overall_band, computedOverall) : computedOverall;
+  const hasReportedOverall =
+    obj.overall_band !== null &&
+    obj.overall_band !== undefined &&
+    obj.overall_band !== '' &&
+    Number.isFinite(Number(obj.overall_band)) &&
+    Number(obj.overall_band) > 0;
+  const reportedOverall = hasReportedOverall ? clampHalfBand(obj.overall_band, computedOverall) : computedOverall;
 
   const dm = (obj.delivery_metrics && typeof obj.delivery_metrics === 'object'
     ? obj.delivery_metrics

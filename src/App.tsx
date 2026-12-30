@@ -81,6 +81,7 @@ export function App() {
   const [selectedSeries, setSelectedSeries] = usePersistentState<number>('mockcompass:v2:series', 1);
   const [selectedTest, setSelectedTest] = usePersistentState<number>('mockcompass:v2:test', 1);
   const [launchPart, setLaunchPart] = useState<number>(1);
+  const [activePlayerPart, setActivePlayerPart] = useState<number>(1);
   const [reloadTick, setReloadTick] = useState(0);
 
   const [liveListening, setLiveListening] = useState<NormalizedListeningPart[] | null>(null);
@@ -280,6 +281,7 @@ export function App() {
       setSelectedSeries(series);
       setSelectedTest(test);
       setLaunchPart(part);
+      setActivePlayerPart(part);
       markPartVisited(series, test, skill, part);
       navigate(skill, 'player');
     },
@@ -295,6 +297,7 @@ export function App() {
       setSelectedTest(Number(match[2]));
     }
     setLaunchPart(lastSession.part || 1);
+    setActivePlayerPart(lastSession.part || 1);
     navigate(lastSession.skill, 'player');
   }, [lastSession, navigate, setSelectedSeries, setSelectedTest, setSourceMode]);
 
@@ -383,19 +386,31 @@ export function App() {
   );
 
   const handleListeningUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('listening', `Listening · ${activeTestLabel}`, p, a, t),
+    (p: number, a: number, t: number) => {
+      setActivePlayerPart(p);
+      updateSession('listening', `Listening · ${activeTestLabel}`, p, a, t);
+    },
     [updateSession, activeTestLabel]
   );
   const handleReadingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('reading', `Reading · ${activeTestLabel}`, p, a, t),
+    (p: number, a: number, t: number) => {
+      setActivePlayerPart(p);
+      updateSession('reading', `Reading · ${activeTestLabel}`, p, a, t);
+    },
     [updateSession, activeTestLabel]
   );
   const handleWritingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('writing', `Writing · ${activeTestLabel}`, p, a, t),
+    (p: number, a: number, t: number) => {
+      setActivePlayerPart(p);
+      updateSession('writing', `Writing · ${activeTestLabel}`, p, a, t);
+    },
     [updateSession, activeTestLabel]
   );
   const handleSpeakingUpdate = useCallback(
-    (p: number, a: number, t: number) => updateSession('speaking', `Speaking · ${activeTestLabel}`, p, a, t),
+    (p: number, a: number, t: number) => {
+      setActivePlayerPart(p);
+      updateSession('speaking', `Speaking · ${activeTestLabel}`, p, a, t);
+    },
     [updateSession, activeTestLabel]
   );
 
@@ -473,6 +488,51 @@ export function App() {
     </div>
   ) : null;
 
+  const isInActiveTest = SKILL_VIEWS.has(activeView) && skillPageMode === 'player';
+
+  const headerTestContext = useMemo<{ label: string; accent: string; soft: string } | null>(() => {
+    if (!isInActiveTest) return null;
+    if (activeView === 'listening') {
+      const list = useLiveGithub ? (liveListening ?? []) : ORIGINAL_FULL_TEST.listening;
+      const partObj = list.find((p) => p.partNumber === activePlayerPart);
+      const qNums = partObj?.questions.map((q) => q.number) ?? [];
+      const range =
+        qNums.length > 0 ? ` · Q${Math.min(...qNums)}–${Math.max(...qNums)}` : '';
+      return {
+        label: `Part ${activePlayerPart}${range}`,
+        accent: 'var(--mc-listening)',
+        soft: 'var(--mc-listening-soft)',
+      };
+    }
+    if (activeView === 'reading') {
+      const list = useLiveGithub ? (liveReading ?? []) : ORIGINAL_FULL_TEST.reading;
+      const partObj = list.find((p) => p.partNumber === activePlayerPart);
+      const rawRange = partObj?.rangeLabel?.trim() ?? '';
+      const range = rawRange
+        ? ` · ${rawRange.startsWith('Q') ? rawRange : `Q${rawRange}`}`
+        : '';
+      return {
+        label: `Passage ${activePlayerPart}${range}`,
+        accent: 'var(--mc-reading)',
+        soft: 'var(--mc-reading-soft)',
+      };
+    }
+    if (activeView === 'writing') {
+      const taskNum = activePlayerPart === 2 ? 2 : 1;
+      return {
+        label: `Task ${taskNum}`,
+        accent: 'var(--mc-writing)',
+        soft: 'var(--mc-writing-soft)',
+      };
+    }
+    const speakPart = activePlayerPart === 2 || activePlayerPart === 3 ? activePlayerPart : 1;
+    return {
+      label: `Part ${speakPart}`,
+      accent: 'var(--mc-speaking)',
+      soft: 'var(--mc-speaking-soft)',
+    };
+  }, [isInActiveTest, activeView, activePlayerPart, useLiveGithub, liveListening, liveReading]);
+
   return (
     <div className="min-h-screen pb-14 md:pb-0">
       <Header
@@ -489,7 +549,10 @@ export function App() {
         onOpenTypingTest={handleOpenTypingTest}
         onOpenDevLab={() => setDevLabOpen(true)}
         devActive={devBoundsOn || devInspectorOn}
-        isInTest={SKILL_VIEWS.has(activeView) && skillPageMode === 'player'}
+        isInTest={isInActiveTest}
+        testContextLabel={headerTestContext?.label}
+        testContextAccent={headerTestContext?.accent}
+        testContextSoft={headerTestContext?.soft}
       />
 
       <RightToolRail
