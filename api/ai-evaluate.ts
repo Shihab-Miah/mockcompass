@@ -1,6 +1,11 @@
 /**
  * Portable Edge / Serverless handler (Cloudflare Workers, Vercel Edge Functions, Deno, Bun)
- * for POST /api/ai/evaluate with automatic dual-key rotation and locked CORS.
+ * for POST /api/ai/evaluate with:
+ *  - Automatic dual-key rotation (NVIDIA_API_KEY_1 <-> NVIDIA_API_KEY_2)
+ *  - Strict Origin enforcement (403 on missing/unlisted Origin)
+ *  - Content-Type enforcement (415) & streaming body-size cap before JSON parse (413)
+ *  - Hashed-IP dual-layer rate limiting (in-isolate + Edge Cache API persistence) -> 429 + Retry-After
+ *  - Hardened security response headers (no-store, nosniff, no-referrer)
  *
  * Store secrets strictly as encrypted server environment variables (NEVER VITE_* or git!):
  *   NVIDIA_API_KEY_1, NVIDIA_API_KEY_2 (or comma-separated NVIDIA_API_KEYS, or single NVIDIA_API_KEY)
@@ -22,15 +27,57 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:4173',
 ]);
 
-function corsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get('Origin') ?? '';
-  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://shihab-miah.github.io';
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+// Fits <= 2.5 MB Task 1 base64 image + essay + prompt while blocking oversized floods.
+export const MAX_BODY_BYTES = 2_600_000;
+export const BURST_LIMIT = 4; // max requests per IP per 60s
+export const BURST_WINDOW_MS = 60_000;
+export const WINDOW_LIMIT = 12; // max requests per IP per 10 min
+export const LONG_WINDOW_MS = 600_000;
+const MAX_TRACKED_IPS = 5_000;
+
+const ipHits = new Map<string, number[]>();
+
+/** Clears in-memory rate limit buckets (used by unit tests only). */
+export function __resetRateLimitForTests(): void {
+  ipHits.clear();
+}
+
+function getAllowedOrigin(request: Request): string | null {
+  const origin = request.headers.get('Origin');
+  if (!origin) return null;
+  return ALLOWED_ORIGINS.has(origin) ? origin : null;
+}
+
+function baseHeaders(allowedOrigin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store',
+    'Referrer-Policy': 'no-referrer',
     Vary: 'Origin',
   };
+  if (allowedOrigin) {
+    headers['Access-Control-Allow-Origin'] = allowedOrigin;
+    headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+    headers['Access-Control-Allow-Headers'] = 'Content-Type';
+    headers['Access-Control-Max-Age'] = '600';
+  }
+  return headers;
+}
+
+function jsonResponse(
+  status: number,
+  payload: Record<string, unknown>,
+  allowedOrigin: string | null,
+  extraHeaders?: Record<string, string>
+): Response {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      ...baseHeaders(allowedOrigin),
+      'Content-Type': 'application/json',
+      ...extraHeaders,
+    },
+  });
 }
 
 function collectKeys(env?: EvalEnv): string[] {
@@ -43,32 +90,199 @@ function collectKeys(env?: EvalEnv): string[] {
   ]);
 }
 
-export default async function handler(request: Request, env?: EvalEnv): Promise<Response> {
-  const cors = corsHeaders(request);
-  if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: cors });
+function getClientIp(request: Request): string {
+  const cfIp = request.headers.get('CF-Connecting-IP')?.trim();
+  if (cfIp) return cfIp;
+  const xff = request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim();
+  if (xff) return xff;
+  return 'unknown';
+}
+
+async function hashIp(rawIp: string): Promise<string> {
+  const data = new TextEncoder().encode(`mc-eval-rl-v1:${rawIp}`);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 12)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+interface CfCacheLike {
+  match(req: Request | string): Promise<Response | undefined>;
+  put(req: Request | string, res: Response): Promise<void>;
+}
+
+function getEdgeCache(): CfCacheLike | null {
+  const maybeCaches = (globalThis as { caches?: { default?: CfCacheLike } }).caches;
+  return maybeCaches?.default ?? null;
+}
+
+async function checkAndRecordRateLimit(
+  request: Request
+): Promise<{ allowed: true } | { allowed: false; retryAfterSec: number }> {
+  const now = Date.now();
+  const cutoff = now - LONG_WINDOW_MS;
+  const ipHash = await hashIp(getClientIp(request));
+
+  // Merge in-isolate history + Edge Cache history (survives isolate restarts in the same POP).
+  const merged = new Set<number>();
+  const memExisting = ipHits.get(ipHash);
+  if (memExisting) {
+    for (const ts of memExisting) {
+      if (ts > cutoff) merged.add(ts);
+    }
   }
+
+  const cache = getEdgeCache();
+  const cacheUrl = `https://rate.mockcompass.internal/v1/${ipHash}`;
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheUrl);
+      if (hit) {
+        const cached = (await hit.json()) as unknown;
+        if (Array.isArray(cached)) {
+          for (const ts of cached) {
+            if (typeof ts === 'number' && ts > cutoff) merged.add(ts);
+          }
+        }
+      }
+    } catch {
+      // Cache read failures must not crash legitimate requests.
+    }
+  }
+
+  const timestamps = Array.from(merged).sort((a, b) => a - b);
+  const recentBurst = timestamps.filter((ts) => ts > now - BURST_WINDOW_MS);
+  if (recentBurst.length >= BURST_LIMIT) {
+    const oldestBurst = recentBurst[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldestBurst + BURST_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  if (timestamps.length >= WINDOW_LIMIT) {
+    const oldestWindow = timestamps[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldestWindow + LONG_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+
+  timestamps.push(now);
+  // Prevent unbounded memory growth inside long-lived isolates.
+  if (ipHits.size >= MAX_TRACKED_IPS && !ipHits.has(ipHash)) {
+    const oldestKey = ipHits.keys().next().value;
+    if (oldestKey !== undefined) ipHits.delete(oldestKey);
+  }
+  ipHits.set(ipHash, timestamps);
+
+  if (cache) {
+    try {
+      await cache.put(
+        cacheUrl,
+        new Response(JSON.stringify(timestamps), {
+          headers: {
+            'Content-Type': 'application/json',
+            'Cache-Control': `public, max-age=${Math.ceil(LONG_WINDOW_MS / 1000)}`,
+          },
+        })
+      );
+    } catch {
+      // Best-effort POP persistence; in-isolate map still enforces burst cap.
+    }
+  }
+
+  return { allowed: true };
+}
+
+async function readTextWithByteLimit(
+  request: Request,
+  maxBytes: number
+): Promise<{ ok: true; text: string } | { ok: false }> {
+  const lenHeader = request.headers.get('Content-Length');
+  if (lenHeader) {
+    const declared = Number(lenHeader);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false };
+    }
+  }
+
+  if (!request.body) {
+    const text = await request.text();
+    if (new TextEncoder().encode(text).byteLength > maxBytes) return { ok: false };
+    return { ok: true, text };
+  }
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { ok: true, text: new TextDecoder().decode(merged) };
+}
+
+export default async function handler(request: Request, env?: EvalEnv): Promise<Response> {
+  const allowedOrigin = getAllowedOrigin(request);
+
+  if (request.method === 'OPTIONS') {
+    if (!allowedOrigin) {
+      return jsonResponse(403, { error: 'FORBIDDEN_ORIGIN', message: 'Requests are only allowed from MockCompass.' }, null);
+    }
+    return new Response(null, { status: 204, headers: baseHeaders(allowedOrigin) });
+  }
+
   if (request.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'METHOD_NOT_ALLOWED', message: 'Use POST.' }), {
-      status: 405,
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse(405, { error: 'METHOD_NOT_ALLOWED', message: 'Use POST.' }, allowedOrigin, { Allow: 'POST, OPTIONS' });
+  }
+
+  if (!allowedOrigin) {
+    return jsonResponse(403, { error: 'FORBIDDEN_ORIGIN', message: 'Requests are only allowed from MockCompass.' }, null);
+  }
+
+  const contentType = request.headers.get('Content-Type') ?? '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return jsonResponse(415, { error: 'UNSUPPORTED_MEDIA_TYPE', message: 'Expected application/json.' }, allowedOrigin);
+  }
+
+  const bodyRead = await readTextWithByteLimit(request, MAX_BODY_BYTES);
+  if (!bodyRead.ok) {
+    return jsonResponse(413, { error: 'PAYLOAD_TOO_LARGE', message: 'Request payload is too large.' }, allowedOrigin);
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(bodyRead.text);
   } catch {
-    return new Response(JSON.stringify({ error: 'INVALID_JSON', message: 'Malformed JSON body.' }), {
-      status: 400,
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse(400, { error: 'INVALID_JSON', message: 'Malformed JSON body.' }, allowedOrigin);
+  }
+
+  const rl = await checkAndRecordRateLimit(request);
+  if (!rl.allowed) {
+    return jsonResponse(
+      429,
+      { error: 'RATE_LIMITED', message: 'Too many review requests. Please wait a minute and try again.' },
+      allowedOrigin,
+      { 'Retry-After': String(rl.retryAfterSec) }
+    );
   }
 
   const keys = collectKeys(env);
   const { status, body: out } = await handleAiEvaluate(body, keys);
-  return new Response(JSON.stringify(out), {
-    status,
-    headers: { ...cors, 'Content-Type': 'application/json' },
-  });
+  return jsonResponse(status, out, allowedOrigin);
 }

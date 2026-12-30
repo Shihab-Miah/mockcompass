@@ -608,15 +608,42 @@ var ALLOWED_ORIGINS = /* @__PURE__ */ new Set([
   "http://127.0.0.1:5173",
   "http://127.0.0.1:4173"
 ]);
-function corsHeaders(request) {
-  const origin = request.headers.get("Origin") ?? "";
-  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://shihab-miah.github.io";
-  return {
-    "Access-Control-Allow-Origin": allowOrigin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+var MAX_BODY_BYTES = 26e5;
+var BURST_LIMIT = 4;
+var BURST_WINDOW_MS = 6e4;
+var WINDOW_LIMIT = 12;
+var LONG_WINDOW_MS = 6e5;
+var MAX_TRACKED_IPS = 5e3;
+var ipHits = /* @__PURE__ */ new Map();
+function getAllowedOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return null;
+  return ALLOWED_ORIGINS.has(origin) ? origin : null;
+}
+function baseHeaders(allowedOrigin) {
+  const headers = {
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
     Vary: "Origin"
   };
+  if (allowedOrigin) {
+    headers["Access-Control-Allow-Origin"] = allowedOrigin;
+    headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type";
+    headers["Access-Control-Max-Age"] = "600";
+  }
+  return headers;
+}
+function jsonResponse(status, payload, allowedOrigin, extraHeaders) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      ...baseHeaders(allowedOrigin),
+      "Content-Type": "application/json",
+      ...extraHeaders
+    }
+  });
 }
 function collectKeys(env) {
   const p = typeof process !== "undefined" ? process.env : void 0;
@@ -627,32 +654,163 @@ function collectKeys(env) {
     env?.NVIDIA_API_KEY ?? p?.NVIDIA_API_KEY ?? ""
   ]);
 }
+function getClientIp(request) {
+  const cfIp = request.headers.get("CF-Connecting-IP")?.trim();
+  if (cfIp) return cfIp;
+  const xff = request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim();
+  if (xff) return xff;
+  return "unknown";
+}
+async function hashIp(rawIp) {
+  const data = new TextEncoder().encode(`mc-eval-rl-v1:${rawIp}`);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function getEdgeCache() {
+  const maybeCaches = globalThis.caches;
+  return maybeCaches?.default ?? null;
+}
+async function checkAndRecordRateLimit(request) {
+  const now = Date.now();
+  const cutoff = now - LONG_WINDOW_MS;
+  const ipHash = await hashIp(getClientIp(request));
+  const merged = /* @__PURE__ */ new Set();
+  const memExisting = ipHits.get(ipHash);
+  if (memExisting) {
+    for (const ts of memExisting) {
+      if (ts > cutoff) merged.add(ts);
+    }
+  }
+  const cache = getEdgeCache();
+  const cacheUrl = `https://rate.mockcompass.internal/v1/${ipHash}`;
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheUrl);
+      if (hit) {
+        const cached = await hit.json();
+        if (Array.isArray(cached)) {
+          for (const ts of cached) {
+            if (typeof ts === "number" && ts > cutoff) merged.add(ts);
+          }
+        }
+      }
+    } catch {
+    }
+  }
+  const timestamps = Array.from(merged).sort((a, b) => a - b);
+  const recentBurst = timestamps.filter((ts) => ts > now - BURST_WINDOW_MS);
+  if (recentBurst.length >= BURST_LIMIT) {
+    const oldestBurst = recentBurst[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldestBurst + BURST_WINDOW_MS - now) / 1e3));
+    return { allowed: false, retryAfterSec };
+  }
+  if (timestamps.length >= WINDOW_LIMIT) {
+    const oldestWindow = timestamps[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldestWindow + LONG_WINDOW_MS - now) / 1e3));
+    return { allowed: false, retryAfterSec };
+  }
+  timestamps.push(now);
+  if (ipHits.size >= MAX_TRACKED_IPS && !ipHits.has(ipHash)) {
+    const oldestKey = ipHits.keys().next().value;
+    if (oldestKey !== void 0) ipHits.delete(oldestKey);
+  }
+  ipHits.set(ipHash, timestamps);
+  if (cache) {
+    try {
+      await cache.put(
+        cacheUrl,
+        new Response(JSON.stringify(timestamps), {
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": `public, max-age=${Math.ceil(LONG_WINDOW_MS / 1e3)}`
+          }
+        })
+      );
+    } catch {
+    }
+  }
+  return { allowed: true };
+}
+async function readTextWithByteLimit(request, maxBytes) {
+  const lenHeader = request.headers.get("Content-Length");
+  if (lenHeader) {
+    const declared = Number(lenHeader);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false };
+    }
+  }
+  if (!request.body) {
+    const text = await request.text();
+    if (new TextEncoder().encode(text).byteLength > maxBytes) return { ok: false };
+    return { ok: true, text };
+  }
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {
+        });
+        return { ok: false };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { ok: true, text: new TextDecoder().decode(merged) };
+}
 async function handler(request, env) {
-  const cors = corsHeaders(request);
+  const allowedOrigin = getAllowedOrigin(request);
   if (request.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: cors });
+    if (!allowedOrigin) {
+      return jsonResponse(403, { error: "FORBIDDEN_ORIGIN", message: "Requests are only allowed from MockCompass." }, null);
+    }
+    return new Response(null, { status: 204, headers: baseHeaders(allowedOrigin) });
   }
   if (request.method !== "POST") {
-    return new Response(JSON.stringify({ error: "METHOD_NOT_ALLOWED", message: "Use POST." }), {
-      status: 405,
-      headers: { ...cors, "Content-Type": "application/json" }
-    });
+    return jsonResponse(405, { error: "METHOD_NOT_ALLOWED", message: "Use POST." }, allowedOrigin, { Allow: "POST, OPTIONS" });
+  }
+  if (!allowedOrigin) {
+    return jsonResponse(403, { error: "FORBIDDEN_ORIGIN", message: "Requests are only allowed from MockCompass." }, null);
+  }
+  const contentType = request.headers.get("Content-Type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse(415, { error: "UNSUPPORTED_MEDIA_TYPE", message: "Expected application/json." }, allowedOrigin);
+  }
+  const bodyRead = await readTextWithByteLimit(request, MAX_BODY_BYTES);
+  if (!bodyRead.ok) {
+    return jsonResponse(413, { error: "PAYLOAD_TOO_LARGE", message: "Request payload is too large." }, allowedOrigin);
   }
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(bodyRead.text);
   } catch {
-    return new Response(JSON.stringify({ error: "INVALID_JSON", message: "Malformed JSON body." }), {
-      status: 400,
-      headers: { ...cors, "Content-Type": "application/json" }
-    });
+    return jsonResponse(400, { error: "INVALID_JSON", message: "Malformed JSON body." }, allowedOrigin);
+  }
+  const rl = await checkAndRecordRateLimit(request);
+  if (!rl.allowed) {
+    return jsonResponse(
+      429,
+      { error: "RATE_LIMITED", message: "Too many review requests. Please wait a minute and try again." },
+      allowedOrigin,
+      { "Retry-After": String(rl.retryAfterSec) }
+    );
   }
   const keys = collectKeys(env);
   const { status, body: out } = await handleAiEvaluate(body, keys);
-  return new Response(JSON.stringify(out), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" }
-  });
+  return jsonResponse(status, out, allowedOrigin);
 }
 
 // worker/index.ts

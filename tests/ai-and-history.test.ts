@@ -12,6 +12,7 @@ import {
   validateAiRequest,
 } from '../src/utils/aiParser.ts';
 import { handleAiEvaluate, parseApiKeys } from '../server/nimProxy.ts';
+import evalHandler, { __resetRateLimitForTests, BURST_LIMIT, MAX_BODY_BYTES } from '../api/ai-evaluate.ts';
 import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
 
 test('clampHalfBand and roundOfficialBandAverage enforce official 0.5 IELTS increments', () => {
@@ -264,4 +265,103 @@ test('handleAiEvaluate rotates cleanly to second API key when first key returns 
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test('api/ai-evaluate enforces Origin allowlist (403), Content-Type (415), size cap (413), and security headers', async () => {
+  __resetRateLimitForTests();
+  let upstreamCalls = 0;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    upstreamCalls += 1;
+    return new Response('should not be called', { status: 500 });
+  };
+  try {
+    // Missing Origin -> 403
+    const rNoOrigin = await evalHandler(
+      new Request('https://mockcompass-eval.example.workers.dev/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skill: 'writing' }),
+      }),
+      { NVIDIA_API_KEY_1: 'dummy' }
+    );
+    assert.equal(rNoOrigin.status, 403);
+    assert.equal(rNoOrigin.headers.get('Access-Control-Allow-Origin'), null);
+    assert.equal(rNoOrigin.headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.equal(rNoOrigin.headers.get('Cache-Control'), 'no-store');
+
+    // Disallowed Origin -> 403
+    const rBadOrigin = await evalHandler(
+      new Request('https://mockcompass-eval.example.workers.dev/', {
+        method: 'POST',
+        headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skill: 'writing' }),
+      }),
+      { NVIDIA_API_KEY_1: 'dummy' }
+    );
+    assert.equal(rBadOrigin.status, 403);
+
+    // Valid OPTIONS -> 204 with exact ACAO
+    const rOpt = await evalHandler(
+      new Request('https://mockcompass-eval.example.workers.dev/', {
+        method: 'OPTIONS',
+        headers: { Origin: 'https://shihab-miah.github.io' },
+      }),
+      { NVIDIA_API_KEY_1: 'dummy' }
+    );
+    assert.equal(rOpt.status, 204);
+    assert.equal(rOpt.headers.get('Access-Control-Allow-Origin'), 'https://shihab-miah.github.io');
+
+    // Wrong Content-Type -> 415
+    const rCT = await evalHandler(
+      new Request('https://mockcompass-eval.example.workers.dev/', {
+        method: 'POST',
+        headers: { Origin: 'https://shihab-miah.github.io', 'Content-Type': 'text/plain' },
+        body: 'hello',
+      }),
+      { NVIDIA_API_KEY_1: 'dummy' }
+    );
+    assert.equal(rCT.status, 415);
+
+    // Oversized body -> 413 (even without Content-Length spoofing check)
+    const rBig = await evalHandler(
+      new Request('https://mockcompass-eval.example.workers.dev/', {
+        method: 'POST',
+        headers: { Origin: 'https://shihab-miah.github.io', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pad: 'a'.repeat(MAX_BODY_BYTES + 1024) }),
+      }),
+      { NVIDIA_API_KEY_1: 'dummy' }
+    );
+    assert.equal(rBig.status, 413);
+    assert.equal(upstreamCalls, 0);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('api/ai-evaluate rate-limits bursts per hashed IP (429 + Retry-After) without blocking other IPs', async () => {
+  __resetRateLimitForTests();
+  const makeReq = (ip: string) =>
+    new Request('https://mockcompass-eval.example.workers.dev/', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://shihab-miah.github.io',
+        'Content-Type': 'application/json',
+        'CF-Connecting-IP': ip,
+      },
+      // Invalid skill returns 400 cleanly without hitting upstream, yet still counts against rate limit!
+      body: JSON.stringify({ skill: 'unknown' }),
+    });
+
+  for (let i = 0; i < BURST_LIMIT; i++) {
+    const r = await evalHandler(makeReq('203.0.113.10'), { NVIDIA_API_KEY_1: 'dummy' });
+    assert.equal(r.status, 400, `Request ${i + 1} should pass rate limit`);
+  }
+  const blocked = await evalHandler(makeReq('203.0.113.10'), { NVIDIA_API_KEY_1: 'dummy' });
+  assert.equal(blocked.status, 429);
+  assert.ok(Number(blocked.headers.get('Retry-After')) >= 1);
+
+  // Different IP is completely unaffected!
+  const otherIp = await evalHandler(makeReq('203.0.113.99'), { NVIDIA_API_KEY_1: 'dummy' });
+  assert.equal(otherIp.status, 400);
 });
