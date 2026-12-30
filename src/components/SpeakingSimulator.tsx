@@ -214,6 +214,7 @@ export function SpeakingSimulator({
   const stoppedSecRef = useRef(0);
   const activePartNumRef = useRef<1 | 2 | 3>(activePartNum);
   const activeSlotUrlRef = useRef('');
+  const activeSlotKeyRef = useRef('');
   const recordingRef = useRef(false);
 
   // Split drag refs
@@ -315,6 +316,7 @@ export function SpeakingSimulator({
 
   useEffect(() => {
     activeSlotUrlRef.current = activeSlot?.audioUrl ?? '';
+    activeSlotKeyRef.current = activeSlot?.key ?? '';
   }, [activeSlot]);
 
   useEffect(() => {
@@ -670,6 +672,8 @@ export function SpeakingSimulator({
     setAudioTime(0);
     setAudioDur(0);
     setAudioErr(null);
+    setCustomFollowUp(null);
+    setLastCompletedMsg(null);
     releaseWarmStream();
     if (recordingRef.current) {
       stopRecording(true);
@@ -784,12 +788,13 @@ export function SpeakingSimulator({
       el.play()
         .then(() => {
           setPlayingAudioUrl(url);
-          if (activeSlot?.key) {
-            setPlayedMap((prev) => ({ ...prev, [activeSlot.key]: true }));
+          if (activeSlotKeyRef.current) {
+            const key = activeSlotKeyRef.current;
+            setPlayedMap((prev) => ({ ...prev, [key]: true }));
           }
         })
         .catch(() => {
-          setAudioErr('Examiner audio could not auto-play here. Tap Start Mic Now or retry audio.');
+          setAudioErr('Examiner audio could not auto-play here. Tap Play Audio or Start Mic Now below.');
         });
       return;
     }
@@ -799,7 +804,7 @@ export function SpeakingSimulator({
     }, 1000);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guidedStage, guidedCountdown, soundEnabled, customFollowUp, audioSpeed, activeSlot]);
+  }, [guidedStage, guidedCountdown, soundEnabled, customFollowUp, audioSpeed]);
 
   function startSplitDrag(e: React.PointerEvent) {
     e.preventDefault();
@@ -856,10 +861,29 @@ export function SpeakingSimulator({
     setAutoNextSlotKey(null);
   }
 
+  /** Pre-unlock the shared <audio> element inside a user gesture to prevent Part 1/3 NotAllowedError on autoplay. */
+  function preUnlockExaminerAudio(targetUrl: string, token: number) {
+    const el = promptAudioRef.current;
+    if (!el || !targetUrl) return;
+    if (el.src !== targetUrl) el.src = targetUrl;
+    el.muted = true;
+    el.play()
+      .then(() => {
+        if (unlockTokenRef.current === token && guidedStageRef.current === 'countdown') {
+          el.pause();
+          el.currentTime = 0;
+        }
+        el.muted = false;
+      })
+      .catch(() => {
+        el.muted = false;
+      });
+  }
+
   /** Jump straight into the 3-2-1 waving-flags countdown for the next question (no extra Resume click!). */
   function launchCountdownForSlot(next: SpeakingSlot) {
     skipPrepToSpeakRef.current = false;
-    unlockTokenRef.current += 1;
+    const token = (unlockTokenRef.current += 1);
     clearHandoffTimer();
     releaseWarmStream();
     promptAudioRef.current?.pause();
@@ -869,6 +893,10 @@ export function SpeakingSimulator({
     setAudioErr(null);
     setLastCompletedMsg(null);
     activeSlotUrlRef.current = next.audioUrl ?? '';
+    activeSlotKeyRef.current = next.key;
+    if (next.audioUrl) {
+      preUnlockExaminerAudio(next.audioUrl, token);
+    }
     setActiveQKey(next.key);
     whistlePlayedRef.current = false;
     setGuidedCountdown(3);
@@ -964,23 +992,8 @@ export function SpeakingSimulator({
 
     // Fresh guided start: pre-unlock <audio> & warm microphone permission inside user gesture!
     const token = (unlockTokenRef.current += 1);
-    const el = promptAudioRef.current;
     const targetUrl = activePartNum === 2 && !customFollowUp ? getPart2BriefingUrl() : activeSlot?.audioUrl ?? '';
-    if (el && targetUrl) {
-      if (el.src !== targetUrl) el.src = targetUrl;
-      el.muted = true;
-      el.play()
-        .then(() => {
-          if (unlockTokenRef.current === token && guidedStageRef.current === 'countdown') {
-            el.pause();
-            el.currentTime = 0;
-          }
-          el.muted = false;
-        })
-        .catch(() => {
-          el.muted = false;
-        });
-    }
+    preUnlockExaminerAudio(targetUrl, token);
 
     if (captureModeRef.current === 'record' && typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia && !warmStreamRef.current && !recordingRef.current) {
       const warmTok = (micWarmTokenRef.current += 1);
@@ -1445,6 +1458,7 @@ export function SpeakingSimulator({
     const wc = textToGrade ? textToGrade.split(/\s+/).filter(Boolean).length : 0;
 
     if (wc < 8) {
+      setDrawerTarget(evalPart);
       setAiErrors((prev) => ({
         ...prev,
         [evalPart]: {
@@ -2235,10 +2249,17 @@ export function SpeakingSimulator({
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  selectQuestionSlot(key);
-                                  if (guidedStageRef.current === 'manual') {
-                                    toggleExaminerAudio(url, key);
-                                  }
+                                  cancelAutoNext();
+                                  unlockTokenRef.current += 1;
+                                  clearHandoffTimer();
+                                  releaseWarmStream();
+                                  if (recordingRef.current) stopRecording(true);
+                                  prefersManualRef.current = true;
+                                  setActiveQKey(key);
+                                  activeSlotUrlRef.current = url;
+                                  activeSlotKeyRef.current = key;
+                                  setGuidedStage('manual');
+                                  toggleExaminerAudio(url, key);
                                 }}
                                 aria-label={isPlaying ? 'Pause question audio' : 'Play question audio'}
                                 className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold text-white"
@@ -2386,15 +2407,51 @@ export function SpeakingSimulator({
                     <span>Skip to Cue Card</span>
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={skipToMicNow}
-                    className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
-                    style={{ backgroundColor: 'var(--mc-speaking)' }}
-                  >
-                    <Mic className="h-3.5 w-3.5" />
-                    <span>Start Mic Now</span>
-                  </button>
+                  <>
+                    {audioErr && activeSlotUrlRef.current && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const el = promptAudioRef.current;
+                          const url = activeSlotUrlRef.current;
+                          if (!el || !url) return;
+                          setAudioErr(null);
+                          setAudioTime(0);
+                          if (el.src !== url) el.src = url;
+                          el.muted = false;
+                          el.currentTime = 0;
+                          el.playbackRate = audioSpeed;
+                          el.play()
+                            .then(() => {
+                              setPlayingAudioUrl(url);
+                              if (activeSlotKeyRef.current) {
+                                const key = activeSlotKeyRef.current;
+                                setPlayedMap((prev) => ({ ...prev, [key]: true }));
+                              }
+                            })
+                            .catch(() => setAudioErr('Could not play audio. Tap Start Mic Now to answer right away.'));
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-extrabold transition hover:opacity-90"
+                        style={{
+                          borderColor: 'var(--mc-speaking)',
+                          backgroundColor: 'var(--mc-surface)',
+                          color: 'var(--mc-speaking)',
+                        }}
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                        <span>Play Audio</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={skipToMicNow}
+                      className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                      style={{ backgroundColor: 'var(--mc-speaking)' }}
+                    >
+                      <Mic className="h-3.5 w-3.5" />
+                      <span>Start Mic Now</span>
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"
