@@ -1,6 +1,11 @@
 name = "mockcompass-eval"
 main = "index.ts"
 compatibility_date = "2026-01-01"
+workers_dev = true
+
+routes = [
+  { pattern = "mockcompass.app/api/*", zone_name = "mockcompass.app" },
+]
 
 # Do NOT put API keys here! Add them as Encrypted Secrets in Cloudflare Dashboard or via CLI:
 #   npx wrangler secret put NVIDIA_API_KEY_1

@@ -20,6 +20,8 @@ export interface EvalEnv {
 }
 
 const ALLOWED_ORIGINS = new Set([
+  'https://mockcompass.app',
+  'https://www.mockcompass.app',
   'https://shihab-miah.github.io',
   'http://localhost:5173',
   'http://localhost:4173',

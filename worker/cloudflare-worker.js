@@ -1175,6 +1175,8 @@ ${sanitizeTaggedInput(sReq.transcript)}
 
 // api/ai-evaluate.ts
 var ALLOWED_ORIGINS = /* @__PURE__ */ new Set([
+  "https://mockcompass.app",
+  "https://www.mockcompass.app",
   "https://shihab-miah.github.io",
   "http://localhost:5173",
   "http://localhost:4173",
