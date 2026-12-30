@@ -115,43 +115,67 @@ export function AiExaminerDrawer({
         >
           {loading && <ReviewWritingCompassLoader />}
 
-          {!loading && error && (
-            <div
-              className="rounded-2xl border p-5"
-              style={{
-                borderColor: '#dc2626',
-                backgroundColor: 'var(--mc-surface-muted)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: '#dc2626' }} />
-                <div>
-                  <h3 className="text-sm font-extrabold" style={{ color: '#b91c1c' }}>
-                    {error.code === 'AI_KEY_MISSING'
-                      ? 'Automated Review Unavailable'
-                      : 'Review Interrupted'}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
-                    {error.message}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onRetry}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
-                    style={{
-                      borderColor: 'var(--mc-border)',
-                      backgroundColor: 'var(--mc-surface)',
-                      color: 'var(--mc-text)',
-                    }}
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" />
-                    Try Again
-                  </button>
+          {!loading && error && (() => {
+            const isValidationHint = error.code === 'TOO_SHORT';
+            const isQuotaLimit = error.code === 'DAILY_QUOTA_EXCEEDED';
+            const accentColor = isValidationHint ? 'var(--mc-brand)' : isQuotaLimit ? 'var(--mc-pop)' : '#dc2626';
+            const headingColor = isValidationHint ? 'var(--mc-brand)' : isQuotaLimit ? 'var(--mc-pop)' : '#b91c1c';
+            const heading = isValidationHint
+              ? 'Add a few more words first'
+              : isQuotaLimit
+                ? 'Daily Review Limit Reached'
+                : error.code === 'AI_KEY_MISSING'
+                  ? 'Automated Review Unavailable'
+                  : 'Review Interrupted';
+
+            return (
+              <div
+                className="rounded-2xl border-l-4 border p-5"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  borderLeftColor: accentColor,
+                  backgroundColor: 'var(--mc-surface-muted)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
+                  <div>
+                    <h3 className="text-sm font-extrabold" style={{ color: headingColor }}>
+                      {heading}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
+                      {error.message}
+                    </p>
+                    {isValidationHint && !isWriting && (
+                      <p className="mt-1.5 text-[11px] leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+                        Tip: If you used Record (audio-only) mode, switch to Live Text or type your response in the transcript box before submitting.
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={isValidationHint || isQuotaLimit ? onClose : onRetry}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
+                      style={{
+                        borderColor: 'var(--mc-border)',
+                        backgroundColor: 'var(--mc-surface)',
+                        color: 'var(--mc-text)',
+                      }}
+                    >
+                      {isValidationHint || isQuotaLimit ? (
+                        <span>Back to Answer</span>
+                      ) : (
+                        <>
+                          <RefreshCw className="h-3.5 w-3.5" />
+                          <span>Try Again</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {!loading && !error && result && result.skill === 'writing' && (
             <WritingReportBody

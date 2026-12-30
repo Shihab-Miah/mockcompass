@@ -64,8 +64,58 @@ import type { AttemptRecord } from './utils/historyStore';
 
 const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaking']);
 
+const VALID_INITIAL_VIEWS = new Set<AppView>([
+  'home',
+  'listening',
+  'reading',
+  'writing',
+  'speaking',
+  'progress',
+  'notes',
+  'vocab',
+  'calculator',
+]);
+
+function readInitialView(): AppView {
+  if (typeof window === 'undefined') return 'home';
+  const qp = new URLSearchParams(window.location.search).get('view')?.toLowerCase() as AppView | undefined;
+  if (qp && VALID_INITIAL_VIEWS.has(qp)) return qp;
+  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]?.toLowerCase() as AppView | undefined;
+  if (seg && VALID_INITIAL_VIEWS.has(seg)) return seg;
+  return 'home';
+}
+
+function readDevLabEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  const qp = new URLSearchParams(window.location.search).get('dev');
+  if (qp === '1') {
+    try {
+      window.localStorage.setItem('mc:dev-mode', '1');
+    } catch {
+      // ignore
+    }
+    return true;
+  }
+  if (qp === '0') {
+    try {
+      window.localStorage.removeItem('mc:dev-mode');
+    } catch {
+      // ignore
+    }
+    return false;
+  }
+  const host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return true;
+  try {
+    return window.localStorage.getItem('mc:dev-mode') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function App() {
-  const [activeView, setActiveView] = useState<AppView>('home');
+  const [activeView, setActiveView] = useState<AppView>(readInitialView);
+  const [devLabEnabled] = useState<boolean>(readDevLabEnabled);
   const [skillPageMode, setSkillPageMode] = useState<'library' | 'player'>('library');
   const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'light');
   const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
@@ -84,7 +134,7 @@ export function App() {
   useEffect(() => {
     const now = new Date();
     const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    setVisitDays((prev) => (prev.includes(todayKey) ? prev : [...prev, todayKey].slice(-400)));
+    setVisitDays((prev) => (prev.includes(todayKey) ? prev : [...prev, todayKey].slice(-730)));
   }, [setVisitDays]);
   const [lastSession, setLastSession] = usePersistentState<LastSessionRecord | null>('mockcompass:v2:last-session', null);
 
@@ -700,7 +750,7 @@ export function App() {
         subtitleWiggleEnabled={subtitleWiggleEnabled}
         onToggleSubtitleWiggle={() => setSubtitleWiggleEnabled((v) => !v)}
         onOpenTypingTest={handleOpenTypingTest}
-        onOpenDevLab={() => setDevLabOpen(true)}
+        onOpenDevLab={devLabEnabled ? () => setDevLabOpen(true) : undefined}
         devActive={devBoundsOn || devInspectorOn}
         isInTest={isInActiveTest}
         testContextLabel={headerTestContext?.label}

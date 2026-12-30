@@ -27,6 +27,8 @@ export interface WorkerEnv {
   GOOGLE_CLIENT_SECRET?: string;
   SESSION_SECRET?: string;
   APP_ORIGIN?: string;
+  ADMIN_EMAILS?: string;
+  ADMIN_EXPORT_TOKEN?: string;
 }
 
 export interface AuthUser {

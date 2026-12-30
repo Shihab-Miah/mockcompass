@@ -77,6 +77,10 @@ function makeFakeD1() {
         );
         return { success: true, results: rows as T[] };
       }
+      if (sql.includes('FROM users ORDER BY created_at')) {
+        const rows = [...users.values()].sort((a, b) => Number(b.created_at) - Number(a.created_at));
+        return { success: true, results: rows as T[] };
+      }
       return { success: true, results: [] };
     },
     async run(): Promise<D1Result> {
@@ -337,4 +341,56 @@ test('sync endpoints enforce 401 unauthenticated, 403 bad Origin, and isolate us
     env
   );
   assert.equal((await afterLogout.json()).user, null);
+});
+
+test('GET /api/admin/users-export enforces admin auth & exports newsletter email CSV/JSON safely', async () => {
+  __resetSchemaFlagForTests();
+  const fake = makeFakeD1();
+  const now = Date.now();
+  const tokAdmin = 'x'.repeat(40);
+  const tokRegular = 'y'.repeat(40);
+  fake.users.set('u_admin', { id: 'u_admin', email: 'shihabmiah.me@gmail.com', name: 'Shihab', avatar_url: '', google_sub: 'ga', created_at: now, last_login_at: now });
+  fake.users.set('u_student', { id: 'u_student', email: 'student@test.com', name: 'Learner One', avatar_url: '', google_sub: 'gs', created_at: now - 1000, last_login_at: now - 500 });
+  fake.sessions.set(await sha256Hex(`mc-sess-v1:${tokAdmin}`), { id_hash: 'h1', user_id: 'u_admin', expires_at: now + 60_000, created_at: now });
+  fake.sessions.set(await sha256Hex(`mc-sess-v1:${tokRegular}`), { id_hash: 'h2', user_id: 'u_student', expires_at: now + 60_000, created_at: now });
+
+  const env = { DB: fake.db, ADMIN_EXPORT_TOKEN: 'secret-export-tok' };
+
+  // Unauthenticated -> 401
+  const r401 = await workerEntry.fetch(new Request('https://mockcompass.app/api/admin/users-export'), env);
+  assert.equal(r401.status, 401);
+
+  // Regular signed-in user -> 403
+  const r403 = await workerEntry.fetch(
+    new Request('https://mockcompass.app/api/admin/users-export', {
+      headers: { Cookie: `${SESSION_COOKIE_NAME}=${tokRegular}` },
+    }),
+    env
+  );
+  assert.equal(r403.status, 403);
+
+  // Admin session -> 200 CSV (email,name,joined_utc,last_login_utc ONLY)
+  const rCsv = await workerEntry.fetch(
+    new Request('https://mockcompass.app/api/admin/users-export', {
+      headers: { Cookie: `${SESSION_COOKIE_NAME}=${tokAdmin}` },
+    }),
+    env
+  );
+  assert.equal(rCsv.status, 200);
+  const csv = await rCsv.text();
+  assert.match(csv, /^email,name,joined_utc,last_login_utc/);
+  assert.match(csv, /student@test\.com,Learner One/);
+  assert.equal(csv.includes('google_sub'), false);
+
+  // Bearer token (used by Google Sheets Apps Script) -> 200 JSON
+  const rJson = await workerEntry.fetch(
+    new Request('https://mockcompass.app/api/admin/users-export?format=json', {
+      headers: { Authorization: 'Bearer secret-export-tok' },
+    }),
+    env
+  );
+  assert.equal(rJson.status, 200);
+  const body = await rJson.json();
+  assert.equal(body.count, 2);
+  assert.equal(body.users[1].email, 'student@test.com');
 });

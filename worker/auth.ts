@@ -13,7 +13,8 @@ import type { AuthUser, D1Database, WorkerEnv } from './types.ts';
 
 export const SESSION_COOKIE_NAME = 'mc_session';
 export const OAUTH_STATE_COOKIE_NAME = 'mc_oauth_state';
-const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
+const SESSION_TTL_SEC = 60 * 60 * 24 * 90; // 90 days (sliding refresh keeps active learners signed in!)
+const SESSION_REFRESH_THRESHOLD_MS = 1000 * 60 * 60 * 24 * 30;
 const OAUTH_COOKIE_TTL_SEC = 60 * 10; // 10 min
 
 const ALLOWED_APP_ORIGINS = new Set([
@@ -138,6 +139,12 @@ export async function getSessionUser(request: Request, db: D1Database): Promise<
       await db.prepare('DELETE FROM sessions WHERE id_hash = ?1').bind(tokenHash).run();
     }
     return null;
+  }
+
+  // Sliding refresh so students returning weeks/months later stay signed in seamlessly.
+  if (row.expires_at - now < SESSION_REFRESH_THRESHOLD_MS) {
+    const nextExp = now + SESSION_TTL_SEC * 1000;
+    await db.prepare('UPDATE sessions SET expires_at = ?1 WHERE id_hash = ?2').bind(nextExp, tokenHash).run();
   }
 
   return {

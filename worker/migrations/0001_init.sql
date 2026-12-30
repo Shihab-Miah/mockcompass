@@ -91,3 +91,10 @@ CREATE TABLE IF NOT EXISTS ai_quota (
   PRIMARY KEY (user_id, day_utc),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS guest_ai_quota (
+  ip_hash TEXT NOT NULL,
+  day_utc TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip_hash, day_utc)
+);

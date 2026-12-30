@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
 
+# Allow major search & AI retrieval crawlers for discovery and citations
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+Disallow: /api/
+
 Sitemap: https://mockcompass.app/sitemap.xml

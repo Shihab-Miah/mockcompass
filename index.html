@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <script>
       try {
         var cs = localStorage.getItem('mockcompass:color-scheme');
@@ -20,16 +22,108 @@
         }
       } catch (e) {}
     </script>
-    <title>MockCompass · IELTS — Calm Precision Mock Tests &amp; AI Examiner</title>
+    <title>MockCompass — Free Academic IELTS Mock Tests, Band Calculator &amp; AI Examiner</title>
     <meta
       name="description"
-      content="MockCompass is an independent, distraction-free IELTS command center for Bangladeshi, Indian, and Pakistani students featuring Practice & Exam modes, multimodal AI Writing & Speaking feedback, synced Listening transcripts, token-GID Reading highlights, and band calculators."
+      content="MockCompass is a free, ad-free Academic IELTS practice platform with 84 full mock tests (Books 1–21), synced Listening transcripts, split-pane Reading with explanations, Writing &amp; Speaking band feedback, official Band Score Calculator, and cloud progress sync."
+    />
+    <meta
+      name="keywords"
+      content="MockCompass, IELTS mock test free, Academic IELTS practice online, IELTS listening practice test, IELTS reading practice test, IELTS writing band feedback, IELTS speaking simulator, IELTS band score calculator, computer delivered IELTS practice, Bangladesh India Pakistan IELTS prep"
     />
     <link rel="canonical" href="https://mockcompass.app/" />
-    <meta property="og:title" content="MockCompass · IELTS — Calm Precision Mock Tests &amp; AI Examiner" />
-    <meta property="og:description" content="Practice Academic IELTS Listening, Reading, Writing, and Speaking with synced transcripts, official timers, and instant band feedback." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:title" content="MockCompass — Free Academic IELTS Mock Tests &amp; AI Examiner" />
+    <meta
+      property="og:description"
+      content="Practice 84 full Academic IELTS tests across Listening, Reading, Writing, and Speaking with synced transcripts, official timers, band calculators, and cloud sync — free with zero ads."
+    />
     <meta property="og:url" content="https://mockcompass.app/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MockCompass" />
+    <meta property="og:image" content="https://mockcompass.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MockCompass — Free Academic IELTS Mock Tests &amp; AI Examiner" />
+    <meta
+      name="twitter:description"
+      content="84 Academic IELTS tests, synced Listening transcripts, split-pane Reading, Writing &amp; Speaking band review, and cloud sync. Free &amp; ad-free."
+    />
+    <meta name="twitter:image" content="https://mockcompass.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "MockCompass",
+            "alternateName": ["Mock Compass", "MockCompass IELTS"],
+            "url": "https://mockcompass.app/"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "MockCompass",
+            "url": "https://mockcompass.app/",
+            "logo": "https://mockcompass.app/icon-512.png",
+            "description": "Free, ad-free Academic IELTS practice platform featuring 84 full mock tests across Listening, Reading, Writing, and Speaking."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "MockCompass IELTS",
+            "url": "https://mockcompass.app/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "84 Academic IELTS mock tests (Books 1–21)",
+              "Listening with synced click-to-seek transcripts",
+              "Split-pane Reading with explanations and highlighting",
+              "Writing Task 1 and Task 2 timers with 4-criterion band review",
+              "Speaking Parts 1–3 simulator with live captions and cue-card timer",
+              "Official IELTS Band Score Calculator",
+              "Cloud progress sync with Google Sign-In"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is MockCompass?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MockCompass (mockcompass.app) is a free, ad-free Academic IELTS practice platform with 84 full mock tests covering Listening, Reading, Writing, and Speaking, plus a band calculator, vocabulary notebook, and cloud progress sync."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is MockCompass free to use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. MockCompass is free to use with no banner ads, and you can practice immediately as a guest or sign in with Google to save your band scores and history across devices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does MockCompass save my IELTS band scores and answers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Progress saves automatically in your browser as a guest, and signing in with Google syncs your answers, essays, speaking transcripts, band scores, streaks, study notes, and vocab cards to the cloud."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,6 +133,21 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>MockCompass — Free Academic IELTS Mock Tests &amp; AI Examiner</h1>
+        <p>Practice 84 free Academic IELTS tests (Books 1–21) across Listening, Reading, Writing, and Speaking with synced transcripts, official timers, band calculators, and cloud progress sync.</p>
+        <ul>
+          <li><a href="/ielts-listening-practice/">Free IELTS Listening Practice Tests</a></li>
+          <li><a href="/ielts-reading-practice/">Free IELTS Reading Practice Tests</a></li>
+          <li><a href="/ielts-writing-practice/">Free IELTS Writing Task 1 &amp; 2 Practice</a></li>
+          <li><a href="/ielts-speaking-practice/">Free IELTS Speaking Mock Test Simulator</a></li>
+          <li><a href="/ielts-band-calculator/">IELTS Band Score Calculator</a></li>
+          <li><a href="/about/">About MockCompass</a></li>
+          <li><a href="/privacy/">Privacy Policy &amp; Terms</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

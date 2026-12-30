@@ -1477,6 +1477,12 @@ var SCHEMA_STATEMENTS = [
     count INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (user_id, day_utc),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS guest_ai_quota (
+    ip_hash TEXT NOT NULL,
+    day_utc TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (ip_hash, day_utc)
   )`
 ];
 async function ensureSchema(db) {
@@ -1488,7 +1494,8 @@ async function ensureSchema(db) {
 // worker/auth.ts
 var SESSION_COOKIE_NAME = "mc_session";
 var OAUTH_STATE_COOKIE_NAME = "mc_oauth_state";
-var SESSION_TTL_SEC = 60 * 60 * 24 * 30;
+var SESSION_TTL_SEC = 60 * 60 * 24 * 90;
+var SESSION_REFRESH_THRESHOLD_MS = 1e3 * 60 * 60 * 24 * 30;
 var OAUTH_COOKIE_TTL_SEC = 60 * 10;
 var ALLOWED_APP_ORIGINS = /* @__PURE__ */ new Set([
   "https://mockcompass.app",
@@ -1590,6 +1597,10 @@ async function getSessionUser(request, db) {
       await db.prepare("DELETE FROM sessions WHERE id_hash = ?1").bind(tokenHash).run();
     }
     return null;
+  }
+  if (row.expires_at - now < SESSION_REFRESH_THRESHOLD_MS) {
+    const nextExp = now + SESSION_TTL_SEC * 1e3;
+    await db.prepare("UPDATE sessions SET expires_at = ?1 WHERE id_hash = ?2").bind(nextExp, tokenHash).run();
   }
   return {
     tokenHash,
@@ -1996,36 +2007,194 @@ async function handleSyncRoute(request, env) {
 }
 
 // worker/index.ts
+var DEFAULT_ADMIN_EMAILS = [
+  "shihabmiah.me@gmail.com",
+  "userstatus.4xx@gmail.com",
+  "shihabmiah6060@gmail.com"
+];
+var USER_DAILY_AI_LIMIT = 25;
+var GUEST_DAILY_AI_LIMIT = 6;
+function utcDayKey() {
+  return (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+}
+function getAllowedAdmins(env) {
+  const raw = env.ADMIN_EMAILS?.trim();
+  const list = raw ? raw.split(/[\s,;]+/).map((s) => s.trim().toLowerCase()).filter(Boolean) : DEFAULT_ADMIN_EMAILS;
+  return new Set(list);
+}
+function csvEscape(v) {
+  const s = String(v ?? "").replace(/\r?\n/g, " ");
+  return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function constantTimeEq(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+async function handleAdminUsersExport(request, env) {
+  if (request.method !== "GET") {
+    return securityJson(405, { error: "METHOD_NOT_ALLOWED" }, request);
+  }
+  if (!env.DB) {
+    return securityJson(503, { error: "DB_UNAVAILABLE" }, request);
+  }
+  const url = new URL(request.url);
+  const authHeader = request.headers.get("Authorization") ?? "";
+  const bearer = authHeader.toLowerCase().startsWith("bearer ") ? authHeader.slice(7).trim() : "";
+  const queryToken = url.searchParams.get("token")?.trim() ?? "";
+  const suppliedToken = bearer || queryToken;
+  const expectedToken = env.ADMIN_EXPORT_TOKEN?.trim() ?? "";
+  let authorized = false;
+  if (expectedToken && suppliedToken && constantTimeEq(suppliedToken, expectedToken)) {
+    authorized = true;
+  } else {
+    const session = await getSessionUser(request, env.DB);
+    if (session) {
+      if (getAllowedAdmins(env).has(session.user.email.toLowerCase())) {
+        authorized = true;
+      } else {
+        return securityJson(403, { error: "FORBIDDEN", message: "Admin access required." }, request);
+      }
+    }
+  }
+  if (!authorized) {
+    return securityJson(401, { error: "UNAUTHORIZED", message: "Admin session or export token required." }, request);
+  }
+  await ensureSchema(env.DB);
+  const rows = await env.DB.prepare("SELECT email, name, created_at, last_login_at FROM users ORDER BY created_at DESC LIMIT 10000").all();
+  const list = rows.results ?? [];
+  if (url.searchParams.get("format") === "json") {
+    return securityJson(
+      200,
+      {
+        ok: true,
+        count: list.length,
+        exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        users: list.map((u) => ({
+          email: u.email,
+          name: u.name,
+          createdAt: new Date(u.created_at).toISOString(),
+          lastLoginAt: new Date(u.last_login_at).toISOString()
+        }))
+      },
+      request
+    );
+  }
+  const lines = ["email,name,joined_utc,last_login_utc"];
+  for (const u of list) {
+    lines.push(
+      [
+        csvEscape(u.email),
+        csvEscape(u.name),
+        csvEscape(new Date(u.created_at).toISOString()),
+        csvEscape(new Date(u.last_login_at).toISOString())
+      ].join(",")
+    );
+  }
+  return new Response(lines.join("\n") + "\n", {
+    status: 200,
+    headers: {
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="mockcompass-users-emails.csv"',
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer"
+    }
+  });
+}
+async function checkDailyAiQuota(request, env) {
+  if (!env.DB) return { allowed: true, limit: GUEST_DAILY_AI_LIMIT, remaining: GUEST_DAILY_AI_LIMIT, isUser: false };
+  try {
+    await ensureSchema(env.DB);
+    const day = utcDayKey();
+    const session = await getSessionUser(request, env.DB);
+    if (session) {
+      const uid = session.user.id;
+      const existing2 = await env.DB.prepare("SELECT count FROM ai_quota WHERE user_id = ?1 AND day_utc = ?2").bind(uid, day).first();
+      const curr2 = existing2?.count ?? 0;
+      if (curr2 >= USER_DAILY_AI_LIMIT) {
+        return { allowed: false, limit: USER_DAILY_AI_LIMIT, remaining: 0, isUser: true };
+      }
+      await env.DB.prepare(
+        `INSERT INTO ai_quota (user_id, day_utc, count) VALUES (?1, ?2, 1)
+           ON CONFLICT(user_id, day_utc) DO UPDATE SET count = count + 1`
+      ).bind(uid, day).run();
+      return {
+        allowed: true,
+        limit: USER_DAILY_AI_LIMIT,
+        remaining: Math.max(0, USER_DAILY_AI_LIMIT - (curr2 + 1)),
+        isUser: true
+      };
+    }
+    const rawIp = request.headers.get("CF-Connecting-IP")?.trim() || request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() || "unknown";
+    const ipHash = (await sha256Hex(`mc-guest-quota-v1:${rawIp}`)).slice(0, 24);
+    const existing = await env.DB.prepare("SELECT count FROM guest_ai_quota WHERE ip_hash = ?1 AND day_utc = ?2").bind(ipHash, day).first();
+    const curr = existing?.count ?? 0;
+    if (curr >= GUEST_DAILY_AI_LIMIT) {
+      return { allowed: false, limit: GUEST_DAILY_AI_LIMIT, remaining: 0, isUser: false };
+    }
+    await env.DB.prepare(
+      `INSERT INTO guest_ai_quota (ip_hash, day_utc, count) VALUES (?1, ?2, 1)
+         ON CONFLICT(ip_hash, day_utc) DO UPDATE SET count = count + 1`
+    ).bind(ipHash, day).run();
+    return {
+      allowed: true,
+      limit: GUEST_DAILY_AI_LIMIT,
+      remaining: Math.max(0, GUEST_DAILY_AI_LIMIT - (curr + 1)),
+      isUser: false
+    };
+  } catch {
+    return { allowed: true, limit: GUEST_DAILY_AI_LIMIT, remaining: 1, isUser: false };
+  }
+}
 var index_default = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const normalized = pathname.replace(/\/+$/, "");
     if (normalized === "/api/health") {
       let dbOk = false;
+      let userCount;
       if (env.DB) {
         try {
           await ensureSchema(env.DB);
           const row = await env.DB.prepare("SELECT COUNT(*) AS cnt FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'").first();
           dbOk = typeof row?.cnt === "number" && row.cnt >= 8;
+          userCount = dbOk ? 0 : void 0;
         } catch {
           dbOk = false;
         }
       }
+      void userCount;
       return securityJson(
         200,
         {
           ok: true,
           db: dbOk,
-          authConfigured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)
+          authConfigured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+          exportTokenConfigured: Boolean(env.ADMIN_EXPORT_TOKEN)
         },
         request
       );
+    }
+    if (normalized === "/api/admin/users-export") {
+      return handleAdminUsersExport(request, env);
     }
     if (normalized.startsWith("/api/auth/")) {
       return handleAuthRoute(request, env);
     }
     if (normalized.startsWith("/api/sync/")) {
       return handleSyncRoute(request, env);
+    }
+    if (request.method === "POST") {
+      const origin = request.headers.get("Origin");
+      if (origin && (origin === "https://mockcompass.app" || origin === "https://www.mockcompass.app" || origin === "https://shihab-miah.github.io" || origin.startsWith("http://localhost:"))) {
+        const quota = await checkDailyAiQuota(request, env);
+        if (!quota.allowed) {
+          const msg = quota.isUser ? `Daily review limit reached (${quota.limit}/day). Your limit resets at 00:00 UTC.` : `Guest daily review limit reached (${quota.limit}/day). Sign in with Google for ${USER_DAILY_AI_LIMIT} free reviews/day!`;
+          return securityJson(429, { error: "DAILY_QUOTA_EXCEEDED", message: msg }, request);
+        }
+      }
     }
     return handler(request, env);
   }

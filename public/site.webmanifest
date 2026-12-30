@@ -1,0 +1,21 @@
+{
+  "name": "MockCompass — Free Academic IELTS Practice & AI Examiner",
+  "short_name": "MockCompass",
+  "description": "Free, ad-free Academic IELTS mock tests across Listening, Reading, Writing, and Speaking with synced transcripts, official timers, cloud progress sync, and band calculators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff9f3",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
