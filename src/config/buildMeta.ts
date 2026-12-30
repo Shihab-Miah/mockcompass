@@ -11,9 +11,9 @@
 export const BUILD_META = {
   appName: 'MockCompass',
   tagline: 'IELTS · Calm Precision Practice & AI Examiner',
-  version: '0.6.14',
-  buildTimestamp: '20261230_1412',
-  buildId: 'MockCompass_V0.6.14_20261230_1412',
+  version: '0.7.0',
+  buildTimestamp: '20261231_0302',
+  buildId: 'MockCompass_V0.7.0_20261231_0302',
   storageSchemaVersion: 2,
   disclaimer:
     'Independent practice platform. Not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment.',

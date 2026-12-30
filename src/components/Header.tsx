@@ -18,6 +18,8 @@ import {
 import { BUILD_META } from '../config/buildMeta';
 import { PALETTES, type PaletteId } from '../config/palettes';
 import type { ContrastMode } from '../types/ielts';
+import type { CloudUser } from '../utils/cloudSync';
+import { AccountMenu, type SyncStatus } from './AccountMenu';
 import { Mascot } from './Mascot';
 
 export type AppView =
@@ -52,6 +54,13 @@ interface HeaderProps {
   testContextLabel?: string;
   testContextAccent?: string;
   testContextSoft?: string;
+  authUser?: CloudUser | null;
+  authConfigured?: boolean;
+  syncStatus?: SyncStatus;
+  lastSyncedLabel?: string | null;
+  onSyncNow?: () => void;
+  onSignOut?: () => void;
+  onOpenLegal?: () => void;
 }
 
 const CORE_DOCK_ITEMS: Array<{ id: AppView; label: string; icon: typeof Home; accent?: string }> = [
@@ -94,6 +103,13 @@ export function Header({
   testContextLabel,
   testContextAccent,
   testContextSoft,
+  authUser = null,
+  authConfigured = false,
+  syncStatus = 'idle',
+  lastSyncedLabel = null,
+  onSyncNow,
+  onSignOut,
+  onOpenLegal,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [scrolledCompact, setScrolledCompact] = useState(false);
@@ -553,6 +569,19 @@ export function Header({
               </div>
             )}
           </div>
+
+          {onSyncNow && onSignOut && onOpenLegal && (
+            <AccountMenu
+              user={authUser}
+              authConfigured={authConfigured}
+              syncStatus={syncStatus}
+              lastSyncedLabel={lastSyncedLabel}
+              onSyncNow={onSyncNow}
+              onSignOut={onSignOut}
+              onOpenLegal={onOpenLegal}
+              compact={isInTest}
+            />
+          )}
         </div>
       </div>
     </header>

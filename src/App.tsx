@@ -6,7 +6,17 @@ import {
   clearSpeakingCacheKeys,
   clearWritingCacheKeys,
 } from './utils/testCache';
+import { LegalModal, type SyncStatus } from './components/AccountMenu';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
+import {
+  fetchAuthState,
+  isSyncableKey,
+  markSettingsUpdatedNow,
+  pullCloudSync,
+  pushCloudSync,
+  signOutCloud,
+  type CloudUser,
+} from './utils/cloudSync';
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { Mascot } from './components/Mascot';
 import { RightToolRail } from './components/RightToolRail';
@@ -101,11 +111,149 @@ export function App() {
   const cheatTimerRef = useRef<number | null>(null);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
 
+  // Cloud auth + debounced D1 sync state (guest-first; safe no-op off mockcompass.app)
+  const [authUser, setAuthUser] = useState<CloudUser | null>(null);
+  const [authConfigured, setAuthConfigured] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
+  const [legalOpen, setLegalOpen] = useState(
+    () => typeof window !== 'undefined' && /^\/privacy\/?$/i.test(window.location.pathname)
+  );
+  const syncTimerRef = useRef<number | null>(null);
+  const dirtySyncRef = useRef(false);
+  const authUserRef = useRef<CloudUser | null>(null);
+
+  useEffect(() => {
+    authUserRef.current = authUser;
+  }, [authUser]);
+
   const triggerCheatToast = useCallback((msg: string) => {
     setCheatToast(msg);
     if (cheatTimerRef.current) window.clearTimeout(cheatTimerRef.current);
     cheatTimerRef.current = window.setTimeout(() => setCheatToast(null), 2800);
   }, []);
+
+  const runSyncCycle = useCallback(async (fullPull = false, showToast = false) => {
+    if (!authUserRef.current) return;
+    setSyncStatus('syncing');
+    dirtySyncRef.current = false;
+    // PULL FIRST so a fresh laptop never overwrites newer phone settings/progress!
+    if (fullPull) {
+      const pulledFirst = await pullCloudSync(true);
+      if (!pulledFirst.ok) {
+        setSyncStatus('error');
+        if (showToast) triggerCheatToast('Offline — saved locally for now');
+        return;
+      }
+      const pushed = await pushCloudSync();
+      if (!pushed.ok) {
+        setSyncStatus('error');
+        if (showToast) triggerCheatToast('Pulled cloud data — could not push local edits');
+        return;
+      }
+    } else {
+      const pushed = await pushCloudSync();
+      if (!pushed.ok) {
+        setSyncStatus('error');
+        if (showToast) triggerCheatToast('Offline — saved locally for now');
+        return;
+      }
+      const pulled = await pullCloudSync(false);
+      if (!pulled.ok) {
+        setSyncStatus('error');
+        if (showToast) triggerCheatToast('Push saved — could not pull updates');
+        return;
+      }
+    }
+    setLastSyncedAt(Date.now());
+    setSyncStatus('synced');
+    if (showToast) triggerCheatToast('Cloud sync complete!');
+  }, [triggerCheatToast]);
+
+  // Check session cookie on load & handle ?signedIn=1 / ?authError=... cleanly
+  useEffect(() => {
+    let cancelled = false;
+    const params = new URLSearchParams(window.location.search);
+    const justSignedIn = params.get('signedIn') === '1';
+    const authErr = params.get('authError');
+    if (justSignedIn || authErr) {
+      params.delete('signedIn');
+      params.delete('authError');
+      const nextSearch = params.toString();
+      window.history.replaceState({}, '', `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`);
+      if (authErr === 'not_configured') {
+        triggerCheatToast('Google Sign-In setup is pending — continuing locally');
+      } else if (authErr === 'cancelled') {
+        triggerCheatToast('Sign-in cancelled — your local data is safe');
+      } else if (authErr) {
+        triggerCheatToast('Sign-in could not complete — please try again');
+      }
+    }
+
+    fetchAuthState().then((st) => {
+      if (cancelled) return;
+      setAuthConfigured(st.configured);
+      setAuthUser(st.user);
+      authUserRef.current = st.user;
+      if (st.user) {
+        if (justSignedIn) {
+          triggerCheatToast(`Signed in as ${st.user.name || st.user.email} — syncing progress…`);
+        }
+        // Full idempotent merge on sign-in or initial load: push local guest data -> pull cloud delta!
+        void runSyncCycle(true, justSignedIn);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [runSyncCycle, triggerCheatToast]);
+
+  // Debounced background sync (10s after last edit) + immediate flush when hiding tab
+  useEffect(() => {
+    if (!authUser) return;
+    const onLocalPersist = (e: Event) => {
+      const key = (e as CustomEvent<{ key?: string }>).detail?.key ?? '';
+      if (!key || !isSyncableKey(key)) return;
+      if (key.startsWith('mockcompass:') && key !== 'mockcompass:v2:attempts' && key !== 'mockcompass:vocab-cards' && key !== 'mockcompass:v2:notes') {
+        markSettingsUpdatedNow();
+      }
+      dirtySyncRef.current = true;
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = window.setTimeout(() => {
+        if (dirtySyncRef.current && authUserRef.current) {
+          void runSyncCycle(false, false);
+        }
+      }, 10_000);
+    };
+    const onHide = () => {
+      if (document.visibilityState === 'hidden' && dirtySyncRef.current && authUserRef.current) {
+        if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+        void pushCloudSync();
+      }
+    };
+    window.addEventListener('mc:local-persist', onLocalPersist);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('mc:local-persist', onLocalPersist);
+      document.removeEventListener('visibilitychange', onHide);
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+    };
+  }, [authUser, runSyncCycle]);
+
+  const handleSignOut = useCallback(async () => {
+    if (dirtySyncRef.current && authUserRef.current) {
+      await pushCloudSync();
+    }
+    await signOutCloud();
+    setAuthUser(null);
+    authUserRef.current = null;
+    setSyncStatus('idle');
+    triggerCheatToast('Signed out — local browser copy kept safe');
+  }, [triggerCheatToast]);
+
+  const lastSyncedLabel = lastSyncedAt
+    ? new Date(lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : null;
 
   // Global copy guard across ALL readable text on the site:
   // 1st attempt is blocked ("Can't copy content"); 2nd+ attempt IS ALLOWED with a study-only warning.
@@ -558,6 +706,13 @@ export function App() {
         testContextLabel={headerTestContext?.label}
         testContextAccent={headerTestContext?.accent}
         testContextSoft={headerTestContext?.soft}
+        authUser={authUser}
+        authConfigured={authConfigured}
+        syncStatus={syncStatus}
+        lastSyncedLabel={lastSyncedLabel}
+        onSyncNow={() => void runSyncCycle(true, true)}
+        onSignOut={() => void handleSignOut()}
+        onOpenLegal={() => setLegalOpen(true)}
       />
 
       <RightToolRail
@@ -888,6 +1043,8 @@ export function App() {
           <span>{globalCopyNotice.text}</span>
         </div>
       )}
+
+      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
 
       {/* Re-open saved AI Examiner reports directly from Progress History */}
       {Boolean(historyDrawerAttempt?.aiSummary) && (

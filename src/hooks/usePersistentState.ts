@@ -19,6 +19,7 @@ export function usePersistentState<T>(key: string, initialValue: T): [T, (next: 
         const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
         try {
           window.localStorage.setItem(key, JSON.stringify(resolved));
+          window.dispatchEvent(new CustomEvent('mc:local-persist', { detail: { key } }));
         } catch {
           // Storage full or unavailable
         }
@@ -38,8 +39,22 @@ export function usePersistentState<T>(key: string, initialValue: T): [T, (next: 
         }
       }
     };
+    const onCloudSynced = () => {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw !== null) {
+          setState(JSON.parse(raw) as T);
+        }
+      } catch {
+        // Ignore malformed synced payload
+      }
+    };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('mc:cloud-synced', onCloudSynced);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('mc:cloud-synced', onCloudSynced);
+    };
   }, [key]);
 
   return [state, setPersisted];
