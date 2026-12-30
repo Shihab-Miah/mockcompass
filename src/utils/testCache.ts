@@ -57,6 +57,7 @@ export function clearSpeakingCacheKeys(testId: string): void {
     `mc:v2:${testId}:s-transcripts`,
     `mc:v2:${testId}:s-durations`,
     `mc:v2:${testId}:s-results`,
+    `mc:v2:${testId}:s-full-result`,
     `mc:v2:${testId}:s-played`,
     // Remove legacy unscoped keys too so fresh retries never bleed old data
     'mc:v2:speaking-notes',

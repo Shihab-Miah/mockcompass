@@ -29,6 +29,7 @@ import {
   getSpeakingPaceMessage,
   getSpeakingPacePhase,
   getSpeakingTimingSpec,
+  PART2_CUE_SPEAK_SEC,
 } from '../utils/speakingTiming';
 import { clearSpeakingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
@@ -163,13 +164,17 @@ export function SpeakingSimulator({
     `mc:v2:${safeTestId}:s-results`,
     {}
   );
+  const [fullResult, setFullResult] = usePersistentState<SpeakingEvaluationResult | null>(
+    `mc:v2:${safeTestId}:s-full-result`,
+    null
+  );
   const [splitPct, setSplitPct] = usePersistentState<number>('mockcompass:v2:speaking-split-pct', 48);
   const [autoPlayNext, setAutoPlayNext] = usePersistentState<boolean>('mockcompass:v2:speaking-autoplay-next', false);
   const [audioSpeed, setAudioSpeed] = useState<0.85 | 1>(1);
   const [customFollowUp, setCustomFollowUp] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Cue Card timer (1m prep -> 2m speak) with Pause/Resume
+  // Cue Card timer (1m prep -> 2:15 speak, red & unstable after 2:00) with Pause/Resume
   const [cueStage, setCueStage] = useState<CueStage>('idle');
   const [cueRunning, setCueRunning] = useState(false);
   const [cueSecLeft, setCueSecLeft] = useState(60);
@@ -247,8 +252,9 @@ export function SpeakingSimulator({
 
   // Review Drawer state
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [aiLoadingPart, setAiLoadingPart] = useState<1 | 2 | 3 | null>(null);
-  const [aiErrors, setAiErrors] = useState<Partial<Record<1 | 2 | 3, { code: string; message: string }>>>({});
+  const [drawerTarget, setDrawerTarget] = useState<1 | 2 | 3 | 'full'>(initialPart ?? 1);
+  const [aiLoadingPart, setAiLoadingPart] = useState<1 | 2 | 3 | 'full' | null>(null);
+  const [aiErrors, setAiErrors] = useState<Partial<Record<1 | 2 | 3 | 'full', { code: string; message: string }>>>({});
 
   const part = useMemo(
     () => parts.find((p) => p.partNumber === activePartNum) ?? parts[0],
@@ -430,7 +436,7 @@ export function SpeakingSimulator({
     if (cueStage === 'prep') {
       playSoftCue('tick', soundEnabled);
       setCueStage('speak');
-      setCueSecLeft(120);
+      setCueSecLeft(PART2_CUE_SPEAK_SEC);
       if (autoMicOnPrepEndRef.current && !recordingRef.current) {
         autoMicOnPrepEndRef.current = false;
         setGuidedStage('recording');
@@ -960,7 +966,7 @@ export function SpeakingSimulator({
     if (activePartNum === 2 && !customFollowUp) {
       autoMicOnPrepEndRef.current = false;
       setCueStage('speak');
-      setCueSecLeft(120);
+      setCueSecLeft(PART2_CUE_SPEAK_SEC);
       setCueRunning(true);
     }
     setGuidedStage('recording');
@@ -1346,6 +1352,7 @@ export function SpeakingSimulator({
       return;
     }
 
+    setDrawerTarget(evalPart);
     setDrawerOpen(true);
     setAiLoadingPart(evalPart);
     setAiErrors((prev) => ({ ...prev, [evalPart]: undefined }));
@@ -1393,7 +1400,95 @@ export function SpeakingSimulator({
     });
   }
 
+  /** Evaluates all 3 Speaking parts together for one official 4-criterion final IELTS band score! */
+  async function runFullSpeakingEvaluation() {
+    const latestTranscripts = transcriptsRef.current;
+    const sections: string[] = [];
+    const combinedPrompts: string[] = [];
+    let totalDuration = 0;
+
+    for (const p of parts) {
+      if (p.partNumber === 2) {
+        const cueTopic = p.topics[0];
+        const ans = (latestTranscripts.p2 ?? '').trim();
+        if (cueTopic) {
+          combinedPrompts.push(`Part 2 Cue Card: ${cueTopic.title}`);
+        }
+        if (ans) {
+          sections.push(
+            `=== PART 2 (Cue Card: ${cueTopic?.title ?? 'Long Turn'}) ===\n${cueTopic ? `Cue points: ${cueTopic.items.join('; ')}\n` : ''}A: ${ans}`
+          );
+          totalDuration += durations.p2 ?? 0;
+        }
+      } else {
+        const slots = makePartSlots(p);
+        const answeredLines: string[] = [];
+        for (const s of slots) {
+          const cleanQ = splitPromptHints(s.prompt).main;
+          if (combinedPrompts.length < 10) combinedPrompts.push(`P${p.partNumber}: ${cleanQ}`);
+          const ans = (latestTranscripts[s.key] ?? '').trim();
+          if (ans) {
+            answeredLines.push(`Q: ${cleanQ}\nA: ${ans}`);
+            totalDuration += durations[s.key] ?? 0;
+          }
+        }
+        if (answeredLines.length > 0) {
+          const topicsLabel = p.topics.map((t) => t.title).filter(Boolean).join(' / ');
+          sections.push(`=== PART ${p.partNumber} (${topicsLabel}) ===\n${answeredLines.join('\n\n')}`);
+        }
+      }
+    }
+
+    const fullText = sections.join('\n\n').trim().slice(0, 11800);
+    const fullWc = fullText ? fullText.split(/\s+/).filter(Boolean).length : 0;
+    setDrawerTarget('full');
+    setDrawerOpen(true);
+
+    if (fullWc < 8) {
+      setAiErrors((prev) => ({
+        ...prev,
+        full: {
+          code: 'TOO_SHORT',
+          message: 'Answer at least 8 words across Parts 1–3 before requesting your full exam band score.',
+        },
+      }));
+      return;
+    }
+
+    setAiLoadingPart('full');
+    setAiErrors((prev) => ({ ...prev, full: undefined }));
+    const durationForEval = totalDuration >= 10 ? Math.min(900, totalDuration) : Math.max(30, Math.round((fullWc / 130) * 60));
+
+    const res = await evaluateSpeakingWithAi({
+      part: 'full',
+      topic: 'Full IELTS Speaking Test (Parts 1–3)',
+      prompts: combinedPrompts.slice(0, 10),
+      transcript: fullText,
+      durationSeconds: durationForEval,
+      wordCount: fullWc,
+    });
+
+    setAiLoadingPart((curr) => (curr === 'full' ? null : curr));
+    if (!res.ok) {
+      setAiErrors((prev) => ({ ...prev, full: { code: res.code, message: res.message } }));
+      return;
+    }
+    setFullResult(res.result);
+    playSoftCue('submit', soundEnabled);
+    onRecordAttempt({
+      id: `att-s-full-${Date.now()}`,
+      skill: 'speaking',
+      title: 'Full Speaking Test · Parts 1–3',
+      mode,
+      timestamp: Date.now(),
+      band: res.result.overall_band,
+      durationSec: durationForEval,
+      aiSummary: res.result,
+    });
+  }
+
   function handleViewReview() {
+    setDrawerTarget(activePartNum);
     setDrawerOpen(true);
     if (!aiResults[activePartNum] && aiLoadingPart !== activePartNum) {
       void runSpeakingEvaluation();
@@ -1460,6 +1555,7 @@ export function SpeakingSimulator({
     setDurations({});
     setPlayedMap({});
     setAiResults({});
+    setFullResult(null);
     setAiErrors({});
     setAiLoadingPart(null);
     setCueStage('idle');
@@ -1477,8 +1573,69 @@ export function SpeakingSimulator({
   }
 
   const activeResult = aiResults[activePartNum] ?? null;
-  const activeError = aiErrors[activePartNum] ?? null;
-  const aiLoading = aiLoadingPart === activePartNum;
+  const aiLoading = aiLoadingPart === activePartNum || aiLoadingPart === 'full';
+  const drawerResult = drawerTarget === 'full' ? fullResult : aiResults[drawerTarget] ?? null;
+  const drawerError = aiErrors[drawerTarget] ?? null;
+  const drawerLoading = aiLoadingPart === drawerTarget;
+
+  const partCompletionStats = useMemo(() => {
+    const map: Record<1 | 2 | 3, { total: number; answered: number; words: number; firstEmptyKey: string | null; firstEmptyNum: number; audioOnlyEmpty: boolean }> = {
+      1: { total: 0, answered: 0, words: 0, firstEmptyKey: null, firstEmptyNum: 0, audioOnlyEmpty: false },
+      2: { total: 1, answered: 0, words: 0, firstEmptyKey: 'p2', firstEmptyNum: 1, audioOnlyEmpty: false },
+      3: { total: 0, answered: 0, words: 0, firstEmptyKey: null, firstEmptyNum: 0, audioOnlyEmpty: false },
+    };
+    for (const p of parts) {
+      if (p.partNumber === 2) {
+        const txt = (transcripts.p2 ?? '').trim();
+        const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+        map[2] = {
+          total: 1,
+          answered: txt ? 1 : 0,
+          words,
+          firstEmptyKey: txt ? null : 'p2',
+          firstEmptyNum: txt ? 0 : 1,
+          audioOnlyEmpty: !txt && (durations.p2 ?? 0) > 0,
+        };
+      } else {
+        const slots = makePartSlots(p);
+        let answered = 0;
+        let words = 0;
+        let firstEmptyKey: string | null = null;
+        let firstEmptyNum = 0;
+        let audioOnlyEmpty = false;
+        slots.forEach((s, idx) => {
+          const txt = (transcripts[s.key] ?? '').trim();
+          if (txt) {
+            answered += 1;
+            words += txt.split(/\s+/).filter(Boolean).length;
+          } else {
+            if (!firstEmptyKey) {
+              firstEmptyKey = s.key;
+              firstEmptyNum = idx + 1;
+            }
+            if ((durations[s.key] ?? 0) > 0) audioOnlyEmpty = true;
+          }
+        });
+        map[p.partNumber] = {
+          total: slots.length,
+          answered,
+          words,
+          firstEmptyKey,
+          firstEmptyNum,
+          audioOnlyEmpty,
+        };
+      }
+    }
+    return map;
+  }, [parts, transcripts, durations]);
+
+  const activePartStats = partCompletionStats[activePartNum];
+  const activePartAllAnswered = activePartStats.total > 0 && activePartStats.answered >= activePartStats.total;
+  const allThreePartsAnswered = parts.every((p) => {
+    const st = partCompletionStats[p.partNumber];
+    return st.total > 0 && st.answered >= st.total;
+  });
+  const totalTestWords = parts.reduce((sum, p) => sum + partCompletionStats[p.partNumber].words, 0);
 
   const hasCurrentPartData = useMemo(() => {
     const noteKey = activePartNum === 2 ? 'p2' : `p${activePartNum}-notes`;
@@ -1543,7 +1700,7 @@ export function SpeakingSimulator({
     activePartNum === 1
       ? 'Warm-up questions · answer naturally in 2–4 sentences.'
       : activePartNum === 2
-        ? 'Long turn cue card · 1m prep → 2m speaking.'
+        ? 'Long turn cue card · 1m prep → 2:15 speaking (red after 2:00).'
         : 'Two-way discussion · expand with reasons and examples.';
 
   return (
@@ -2154,12 +2311,15 @@ export function SpeakingSimulator({
                     Part 2 Cue-Card Timer
                   </p>
                   <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
-                    1:00 prep → automatic 2:00 speaking turn
+                    1:00 prep → 2:15 speaking (red &amp; unstable after 2:00)
                   </p>
                 </div>
                 <span
-                  className="font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-2xl font-extrabold"
-                  style={{ backgroundColor: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' }}
+                  className={`font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-2xl font-extrabold transition-colors ${cueStage === 'speak' && cueSecLeft <= 15 ? 'mc-unstable-shake ring-2 ring-red-500/80' : ''}`}
+                  style={{
+                    backgroundColor: cueStage === 'speak' && cueSecLeft <= 15 ? 'rgba(220,38,38,0.16)' : 'var(--mc-speaking-soft)',
+                    color: cueStage === 'speak' && cueSecLeft <= 15 ? '#dc2626' : 'var(--mc-speaking)',
+                  }}
                 >
                   <Clock className="h-5 w-5" />
                   {fmtSec(cueSecLeft)}
@@ -2183,13 +2343,13 @@ export function SpeakingSimulator({
                   type="button"
                   onClick={() => {
                     setCueStage('speak');
-                    setCueSecLeft(120);
+                    setCueSecLeft(PART2_CUE_SPEAK_SEC);
                     setCueRunning(true);
                   }}
                   className="rounded-xl border px-3 py-1.5 text-xs font-bold transition hover:opacity-85"
                   style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
                 >
-                  2m Speak
+                  2:15 Speak
                 </button>
                 {(cueStage === 'prep' || cueStage === 'speak') && (
                   <button
@@ -2232,7 +2392,7 @@ export function SpeakingSimulator({
 
           {/* Voice Recorder with Official IELTS Pacing Bar, Wrap-Up Glow & Pause/Resume */}
           <div
-            className={`mc-card rounded-2xl p-4 transition-[border-color,box-shadow] ${isWrapupAlert ? 'mc-rec-wrapup-glow border-2' : ''}`}
+            className={`mc-card rounded-2xl p-4 transition-[border-color,box-shadow] ${isWrapupAlert ? `mc-rec-wrapup-glow border-2 ${activePartNum === 2 ? 'mc-unstable-shake' : ''}` : ''}`}
             style={
               isWrapupAlert
                 ? {
@@ -2456,7 +2616,7 @@ export function SpeakingSimulator({
                               : 'var(--mc-speaking)',
                   }}
                 >
-                  {fmtSec(recording ? recordSec : currentRecordedSec)} / {fmtSec(timingSpec.limitSec)}
+                  {fmtSec(recording ? recordSec : currentRecordedSec)} / {fmtSec(timingSpec.maxCapSec)}
                 </span>
               </div>
 
@@ -2468,7 +2628,7 @@ export function SpeakingSimulator({
                 <div
                   className="h-full rounded-full transition-[width,background-color] duration-300"
                   style={{
-                    width: `${Math.min(100, ((recording ? recordSec : currentRecordedSec) / timingSpec.limitSec) * 100)}%`,
+                    width: `${Math.min(100, ((recording ? recordSec : currentRecordedSec) / timingSpec.maxCapSec) * 100)}%`,
                     backgroundColor:
                       !recording && currentRecordedSec === 0
                         ? 'transparent'
@@ -2486,10 +2646,21 @@ export function SpeakingSimulator({
                   title={`Ideal minimum: ${timingSpec.sweetSpotSec}s`}
                   className="absolute inset-y-0 w-[2px] opacity-80"
                   style={{
-                    left: `${Math.round((timingSpec.sweetSpotSec / timingSpec.limitSec) * 100)}%`,
+                    left: `${Math.round((timingSpec.sweetSpotSec / timingSpec.maxCapSec) * 100)}%`,
                     backgroundColor: 'var(--mc-text)',
                   }}
                 />
+                {/* Extra 2:00 red overtime threshold line on Part 2 (2:15 max) */}
+                {timingSpec.maxCapSec > timingSpec.limitSec && (
+                  <span
+                    title="2:00 overtime threshold — red & unstable until 2:15"
+                    className="absolute inset-y-0 w-[2px]"
+                    style={{
+                      left: `${Math.round((timingSpec.limitSec / timingSpec.maxCapSec) * 100)}%`,
+                      backgroundColor: '#dc2626',
+                    }}
+                  />
+                )}
               </div>
 
               {recording && !recordPaused && (
@@ -2581,6 +2752,239 @@ export function SpeakingSimulator({
                 <audio controls onPlay={cancelAutoNext} src={activeRecordedUrl} className="w-full" />
               </div>
             )}
+
+            {/* Post-completion action card directly under Record Again: Evaluate Part X, Go to Part X & Full 3-Part Exam Score */}
+            {!recording &&
+              guidedStage !== 'countdown' &&
+              guidedStage !== 'asking' &&
+              guidedStage !== 'prep' &&
+              (customFollowUp ||
+                activePartAllAnswered ||
+                (!hasNextQuestion && activePartStats.answered > 0) ||
+                activePartStats.audioOnlyEmpty ||
+                allThreePartsAnswered) && (
+                <div
+                  className="mt-3 space-y-2.5 rounded-xl border p-3"
+                  style={{
+                    borderColor: activePartAllAnswered || activeResult ? 'var(--mc-reading)' : 'var(--mc-border)',
+                    backgroundColor:
+                      allThreePartsAnswered && activePartNum === 3
+                        ? 'var(--mc-brand-soft)'
+                        : activePartAllAnswered || activeResult
+                          ? 'var(--mc-reading-soft)'
+                          : 'var(--mc-surface-muted)',
+                  }}
+                >
+                  {customFollowUp ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold" style={{ color: 'var(--mc-brass)' }}>
+                        Follow-up response ready
+                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={aiLoading || finalizingCount > 0 || currentWords < 8}
+                          onClick={() => void runSpeakingEvaluation()}
+                          className="rounded-lg px-3 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90 disabled:opacity-50"
+                          style={{ backgroundColor: 'var(--mc-speaking)' }}
+                        >
+                          {finalizingCount > 0 ? 'Finalizing transcript…' : 'Evaluate Follow-Up'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCustomFollowUp(null);
+                            cancelGuidedToReady();
+                          }}
+                          className="rounded-lg border px-2.5 py-1.5 text-xs font-bold"
+                          style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+                        >
+                          Back to Part 3
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2.5">
+                        <Mascot
+                          pose={allThreePartsAnswered && activePartNum === 3 ? 'victory_jump' : 'ai_verified'}
+                          size={allThreePartsAnswered && activePartNum === 3 ? 44 : 40}
+                          motion="hover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                            {activePartAllAnswered
+                              ? activePartNum === 2
+                                ? 'Part 2 Cue Card ready to evaluate'
+                                : `All ${activePartStats.total} Part ${activePartNum} questions answered!`
+                              : activePartStats.audioOnlyEmpty && activePartStats.words < 8
+                                ? 'Audio saved — type your answer below to evaluate'
+                                : `${activePartStats.answered}/${activePartStats.total} answered · Q${activePartStats.firstEmptyNum} still empty`}
+                          </p>
+                          <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                            {partWordCount < 8
+                              ? `Add at least 8 words in Part ${activePartNum} to unlock evaluation.`
+                              : activeResult
+                                ? `Latest score: Band ${activeResult.overall_band.toFixed(1)}`
+                                : `${partWordCount} words ready across Part ${activePartNum}.`}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {!activePartAllAnswered && activePartStats.firstEmptyKey && activePartNum !== 2 && (
+                          <button
+                            type="button"
+                            onClick={() => selectQuestionSlot(activePartStats.firstEmptyKey!)}
+                            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                            style={{ backgroundColor: 'var(--mc-brand)' }}
+                          >
+                            <span>Jump to Q{activePartStats.firstEmptyNum}</span>
+                            <ArrowRight className="h-3 w-3" />
+                          </button>
+                        )}
+
+                        {activeResult ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={handleViewReview}
+                              className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                              style={{ backgroundColor: 'var(--mc-brand)' }}
+                            >
+                              <ClipboardCheck className="h-3.5 w-3.5" />
+                              <span>View Part {activePartNum} Review (Band {activeResult.overall_band.toFixed(1)})</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={aiLoading || finalizingCount > 0 || partWordCount < 8}
+                              onClick={() => void runSpeakingEvaluation()}
+                              className="text-xs font-bold underline disabled:opacity-50"
+                              style={{ color: 'var(--mc-muted)' }}
+                            >
+                              Re-evaluate
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={aiLoading || finalizingCount > 0 || partWordCount < 8}
+                            onClick={() => void runSpeakingEvaluation()}
+                            className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+                            style={{ backgroundColor: 'var(--mc-speaking)' }}
+                          >
+                            {finalizingCount > 0 || aiLoadingPart === activePartNum ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <ClipboardCheck className="h-3.5 w-3.5" />
+                            )}
+                            <span>
+                              {finalizingCount > 0
+                                ? 'Finalizing transcript…'
+                                : activePartAllAnswered
+                                  ? `Evaluate Speaking Part ${activePartNum}`
+                                  : `Evaluate Part ${activePartNum} anyway`}
+                            </span>
+                          </button>
+                        )}
+
+                        {nextPartNum && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              cancelAutoNext();
+                              setActivePartNum(nextPartNum);
+                              setCustomFollowUp(null);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-90"
+                            style={{
+                              borderColor: 'var(--mc-speaking)',
+                              backgroundColor: 'var(--mc-surface)',
+                              color: 'var(--mc-speaking)',
+                            }}
+                          >
+                            <span>Go to Part {nextPartNum}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Full 3-Part Official IELTS Combined Exam Band Score */}
+                      {(activePartNum === 3 || allThreePartsAnswered) && (
+                        <div className="border-t pt-2.5" style={{ borderColor: 'color-mix(in srgb, var(--mc-border) 80%, transparent)' }}>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5">
+                              {parts.map((p) => {
+                                const done = partCompletionStats[p.partNumber].answered >= partCompletionStats[p.partNumber].total && partCompletionStats[p.partNumber].total > 0;
+                                return (
+                                  <button
+                                    key={p.partNumber}
+                                    type="button"
+                                    onClick={() => {
+                                      cancelAutoNext();
+                                      setActivePartNum(p.partNumber);
+                                      setCustomFollowUp(null);
+                                    }}
+                                    className="font-mono-num rounded-md border px-2 py-0.5 text-[10px] font-extrabold transition hover:opacity-85"
+                                    style={{
+                                      borderColor: done ? 'var(--mc-reading)' : 'var(--mc-border)',
+                                      backgroundColor: done ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
+                                      color: done ? 'var(--mc-reading)' : 'var(--mc-muted)',
+                                    }}
+                                  >
+                                    P{p.partNumber} {done ? '✓' : '·'}
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {allThreePartsAnswered && (
+                              <div className="flex flex-wrap items-center gap-2">
+                                {fullResult ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setDrawerTarget('full');
+                                        setDrawerOpen(true);
+                                      }}
+                                      className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                                      style={{ backgroundColor: 'var(--mc-reading)' }}
+                                    >
+                                      <ClipboardCheck className="h-3.5 w-3.5" />
+                                      <span>View Final Exam Band ({fullResult.overall_band.toFixed(1)})</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={aiLoading || finalizingCount > 0 || totalTestWords < 8}
+                                      onClick={() => void runFullSpeakingEvaluation()}
+                                      className="text-[11px] font-bold underline disabled:opacity-50"
+                                      style={{ color: 'var(--mc-muted)' }}
+                                    >
+                                      Re-evaluate
+                                    </button>
+                                  </>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    disabled={aiLoading || finalizingCount > 0 || totalTestWords < 8}
+                                    onClick={() => void runFullSpeakingEvaluation()}
+                                    className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
+                                    style={{ backgroundColor: 'var(--mc-reading)' }}
+                                  >
+                                    {aiLoadingPart === 'full' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ClipboardCheck className="h-3.5 w-3.5" />}
+                                    <span>Evaluate Full Speaking Test (Parts 1–3)</span>
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
           </div>
 
           {/* Per-Question / Cue-Card Spoken Transcript Editor */}
@@ -2841,17 +3245,18 @@ export function SpeakingSimulator({
 
       <AiExaminerDrawer
         open={drawerOpen}
-        loading={aiLoading}
-        error={activeError}
-        result={activeResult}
-        sourceLabel={`Speaking Part ${activePartNum}`}
+        loading={drawerLoading}
+        error={drawerError}
+        result={drawerResult}
+        sourceLabel={drawerTarget === 'full' ? 'Full Speaking Test (Parts 1–3)' : `Speaking Part ${drawerTarget}`}
         starredWords={starredWords}
         onClose={() => setDrawerOpen(false)}
-        onRetry={() => void runSpeakingEvaluation()}
+        onRetry={() => void (drawerTarget === 'full' ? runFullSpeakingEvaluation() : runSpeakingEvaluation())}
         onStarVocab={onStarVocab}
         onPracticeFollowUp={(fq) => {
           setDrawerOpen(false);
           setActivePartNum(3);
+          setDrawerTarget(3);
           setCustomFollowUp(fq);
           cancelGuidedToReady();
           // Dedicated 'fu' slot — NEVER overwrites saved Part 1/2/3 transcripts!

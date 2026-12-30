@@ -571,6 +571,7 @@ test('speakingTiming enforces official IELTS pacing phases and follow-up mapping
   assert.equal(p1.sweetSpotSec, 15);
   assert.equal(p1.warnSec, 20);
   assert.equal(p1.limitSec, 25);
+  assert.equal(p1.maxCapSec, 25);
   assert.equal(getSpeakingPacePhase(0, p1), 'building');
   assert.equal(getSpeakingPacePhase(15, p1), 'sweet');
   assert.equal(getSpeakingPacePhase(20, p1), 'warn');
@@ -581,14 +582,19 @@ test('speakingTiming enforces official IELTS pacing phases and follow-up mapping
   assert.equal(p2.sweetSpotSec, 60);
   assert.equal(p2.warnSec, 110);
   assert.equal(p2.limitSec, 120);
+  assert.equal(p2.maxCapSec, 135);
   assert.equal(getSpeakingPacePhase(59, p2), 'building');
   assert.equal(getSpeakingPacePhase(60, p2), 'sweet');
   assert.equal(getSpeakingPacePhase(110, p2), 'warn');
   assert.equal(getSpeakingPacePhase(120, p2), 'wrapup');
+  assert.match(getSpeakingPaceMessage(125, p2, false), /10s/);
 
   const fu = getSpeakingTimingSpec(1, true);
   assert.equal(fu.part, 3);
-  assert.equal(fu.limitSec, 55);
+  assert.equal(fu.warnSec, 45);
+  assert.equal(fu.limitSec, 60);
+  assert.equal(fu.maxCapSec, 60);
   assert.equal(getSpeakingPacePhase(45, fu), 'warn');
-  assert.equal(getSpeakingPacePhase(55, fu), 'wrapup');
+  assert.equal(getSpeakingPacePhase(59, fu), 'warn');
+  assert.equal(getSpeakingPacePhase(60, fu), 'wrapup');
 });

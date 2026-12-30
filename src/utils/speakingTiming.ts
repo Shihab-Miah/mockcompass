@@ -4,21 +4,26 @@ export interface SpeakingTimingSpec {
   part: 1 | 2 | 3;
   /** Minimum ideal seconds before answer feels developed (green marker). */
   sweetSpotSec: number;
-  /** Soft wrap-up amber cue (seconds before hard limit). */
+  /** Soft wrap-up amber cue. */
   warnSec: number;
-  /** Target limit where red glow + wiggling Stop / Next Q trigger. */
+  /** Threshold where red glow + wiggle/unstable cue activates. */
   limitSec: number;
-  /** Human-readable target window (matches British Council / IDP pacing). */
+  /** Full progress-bar cap / auto-cutoff (matches limitSec except Part 2's 2:15 grace window after 2:00). */
+  maxCapSec: number;
+  /** Human-readable target window. */
   rangeLabel: string;
   /** Brief coaching tip shown beneath the pacing bar. */
   tip: string;
 }
 
+/** Part 2 Cue Card speaking turn cap: 2 minutes 15 seconds (turns red & unstable after 2:00). */
+export const PART2_CUE_SPEAK_SEC = 135;
+
 /**
- * Official IELTS Speaking timing (11–14 min total):
- *  - Part 1 (4–5 min, ~9–12 Qs): 15–25s per answer keeps all topics on schedule.
- *  - Part 2 (3–4 min): 60s prep + 1–2 min continuous long turn (110s amber, 120s limit).
- *  - Part 3 (4–5 min, ~4–6 Qs): 30–55s per answer supports analysis & examples.
+ * IELTS Speaking timing rules:
+ *  - Part 1 (4–5 min total): 15–25s per answer keeps all topics on schedule.
+ *  - Part 2 (Cue Card): 60s prep + 2:15 speaking timer; green at 1:00, red & unstable after 2:00.
+ *  - Part 3 (4–5 min total): 45–60s per answer (30s minimum marker, 45s amber, 60s red glow).
  */
 export const SPEAKING_TIMING: Record<1 | 2 | 3, SpeakingTimingSpec> = {
   1: {
@@ -26,6 +31,7 @@ export const SPEAKING_TIMING: Record<1 | 2 | 3, SpeakingTimingSpec> = {
     sweetSpotSec: 15,
     warnSec: 20,
     limitSec: 25,
+    maxCapSec: 25,
     rangeLabel: '15–25s',
     tip: 'Direct answer + brief reason (2–4 sentences).',
   },
@@ -34,15 +40,17 @@ export const SPEAKING_TIMING: Record<1 | 2 | 3, SpeakingTimingSpec> = {
     sweetSpotSec: 60,
     warnSec: 110,
     limitSec: 120,
-    rangeLabel: '1:00–2:00',
-    tip: 'Speak continuously until the 2:00 wrap-up signal.',
+    maxCapSec: PART2_CUE_SPEAK_SEC,
+    rangeLabel: '1:00–2:00 (2:15 max)',
+    tip: 'Speak continuously until 2:00; red warning runs to 2:15.',
   },
   3: {
     part: 3,
     sweetSpotSec: 30,
     warnSec: 45,
-    limitSec: 55,
-    rangeLabel: '30–55s',
+    limitSec: 60,
+    maxCapSec: 60,
+    rangeLabel: '45–60s',
     tip: 'State opinion + explain why + add an example.',
   },
 };
@@ -66,7 +74,10 @@ export function getSpeakingPaceMessage(
   const phase = getSpeakingPacePhase(elapsedSec, spec);
   if (phase === 'wrapup') {
     if (spec.part === 2) {
-      return `2:00 reached — wrap up now! Tap Stop to save your Part 2 talk.`;
+      const left = Math.max(0, spec.maxCapSec - elapsedSec);
+      return left > 0
+        ? `Past 2:00 — wrap up now (${left}s before 2:15 cutoff)!`
+        : '2:15 reached — tap Stop to save your Part 2 talk!';
     }
     return hasNextQuestion
       ? `${spec.limitSec}s reached (ideal ${spec.rangeLabel}) — tap Next Q or Stop to save!`
@@ -75,13 +86,13 @@ export function getSpeakingPaceMessage(
   if (phase === 'warn') {
     const left = Math.max(0, spec.limitSec - elapsedSec);
     return spec.part === 2
-      ? `${left}s left — start your closing sentence now.`
-      : `Good depth! Wrap up your final sentence (~${left}s left).`;
+      ? `${left}s until 2:00 mark — prepare your closing sentence.`
+      : `Good depth! Wrap up your final point (~${left}s left).`;
   }
   if (phase === 'sweet') {
     return spec.part === 2
       ? '1:00 minimum reached — keep talking smoothly toward 2:00.'
-      : 'Ideal length reached — finish your point naturally.';
+      : 'Ideal length developing — round out your answer naturally.';
   }
   return spec.part === 2
     ? 'Keep speaking naturally toward the 1:00 minimum mark.'
