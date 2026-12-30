@@ -25,11 +25,95 @@ interface HomeViewProps {
   selectedSeries: number;
   selectedTest: number;
   visitedParts: Set<string>;
+  visitDays: string[];
   onLaunchSeriesPart: (series: number, test: number, skill: SkillId, part: number) => void;
 }
 
 const ALL_SERIES_DESC = Array.from({ length: 21 }, (_, i) => 21 - i);
 const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+function localDayKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function CompassMascotSvg() {
+  return (
+    <svg
+      className="mc-mascot-bob h-16 w-16 shrink-0 drop-shadow-md"
+      viewBox="0 0 80 80"
+      role="img"
+      aria-label="MockCompass friendly mascot"
+    >
+      <defs>
+        <linearGradient id="mc-mascot-rim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ff9f1c" />
+          <stop offset="55%" stopColor="#e85d04" />
+          <stop offset="100%" stopColor="#9d0208" />
+        </linearGradient>
+        <radialGradient id="mc-mascot-dial" cx="50%" cy="38%" r="60%">
+          <stop offset="0%" stopColor="#fffdf5" />
+          <stop offset="100%" stopColor="#ffe8b6" />
+        </radialGradient>
+      </defs>
+      {/* Top brass ring loop */}
+      <circle cx="40" cy="10" r="5.5" fill="none" stroke="#d97706" strokeWidth="3.2" />
+      {/* Outer compass body */}
+      <circle cx="40" cy="44" r="30" fill="url(#mc-mascot-rim)" />
+      <circle cx="40" cy="44" r="24.5" fill="url(#mc-mascot-dial)" stroke="#fff3cd" strokeWidth="1.5" />
+      {/* Cardinal ticks */}
+      <path d="M40 21v4M40 63v4M17 44h4M59 44h4" stroke="#b45309" strokeWidth="2.2" strokeLinecap="round" />
+      {/* Animated seeking compass needle crest */}
+      <g className="mc-compass-needle" style={{ transformOrigin: '40px 44px' }}>
+        <polygon points="40,22 43.2,33 36.8,33" fill="#dc2626" />
+        <circle cx="40" cy="24" r="1.3" fill="#fff3b0" />
+      </g>
+      {/* Friendly blinking eyes + rosy cheeks + smile */}
+      <g className="mc-mascot-eye">
+        <ellipse cx="31.5" cy="43" rx="2.9" ry="3.4" fill="#2b2118" />
+        <circle cx="32.4" cy="41.8" r="1.05" fill="#ffffff" />
+      </g>
+      <g className="mc-mascot-eye">
+        <ellipse cx="48.5" cy="43" rx="2.9" ry="3.4" fill="#2b2118" />
+        <circle cx="49.4" cy="41.8" r="1.05" fill="#ffffff" />
+      </g>
+      <ellipse cx="26.5" cy="48.5" rx="3.4" ry="2" fill="#f97316" opacity="0.32" />
+      <ellipse cx="53.5" cy="48.5" rx="3.4" ry="2" fill="#f97316" opacity="0.32" />
+      <path
+        d="M33.5 50.5c2 3.8 11 3.8 13 0"
+        fill="none"
+        stroke="#2b2118"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MiniFlameSvg({ isToday }: { isToday?: boolean }) {
+  return (
+    <svg
+      className={`mc-mini-flame h-4 w-4 ${isToday ? 'scale-110' : ''}`}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="mc-mini-fire-grad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stopColor="#d00000" />
+          <stop offset="55%" stopColor="#ff7f11" />
+          <stop offset="100%" stopColor="#ffe066" />
+        </linearGradient>
+      </defs>
+      <path
+        fill="url(#mc-mini-fire-grad)"
+        d="M12 2c.7 3.2 3.3 5 4.8 7.6 1.5 2.6 1.2 6.8-1.6 9.3C13.9 20.1 12.1 21 10.6 21 6.7 21 4 17.8 4 14.1c0-3 1.7-5.6 3.5-7.4-.2 1.8.4 3 1.4 3.5C8.5 6.8 10.1 4.2 12 2z"
+      />
+      <path
+        fill="#fff3b0"
+        d="M12.2 11c1.3 1.5 2.2 2.9 1.8 4.6-.3 1.3-1.4 2.2-2.6 2.2-1.5 0-2.4-1.1-2.2-2.6.2-1.4 1.4-2.5 3-4.2z"
+      />
+    </svg>
+  );
+}
 
 const BAND_MOTIVATION: Record<string, string> = {
   '6.0': 'Solid foundation — steady daily practice gets you across the line.',
@@ -73,6 +157,7 @@ export function HomeView({
   selectedSeries,
   selectedTest,
   visitedParts,
+  visitDays,
   onLaunchSeriesPart,
 }: HomeViewProps) {
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
@@ -150,8 +235,53 @@ export function HomeView({
           ? `Band ${bandKey} unlocked!`
           : `${ringPct}% toward Band ${bandKey}`;
 
-  // Daily study goal progress bar for the animated Fire Streak card
-  const dailyGoalPct = Math.min(100, Math.max(summary.streakDays > 0 ? 18 : 6, Math.round((summary.todayMinutes / 60) * 100)));
+  // Daily study goal progress bar + Monthly Visit Calendar (Duolingo-style vertical widget)
+  const calendarInfo = useMemo(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const todayDate = now.getDate();
+    const todayKey = localDayKey(now);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDow = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0 .. Sunday = 6
+    const monthName = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    const monthShort = now.toLocaleString('en-US', { month: 'short' });
+
+    const visitedSet = new Set<string>(visitDays);
+    for (const att of attempts) visitedSet.add(localDayKey(new Date(att.timestamp)));
+    visitedSet.add(todayKey);
+
+    let monthVisitedCount = 0;
+    const cells: Array<{ day: number; key: string; visited: boolean; isToday: boolean; isFuture: boolean } | null> = [];
+    for (let b = 0; b < firstDow; b++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const visited = visitedSet.has(k);
+      if (visited) monthVisitedCount += 1;
+      cells.push({ day: d, key: k, visited, isToday: d === todayDate, isFuture: d > todayDate });
+    }
+
+    let streak = 0;
+    const cursor = new Date(now);
+    if (!visitedSet.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    while (visitedSet.has(localDayKey(cursor)) && streak < 365) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+
+    const motivation =
+      streak >= 14
+        ? 'Unstoppable rhythm — Band 8+ habits are locked in!'
+        : streak >= 7
+          ? 'Full week on fire — your compass points straight to success!'
+          : streak >= 2
+            ? `${streak} days strong — keep showing up to grow your flame.`
+            : 'Welcome back! Even 10 minutes today lights your path forward.';
+
+    return { monthName, monthShort, daysInMonth, monthVisitedCount, streak, totalVisited: visitedSet.size, motivation, cells };
+  }, [visitDays, attempts]);
+
+  const dailyGoalPct = Math.min(100, Math.max(calendarInfo.streak > 0 ? 18 : 6, Math.round((summary.todayMinutes / 60) * 100)));
 
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -175,15 +305,19 @@ export function HomeView({
   const visibleBooks = showAllBooks || searchQuery.trim() ? filteredBooks : filteredBooks.slice(0, 6);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
-      {/* Compact Sunrise Hero + Integrated Resume Session Pill + Motivating Goal Ring */}
-      <section
-        className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--mc-reward) 16%, transparent), transparent 52%), radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--mc-brand) 11%, transparent), transparent 48%)',
-        }}
-      >
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
+      {/* Top Split: Left = Hero + "Test Your Skills" 4 cards | Right = Vertical Monthly Streak Widget (exact top-to-bottom alignment!) */}
+      <div className="grid gap-4 lg:grid-cols-[1fr_296px] lg:items-stretch">
+        {/* Left Column */}
+        <div className="flex min-w-0 flex-col">
+          {/* Compact Sunrise Hero + Integrated Resume Session Pill + Motivating Goal Ring */}
+          <section
+            className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-5 xl:grid-cols-[1fr_auto] xl:items-center"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--mc-reward) 16%, transparent), transparent 52%), radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--mc-brand) 11%, transparent), transparent 48%)',
+            }}
+          >
         <div>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
@@ -258,7 +392,7 @@ export function HomeView({
 
         {/* Compact Motivating Target Goal Ring */}
         <div
-          className="flex flex-col items-center rounded-2xl border px-4 py-3.5 sm:w-[238px]"
+          className="flex flex-col items-center rounded-2xl border px-4 py-3.5 xl:w-[228px]"
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
           <div className="relative flex h-[76px] w-[76px] items-center justify-center">
@@ -311,17 +445,17 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4 Core Academic IELTS Skill Cards */}
-      <div className="mt-6 flex items-center justify-between gap-2">
+      {/* 4 Core Skill Cards — "Test Your Skills" */}
+      <div className="mt-5 flex items-center justify-between gap-2">
         <h2 className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-muted)' }}>
-          Academic IELTS Skills
+          Test Your Skills
         </h2>
         <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
           Open any module directly
         </span>
       </div>
 
-      <section className="mt-2.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mt-2.5 grid flex-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <SkillCard
           delayClass="mc-stagger-1"
           title="Listening"
@@ -375,65 +509,110 @@ export function HomeView({
           onClick={() => onNavigate('speaking')}
         />
       </section>
+      </div>
 
-      {/* Animated Fire Streak Bar (Deep Ember -> Bright Gold) */}
-      <section
-        className="mc-card mt-4 flex flex-wrap items-center gap-4 rounded-2xl p-4 sm:flex-nowrap"
+      {/* Right Column: Vertical Duolingo-Style Compass Mascot & Monthly Fire Calendar Widget */}
+      <aside
+        aria-label="Daily visit streak and monthly calendar"
+        className="mc-card mc-enter flex flex-col justify-between rounded-2xl p-4"
         style={{
-          backgroundImage: 'linear-gradient(120deg, var(--mc-surface-muted), var(--mc-surface) 58%, var(--mc-brass-soft))',
-          borderColor: 'color-mix(in srgb, var(--mc-brand) 30%, var(--mc-border))',
+          backgroundImage:
+            'linear-gradient(165deg, var(--mc-surface) 0%, var(--mc-surface-muted) 56%, var(--mc-brass-soft) 100%)',
+          borderColor: 'color-mix(in srgb, var(--mc-brand) 32%, var(--mc-border))',
         }}
       >
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-md"
-          style={{ background: 'linear-gradient(145deg, #4a1200, #8a2400)' }}
-          aria-hidden="true"
-        >
-          <svg className="mc-flame-svg h-6 w-6" viewBox="0 0 24 24">
-            <defs>
-              <linearGradient id="mc-fire-grad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="#d00000" />
-                <stop offset="50%" stopColor="#ff7f11" />
-                <stop offset="100%" stopColor="#ffe066" />
-              </linearGradient>
-            </defs>
-            <path
-              fill="url(#mc-fire-grad)"
-              d="M12 2c.7 3.2 3.3 5 4.8 7.6 1.5 2.6 1.2 6.8-1.6 9.3C13.9 20.1 12.1 21 10.6 21 6.7 21 4 17.8 4 14.1c0-3 1.7-5.6 3.5-7.4-.2 1.8.4 3 1.4 3.5C8.5 6.8 10.1 4.2 12 2z"
-            />
-            <path
-              fill="#fff3b0"
-              d="M12.2 10.5c1.6 1.8 2.8 3.5 2.3 5.7-.4 1.6-1.7 2.8-3.2 2.8-1.9 0-3-1.4-2.8-3.2.2-1.7 1.8-3.1 3.7-5.3z"
-            />
-          </svg>
+        {/* Top: Animated Compass Mascot + Days Visited Headline + Motivation */}
+        <div>
+          <div className="flex items-center gap-3">
+            <CompassMascotSvg />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display text-3xl font-extrabold leading-none" style={{ color: '#9a2a00' }}>
+                  {calendarInfo.totalVisited}
+                </span>
+                <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: '#b45309' }}>
+                  {calendarInfo.totalVisited === 1 ? 'Day Visited' : 'Days Visited'}
+                </span>
+              </div>
+              <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
+                🔥 {calendarInfo.streak}-day streak
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-2.5 text-xs font-semibold leading-snug" style={{ color: 'var(--mc-text)' }}>
+            {calendarInfo.motivation}
+          </p>
+
+          {/* Daily Goal Ember Progress Bar */}
+          <div className="mt-3">
+            <div className="flex items-center justify-between font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              <span>Today&apos;s goal</span>
+              <span>{summary.todayMinutes} / 60 min</span>
+            </div>
+            <div
+              className="mt-1 h-2.5 w-full overflow-hidden rounded-full p-0.5"
+              style={{ backgroundColor: '#3a1608', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}
+            >
+              <div className="mc-fire-fill h-full rounded-full transition-all duration-700" style={{ width: `${dailyGoalPct}%` }} />
+            </div>
+          </div>
         </div>
 
-        <div className="min-w-[200px] flex-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-display text-base font-extrabold sm:text-lg" style={{ color: '#8a2400' }}>
-              {summary.streakDays > 0 ? `${summary.streakDays}-Day Fire Streak!` : 'Light Your Day-1 Streak!'}
-            </p>
-            <span className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
-              {summary.todayMinutes} / 60 min today · {summary.totalAttempts} completed
+        {/* Middle: Monthly Calendar Grid (Fire on visited days, normal numbers otherwise) */}
+        <div
+          className="mt-3.5 rounded-xl border p-2.5"
+          style={{ backgroundColor: 'color-mix(in srgb, var(--mc-surface) 88%, transparent)', borderColor: 'var(--mc-border)' }}
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+              {calendarInfo.monthName}
+            </span>
+            <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+              {calendarInfo.monthVisitedCount}/{calendarInfo.daysInMonth} days
             </span>
           </div>
 
-          <div
-            className="mt-2 h-3 w-full overflow-hidden rounded-full p-0.5"
-            style={{ backgroundColor: '#3a1608', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.35)' }}
-          >
-            <div className="mc-fire-fill h-full rounded-full transition-all duration-700" style={{ width: `${dailyGoalPct}%` }} />
-          </div>
-
-          <div className="mt-1.5 flex items-center justify-between font-mono-num text-[10px] font-bold">
-            {summary.activeDaysLast7.map((hit, idx) => (
-              <span key={idx} style={{ color: hit ? 'var(--mc-brand)' : 'var(--mc-muted)' }}>
-                {DAY_LABELS[idx]} {hit ? '✓' : '·'}
+          <div className="grid grid-cols-7 gap-1 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            {DAY_LABELS.map((lbl, idx) => (
+              <span key={idx} className="pb-0.5">
+                {lbl}
               </span>
             ))}
           </div>
+
+          <div className="mt-0.5 grid grid-cols-7 gap-1 text-center">
+            {calendarInfo.cells.map((cell, idx) => {
+              if (!cell) return <span key={`empty-${idx}`} aria-hidden="true" className="h-7" />;
+              return (
+                <div
+                  key={cell.key}
+                  title={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ' — Visited!' : ''}`}
+                  aria-label={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ', visited' : ''}`}
+                  className="font-mono-num flex h-7 items-center justify-center rounded-lg text-[11px] font-bold transition"
+                  style={{
+                    backgroundColor: cell.visited
+                      ? 'rgba(249, 115, 22, 0.14)'
+                      : cell.isToday
+                        ? 'var(--mc-surface-muted)'
+                        : 'transparent',
+                    border: cell.isToday ? '1.5px solid var(--mc-brand)' : '1px solid transparent',
+                    color: cell.isFuture ? 'color-mix(in srgb, var(--mc-muted) 48%, transparent)' : 'var(--mc-text)',
+                  }}
+                >
+                  {cell.visited ? <MiniFlameSvg isToday={cell.isToday} /> : cell.day}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </section>
+
+        {/* Footer Micro-Stat */}
+        <p className="mt-2.5 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+          {summary.totalAttempts} module{summary.totalAttempts === 1 ? '' : 's'} completed · Fire marks every visit
+        </p>
+      </aside>
+      </div>
 
       {/* IELTS BOOK Library (2×2 Test 1–4 Grid with 4-Skill Tiles & Visited Highlight) */}
       <section ref={libraryRef} id="mc-series-library" className="mt-7">

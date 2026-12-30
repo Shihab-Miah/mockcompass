@@ -464,6 +464,31 @@ textarea:user-invalid {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
 }
+@keyframes mc-mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1.2deg); }
+}
+@keyframes mc-mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+@keyframes mc-mini-flame {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.1) rotate(3deg); }
+}
+.mc-mascot-bob {
+  animation: mc-mascot-bob 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.mc-mascot-eye {
+  animation: mc-mascot-blink 4.2s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.mc-mini-flame {
+  animation: mc-mini-flame 1.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
 .mc-flame-svg {
   animation: mc-flame-flicker 1.35s ease-in-out infinite;
   transform-origin: center bottom;
@@ -639,6 +664,9 @@ textarea:user-invalid {
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
   .mc-fire-fill,
+  .mc-mascot-bob,
+  .mc-mascot-eye,
+  .mc-mini-flame,
   .mc-tools-fab,
   .mc-scroll-hint-arrow,
   .mc-kbd-wiggle,

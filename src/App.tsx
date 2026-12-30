@@ -56,7 +56,15 @@ export function App() {
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
   const [notes, setNotes] = usePersistentState<StudyNote[]>('mockcompass:v2:notes', []);
   const [visitedList, setVisitedList] = usePersistentState<string[]>('mockcompass:v2:visited-parts', []);
+  const [visitDays, setVisitDays] = usePersistentState<string[]>('mockcompass:v2:visit-days', []);
   const [attempts, setAttempts] = usePersistentState<AttemptRecord[]>('mockcompass:v2:attempts', []);
+
+  // Automatically record today's local visit date (powers the Home monthly fire calendar)
+  useEffect(() => {
+    const now = new Date();
+    const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    setVisitDays((prev) => (prev.includes(todayKey) ? prev : [...prev, todayKey].slice(-400)));
+  }, [setVisitDays]);
   const [lastSession, setLastSession] = usePersistentState<LastSessionRecord | null>('mockcompass:v2:last-session', null);
 
   // Lazy Series 1–21 live data state (persisted in localStorage v2)
@@ -488,6 +496,7 @@ export function App() {
             selectedSeries={selectedSeries}
             selectedTest={selectedTest}
             visitedParts={visitedPartsSet}
+            visitDays={visitDays}
             onLaunchSeriesPart={handleLaunchSeriesPart}
           />
         )}
