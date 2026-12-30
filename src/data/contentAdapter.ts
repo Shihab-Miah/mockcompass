@@ -122,6 +122,7 @@ function cleanPromptText(raw: string): string {
   return raw
     .replace(/<input=[^>]*>/gi, '[example]')
     .replace(/<input(?:\[\d*\])?>/gi, '____')
+    .replace(/\s+____\s*$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Eye,
   Headphones,
+  KeyRound,
   Loader2,
   Lock,
   PanelLeftOpen,
@@ -22,6 +23,8 @@ import type { NormalizedListeningPart, PracticeMode, ReviewItem } from '../types
 import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
+import { clearListeningCacheKeys } from '../utils/testCache';
+import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { ListeningReviewDrawer } from './ListeningReviewDrawer';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 
@@ -32,6 +35,7 @@ interface ListeningPlayerProps {
   mode: PracticeMode;
   soundEnabled: boolean;
   onRecordAttempt: (attempt: AttemptRecord) => void;
+  onClearHistory?: () => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
   onPartVisit?: (part: number) => void;
   onGoToReading?: () => void;
@@ -42,7 +46,7 @@ function fmtSec(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
+export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onClearHistory, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const lastAutoStartKeyRef = useRef<string>('');
@@ -68,9 +72,10 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const [confirmSubmit, setConfirmSubmit] = useState(false);
 
   const [showTranscript, setShowTranscript] = useState(mode === 'practice');
-  const [guidedMode, setGuidedMode] = useState(mode === 'practice');
+  const [guidedMode, setGuidedMode] = useState(false);
   const [activeQ, setActiveQ] = useState(1);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState<'review' | 'answer-keys'>('review');
   const [mobileTab, setMobileTab] = useState<'questions' | 'transcript'>('questions');
 
   useEffect(() => {
@@ -290,7 +295,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   }, [guidedMode, submitted, activeQ, allQuestions]);
 
   const reviewItems: ReviewItem[] = useMemo(() => {
-    if (!submitted) return [];
+    if (!submitted && !reviewOpen) return [];
     return allQuestions.map((q) => {
       const res = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
@@ -313,7 +318,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         wordCount: res.wordCount,
       };
     });
-  }, [submitted, allQuestions, answers, flagged]);
+  }, [submitted, reviewOpen, allQuestions, answers, flagged]);
 
   function handleLocateEvidence(qNum: number, gid: string, targetPart?: number) {
     if (targetPart && targetPart !== activePartNum) {
@@ -376,19 +381,35 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
       questionTypes: Array.from(typeMap.values()),
     });
     if (opts?.openReview) {
+      setDrawerMode('review');
       setReviewOpen(true);
     } else if (opts?.goReading && onGoToReading) {
       onGoToReading();
     }
   }
 
-  function resetAll() {
+  function clearCurrentPart() {
+    const partNumsSet = new Set((part?.questions ?? []).map((q) => q.number));
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const n of partNumsSet) delete next[n];
+      return next;
+    });
+    setFlaggedList((prev) => prev.filter((n) => !partNumsSet.has(n)));
+    if (submitted) setSubmitted(false);
+    setReviewOpen(false);
+    seekToSec(0);
+  }
+
+  function resetAll(removeHistory = false) {
     setAnswers({});
     setFlaggedList([]);
     setSubmitted(false);
     setReviewOpen(false);
     setSecondsLeft(30 * 60);
     setConfirmSubmit(false);
+    clearListeningCacheKeys(testId);
+    if (removeHistory) onClearHistory?.();
     seekToSec(0);
   }
 
@@ -523,6 +544,19 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <Clock className="h-3.5 w-3.5" />
                 {mm}:{ss}
               </span>
+
+              <ClearAnswersMenu
+                skillLabel="Listening"
+                partLabel={`Part ${activePartNum}`}
+                hasPartData={
+                  activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number))
+                }
+                hasAllData={
+                  totalAnsweredCount > 0 || flaggedList.length > 0 || submitted || secondsLeft < 30 * 60
+                }
+                onClearPart={clearCurrentPart}
+                onClearAll={(rmHist) => resetAll(rmHist)}
+              />
 
               {!isExamLocked ? (
                 <>
@@ -766,7 +800,10 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => setReviewOpen(true)}
+                onClick={() => {
+                  setDrawerMode('review');
+                  setReviewOpen(true);
+                }}
                 className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white"
                 style={{ backgroundColor: 'var(--mc-listening)' }}
               >
@@ -1020,6 +1057,25 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
 
             {/* Clean Action Controls */}
             <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+              {!isExamLocked && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerMode(submitted ? 'review' : 'answer-keys');
+                    setReviewOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                  style={{
+                    borderColor: 'var(--mc-listening)',
+                    backgroundColor: 'var(--mc-listening-soft)',
+                    color: 'var(--mc-listening)',
+                  }}
+                >
+                  <KeyRound className="h-3.5 w-3.5 shrink-0" />
+                  <span>Answer Keys</span>
+                </button>
+              )}
+
               {prevPartNum !== null && (
                 <button
                   type="button"
@@ -1048,7 +1104,14 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <>
                   <button
                     type="button"
-                    onClick={() => (submitted ? setReviewOpen(true) : submitListening({ openReview: true }))}
+                    onClick={() => {
+                      if (submitted) {
+                        setDrawerMode('review');
+                        setReviewOpen(true);
+                      } else {
+                        submitListening({ openReview: true });
+                      }
+                    }}
                     className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
                     style={{ backgroundColor: 'var(--mc-listening)' }}
                   >
@@ -1067,7 +1130,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   {submitted && (
                     <button
                       type="button"
-                      onClick={resetAll}
+                      onClick={() => resetAll(false)}
                       className="rounded-full border px-3 py-2 text-xs font-bold"
                       style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                     >
@@ -1084,12 +1147,14 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
       <ListeningReviewDrawer
         open={reviewOpen}
         items={reviewItems}
+        drawerMode={drawerMode}
+        defaultPartFilter={activePartNum}
         onClose={() => setReviewOpen(false)}
         onJumpToEvidence={(pNum, qNum, gid) => {
           if (gid) handleLocateEvidence(qNum, gid, pNum);
         }}
         onGoToReading={onGoToReading}
-        onRetry={resetAll}
+        onRetry={() => resetAll(false)}
       />
 
       {/* Upright LEFT-edge SUBTITLE restore pill aligned at eye level with the Hide button */}

@@ -459,3 +459,34 @@ test('gradeAnswer accepts unordered & pairs, trailing decimal zeros, currency si
   assert.equal(gradeAnswer('13.1', { accepted: ['13 January', '13th of January', '13.01'] }).isCorrect, true);
   assert.equal(gradeAnswer('wrong answer', { accepted: ['history & economics'] }).isCorrect, false);
 });
+
+test('adaptReadingPartPayload strips trailing ____ from select-section prompts and keeps bare letter ranges', () => {
+  const part = adaptReadingPartPayload({
+    part: 2,
+    test_text: {
+      title: 'Noise Study',
+      article: { sections: [{ title: 'A', items: [{ sentence_gid: 's1', sentence_raw: 'Sample.' }] }] },
+    },
+    questions: [
+      {
+        start: 14,
+        end: 15,
+        type: 'select-section',
+        desc: { sectionRange: ['A', 'C'] },
+        body: {
+          items: [
+            'examples of strategies to reduce noise <input>',
+            'data showing the scale of the issue <input>',
+          ],
+        },
+      },
+    ],
+    answer_key: [
+      { question_id: '14', correct_answer: 'A' },
+      { question_id: '15', correct_answer: 'B' },
+    ],
+  });
+  assert.equal(part.questions[0].prompt, 'examples of strategies to reduce noise');
+  assert.equal(part.questions[1].prompt, 'data showing the scale of the issue');
+  assert.deepEqual(part.groups[0].wordBank?.map((o) => o.label), ['A', 'B', 'C']);
+});

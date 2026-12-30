@@ -20,7 +20,9 @@ import {
 } from '../utils/aiParser';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
+import { clearSpeakingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
+import { ClearAnswersMenu } from './ClearAnswersMenu';
 
 interface SpeakingSimulatorProps {
   parts: NormalizedSpeakingPart[];
@@ -30,6 +32,7 @@ interface SpeakingSimulatorProps {
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onRecordAttempt: (attempt: AttemptRecord) => void;
+  onClearHistory?: () => void;
   onSessionUpdate?: (part: number, count: number, total: number) => void;
   onPartVisit?: (part: number) => void;
 }
@@ -60,12 +63,14 @@ export function SpeakingSimulator({
   starredWords,
   onStarVocab,
   onRecordAttempt,
+  onClearHistory,
   onSessionUpdate,
   onPartVisit,
 }: SpeakingSimulatorProps & { testId?: string }) {
+  const safeTestId = testId ?? 'demo';
   const [activePartNum, setActivePartNum] = useState<1 | 2 | 3>(initialPart ?? 1);
-  const [notes, setNotes] = usePersistentState<Record<string, string>>('mc:v2:speaking-notes', {});
-  const [transcript, setTranscript] = usePersistentState<string>('mc:v2:speaking-transcript', '');
+  const [notes, setNotes] = usePersistentState<Record<string, string>>(`mc:v2:${safeTestId}:s-notes`, {});
+  const [transcript, setTranscript] = usePersistentState<string>(`mc:v2:${safeTestId}:s-transcript`, '');
   const [customFollowUp, setCustomFollowUp] = useState<string | null>(null);
 
   // Cue Card timer (1m prep -> 2m speak)
@@ -325,6 +330,42 @@ export function SpeakingSimulator({
     });
   }
 
+  function clearCurrentSpeakingPart() {
+    if (activePartNum === 2) {
+      setNotes((prev) => {
+        const next = { ...prev };
+        delete next[String(activePartNum)];
+        for (const k of Object.keys(next)) {
+          if (k.startsWith('p2-') || k.includes('cue')) delete next[k];
+        }
+        return next;
+      });
+    }
+    setTranscript('');
+    setRecordedUrl(null);
+    setRecordSec(0);
+    setCueStage('idle');
+    setCueSecLeft(60);
+    setAiResult(null);
+    setAiError(null);
+    setCustomFollowUp(null);
+  }
+
+  function clearAllSpeaking(removeHistory = false) {
+    setNotes({});
+    setTranscript('');
+    setRecordedUrl(null);
+    setRecordSec(0);
+    setCueStage('idle');
+    setCueSecLeft(60);
+    setAiResult(null);
+    setAiError(null);
+    setDrawerOpen(false);
+    setCustomFollowUp(null);
+    clearSpeakingCacheKeys(safeTestId);
+    if (removeHistory) onClearHistory?.();
+  }
+
   const steps: Array<{ num: 1 | 2 | 3; label: string }> = [
     { num: 1, label: 'Part 1 · Warm-Up' },
     { num: 2, label: 'Part 2 · 1m Prep / 2m Speak' },
@@ -370,12 +411,22 @@ export function SpeakingSimulator({
           })}
         </div>
 
-        <span
-          className="font-mono-num rounded-full px-3 py-1 text-[11px] font-bold uppercase"
-          style={{ backgroundColor: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' }}
-        >
-          {mode === 'exam' ? 'Exam Mode' : 'Practice Mode'}
-        </span>
+        <div className="flex items-center gap-2">
+          <ClearAnswersMenu
+            skillLabel="Speaking"
+            partLabel={`Part ${activePartNum}`}
+            hasPartData={Boolean(transcript.trim()) || Boolean(recordedUrl) || Object.keys(notes).length > 0 || Boolean(aiResult)}
+            hasAllData={Boolean(transcript.trim()) || Boolean(recordedUrl) || Object.keys(notes).length > 0 || Boolean(aiResult)}
+            onClearPart={clearCurrentSpeakingPart}
+            onClearAll={(rmHist) => clearAllSpeaking(rmHist)}
+          />
+          <span
+            className="font-mono-num rounded-full px-3 py-1 text-[11px] font-bold uppercase"
+            style={{ backgroundColor: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' }}
+          >
+            {mode === 'exam' ? 'Exam Mode' : 'Practice Mode'}
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">

@@ -196,6 +196,15 @@ export function App() {
     [setAttempts, activeTestId]
   );
 
+  const handleClearTestAttempts = useCallback(
+    (skill: SkillId) => {
+      setAttempts((prev) =>
+        prev.filter((a) => !(a.skill === skill && (a.testId ?? '') === activeTestId))
+      );
+    },
+    [setAttempts, activeTestId]
+  );
+
   const handleLaunchSeriesPart = useCallback(
     (series: number, test: number, skill: SkillId, part: number) => {
       setSourceMode(HAS_LIVE_DATA_BRANCHES ? 'github' : 'demo');
@@ -469,6 +478,7 @@ export function App() {
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
                     onRecordAttempt={handleRecordAttempt}
+                    onClearHistory={() => handleClearTestAttempts('listening')}
                     onSessionUpdate={handleListeningUpdate}
                     onPartVisit={handleListeningVisit}
                     onGoToReading={() => handleLaunchSeriesPart(selectedSeries, selectedTest, 'reading', 1)}
@@ -482,6 +492,7 @@ export function App() {
                   mode={practiceMode}
                   soundEnabled={soundEnabled}
                   onRecordAttempt={handleRecordAttempt}
+                  onClearHistory={() => handleClearTestAttempts('listening')}
                   onSessionUpdate={handleListeningUpdate}
                   onGoToReading={() => {
                     setLaunchPart(1);
@@ -507,6 +518,7 @@ export function App() {
                     onRemoveVocab={handleRemoveVocabByWord}
                     starredWords={starredWords}
                     onRecordAttempt={handleRecordAttempt}
+                    onClearHistory={() => handleClearTestAttempts('reading')}
                     onSessionUpdate={handleReadingUpdate}
                     onPartVisit={handleReadingVisit}
                     onGoToWriting={() => handleLaunchSeriesPart(selectedSeries, selectedTest, 'writing', 1)}
@@ -523,6 +535,7 @@ export function App() {
                   onRemoveVocab={handleRemoveVocabByWord}
                   starredWords={starredWords}
                   onRecordAttempt={handleRecordAttempt}
+                  onClearHistory={() => handleClearTestAttempts('reading')}
                   onSessionUpdate={handleReadingUpdate}
                   onGoToWriting={() => {
                     setLaunchPart(1);
@@ -547,6 +560,7 @@ export function App() {
                     starredWords={starredWords}
                     onStarVocab={handleStarAiVocab}
                     onRecordAttempt={handleRecordAttempt}
+                    onClearHistory={() => handleClearTestAttempts('writing')}
                     onSessionUpdate={handleWritingUpdate}
                     onPartVisit={handleWritingVisit}
                   />
@@ -561,6 +575,7 @@ export function App() {
                   starredWords={starredWords}
                   onStarVocab={handleStarAiVocab}
                   onRecordAttempt={handleRecordAttempt}
+                  onClearHistory={() => handleClearTestAttempts('writing')}
                   onSessionUpdate={handleWritingUpdate}
                 />
               ))}
@@ -581,6 +596,7 @@ export function App() {
                     starredWords={starredWords}
                     onStarVocab={handleStarAiVocab}
                     onRecordAttempt={handleRecordAttempt}
+                    onClearHistory={() => handleClearTestAttempts('speaking')}
                     onSessionUpdate={handleSpeakingUpdate}
                     onPartVisit={handleSpeakingVisit}
                   />
@@ -595,6 +611,7 @@ export function App() {
                   starredWords={starredWords}
                   onStarVocab={handleStarAiVocab}
                   onRecordAttempt={handleRecordAttempt}
+                  onClearHistory={() => handleClearTestAttempts('speaking')}
                   onSessionUpdate={handleSpeakingUpdate}
                 />
               ))}

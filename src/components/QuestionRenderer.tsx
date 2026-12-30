@@ -216,8 +216,12 @@ export function QuestionGroupRenderer({
         )}
       </div>
 
-      {/* Optional Word Bank (Matching / Summary / Headings) */}
-      {group.wordBank && group.wordBank.length > 0 && group.rawType !== 'select-given-diagram' && (
+      {/* Optional Word Bank (hide blank bare-letter lists like select-section A–G) */}
+      {group.wordBank &&
+        group.wordBank.length > 0 &&
+        group.rawType !== 'select-given-diagram' &&
+        group.rawType !== 'select-section' &&
+        group.wordBank.some((opt) => opt.label.trim() !== opt.value.trim()) && (
         <div
           className="mb-4 rounded-xl border p-3 text-xs"
           style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}

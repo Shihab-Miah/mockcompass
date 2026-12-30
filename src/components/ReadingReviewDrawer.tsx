@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, LocateFixed, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, LocateFixed, RotateCcw, X } from 'lucide-react';
+import { usePersistentState } from '../hooks/usePersistentState';
 import type { ReviewItem } from '../types/ielts';
 import { scaledRawToBand } from '../utils/answerNormalizer';
 
 interface ReadingReviewDrawerProps {
   open: boolean;
   items: ReviewItem[];
+  drawerMode?: 'review' | 'answer-keys';
+  defaultPartFilter?: number | null;
   onClose: () => void;
   onJumpToEvidence: (partNumber: number, qNum: number, gid?: string) => void;
   onGoToWriting?: () => void;
@@ -17,12 +20,23 @@ type ReviewFilter = 'all' | 'wrong' | 'correct' | 'unanswered';
 export function ReadingReviewDrawer({
   open,
   items,
+  drawerMode = 'review',
+  defaultPartFilter = null,
   onClose,
   onJumpToEvidence,
   onGoToWriting,
   onRetry,
 }: ReadingReviewDrawerProps) {
   const [filter, setFilter] = useState<ReviewFilter>('all');
+  const [partScope, setPartScope] = useState<'active' | 'all'>(defaultPartFilter ? 'active' : 'all');
+  const [showUnanswered, setShowUnanswered] = usePersistentState<boolean>('mc:v2:show-unanswered-answers', false);
+
+  useEffect(() => {
+    if (open) {
+      setPartScope(drawerMode === 'answer-keys' && defaultPartFilter ? 'active' : 'all');
+      setFilter('all');
+    }
+  }, [open, drawerMode, defaultPartFilter]);
 
   useEffect(() => {
     if (!open) return;
@@ -33,20 +47,27 @@ export function ReadingReviewDrawer({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  const scopedItems = useMemo(() => {
+    if (partScope === 'active' && defaultPartFilter) {
+      return items.filter((i) => i.partNumber === defaultPartFilter);
+    }
+    return items;
+  }, [items, partScope, defaultPartFilter]);
+
   const summary = useMemo(() => {
-    const correct = items.filter((i) => i.isCorrect).length;
-    const wrong = items.filter((i) => !i.isCorrect && i.status !== 'unanswered').length;
-    const unanswered = items.filter((i) => i.status === 'unanswered').length;
-    const band = scaledRawToBand(correct, items.length, 'academic-reading');
-    return { total: items.length, correct, wrong, unanswered, band };
-  }, [items]);
+    const correct = scopedItems.filter((i) => i.isCorrect).length;
+    const wrong = scopedItems.filter((i) => !i.isCorrect && i.status !== 'unanswered').length;
+    const unanswered = scopedItems.filter((i) => i.status === 'unanswered').length;
+    const band = scaledRawToBand(correct, scopedItems.length, 'academic-reading');
+    return { total: scopedItems.length, correct, wrong, unanswered, band };
+  }, [scopedItems]);
 
   const filtered = useMemo(() => {
-    if (filter === 'correct') return items.filter((i) => i.isCorrect);
-    if (filter === 'wrong') return items.filter((i) => !i.isCorrect && i.status !== 'unanswered');
-    if (filter === 'unanswered') return items.filter((i) => i.status === 'unanswered');
-    return items;
-  }, [items, filter]);
+    if (filter === 'correct') return scopedItems.filter((i) => i.isCorrect);
+    if (filter === 'wrong') return scopedItems.filter((i) => !i.isCorrect && i.status !== 'unanswered');
+    if (filter === 'unanswered') return scopedItems.filter((i) => i.status === 'unanswered');
+    return scopedItems;
+  }, [scopedItems, filter]);
 
   const groupedByPart = useMemo(() => {
     const map = new Map<number, ReviewItem[]>();
@@ -60,6 +81,8 @@ export function ReadingReviewDrawer({
 
   if (!open) return null;
 
+  const isAnswerKeys = drawerMode === 'answer-keys';
+
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[1px]"
@@ -70,7 +93,7 @@ export function ReadingReviewDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Reading answer review"
+        aria-label={isAnswerKeys ? 'Reading answer keys' : 'Reading answer review'}
         className="mc-drawer flex h-full w-full max-w-xl flex-col border-l shadow-2xl"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
@@ -81,10 +104,12 @@ export function ReadingReviewDrawer({
         >
           <div>
             <h2 className="font-display text-xl font-extrabold leading-tight">
-              Answer Review
+              {isAnswerKeys ? 'Answer Keys' : 'Answer Review'}
             </h2>
             <p className="font-mono-num mt-0.5 text-xs font-bold" style={{ color: 'var(--mc-reading)' }}>
-              {summary.correct}/{summary.total} Correct · Est. Band {summary.band.toFixed(1)}
+              {partScope === 'active' && defaultPartFilter ? `Passage ${defaultPartFilter} · ` : ''}
+              {summary.correct}/{summary.total} Correct
+              {!isAnswerKeys && ` · Est. Band ${summary.band.toFixed(1)}`}
             </p>
           </div>
           <button
@@ -98,9 +123,62 @@ export function ReadingReviewDrawer({
           </button>
         </div>
 
+        {/* Scope + Anti-Spoiler Toggle (Jumpinto-style "Show answers for unanswered") */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 sm:px-5"
+          style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface-muted)' }}
+        >
+          {defaultPartFilter ? (
+            <div className="inline-flex rounded-lg border p-0.5" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
+              <button
+                type="button"
+                aria-pressed={partScope === 'active'}
+                onClick={() => setPartScope('active')}
+                className="rounded-md px-2.5 py-1 text-[11px] font-bold transition"
+                style={{
+                  backgroundColor: partScope === 'active' ? 'var(--mc-reading)' : 'transparent',
+                  color: partScope === 'active' ? '#fff' : 'var(--mc-muted)',
+                }}
+              >
+                Passage {defaultPartFilter}
+              </button>
+              <button
+                type="button"
+                aria-pressed={partScope === 'all'}
+                onClick={() => setPartScope('all')}
+                className="rounded-md px-2.5 py-1 text-[11px] font-bold transition"
+                style={{
+                  backgroundColor: partScope === 'all' ? 'var(--mc-reading)' : 'transparent',
+                  color: partScope === 'all' ? '#fff' : 'var(--mc-muted)',
+                }}
+              >
+                All Passages
+              </button>
+            </div>
+          ) : (
+            <span />
+          )}
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showUnanswered}
+            onClick={() => setShowUnanswered((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition"
+            style={{
+              borderColor: showUnanswered ? 'var(--mc-reading)' : 'var(--mc-border)',
+              backgroundColor: showUnanswered ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
+              color: showUnanswered ? 'var(--mc-reading)' : 'var(--mc-text)',
+            }}
+          >
+            {showUnanswered ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+            <span>Show answers for unanswered</span>
+          </button>
+        </div>
+
         {/* Filter Chips */}
         <div
-          className="flex flex-wrap gap-1.5 border-b px-4 py-2.5 sm:px-5"
+          className="flex flex-wrap gap-1.5 border-b px-4 py-2 sm:px-5"
           style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
         >
           {([
@@ -165,21 +243,33 @@ export function ReadingReviewDrawer({
                   {list.map((item) => {
                     const hasMultiple = item.acceptedVariants.length > 1;
                     const userDisplay = item.userAnswer.trim();
+                    const isUnanswered = item.status === 'unanswered';
+                    const blurred = isUnanswered && !showUnanswered;
+                    const rowBg = isUnanswered
+                      ? 'rgba(217,119,6,0.08)'
+                      : item.isCorrect
+                        ? 'rgba(22,163,74,0.06)'
+                        : 'rgba(220,38,38,0.05)';
+
                     return (
                       <div
                         key={item.number}
                         className="grid grid-cols-[48px_1fr_1fr] items-start gap-2 border-b px-3 py-2.5 text-xs last:border-b-0"
                         style={{
                           borderColor: 'var(--mc-border)',
-                          backgroundColor: item.isCorrect
-                            ? 'rgba(22,163,74,0.06)'
-                            : 'rgba(220,38,38,0.05)',
+                          backgroundColor: rowBg,
                         }}
                       >
                         <div className="flex flex-col items-start gap-1">
                           <span
                             className="font-mono-num inline-flex h-6 min-w-7 items-center justify-center rounded-md px-1 text-[11px] font-extrabold text-white"
-                            style={{ backgroundColor: item.isCorrect ? '#16a34a' : '#dc2626' }}
+                            style={{
+                              backgroundColor: isUnanswered
+                                ? '#d97706'
+                                : item.isCorrect
+                                  ? '#16a34a'
+                                  : '#dc2626',
+                            }}
                           >
                             {item.number}
                           </span>
@@ -201,7 +291,11 @@ export function ReadingReviewDrawer({
                         </div>
 
                         <div className="min-w-0">
-                          {item.isCorrect ? (
+                          {isUnanswered ? (
+                            <span className="italic" style={{ color: 'var(--mc-muted)' }}>
+                              Unanswered
+                            </span>
+                          ) : item.isCorrect ? (
                             <span className="inline-flex flex-wrap items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400">
                               <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
                               <span className="break-words">{userDisplay}</span>
@@ -209,15 +303,18 @@ export function ReadingReviewDrawer({
                           ) : (
                             <span className="inline-flex flex-wrap items-center gap-1 font-bold text-rose-700 dark:text-rose-400">
                               <span aria-hidden="true">❌</span>
-                              <span className="break-words italic">
-                                {userDisplay || 'No answer'}
-                              </span>
+                              <span className="break-words italic">{userDisplay}</span>
                             </span>
                           )}
                         </div>
 
                         <div className="min-w-0">
-                          <div className="flex flex-wrap gap-1">
+                          <div
+                            aria-hidden={blurred}
+                            className={`flex flex-wrap gap-1 transition-all duration-200 ${
+                              blurred ? 'pointer-events-none select-none opacity-55 blur-[5px]' : ''
+                            }`}
+                          >
                             {item.acceptedVariants.map((v) => (
                               <span
                                 key={v}
@@ -232,10 +329,16 @@ export function ReadingReviewDrawer({
                               </span>
                             ))}
                           </div>
-                          {hasMultiple && (
+                          {blurred ? (
                             <span className="mt-0.5 block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
-                              Any listed answer accepted
+                              Hidden to avoid spoilers
                             </span>
+                          ) : (
+                            hasMultiple && (
+                              <span className="mt-0.5 block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
+                                Any listed answer accepted
+                              </span>
+                            )
                           )}
                         </div>
                       </div>
@@ -265,7 +368,7 @@ export function ReadingReviewDrawer({
             Reset Test
           </button>
 
-          {onGoToWriting && (
+          {onGoToWriting && !isAnswerKeys && (
             <button
               type="button"
               onClick={() => {

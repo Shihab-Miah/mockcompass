@@ -9,6 +9,7 @@ import {
   Flag,
   GripVertical,
   Highlighter,
+  KeyRound,
   Trash2,
   X,
 } from 'lucide-react';
@@ -23,6 +24,8 @@ import type {
 import { gradeAnswer, scaledRawToBand } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
+import { clearReadingCacheKeys } from '../utils/testCache';
+import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 import { ReadingReviewDrawer } from './ReadingReviewDrawer';
 
@@ -36,6 +39,7 @@ interface ReadingPlayerProps {
   onRemoveVocab?: (word: string) => void;
   starredWords: Set<string>;
   onRecordAttempt: (attempt: AttemptRecord) => void;
+  onClearHistory?: () => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
   onPartVisit?: (part: number) => void;
   onGoToWriting?: () => void;
@@ -59,6 +63,7 @@ export function ReadingPlayer({
   onRemoveVocab,
   starredWords,
   onRecordAttempt,
+  onClearHistory,
   onSessionUpdate,
   onPartVisit,
   onGoToWriting,
@@ -76,6 +81,7 @@ export function ReadingPlayer({
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
   const [mobileTab, setMobileTab] = useState<'passage' | 'questions'>('passage');
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState<'review' | 'answer-keys'>('review');
   const [highlightedEvidenceGid, setHighlightedEvidenceGid] = useState<string | null>(null);
 
   const [vocabPopup, setVocabPopup] = useState<VocabPopupState | null>(null);
@@ -177,7 +183,7 @@ export function ReadingPlayer({
   }, [submitted, highlightedEvidenceGid, activeQ, allQuestions]);
 
   const reviewItems: ReviewItem[] = useMemo(() => {
-    if (!submitted) return [];
+    if (!submitted && !reviewOpen) return [];
     return allQuestions.map((q) => {
       const res = gradeAnswer(answers[q.number] ?? '', {
         accepted: q.acceptedVariants,
@@ -200,7 +206,7 @@ export function ReadingPlayer({
         wordCount: res.wordCount,
       };
     });
-  }, [submitted, allQuestions, answers, flagged]);
+  }, [submitted, reviewOpen, allQuestions, answers, flagged]);
 
   function showToast(msg: string) {
     setVocabToast(msg);
@@ -404,19 +410,39 @@ export function ReadingPlayer({
       questionTypes: Array.from(typeMap.values()),
     });
     if (opts?.openReview) {
+      setDrawerMode('review');
       setReviewOpen(true);
     } else if (opts?.goWriting && onGoToWriting) {
       onGoToWriting();
     }
   }
 
-  function resetAll() {
+  function clearCurrentPassage() {
+    const partNumsSet = new Set((part?.questions ?? []).map((q) => q.number));
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const n of partNumsSet) delete next[n];
+      return next;
+    });
+    setFlaggedList((prev) => prev.filter((n) => !partNumsSet.has(n)));
+    if (currentPassageWordGids.length > 0) {
+      removeHighlight(currentPassageWordGids);
+    }
+    if (submitted) setSubmitted(false);
+    setReviewOpen(false);
+    setHighlightedEvidenceGid(null);
+  }
+
+  function resetAll(removeHistory = false) {
     setAnswers({});
     setFlaggedList([]);
+    setHighlights({});
     setSubmitted(false);
     setReviewOpen(false);
     setHighlightedEvidenceGid(null);
     setSecondsLeft(60 * 60);
+    clearReadingCacheKeys(testId);
+    if (removeHistory) onClearHistory?.();
   }
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -496,6 +522,24 @@ export function ReadingPlayer({
             {mm}:{ss}
           </span>
 
+          <ClearAnswersMenu
+            skillLabel="Reading"
+            partLabel={`Passage ${activePartNum}`}
+            hasPartData={
+              activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number)) ||
+              currentPassageHighlightCount > 0
+            }
+            hasAllData={
+              totalAnsweredCount > 0 ||
+              flaggedList.length > 0 ||
+              Object.keys(highlights).length > 0 ||
+              submitted ||
+              secondsLeft < 60 * 60
+            }
+            onClearPart={clearCurrentPassage}
+            onClearAll={(rmHist) => resetAll(rmHist)}
+          />
+
           <button
             type="button"
             aria-pressed={highlightEnabled}
@@ -526,7 +570,10 @@ export function ReadingPlayer({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setReviewOpen(true)}
+              onClick={() => {
+                setDrawerMode('review');
+                setReviewOpen(true);
+              }}
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold text-white"
               style={{ backgroundColor: 'var(--mc-reading)' }}
             >
@@ -930,6 +977,23 @@ export function ReadingPlayer({
 
           {/* Action Controls */}
           <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerMode(submitted ? 'review' : 'answer-keys');
+                setReviewOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+              style={{
+                borderColor: 'var(--mc-reading)',
+                backgroundColor: 'var(--mc-reading-soft)',
+                color: 'var(--mc-reading)',
+              }}
+            >
+              <KeyRound className="h-3.5 w-3.5 shrink-0" />
+              <span>Answer Keys</span>
+            </button>
+
             {prevPartNum !== null && (
               <button
                 type="button"
@@ -958,7 +1022,14 @@ export function ReadingPlayer({
               <>
                 <button
                   type="button"
-                  onClick={() => (submitted ? setReviewOpen(true) : submitReading({ openReview: true }))}
+                  onClick={() => {
+                    if (submitted) {
+                      setDrawerMode('review');
+                      setReviewOpen(true);
+                    } else {
+                      submitReading({ openReview: true });
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
                   style={{ backgroundColor: 'var(--mc-reading)' }}
                 >
@@ -979,7 +1050,7 @@ export function ReadingPlayer({
                 {submitted && (
                   <button
                     type="button"
-                    onClick={resetAll}
+                    onClick={() => resetAll(false)}
                     className="rounded-full border px-3 py-2 text-xs font-bold"
                     style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                   >
@@ -995,10 +1066,12 @@ export function ReadingPlayer({
       <ReadingReviewDrawer
         open={reviewOpen}
         items={reviewItems}
+        drawerMode={drawerMode}
+        defaultPartFilter={activePartNum}
         onClose={() => setReviewOpen(false)}
         onJumpToEvidence={(pNum, qNum, gid) => jumpToEvidence(pNum, qNum, gid)}
         onGoToWriting={onGoToWriting}
-        onRetry={resetAll}
+        onRetry={() => resetAll(false)}
       />
 
       {/* Double-Click / Selection Quick Add-to-Vocab Modal */}

@@ -19,7 +19,9 @@ import type { SuggestedVocabItem, WritingEvaluationResult } from '../utils/aiPar
 import { countWords } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
+import { clearWritingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
+import { ClearAnswersMenu } from './ClearAnswersMenu';
 
 interface WritingWorkspaceProps {
   tasks: NormalizedWritingTask[];
@@ -30,6 +32,7 @@ interface WritingWorkspaceProps {
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onRecordAttempt: (attempt: AttemptRecord) => void;
+  onClearHistory?: () => void;
   onSessionUpdate?: (task: number, words: number, minWords: number) => void;
   onPartVisit?: (part: number) => void;
 }
@@ -43,6 +46,7 @@ export function WritingWorkspace({
   starredWords,
   onStarVocab,
   onRecordAttempt,
+  onClearHistory,
   onSessionUpdate,
   onPartVisit,
 }: WritingWorkspaceProps) {
@@ -114,6 +118,34 @@ export function WritingWorkspace({
     setPresetMinutes(mins);
     setSecondsLeft(mins * 60);
     setRunning(false);
+  }
+
+  function clearCurrentTask() {
+    if (activeTaskNum === 1) setDraft1('');
+    else setDraft2('');
+    setAiResults((prev) => {
+      const next = { ...prev };
+      delete next[activeTaskNum];
+      return next;
+    });
+    setAiError(null);
+    setDrawerOpen(false);
+    setSubmitted(false);
+  }
+
+  function clearAllWriting(removeHistory = false) {
+    setDraft1('');
+    setDraft2('');
+    setSubmitted(false);
+    setRunning(false);
+    setSecondsLeft(60 * 60);
+    setPresetMinutes(60);
+    setAiResults({});
+    setAiError(null);
+    setDrawerOpen(false);
+    setShowSample(false);
+    clearWritingCacheKeys(testId);
+    if (removeHistory) onClearHistory?.();
   }
 
   async function runAiEvaluation() {
@@ -262,6 +294,21 @@ export function WritingWorkspace({
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
+
+          <ClearAnswersMenu
+            skillLabel="Writing"
+            partLabel={`Task ${activeTaskNum}`}
+            hasPartData={Boolean(currentText.trim()) || Boolean(aiResults[activeTaskNum])}
+            hasAllData={
+              Boolean(draft1.trim()) ||
+              Boolean(draft2.trim()) ||
+              submitted ||
+              Object.keys(aiResults).length > 0 ||
+              secondsLeft < presetMinutes * 60
+            }
+            onClearPart={clearCurrentTask}
+            onClearAll={(rmHist) => clearAllWriting(rmHist)}
+          />
         </div>
       </div>
 
