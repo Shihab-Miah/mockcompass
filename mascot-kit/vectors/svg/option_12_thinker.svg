@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Option 12 Compass-Hugging Thinker">
+  <style>
+  .ground-pill { fill: #E4DCD1; }
+  .bob-jump { animation: jump 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 120px 108px; }
+  .bob-soft { animation: softBob 2.7s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 124px; }
+  .bob-sprint { animation: sprint 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; transform-origin: 120px 128px; }
+  .bob-peek { animation: peek 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-origin: 120px 136px; }
+  .bob-guide { animation: softBob 3.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 100px 125px; }
+  .ear-lag { animation: earWave 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 82% 88%; }
+  .ear-upright-lag { animation: earUp 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 90ms; transform-box: fill-box; transform-origin: 42% 95%; }
+  .scarf-flutter { animation: scarf 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 95% 25%; }
+  .needle-tick { animation: tick 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .needle-spin { animation: spinDetent 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .spark { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-box: fill-box; transform-origin: center; }
+  .spark-2 { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 220ms; transform-box: fill-box; transform-origin: center; }
+  .eyes-blink { animation: blink 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .sweat { animation: drip 1.7s cubic-bezier(0.55, 0, 1, 0.45) infinite; transform-box: fill-box; }
+  .shadow-jump { animation: shadowPulse 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes jump { 0%, 100% { transform: translateY(3px) scale(1.02, 0.97); } 18% { transform: translateY(6px) scale(1.05, 0.94); } 48% { transform: translateY(-10px) scale(0.97, 1.03) rotate(-2deg); } 78% { transform: translateY(1px) scale(1.01, 0.99); } }
+  @keyframes shadowPulse { 0%, 100% { transform: scaleX(1.02); opacity: 1; } 48% { transform: scaleX(0.84); opacity: 0.6; } }
+  @keyframes softBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3.5px) rotate(1deg); } }
+  @keyframes sprint { 0%, 100% { transform: translate(0, 0) rotate(2deg); } 50% { transform: translate(2px, -5px) rotate(5deg); } }
+  @keyframes peek { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(-6px); } 68% { transform: translateY(-4px); } }
+  @keyframes earWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes earUp { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes scarf { 0%, 100% { transform: rotate(0deg) skewY(0deg); } 50% { transform: rotate(4.5deg) skewY(-2.5deg); } }
+  @keyframes tick { 0%, 30%, 100% { transform: rotate(0deg); } 45% { transform: rotate(14deg); } 70% { transform: rotate(-9deg); } }
+  @keyframes spinDetent { 0%, 18% { transform: rotate(0deg); } 56% { transform: rotate(360deg); } 100% { transform: rotate(360deg); } }
+  @keyframes sparkPop { 0%, 100% { transform: scale(0.86); opacity: 0.72; } 50% { transform: scale(1.2); opacity: 1; } }
+  @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+  @keyframes drip { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(7px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bob-jump, .bob-soft, .bob-sprint, .bob-peek, .bob-guide, .ear-lag, .ear-upright-lag, .scarf-flutter, .needle-tick, .needle-spin, .spark, .spark-2, .eyes-blink, .sweat, .shadow-jump { animation: none; }
+  }
+</style>
+          <circle class="halo-circle" cx="120" cy="122" r="84" fill="#57C4FC"/>
+          <rect class="ground-pill" x="72" y="210" width="96" height="10.5" rx="5.25"/>
+          <g class="bob-soft">
+            <circle class="spark" cx="176" cy="54" r="5" fill="#FEC506"/>
+            <circle class="spark-2" cx="163" cy="64" r="3.4" fill="#FEC506"/>
+            <!-- Compact feet seated neatly inside the halo base -->
+            <rect x="81" y="182" width="28" height="14" rx="7" fill="#DCE7F9"/>
+            <rect x="131" y="182" width="28" height="14" rx="7" fill="#FFFFFF"/>
+            <g class="scarf-flutter">
+              <path d="M98 108 C80 112 69 120 61 120 L65 129 C76 129 88 121 103 114 Z" fill="#1857B6"/>
+            </g>
+            <ellipse cx="120" cy="144" rx="33" ry="42" fill="#FFFFFF"/>
+            <path d="M94 106 C106 115 135 115 147 106 L147 117 C135 126 105 126 93 116 Z" fill="#2067D9"/>
+            <g transform="translate(113, 155)">
+      <g>
+        
+        <circle cx="0" cy="5.5" r="35" fill="#006C66"/>
+        <circle cx="0" cy="0" r="35" fill="#01A59A"/>
+        <circle cx="0" cy="1.8" r="28.8" fill="#028887"/>
+        <circle cx="0" cy="1.8" r="27.3" fill="#FFFFFF"/>
+        <rect x="-2.4" y="-22.8" width="4.8" height="10" rx="2.4" fill="#0B5D59"/>
+        <rect x="-2.4" y="15.3" width="4.8" height="10" rx="2.4" fill="#0B5D59"/>
+        <rect x="-22.8" y="-0.6" width="10" height="4.8" rx="2.4" fill="#0B5D59"/>
+        <rect x="12.8" y="-0.6" width="10" height="4.8" rx="2.4" fill="#0B5D59"/>
+        <g class="needle-spin">
+          <g transform="rotate(18)">
+            <path d="M0 -19.3 L8.5 0 L-8.5 0 Z" fill="#FE5722" stroke="#FE5722" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M0 19.3 L7.5 0 L-7.5 0 Z" fill="#DCE7F9" stroke="#DCE7F9" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="6" fill="#FE5722"/>
+            <circle cx="0" cy="0" r="2.6" fill="#FFFFFF"/>
+          </g>
+        </g>
+      </g>
+    </g>
+            <!-- Left paw hugging side of compass -->
+            <rect x="69" y="144" width="21" height="22" rx="10.5" fill="#DCE7F9"/>
+            <rect x="68" y="142" width="19" height="21" rx="9.5" fill="#FFFFFF"/>
+            <!-- Right arm coming UP IN FRONT tapping chin clearly! -->
+            <path d="M148 144 C162 138 164 119 144 109" fill="none" stroke="#DCE7F9" stroke-width="14" stroke-linecap="round"/>
+            <path d="M148 144 C162 138 164 119 144 109" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <g transform="translate(121, 84) rotate(-4)">
+      <!-- Left Floppy Ear (solidly joined continuous bent-ribbon silhouette!) -->
+      <g class="ear-lag" transform="rotate(-2 -15 -20)">
+        <!-- Outer continuous ear contour (base + bend + tip) -->
+        <path d="M-9 -17 C-11 -31 -17 -46 -26 -50 C-35 -54 -44 -41 -44 -29 C-44 -21 -37 -18 -31 -24 C-27 -28 -25 -35 -24 -36 C-21 -31 -19 -24 -18 -16 Z" fill="#FFFFFF"/>
+        <!-- Flat cool-ice crease behind the flopped lobe -->
+        <path d="M-11 -18 C-13 -31 -19 -44 -25 -47 C-24 -40 -23 -36 -21 -28 L-18 -16 Z" fill="#DCE7F9"/>
+        <!-- Inner pink lining on rising base -->
+        <path d="M-12 -19 C-14 -30 -18 -40 -22 -42 C-24 -43 -25 -39 -23 -33 L-18 -18 Z" fill="#FF94A6"/>
+        <!-- Smooth white bent ear tip overlapping the elbow cleanly -->
+        <path d="M-24 -49 C-34 -53 -44 -41 -44 -29 C-44 -21 -36 -18 -31 -24 C-26 -29 -23 -40 -24 -49 Z" fill="#FFFFFF"/>
+      </g>
+      <!-- Right Tall Upright Ear (swept slightly back-left like Option 7!) -->
+      <g class="ear-upright-lag" transform="rotate(-2 10 -20)">
+        <path d="M0 -18 C-5 -42 -13 -66 -2 -70 C9 -74 18 -51 16 -18 Z" fill="#FFFFFF"/>
+        <path d="M0 -19 C-5 -42 -12 -65 -3 -69 C0 -70 3 -65 1 -57 C1 -43 3 -29 5 -19 Z" fill="#DCE7F9"/>
+        <path d="M4 -21 C0 -41 -4 -57 2 -59 C8 -61 13 -45 12 -21 Z" fill="#FF94A6"/>
+      </g>
+      <!-- Peanut-Cloud Head Base -->
+      <path d="M-34 9 C-38 -1 -30 -9 -22 -11 C-20 -24 -9 -29 2 -29 C14 -29 24 -21 25 -8 C33 -6 37 3 34 13 C31 23 19 28 0 28 C-19 28 -30 22 -34 9 Z" fill="#FFFFFF"/>
+      <path d="M-27 19 C-19 26 -7 28 4 28 C20 28 32 21 34 11 C35 8 34 6 33 5 C31 15 20 22 4 22 C-11 22 -22 20 -27 19 Z" fill="#DCE7F9"/>
+      
+      <g class="eyes-blink">
+        <ellipse cx="-8.5" cy="-7" rx="12" ry="13.5" fill="#DCE7F9"/>
+        <ellipse cx="9.5" cy="-8" rx="10.5" ry="12" fill="#DCE7F9"/>
+        <ellipse cx="-8.5" cy="-7" rx="9.5" ry="10.9" fill="#FFFFFF"/>
+        <ellipse cx="9.5" cy="-8" rx="8.1" ry="9.4" fill="#FFFFFF"/>
+        <ellipse cx="-5.4" cy="-10.2" rx="4.3" ry="5.1" fill="#1F2A48"/>
+        <ellipse cx="12.3" cy="-11" rx="3.7" ry="4.4" fill="#1F2A48"/>
+        <circle cx="-3.9" cy="-12.100000000000001" r="1.55" fill="#FFFFFF"/>
+        <circle cx="13.600000000000001" cy="-12.6" r="1.35" fill="#FFFFFF"/>
+      </g>
+    
+      
+      <path d="M-16.5 -24 Q-9.5 -27 -2.5 -24" fill="none" stroke="#1F2A48" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M4 -27 Q10.5 -30.5 16.5 -25" fill="none" stroke="#1F2A48" stroke-width="2.5" stroke-linecap="round"/>
+    
+      <!-- Coral-Pink Pill Nose -->
+      <path d="M-6 1.2 C-6 -2.4 -2.2 -3.4 1.5 -3.4 C5.8 -3.4 9.2 -2 9.2 1.6 C9.2 5.4 3.8 7.5 0.8 7.5 C-2.6 7.5 -6 4.6 -6 1.2 Z" fill="#FF8FA1"/>
+      
+        <path d="M-9.5 10 C-2 12 6 12 13.5 9 C13.5 16 7.8 20 1.8 20 C-4.2 20 -9.5 15.8 -9.5 10 Z" fill="#B24C61"/>
+        <rect x="-4.7" y="9.4" width="5.8" height="7.6" rx="2.5" fill="#FFFFFF"/>
+        <rect x="1.7" y="9.4" width="5.8" height="7.6" rx="2.5" fill="#FFFFFF"/>
+      
+    </g>
+            <!-- Visible paw resting cleanly right on the bottom cheek/chin! -->
+            <circle cx="139" cy="110" r="8.2" fill="#DCE7F9"/>
+            <circle cx="138" cy="108.5" r="7.5" fill="#FFFFFF"/>
+          </g>
+        </svg>

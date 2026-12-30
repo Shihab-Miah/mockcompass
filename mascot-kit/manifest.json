@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "branch": "maskkot",
+  "createdAt": "2026-12-30",
+  "masterStyle": "option_07_compass_surfer",
+  "excludedThirdPartyFiles": "Two Dreamstime-watermarked user inspiration references were intentionally excluded from this PUBLIC repo; their non-copyrightable trait notes are preserved in STYLE_GUIDE.md and PROMPTS.md.",
+  "concepts": [
+    { "id": 1,  "file": "concepts/option_01_needle_hanger.jpg",          "name": "Needle-Hanger",          "batch": 1, "palette": "cobalt-navy-vermilion",   "status": "concept_v2_cleaned", "bestFor": "Animated hover/comedy gag" },
+    { "id": 2,  "file": "concepts/option_02_emerald_compass_holder.jpg", "name": "Emerald Compass-Holder", "batch": 1, "palette": "emerald-cream-coral",     "status": "concept",            "bestFor": "Full-body emerald expression pack" },
+    { "id": 3,  "file": "concepts/option_03_peeking_medallion.jpg",      "name": "Peeking Medallion",      "batch": 1, "palette": "cobalt-navy-vermilion",   "status": "concept",            "bestFor": "32px medallion badge icon" },
+    { "id": 4,  "file": "concepts/option_04_compass_percher.jpg",        "name": "Compass Percher",        "batch": 1, "palette": "teal-gold-tangerine",     "status": "concept",            "bestFor": "Hero top-balancing pose" },
+    { "id": 5,  "file": "concepts/option_05_compass_belly_hybrid.jpg",   "name": "Compass-Belly Hybrid",   "batch": 1, "palette": "indigo-cyan-vermilion",   "status": "concept_v2_cleaned", "bestFor": "Unified single-IP character" },
+    { "id": 6,  "file": "concepts/option_06_app_icon_tile.jpg",          "name": "App-Icon Head Break",    "batch": 2, "palette": "cobalt-navy-vermilion",   "status": "concept_top_icon",   "bestFor": "PWA/iOS/Favicon rounded-square tile" },
+    { "id": 7,  "file": "concepts/option_07_compass_surfer_MASTER.jpg",  "name": "Compass-Surfer",         "batch": 2, "palette": "sky-teal-cobalt-orange",  "status": "MASTER_SELECTED",    "bestFor": "Primary brand hero & style sheet" },
+    { "id": 8,  "file": "concepts/option_08_portal_peekaboo.jpg",        "name": "Emerald Portal Peekaboo","batch": 2, "palette": "emerald-vermilion-gold",  "status": "concept",            "bestFor": "Side-anchored Streak Card peek" },
+    { "id": 9,  "file": "concepts/option_09_compass_glasses.jpg",        "name": "Compass-Glasses Scholar","batch": 2, "palette": "cobalt-gold-vermilion",   "status": "concept_fix_arrow",  "bestFor": "AI Examiner coach (rotate red arrow to 12 o'clock)" },
+    { "id": 10, "file": "concepts/option_10_compass_staff.jpg",          "name": "North-Pointer Captain",  "batch": 2, "palette": "cobalt-navy-vermilion",   "status": "concept_fill_dial",  "bestFor": "Band-9 celebration cape & staff" }
+  ],
+  "vectors": {
+    "interactivePreview": "vectors/option7_poses_11_15.html",
+    "verifiedContactSheet": "vectors/option7_poses_11_15_sheet.jpg",
+    "svgs": [
+      { "id": 11, "file": "vectors/svg/option_11_victory_jump.svg",  "name": "Band-9 Victory Jump",     "viewBox": "0 0 240 240", "animated": true, "primarySlot": "7-day streak & Band 7.0+ celebration" },
+      { "id": 12, "file": "vectors/svg/option_12_thinker.svg",       "name": "Compass-Hugging Thinker", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "AI Writing/Speaking grading spinner" },
+      { "id": 13, "file": "vectors/svg/option_13_streak_sprint.svg", "name": "Streak-Rescue Sprint",    "viewBox": "0 0 240 240", "animated": true, "primarySlot": "2:00 timer warning & streak-at-risk" },
+      { "id": 14, "file": "vectors/svg/option_14_peek_buddy.svg",    "name": "Peeking Compass Buddy",   "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Header logo, favicon & Streak Card avatar" },
+      { "id": 15, "file": "vectors/svg/option_15_spin_guide.svg",    "name": "Compass-Spinning Guide",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Home welcome guide & empty states" }
+    ]
+  },
+  "docs": [
+    "README.md",
+    "STYLE_GUIDE.md",
+    "AGENT_INSTRUCTIONS.md",
+    "PROMPTS.md",
+    "tokens.json",
+    "manifest.json"
+  ]
+}
