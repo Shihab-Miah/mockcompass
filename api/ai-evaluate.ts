@@ -124,14 +124,24 @@ async function checkAndRecordRateLimit(
   const cutoff = now - LONG_WINDOW_MS;
   const ipHash = await hashIp(getClientIp(request));
 
-  // Merge in-isolate history + Edge Cache history (survives isolate restarts in the same POP).
-  const merged = new Set<number>();
-  const memExisting = ipHits.get(ipHash);
-  if (memExisting) {
-    for (const ts of memExisting) {
-      if (ts > cutoff) merged.add(ts);
+  // Merge in-isolate history + Edge Cache history using max multiplicity per millisecond
+  // so two distinct requests in the exact same millisecond are NEVER deduplicated.
+  const counts = new Map<number, number>();
+  const recordCounts = (arr: unknown[]) => {
+    const local = new Map<number, number>();
+    for (const ts of arr) {
+      if (typeof ts === 'number' && ts > cutoff) {
+        local.set(ts, (local.get(ts) ?? 0) + 1);
+      }
     }
-  }
+    for (const [ts, c] of local.entries()) {
+      const prev = counts.get(ts) ?? 0;
+      if (c > prev) counts.set(ts, c);
+    }
+  };
+
+  const memExisting = ipHits.get(ipHash);
+  if (memExisting) recordCounts(memExisting);
 
   const cache = getEdgeCache();
   const cacheUrl = `https://rate.mockcompass.internal/v1/${ipHash}`;
@@ -140,18 +150,18 @@ async function checkAndRecordRateLimit(
       const hit = await cache.match(cacheUrl);
       if (hit) {
         const cached = (await hit.json()) as unknown;
-        if (Array.isArray(cached)) {
-          for (const ts of cached) {
-            if (typeof ts === 'number' && ts > cutoff) merged.add(ts);
-          }
-        }
+        if (Array.isArray(cached)) recordCounts(cached);
       }
     } catch {
       // Cache read failures must not crash legitimate requests.
     }
   }
 
-  const timestamps = Array.from(merged).sort((a, b) => a - b);
+  const timestamps: number[] = [];
+  for (const [ts, c] of counts.entries()) {
+    for (let i = 0; i < c; i++) timestamps.push(ts);
+  }
+  timestamps.sort((a, b) => a - b);
   const recentBurst = timestamps.filter((ts) => ts > now - BURST_WINDOW_MS);
   if (recentBurst.length >= BURST_LIMIT) {
     const oldestBurst = recentBurst[0];

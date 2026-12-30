@@ -365,6 +365,21 @@ test('api/ai-evaluate rate-limits bursts per hashed IP (429 + Retry-After) witho
   // Different IP is completely unaffected!
   const otherIp = await evalHandler(makeReq('203.0.113.99'), { NVIDIA_API_KEY_1: 'dummy' });
   assert.equal(otherIp.status, 400);
+
+  // Same-millisecond burst check (verifies identical Date.now() ticks are never collapsed by Set)
+  const origNow = Date.now;
+  Date.now = () => 1_800_000_000_000;
+  try {
+    __resetRateLimitForTests();
+    for (let i = 0; i < BURST_LIMIT; i++) {
+      const r = await evalHandler(makeReq('198.51.100.7'), { NVIDIA_API_KEY_1: 'dummy' });
+      assert.equal(r.status, 400);
+    }
+    const sameMsBlocked = await evalHandler(makeReq('198.51.100.7'), { NVIDIA_API_KEY_1: 'dummy' });
+    assert.equal(sameMsBlocked.status, 429);
+  } finally {
+    Date.now = origNow;
+  }
 });
 
 test('task1ChartFacts covers all 84 Writing Task 1 charts plus demo and injects hidden context without leaking', async () => {

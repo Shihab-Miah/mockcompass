@@ -1168,13 +1168,21 @@ async function checkAndRecordRateLimit(request) {
   const now = Date.now();
   const cutoff = now - LONG_WINDOW_MS;
   const ipHash = await hashIp(getClientIp(request));
-  const merged = /* @__PURE__ */ new Set();
-  const memExisting = ipHits.get(ipHash);
-  if (memExisting) {
-    for (const ts of memExisting) {
-      if (ts > cutoff) merged.add(ts);
+  const counts = /* @__PURE__ */ new Map();
+  const recordCounts = (arr) => {
+    const local = /* @__PURE__ */ new Map();
+    for (const ts of arr) {
+      if (typeof ts === "number" && ts > cutoff) {
+        local.set(ts, (local.get(ts) ?? 0) + 1);
+      }
     }
-  }
+    for (const [ts, c] of local.entries()) {
+      const prev = counts.get(ts) ?? 0;
+      if (c > prev) counts.set(ts, c);
+    }
+  };
+  const memExisting = ipHits.get(ipHash);
+  if (memExisting) recordCounts(memExisting);
   const cache = getEdgeCache();
   const cacheUrl = `https://rate.mockcompass.internal/v1/${ipHash}`;
   if (cache) {
@@ -1182,16 +1190,16 @@ async function checkAndRecordRateLimit(request) {
       const hit = await cache.match(cacheUrl);
       if (hit) {
         const cached = await hit.json();
-        if (Array.isArray(cached)) {
-          for (const ts of cached) {
-            if (typeof ts === "number" && ts > cutoff) merged.add(ts);
-          }
-        }
+        if (Array.isArray(cached)) recordCounts(cached);
       }
     } catch {
     }
   }
-  const timestamps = Array.from(merged).sort((a, b) => a - b);
+  const timestamps = [];
+  for (const [ts, c] of counts.entries()) {
+    for (let i = 0; i < c; i++) timestamps.push(ts);
+  }
+  timestamps.sort((a, b) => a - b);
   const recentBurst = timestamps.filter((ts) => ts > now - BURST_WINDOW_MS);
   if (recentBurst.length >= BURST_LIMIT) {
     const oldestBurst = recentBurst[0];
