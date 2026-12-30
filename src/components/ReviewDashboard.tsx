@@ -3,6 +3,7 @@ import { CheckCircle2, Flag, MapPin, RotateCcw, XCircle } from 'lucide-react';
 import { QUESTION_TYPE_LABELS } from '../data/contentAdapter';
 import type { IeltsQuestionType, ReviewItem } from '../types/ielts';
 import { scaledRawToBand } from '../utils/answerNormalizer';
+import { Mascot } from './Mascot';
 
 interface ReviewDashboardProps {
   skill: 'listening' | 'reading';
@@ -81,18 +82,25 @@ export function ReviewDashboard({
       aria-label="Post-submit review dashboard"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: accentVar }}>
-            Post-Submit Review Dashboard
-          </p>
-          <h2 className="font-display mt-0.5 text-2xl font-extrabold">
-            {stats.correct} / {stats.total} correct · Est. Band {stats.estBand.toFixed(1)}
-          </h2>
-          <p className="mt-0.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
-            {stats.total < 40
-              ? `Scaled estimate from ${stats.total} practice questions (take full 40-question mocks for exact band mapping).`
-              : 'Official 40-question raw-to-band conversion.'}
-          </p>
+        <div className="flex items-center gap-3">
+          {stats.estBand >= 7.0 ? (
+            <Mascot pose="victory_jump" size={88} motion="idle" />
+          ) : (
+            <Mascot pose="key_reveal" size={56} motion="hover" />
+          )}
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: accentVar }}>
+              Post-Submit Review Dashboard
+            </p>
+            <h2 className="font-display mt-0.5 text-2xl font-extrabold">
+              {stats.correct} / {stats.total} correct · Est. Band {stats.estBand.toFixed(1)}
+            </h2>
+            <p className="mt-0.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
+              {stats.total < 40
+                ? `Scaled estimate from ${stats.total} practice questions (take full 40-question mocks for exact band mapping).`
+                : 'Official 40-question raw-to-band conversion.'}
+            </p>
+          </div>
         </div>
 
         <button

@@ -8,6 +8,7 @@ import {
 } from './utils/testCache';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView, makeVisitedKey } from './components/HomeView';
+import { Mascot } from './components/Mascot';
 import { RightToolRail } from './components/RightToolRail';
 import type { StudyNote } from './components/NotesView';
 import { DEFAULT_DATA_SOURCE_MODE, HAS_LIVE_DATA_BRANCHES } from './config/buildMeta';
@@ -455,11 +456,12 @@ export function App() {
   const errorCard = skillError ? (
     <div className="mx-auto max-w-2xl px-4 py-10">
       <div className="rounded-2xl border p-6" style={{ borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.06)' }}>
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
-          <div>
-            <h2 className="text-base font-bold text-rose-700 dark:text-rose-400">
-              Could not load {activeTestLabel} ({activeView})
+        <div className="flex flex-wrap items-start gap-4">
+          <Mascot pose="offline_retry" size={96} motion="hover" />
+          <div className="min-w-[200px] flex-1">
+            <h2 className="flex items-center gap-1.5 text-base font-bold text-rose-700 dark:text-rose-400">
+              <AlertTriangle className="h-4.5 w-4.5 shrink-0" />
+              <span>Could not load {activeTestLabel} ({activeView})</span>
             </h2>
             <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
               {skillError}
@@ -878,6 +880,7 @@ export function App() {
             color: globalCopyNotice.kind === 'block' ? '#991b1b' : 'var(--mc-text)',
           }}
         >
+          <Mascot pose="copy_guard" size={44} motion="hover" />
           <ShieldAlert
             className="mt-0.5 h-4 w-4 shrink-0"
             style={{ color: globalCopyNotice.kind === 'block' ? '#dc2626' : 'var(--mc-brand)' }}

@@ -6,6 +6,7 @@ import {
   getInstantFallbackDeck,
   type TypingDeck,
 } from '../utils/typingPassages';
+import { Mascot } from './Mascot';
 
 interface TypingTestModalProps {
   open: boolean;
@@ -514,9 +515,12 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               </p>
 
               {!startedAt && (
-                <p className="mt-5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
-                  Start typing lowercase words — paragraphs advance automatically while the timer runs.
-                </p>
+                <div className="mt-5 flex items-center gap-3">
+                  <Mascot pose="typing_test" size={48} halo="#1CB0F6" motion="static" />
+                  <p className="text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                    Start typing lowercase words — paragraphs advance automatically while the timer runs.
+                  </p>
+                </div>
               )}
             </div>
 
@@ -542,9 +546,10 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
           </div>
         ) : (
           <div
-            className="mt-4 rounded-2xl border p-6 text-center sm:p-8"
+            className="mt-4 flex flex-col items-center rounded-2xl border p-6 text-center sm:p-8"
             style={{ backgroundColor: 'var(--mc-brand-soft)', borderColor: 'var(--mc-brand)' }}
           >
+            <Mascot pose="typing_test" size={92} motion="idle" className="mb-3" />
             <p className="font-mono-num text-3xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
               {stats.wpm} WPM · {stats.accuracy}% Accuracy
             </p>

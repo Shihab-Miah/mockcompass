@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { SkillId } from '../types/ielts';
 import { makeVisitedKey } from './HomeView';
+import { Mascot } from './Mascot';
 
 interface SkillLibraryViewProps {
   skill: SkillId;
@@ -167,16 +168,19 @@ export function SkillLibraryView({
           </p>
         </div>
 
-        <div
-          className="flex shrink-0 flex-col items-center rounded-2xl border px-4 py-2.5 text-center"
-          style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
-        >
-          <span className="font-mono-num text-xl font-extrabold leading-none" style={{ color: cfg.color }}>
-            {visitedSkillCount}
-          </span>
-          <span className="font-mono-num mt-1 text-[10px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
-            / {totalParts} {cfg.partLabel.toLowerCase()}s visited
-          </span>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <Mascot pose="series_library" size={52} motion="hover" className="hidden sm:inline-flex" />
+          <div
+            className="flex shrink-0 flex-col items-center rounded-2xl border px-4 py-2.5 text-center"
+            style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+          >
+            <span className="font-mono-num text-xl font-extrabold leading-none" style={{ color: cfg.color }}>
+              {visitedSkillCount}
+            </span>
+            <span className="font-mono-num mt-1 text-[10px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+              / {totalParts} {cfg.partLabel.toLowerCase()}s visited
+            </span>
+          </div>
         </div>
       </section>
 
@@ -230,8 +234,11 @@ export function SkillLibraryView({
 
       {/* Skill-Only Series Cards (2×2 Test 1–4 Grid with ONLY this skill's Parts/Tasks) */}
       {filteredBooks.length === 0 ? (
-        <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
-          No IELTS BOOK {cfg.label} matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+        <div className="mc-card mt-4 flex flex-col items-center gap-2 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
+          <Mascot pose="series_library" size={108} motion="hover" />
+          <p>
+            No IELTS BOOK {cfg.label} matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+          </p>
         </div>
       ) : (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pin, Plus, Search, StickyNote, Trash2 } from 'lucide-react';
 import { countWords } from '../utils/answerNormalizer';
+import { Mascot } from './Mascot';
 
 export type NoteTag = 'general' | 'listening' | 'reading' | 'writing' | 'speaking';
 
@@ -129,8 +130,11 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
         {/* Notes List */}
         <div className="mc-card max-h-[540px] space-y-2 overflow-y-auto rounded-2xl p-3">
           {filtered.length === 0 ? (
-            <div className="rounded-xl p-6 text-center text-xs" style={{ color: 'var(--mc-muted)' }}>
-              No notes match yet. Tap <strong>New Note</strong> to capture your first IELTS tip!
+            <div className="flex flex-col items-center gap-2 rounded-xl p-6 text-center text-xs" style={{ color: 'var(--mc-muted)' }}>
+              <Mascot pose="study_notes" size={112} motion="idle" />
+              <p>
+                No notes match yet. Tap <strong>New Note</strong> to capture your first IELTS tip!
+              </p>
             </div>
           ) : (
             filtered.map((note) => {

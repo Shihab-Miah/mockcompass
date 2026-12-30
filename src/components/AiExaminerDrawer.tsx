@@ -13,6 +13,7 @@ import type {
   SuggestedVocabItem,
   WritingEvaluationResult,
 } from '../utils/aiParser';
+import { Mascot } from './Mascot';
 
 interface AiExaminerDrawerProps {
   open: boolean;
@@ -180,7 +181,7 @@ export function AiExaminerDrawer({
 function ReviewWritingCompassLoader() {
   return (
     <div
-      className="flex flex-col items-center justify-center gap-5 rounded-2xl border px-6 py-10 text-center"
+      className="flex flex-col items-center justify-center gap-4 rounded-2xl border px-6 py-9 text-center"
       style={{
         borderColor: 'var(--mc-border)',
         backgroundColor: 'var(--mc-bg)',
@@ -189,90 +190,13 @@ function ReviewWritingCompassLoader() {
       aria-live="polite"
       aria-busy="true"
     >
-      <div className="flex items-center justify-center gap-6">
-        {/* Animated Fountain Pen Writing on Lined Paper */}
-        <div className="relative h-24 w-32" aria-hidden="true">
-          <svg viewBox="0 0 128 96" className="h-full w-full overflow-visible">
-            {/* Soft paper card */}
-            <rect
-              x="6"
-              y="18"
-              width="116"
-              height="68"
-              rx="10"
-              fill="var(--mc-surface)"
-              stroke="var(--mc-border)"
-              strokeWidth="2"
-            />
-            {/* Faint guide lines */}
-            <line x1="18" y1="40" x2="110" y2="40" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="18" y1="56" x2="110" y2="56" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="18" y1="72" x2="90" y2="72" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
-            {/* Animated ink stroke drawn by the pen */}
-            <path
-              className="mc-ink-line"
-              d="M 18 55 Q 30 48, 42 55 T 66 55 T 92 54"
-              fill="none"
-              stroke="var(--mc-brand)"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            {/* Gliding Pen */}
-            <g className="mc-pen-anim">
-              <path
-                d="M 18 55 L 25 36 L 36 16 L 44 21 L 32 41 Z"
-                fill="var(--mc-writing)"
-                stroke="var(--mc-text)"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-              <circle cx="29" cy="36" r="1.7" fill="#ffffff" />
-            </g>
-          </svg>
-        </div>
-
-        {/* Animated Seeking Compass */}
-        <div className="relative h-20 w-20" aria-hidden="true">
-          <svg viewBox="0 0 80 80" className="h-full w-full">
-            <circle
-              cx="40"
-              cy="40"
-              r="34"
-              fill="var(--mc-surface)"
-              stroke="var(--mc-pop)"
-              strokeWidth="3"
-            />
-            <circle
-              cx="40"
-              cy="40"
-              r="28"
-              fill="none"
-              stroke="var(--mc-border)"
-              strokeWidth="1.5"
-              strokeDasharray="3 4"
-            />
-            {/* Cardinal ticks */}
-            <text x="40" y="16" textAnchor="middle" fontSize="9" fontWeight="800" fill="var(--mc-brand)">
-              N
-            </text>
-            <text x="40" y="70" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
-              S
-            </text>
-            <text x="65" y="43" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
-              E
-            </text>
-            <text x="15" y="43" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
-              W
-            </text>
-            {/* Seeking needle */}
-            <g className="mc-compass-needle">
-              <polygon points="40,18 45,40 40,36 35,40" fill="var(--mc-brand)" />
-              <polygon points="40,62 45,40 40,44 35,40" fill="var(--mc-pop)" />
-              <circle cx="40" cy="40" r="3.5" fill="var(--mc-surface)" stroke="var(--mc-text)" strokeWidth="1.8" />
-            </g>
-          </svg>
-        </div>
-      </div>
+      <Mascot
+        pose="thinker"
+        size={112}
+        motion="idle"
+        decorative={false}
+        label="MockCompass rabbit reviewing your response"
+      />
 
       <div className="space-y-1.5">
         <h3 className="font-display text-lg font-extrabold" style={{ color: 'var(--mc-brand)' }}>
@@ -430,40 +354,43 @@ function WritingReportBody({
           color: 'var(--mc-text)',
         }}
       >
-        <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
-            Estimated Overall Writing Band
-          </p>
-          <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
-            Band {data.overall_band.toFixed(1)}
-          </p>
-          {data.meta?.usedChartFacts || data.meta?.usedImage ? (
-            <span
-              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
-              style={{
-                backgroundColor: 'var(--mc-surface)',
-                borderColor: 'var(--mc-reading)',
-                color: 'var(--mc-reading)',
-              }}
-            >
-              <CheckCircle2 className="h-3 w-3" />
-              Chart data verified
-            </span>
-          ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
-            <span
-              title="Scored from the written prompt and essay."
-              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
-              style={{
-                backgroundColor: 'var(--mc-surface)',
-                borderColor: 'var(--mc-brass)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
-              Scored from prompt &amp; essay
-            </span>
-          ) : null}
-        </div>
+          <div className="flex items-center gap-3">
+            <Mascot pose="ai_verified" size={64} motion="hover" />
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+                Estimated Overall Writing Band
+              </p>
+              <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
+                Band {data.overall_band.toFixed(1)}
+              </p>
+              {data.meta?.usedChartFacts || data.meta?.usedImage ? (
+                <span
+                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--mc-surface)',
+                    borderColor: 'var(--mc-reading)',
+                    color: 'var(--mc-reading)',
+                  }}
+                >
+                  <CheckCircle2 className="h-3 w-3" />
+                  Chart data verified
+                </span>
+              ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
+                <span
+                  title="Scored from the written prompt and essay."
+                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--mc-surface)',
+                    borderColor: 'var(--mc-brass)',
+                    color: 'var(--mc-text)',
+                  }}
+                >
+                  <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
+                  Scored from prompt &amp; essay
+                </span>
+              ) : null}
+            </div>
+          </div>
         {data.word_count_penalty_note && (
           <p
             className="max-w-xs rounded-lg border p-2.5 text-[11px] font-semibold"
@@ -489,13 +416,16 @@ function WritingReportBody({
             color: '#7f1d1d',
           }}
         >
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: '#dc2626' }} />
+          <div className="flex items-start gap-2.5">
+            <Mascot pose="copy_guard" size={52} motion="hover" className="hidden sm:inline-flex" />
             <div className="space-y-2 text-xs">
-              <p className="font-extrabold">
-                {data.meta.copiedSampleScope === 'both'
-                  ? 'Please do not copy from the Band 8 model samples (Task 1 & Task 2).'
-                  : `Please do not copy from the Band 8 model sample (${data.meta.copiedSampleScope === 'task1' ? 'Task 1' : 'Task 2'}).`}
+              <p className="flex items-center gap-1.5 font-extrabold">
+                <AlertTriangle className="h-4 w-4 shrink-0" style={{ color: '#dc2626' }} />
+                <span>
+                  {data.meta.copiedSampleScope === 'both'
+                    ? 'Please do not copy from the Band 8 model samples (Task 1 & Task 2).'
+                    : `Please do not copy from the Band 8 model sample (${data.meta.copiedSampleScope === 'task1' ? 'Task 1' : 'Task 2'}).`}
+                </span>
               </p>
               <p className="leading-relaxed">
                 Copying a model answer won&apos;t help you grow — on test day, memorized or copied text is marked down heavily. Try rewriting in your own words using these tips:
@@ -692,10 +622,13 @@ function SpeakingReportBody({
         <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
           Estimated Overall Speaking Band
         </p>
-        <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
-          <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
-            Band {data.overall_band.toFixed(1)}
-          </p>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <Mascot pose="ai_verified" size={60} motion="hover" />
+            <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
+              Band {data.overall_band.toFixed(1)}
+            </p>
+          </div>
           <div className="font-mono-num flex flex-wrap gap-1.5 text-[11px] font-bold">
             <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}>
               {data.delivery_metrics.wpm} WPM

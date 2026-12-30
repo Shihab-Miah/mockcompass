@@ -32,6 +32,7 @@ import { playSoftCue } from '../utils/soundCue';
 import { clearWritingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
+import { Mascot } from './Mascot';
 
 interface WritingWorkspaceProps {
   tasks: NormalizedWritingTask[];
@@ -453,7 +454,11 @@ export function WritingWorkspace({
               backgroundColor: 'var(--mc-bg)',
             }}
           >
-            <Clock className="h-3.5 w-3.5" />
+            {timerState === 'crimson' ? (
+              <Mascot pose="streak_sprint" size={28} motion="one-shot" />
+            ) : (
+              <Clock className="h-3.5 w-3.5" />
+            )}
             {mm}:{ss} ({running ? 'Pause' : 'Resume'})
           </button>
 
@@ -621,11 +626,16 @@ export function WritingWorkspace({
           <div className="mt-5">
             {isExamLocked ? (
               <div
-                className="flex items-center gap-2 rounded-xl border p-3.5 text-xs"
+                className="flex items-center gap-3 rounded-xl border p-3.5 text-xs"
                 style={{ borderColor: '#b45309', backgroundColor: 'var(--mc-writing-soft)', color: 'var(--mc-text)' }}
               >
-                <Lock className="h-4 w-4 shrink-0" style={{ color: 'var(--mc-writing)' }} />
-                Model sample essays are locked during <strong>Exam Mode</strong>. Submit to unlock.
+                <Mascot pose="exam_lock" size={56} motion="static" />
+                <div className="flex items-start gap-2">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--mc-writing)' }} />
+                  <span>
+                    Model sample essays are locked during <strong>Exam Mode</strong>. Submit to unlock.
+                  </span>
+                </div>
               </div>
             ) : (
               task.sampleParagraphs.length > 0 && (

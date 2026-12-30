@@ -3,6 +3,7 @@ import { ArrowRight, Check, Eye, EyeOff, KeyRound, LocateFixed, RotateCcw, X } f
 import { usePersistentState } from '../hooks/usePersistentState';
 import type { ReviewItem } from '../types/ielts';
 import { scaledRawToBand } from '../utils/answerNormalizer';
+import { Mascot } from './Mascot';
 
 interface ListeningReviewDrawerProps {
   open: boolean;
@@ -104,15 +105,18 @@ export function ListeningReviewDrawer({
           className="flex items-center justify-between gap-3 border-b px-4 py-3.5 sm:px-5"
           style={{ borderColor: 'var(--mc-border)' }}
         >
-          <div>
-            <h2 className="font-display text-xl font-extrabold leading-tight">
-              {isAnswerKeys ? 'Answer Keys' : 'Answer Review'}
-            </h2>
-            <p className="font-mono-num mt-0.5 text-xs font-bold" style={{ color: 'var(--mc-listening)' }}>
-              {partScope === 'active' && defaultPartFilter ? `Part ${defaultPartFilter} · ` : ''}
-              {summary.correct}/{summary.total} Correct
-              {!isAnswerKeys && ` · Est. Band ${summary.band.toFixed(1)}`}
-            </p>
+          <div className="flex items-center gap-2.5">
+            <Mascot pose="key_reveal" size={48} halo="#1CB0F6" motion="hover" />
+            <div>
+              <h2 className="font-display text-xl font-extrabold leading-tight">
+                {isAnswerKeys ? 'Answer Keys' : 'Answer Review'}
+              </h2>
+              <p className="font-mono-num mt-0.5 text-xs font-bold" style={{ color: 'var(--mc-listening)' }}>
+                {partScope === 'active' && defaultPartFilter ? `Part ${defaultPartFilter} · ` : ''}
+                {summary.correct}/{summary.total} Correct
+                {!isAnswerKeys && ` · Est. Band ${summary.band.toFixed(1)}`}
+              </p>
+            </div>
           </div>
           <button
             type="button"

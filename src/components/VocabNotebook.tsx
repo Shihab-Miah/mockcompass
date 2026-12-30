@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Layers, RotateCw, Trash2 } from 'lucide-react';
 import type { VocabCard } from '../hooks/usePersistentState';
+import { Mascot } from './Mascot';
 
 interface VocabNotebookProps {
   cards: VocabCard[];
@@ -18,14 +19,17 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display flex items-center gap-2 text-2xl font-extrabold">
-            <Layers className="h-6 w-6" style={{ color: 'var(--mc-reading)' }} />
-            Spaced-Repetition Vocabulary Deck
-          </h1>
-          <p className="mt-1 text-sm" style={{ color: 'var(--mc-muted)' }}>
-            {cards.length} saved · {dueCards.length} due for SM-2 review now.
-          </p>
+        <div className="flex items-center gap-3">
+          <Mascot pose="vocab_sm2" size={48} halo="#1CB0F6" motion="hover" />
+          <div>
+            <h1 className="font-display flex items-center gap-2 text-2xl font-extrabold">
+              <Layers className="h-6 w-6" style={{ color: 'var(--mc-reading)' }} />
+              Spaced-Repetition Vocabulary Deck
+            </h1>
+            <p className="mt-1 text-sm" style={{ color: 'var(--mc-muted)' }}>
+              {cards.length} saved · {dueCards.length} due for SM-2 review now.
+            </p>
+          </div>
         </div>
 
         {cards.length > 0 && (
@@ -45,9 +49,10 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
 
       {cards.length === 0 ? (
         <div
-          className="rounded-2xl border p-8 text-center"
+          className="flex flex-col items-center rounded-2xl border p-8 text-center"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
+          <Mascot pose="vocab_sm2" size={112} motion="idle" className="mb-3" />
           <p className="text-sm font-bold">No starred vocabulary yet.</p>
           <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
             Open <strong>Reading</strong>, click any word (e.g. <em>mangrove, dissipate, sediment, salinity</em>), and tap <strong>Star Word</strong> to build your personal spaced-repetition deck with Bangla, Hindi, and Urdu meanings.

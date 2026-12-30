@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
-  Compass,
   Headphones,
   Home,
   Keyboard,
@@ -19,6 +18,7 @@ import {
 import { BUILD_META } from '../config/buildMeta';
 import { PALETTES, type PaletteId } from '../config/palettes';
 import type { ContrastMode } from '../types/ielts';
+import { Mascot } from './Mascot';
 
 export type AppView =
   | 'home'
@@ -192,12 +192,7 @@ export function Header({
                 : undefined
             }
           >
-            <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
-              style={{ backgroundColor: 'var(--mc-brand)' }}
-            >
-              <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
-            </span>
+            <Mascot pose="peek_buddy" size={34} halo="#1CB0F6" motion="hover" decorative />
             <span className="hidden leading-tight md:block">
               <span className="font-display block text-base font-bold tracking-tight">
                 {BUILD_META.appName}

@@ -4,6 +4,7 @@ import { QUESTION_TYPE_LABELS } from '../data/contentAdapter';
 import type { SkillId } from '../types/ielts';
 import { computeDashboardSummary, type AttemptRecord } from '../utils/historyStore';
 import type { AppView } from './Header';
+import { Mascot } from './Mascot';
 
 interface ProgressViewProps {
   attempts: AttemptRecord[];
@@ -217,7 +218,8 @@ export function ProgressView({
         </div>
 
         {filtered.length === 0 ? (
-          <div className="mt-4 rounded-xl p-6 text-center text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}>
+          <div className="mt-4 flex flex-col items-center rounded-xl p-6 text-center text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}>
+            <Mascot pose="progress" size={112} motion="idle" className="mb-2" />
             <p className="font-semibold">No attempts recorded yet.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => onNavigate('listening')} className="rounded-lg px-3 py-1.5 font-bold text-white" style={{ backgroundColor: 'var(--mc-listening)' }}>Try Listening</button>

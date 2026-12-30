@@ -7,6 +7,7 @@ import {
   ieltsToClb,
   listeningRawToBand,
 } from '../utils/answerNormalizer';
+import { Mascot } from './Mascot';
 
 export function BandCalculator() {
   const [track, setTrack] = useState<'academic' | 'general'>('academic');
@@ -63,16 +64,19 @@ export function BandCalculator() {
         className="mb-6 grid gap-4 rounded-2xl border p-6 sm:grid-cols-3"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-            Overall Band
-          </p>
-          <p className="font-display mt-1 text-5xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
-            {overall.toFixed(1)}
-          </p>
-          <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
-            Exact mean: {rawAvg.toFixed(3)}
-          </p>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+              Overall Band
+            </p>
+            <p className="font-display mt-1 text-5xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
+              {overall.toFixed(1)}
+            </p>
+            <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
+              Exact mean: {rawAvg.toFixed(3)}
+            </p>
+          </div>
+          <Mascot pose="band_calc" size={80} motion="hover" />
         </div>
 
         <div className="flex flex-col justify-center">

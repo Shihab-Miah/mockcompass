@@ -29,6 +29,7 @@ import { playSoftCue } from '../utils/soundCue';
 import { clearListeningCacheKeys } from '../utils/testCache';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { ListeningReviewDrawer } from './ListeningReviewDrawer';
+import { Mascot } from './Mascot';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 
 interface ListeningPlayerProps {
@@ -686,6 +687,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     <Clock className="h-3 w-3" />
                     {mm}:{ss}
                   </span>
+                  {lowTime && <Mascot pose="streak_sprint" size={32} motion="one-shot" />}
 
                   <ClearAnswersMenu
                     skillLabel="Listening"
@@ -889,8 +891,11 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           )}
 
           {audioErr && (
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-600">
-              <span>{audioErr}</span>
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-rose-600">
+              <div className="flex items-center gap-2">
+                <Mascot pose="offline_retry" size={44} motion="hover" />
+                <span>{audioErr}</span>
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -1057,9 +1062,14 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               </div>
 
               {isExamLocked ? (
-                <div className="mt-4 rounded-xl p-6 text-center text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}>
-                  <Lock className="mx-auto mb-2 h-5 w-5" />
-                  Transcript is hidden during <strong>Exam Mode</strong>. Submit your test to unlock the synced audioscript and answer evidence.
+                <div className="mt-4 flex flex-col items-center gap-2.5 rounded-xl p-6 text-center text-xs" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}>
+                  <Mascot pose="exam_lock" size={64} motion="static" />
+                  <p className="flex items-center justify-center gap-1.5 font-semibold">
+                    <Lock className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      Transcript is hidden during <strong>Exam Mode</strong>. Submit your test to unlock the synced audioscript and answer evidence.
+                    </span>
+                  </p>
                 </div>
               ) : (
                 <div

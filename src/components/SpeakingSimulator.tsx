@@ -27,6 +27,7 @@ import { playSoftCue } from '../utils/soundCue';
 import { clearSpeakingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
+import { Mascot } from './Mascot';
 
 interface SpeakingSimulatorProps {
   parts: NormalizedSpeakingPart[];
@@ -1423,9 +1424,10 @@ export function SpeakingSimulator({
             </p>
 
             {micError && (
-              <p className="mt-2.5 rounded-lg bg-amber-500/15 p-2.5 text-xs font-medium text-amber-800 dark:text-amber-200">
-                {micError}
-              </p>
+              <div className="mt-2.5 flex items-center gap-2.5 rounded-lg bg-amber-500/15 p-2.5 text-xs font-medium text-amber-800 dark:text-amber-200">
+                <Mascot pose="mic_fallback" size={56} motion="static" />
+                <p className="m-0">{micError}</p>
+              </div>
             )}
             {sttNotice && (
               <p className="mt-2 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium" style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}>

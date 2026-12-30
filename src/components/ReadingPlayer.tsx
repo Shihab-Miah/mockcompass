@@ -26,6 +26,7 @@ import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
 import { clearReadingCacheKeys } from '../utils/testCache';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
+import { Mascot } from './Mascot';
 import { QuestionGroupRenderer } from './QuestionRenderer';
 import { ReadingReviewDrawer } from './ReadingReviewDrawer';
 
@@ -536,6 +537,7 @@ export function ReadingPlayer({
             <Clock className="h-3.5 w-3.5" />
             {mm}:{ss}
           </span>
+          {lowTime && <Mascot pose="streak_sprint" size={32} motion="one-shot" />}
 
           <ClearAnswersMenu
             skillLabel="Reading"

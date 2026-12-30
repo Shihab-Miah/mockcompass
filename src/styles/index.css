@@ -464,14 +464,6 @@ textarea:user-invalid {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
 }
-@keyframes mc-mascot-bob {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-4px) rotate(1.2deg); }
-}
-@keyframes mc-mascot-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.12); }
-}
 @keyframes mc-mini-flame {
   0%, 100% { transform: scale(1) rotate(-3deg); }
   50% { transform: scale(1.1) rotate(3deg); }
@@ -486,15 +478,6 @@ textarea:user-invalid {
 .mc-eraser-wiggle {
   animation: mc-eraser-wiggle 1.6s ease-in-out infinite;
   transform-origin: center;
-}
-.mc-mascot-bob {
-  animation: mc-mascot-bob 2.8s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-.mc-mascot-eye {
-  animation: mc-mascot-blink 4.2s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
 }
 .mc-mini-flame {
   animation: mc-mini-flame 1.8s ease-in-out infinite;
@@ -652,44 +635,9 @@ textarea:user-invalid {
   animation: mc-flag-wave-right 480ms ease-in-out infinite;
 }
 
-/* Writing Review Loader: gliding fountain pen + seeking compass needle */
-@keyframes mc-pen-glide {
-  0% { transform: translate(0px, 0px) rotate(-18deg); }
-  22% { transform: translate(24px, -2px) rotate(-12deg); }
-  48% { transform: translate(50px, 1px) rotate(-20deg); }
-  74% { transform: translate(76px, -2px) rotate(-13deg); }
-  100% { transform: translate(0px, 0px) rotate(-18deg); }
-}
-@keyframes mc-ink-draw {
-  0% { stroke-dashoffset: 90; opacity: 0.4; }
-  75% { stroke-dashoffset: 0; opacity: 1; }
-  92% { stroke-dashoffset: 0; opacity: 0.2; }
-  100% { stroke-dashoffset: 90; opacity: 0.4; }
-}
-@keyframes mc-compass-seek {
-  0%, 100% { transform: rotate(-22deg); }
-  28% { transform: rotate(42deg); }
-  55% { transform: rotate(-8deg); }
-  78% { transform: rotate(16deg); }
-}
-.mc-pen-anim {
-  transform-origin: 18% 88%;
-  animation: mc-pen-glide 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-.mc-ink-line {
-  stroke-dasharray: 90;
-  animation: mc-ink-draw 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-.mc-compass-needle {
-  transform-origin: 50% 50%;
-  animation: mc-compass-seek 2.8s cubic-bezier(0.42, 0, 0.2, 1) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
   .mc-fire-fill,
-  .mc-mascot-bob,
-  .mc-mascot-eye,
   .mc-mini-flame,
   .mc-eraser-wiggle,
   .mc-tools-fab,
@@ -698,10 +646,7 @@ textarea:user-invalid {
   .mc-subtitle-wiggle,
   .mc-caret,
   .mc-flag-left,
-  .mc-flag-right,
-  .mc-pen-anim,
-  .mc-ink-line,
-  .mc-compass-needle {
+  .mc-flag-right {
     animation: none;
   }
   .mc-nav-pill,
@@ -735,4 +680,119 @@ html[data-dev-bounds="on"] h2,
 html[data-dev-bounds="on"] h3,
 html[data-dev-bounds="on"] p {
   outline: 1px dotted rgba(16, 185, 129, 0.5) !important;
+}
+
+/* ============================================================
+ * MockCompass Option 7 Compass-Surfer Mascot System (Shared Once)
+ * All 23 stripped SVGs share these GPU-only (transform + opacity) rules.
+ * ============================================================ */
+.mc-mascot-wrap {
+  contain: layout paint style;
+  --mc-mascot-halo: #57c4fc;
+}
+.mc-mascot-wrap .halo-circle {
+  fill: var(--mc-mascot-halo, #57c4fc);
+}
+.mc-mascot-wrap .halo-muted {
+  fill: #88a6c0;
+}
+.mc-mascot-wrap .ground-pill {
+  fill: light-dark(#e4dcd1, rgba(0, 0, 0, 0.44));
+}
+:root[data-contrast="black-on-yellow"] .mc-mascot-wrap .ground-pill,
+:root[data-contrast="yellow-black"] .mc-mascot-wrap .ground-pill {
+  fill: rgba(58, 50, 0, 0.24);
+}
+:root[data-contrast="yellow-on-black"] .mc-mascot-wrap .ground-pill {
+  fill: rgba(255, 230, 0, 0.16);
+}
+
+@keyframes mc-mascot-blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+@keyframes mc-mascot-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+@keyframes mc-mascot-drip { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(7px); opacity: 0; } }
+@keyframes mc-mascot-rain { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+@keyframes mc-mascot-ear-up { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes mc-mascot-ear-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes mc-mascot-gauge { 0%, 20%, 100% { transform: rotate(40deg); } 52% { transform: rotate(52deg); } 76% { transform: rotate(22deg); } }
+@keyframes mc-mascot-groove { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes mc-mascot-jump { 0%, 100% { transform: translateY(3px) scale(1.02, 0.97); } 18% { transform: translateY(6px) scale(1.05, 0.94); } 48% { transform: translateY(-10px) scale(0.97, 1.03) rotate(-2deg); } 78% { transform: translateY(1px) scale(1.01, 0.99); } }
+@keyframes mc-mascot-key-wig { 0%, 52%, 100% { transform: rotate(0deg); } 62% { transform: rotate(-14deg); } 74% { transform: rotate(12deg); } 86% { transform: rotate(-6deg); } }
+@keyframes mc-mascot-peek { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(-6px); } 68% { transform: translateY(-4px); } }
+@keyframes mc-mascot-pen-draw { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(3px, -3px) rotate(-5deg); } }
+@keyframes mc-mascot-pulse { 0% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0.25; transform: scale(0.92); } }
+@keyframes mc-mascot-sad-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes mc-mascot-scarf { 0%, 100% { transform: rotate(0deg) skewY(0deg); } 50% { transform: rotate(4.5deg) skewY(-2.5deg); } }
+@keyframes mc-mascot-shadow-pulse { 0%, 100% { transform: scaleX(1.02); opacity: 1; } 48% { transform: scaleX(0.84); opacity: 0.6; } }
+@keyframes mc-mascot-soft-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3.5px) rotate(1deg); } }
+@keyframes mc-mascot-spark-pop { 0%, 100% { transform: scale(0.86); opacity: 0.72; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes mc-mascot-spin-detent { 0%, 18% { transform: rotate(0deg); } 56% { transform: rotate(360deg); } 100% { transform: rotate(360deg); } }
+@keyframes mc-mascot-sprint { 0%, 100% { transform: translate(0, 0) rotate(2deg); } 50% { transform: translate(2px, -5px) rotate(5deg); } }
+@keyframes mc-mascot-tick { 0%, 30%, 100% { transform: rotate(0deg); } 45% { transform: rotate(14deg); } 70% { transform: rotate(-9deg); } }
+@keyframes mc-mascot-type-fast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes mc-mascot-wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+
+.mc-mascot-wrap .bob { animation: mc-mascot-bob 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 135px; }
+.mc-mascot-wrap .bob-guide { animation: mc-mascot-soft-bob 3.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 100px 125px; }
+.mc-mascot-wrap .bob-jump { animation: mc-mascot-jump 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 120px 108px; }
+.mc-mascot-wrap .bob-peek { animation: mc-mascot-peek 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-origin: 120px 136px; }
+.mc-mascot-wrap .bob-sad { animation: mc-mascot-sad-bob 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 150px; }
+.mc-mascot-wrap .bob-soft { animation: mc-mascot-soft-bob 2.7s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 124px; }
+.mc-mascot-wrap .bob-sprint { animation: mc-mascot-sprint 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; transform-origin: 120px 128px; }
+.mc-mascot-wrap .ear-lag { animation: mc-mascot-ear-wave 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 82% 88%; }
+.mc-mascot-wrap .ear-up,
+.mc-mascot-wrap .ear-upright-lag { animation: mc-mascot-ear-up 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 90ms; transform-box: fill-box; transform-origin: 42% 95%; }
+.mc-mascot-wrap .eyes-blink { animation: mc-mascot-blink 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.mc-mascot-wrap .gauge-seek { animation: mc-mascot-gauge 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 85%; }
+.mc-mascot-wrap .groove { animation: mc-mascot-groove 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 120px 135px; }
+.mc-mascot-wrap .key-wiggle { animation: mc-mascot-key-wig 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 70%; }
+.mc-mascot-wrap .needle-spin { animation: mc-mascot-spin-detent 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.mc-mascot-wrap .needle-tick { animation: mc-mascot-tick 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.mc-mascot-wrap .pen-move { animation: mc-mascot-pen-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+.mc-mascot-wrap .rain { animation: mc-mascot-rain 1.8s cubic-bezier(0.55, 0, 1, 0.45) infinite; transform-box: fill-box; }
+.mc-mascot-wrap .rain-2 { animation: mc-mascot-rain 1.8s cubic-bezier(0.55, 0, 1, 0.45) infinite 520ms; transform-box: fill-box; }
+.mc-mascot-wrap .scarf-flutter { animation: mc-mascot-scarf 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 95% 25%; }
+.mc-mascot-wrap .shadow-jump { animation: mc-mascot-shadow-pulse 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: center; }
+.mc-mascot-wrap .spark { animation: mc-mascot-spark-pop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-box: fill-box; transform-origin: center; }
+.mc-mascot-wrap .spark-2 { animation: mc-mascot-spark-pop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 220ms; transform-box: fill-box; transform-origin: center; }
+.mc-mascot-wrap .sweat { animation: mc-mascot-drip 1.7s cubic-bezier(0.55, 0, 1, 0.45) infinite; transform-box: fill-box; }
+.mc-mascot-wrap .type-bounce { animation: mc-mascot-type-fast 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; transform-origin: 120px 150px; }
+.mc-mascot-wrap .wag { animation: mc-mascot-wag 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 20% 85%; }
+.mc-mascot-wrap .wave-1 { animation: mc-mascot-pulse 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.mc-mascot-wrap .wave-2 { animation: mc-mascot-pulse 1.2s ease-out infinite 260ms; transform-box: fill-box; transform-origin: center; }
+
+/* will-change strictly on active hero or hover (never global -> protects mobile VRAM!) */
+.mc-mascot-wrap[data-mc-hero="true"] > svg,
+.mc-mascot-wrap:hover > svg,
+.group:hover .mc-mascot-wrap > svg {
+  will-change: transform;
+}
+
+/* Motion gating: hover-only, static, one-shot, offscreen pause, hidden tab pause */
+.mc-mascot-wrap[data-mc-motion="hover"] *,
+.mc-mascot-wrap[data-mc-mascot-paused="true"] *,
+html[data-mc-tab-hidden="true"] .mc-mascot-wrap * {
+  animation-play-state: paused !important;
+}
+.mc-mascot-wrap[data-mc-motion="hover"]:hover *,
+.mc-mascot-wrap[data-mc-motion="hover"]:focus-within *,
+.group:hover .mc-mascot-wrap[data-mc-motion="hover"] *,
+.group:focus-visible .mc-mascot-wrap[data-mc-motion="hover"] *,
+button:hover .mc-mascot-wrap[data-mc-motion="hover"] *,
+button:focus-visible .mc-mascot-wrap[data-mc-motion="hover"] * {
+  animation-play-state: running !important;
+}
+.mc-mascot-wrap[data-mc-motion="one-shot"] * {
+  animation-iteration-count: 3 !important;
+}
+.mc-mascot-wrap[data-mc-motion="static"] *,
+:root[data-contrast="black-on-yellow"] .mc-mascot-wrap *,
+:root[data-contrast="yellow-black"] .mc-mascot-wrap *,
+:root[data-contrast="yellow-on-black"] .mc-mascot-wrap * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-mascot-wrap * {
+    animation: none !important;
+  }
 }

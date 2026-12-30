@@ -15,6 +15,7 @@ import { BUILD_META } from '../config/buildMeta';
 import type { LastSessionRecord, SkillId } from '../types/ielts';
 import { computeDashboardSummary, type AttemptRecord } from '../utils/historyStore';
 import type { AppView } from './Header';
+import { Mascot, type MascotPose } from './Mascot';
 
 interface HomeViewProps {
   onNavigate: (view: AppView) => void;
@@ -36,59 +37,6 @@ const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 function localDayKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function CompassMascotSvg() {
-  return (
-    <svg
-      className="mc-mascot-bob h-16 w-16 shrink-0 drop-shadow-md"
-      viewBox="0 0 80 80"
-      role="img"
-      aria-label="MockCompass friendly mascot"
-    >
-      <defs>
-        <linearGradient id="mc-mascot-rim" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ff9f1c" />
-          <stop offset="55%" stopColor="#e85d04" />
-          <stop offset="100%" stopColor="#9d0208" />
-        </linearGradient>
-        <radialGradient id="mc-mascot-dial" cx="50%" cy="38%" r="60%">
-          <stop offset="0%" stopColor="#fffdf5" />
-          <stop offset="100%" stopColor="#ffe8b6" />
-        </radialGradient>
-      </defs>
-      {/* Top brass ring loop */}
-      <circle cx="40" cy="10" r="5.5" fill="none" stroke="#d97706" strokeWidth="3.2" />
-      {/* Outer compass body */}
-      <circle cx="40" cy="44" r="30" fill="url(#mc-mascot-rim)" />
-      <circle cx="40" cy="44" r="24.5" fill="url(#mc-mascot-dial)" stroke="#fff3cd" strokeWidth="1.5" />
-      {/* Cardinal ticks */}
-      <path d="M40 21v4M40 63v4M17 44h4M59 44h4" stroke="#b45309" strokeWidth="2.2" strokeLinecap="round" />
-      {/* Animated seeking compass needle crest */}
-      <g className="mc-compass-needle" style={{ transformOrigin: '40px 44px' }}>
-        <polygon points="40,22 43.2,33 36.8,33" fill="#dc2626" />
-        <circle cx="40" cy="24" r="1.3" fill="#fff3b0" />
-      </g>
-      {/* Friendly blinking eyes + rosy cheeks + smile */}
-      <g className="mc-mascot-eye">
-        <ellipse cx="31.5" cy="43" rx="2.9" ry="3.4" fill="#2b2118" />
-        <circle cx="32.4" cy="41.8" r="1.05" fill="#ffffff" />
-      </g>
-      <g className="mc-mascot-eye">
-        <ellipse cx="48.5" cy="43" rx="2.9" ry="3.4" fill="#2b2118" />
-        <circle cx="49.4" cy="41.8" r="1.05" fill="#ffffff" />
-      </g>
-      <ellipse cx="26.5" cy="48.5" rx="3.4" ry="2" fill="#f97316" opacity="0.32" />
-      <ellipse cx="53.5" cy="48.5" rx="3.4" ry="2" fill="#f97316" opacity="0.32" />
-      <path
-        d="M33.5 50.5c2 3.8 11 3.8 13 0"
-        fill="none"
-        stroke="#2b2118"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 function MiniFlameSvg({ isToday }: { isToday?: boolean }) {
@@ -293,6 +241,15 @@ export function HomeView({
   }, [visitDays, attempts]);
 
   const dailyGoalPct = Math.min(100, Math.max(calendarInfo.streak > 0 ? 18 : 6, Math.round((summary.todayMinutes / 60) * 100)));
+  const currentHour = new Date().getHours();
+  const streakMascotPose: MascotPose =
+    calendarInfo.streak === 0
+      ? 'streak_lost'
+      : summary.todayMinutes === 0 && currentHour >= 19
+        ? 'streak_sprint'
+        : calendarInfo.streak >= 7
+          ? 'victory_jump'
+          : 'peek_buddy';
 
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -332,7 +289,14 @@ export function HomeView({
           {/* Top: Animated Compass Mascot + Days Visited Headline + Motivation */}
           <div>
             <div className="flex items-center gap-3">
-              <CompassMascotSvg />
+              <Mascot
+                pose={streakMascotPose}
+                size={72}
+                motion="idle"
+                hero
+                decorative={false}
+                label={`MockCompass streak buddy showing ${calendarInfo.streak}-day streak`}
+              />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-display text-3xl font-extrabold leading-none" style={{ color: '#9a2a00' }}>
@@ -487,17 +451,20 @@ export function HomeView({
               </button>
             ) : (
               <div
-                className="inline-flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-semibold"
+                className="inline-flex flex-wrap items-center gap-3 rounded-2xl border px-3 py-2 text-xs font-semibold"
                 style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
               >
-                <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white"
-                  style={{ backgroundColor: 'var(--mc-brand)' }}
-                >
-                  <Play className="h-2.5 w-2.5 fill-current" />
-                  Ready
-                </span>
-                <span>Open any module or part below to start your first session.</span>
+                <Mascot pose="spin_guide" size={64} motion="idle" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span
+                    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white"
+                    style={{ backgroundColor: 'var(--mc-brand)' }}
+                  >
+                    <Play className="h-2.5 w-2.5 fill-current" />
+                    Ready
+                  </span>
+                  <span>Open any module or part below to start your first session.</span>
+                </div>
               </div>
             )}
           </div>
@@ -580,6 +547,7 @@ export function HomeView({
           lastBand={summary.bySkill.listening.lastBand}
           attempts={summary.bySkill.listening.attempts}
           icon={<Headphones className="h-5 w-5" />}
+          mascotPose="listening"
           onClick={() => onNavigate('listening')}
         />
         <SkillCard
@@ -593,6 +561,7 @@ export function HomeView({
           lastBand={summary.bySkill.reading.lastBand}
           attempts={summary.bySkill.reading.attempts}
           icon={<BookOpen className="h-5 w-5" />}
+          mascotPose="reading"
           onClick={() => onNavigate('reading')}
         />
         <SkillCard
@@ -606,6 +575,7 @@ export function HomeView({
           lastBand={summary.bySkill.writing.lastBand}
           attempts={summary.bySkill.writing.attempts}
           icon={<PenLine className="h-5 w-5" />}
+          mascotPose="writing"
           onClick={() => onNavigate('writing')}
         />
         <SkillCard
@@ -619,6 +589,7 @@ export function HomeView({
           lastBand={summary.bySkill.speaking.lastBand}
           attempts={summary.bySkill.speaking.attempts}
           icon={<Mic className="h-5 w-5" />}
+          mascotPose="speaking"
           onClick={() => onNavigate('speaking')}
         />
       </section>
@@ -684,8 +655,11 @@ export function HomeView({
 
         {/* Series Cards: 2×2 Test Grid (Test 1 | Test 2 / Test 3 | Test 4) with 4-Skill Part Tiles inside */}
         {filteredBooks.length === 0 ? (
-          <div className="mc-card mt-4 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
-            No IELTS BOOK matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+          <div className="mc-card mt-4 flex flex-col items-center gap-2 rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--mc-muted)' }}>
+            <Mascot pose="series_library" size={108} motion="hover" />
+            <p>
+              No IELTS BOOK matched &ldquo;{searchQuery}&rdquo;. Try <strong>21</strong>, <strong>15</strong>, or <strong>1</strong>.
+            </p>
           </div>
         ) : (
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -936,9 +910,10 @@ function TestBoxCard({
 
       {confirmOpen ? (
         <div
-          className="flex flex-col items-center justify-center gap-2 rounded-lg border p-2.5 text-center"
+          className="flex flex-col items-center justify-center gap-1.5 rounded-lg border p-2 text-center"
           style={{ borderColor: '#dc2626', backgroundColor: '#fef2f2', color: '#7f1d1d' }}
         >
+          <Mascot pose="copy_guard" size={44} motion="hover" />
           <p className="text-[11px] font-extrabold">Erase saved data for Test {testNum}?</p>
           <div className="flex gap-1.5">
             <button
@@ -1014,6 +989,7 @@ function SkillCard({
   lastBand,
   attempts,
   icon,
+  mascotPose,
   onClick,
 }: {
   delayClass: string;
@@ -1026,24 +1002,28 @@ function SkillCard({
   lastBand: number | null;
   attempts: number;
   icon: React.ReactNode;
+  mascotPose: MascotPose;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`mc-card mc-card-hover mc-enter ${delayClass} flex h-full flex-col justify-between rounded-2xl p-4 text-left`}
+      className={`group mc-card mc-card-hover mc-enter ${delayClass} flex h-full flex-col justify-between rounded-2xl p-4 text-left`}
     >
       <div>
         <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Mascot pose={mascotPose} size={48} halo="#1CB0F6" motion="hover" />
+            <span
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+              style={{ backgroundColor: soft, color }}
+            >
+              {icon}
+            </span>
+          </div>
           <span
-            className="flex h-9 w-9 items-center justify-center rounded-xl"
-            style={{ backgroundColor: soft, color }}
-          >
-            {icon}
-          </span>
-          <span
-            className="font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
+            className="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
             style={{ backgroundColor: soft, color }}
           >
             {badge}

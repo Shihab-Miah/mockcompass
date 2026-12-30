@@ -13,6 +13,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { Mascot } from './Mascot';
 import type { AttemptRecord } from '../utils/historyStore';
 
 export interface DevCheatActions {
@@ -247,15 +248,13 @@ export function DevLabModal({
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
       >
         <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--mc-border)' }}>
-          <div className="flex items-center gap-2">
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-white"
-              style={{ backgroundColor: '#111827' }}
-            >
-              <Terminal className="h-4 w-4" />
-            </span>
+          <div className="flex items-center gap-2.5">
+            <Mascot pose="dev_lab" size={48} halo="#1CB0F6" motion="hover" />
             <div>
-              <h2 className="font-display text-base font-extrabold leading-tight">Developer Testing Lab</h2>
+              <h2 className="font-display flex items-center gap-1.5 text-base font-extrabold leading-tight">
+                <Terminal className="h-4 w-4 shrink-0" style={{ color: 'var(--mc-brand)' }} />
+                <span>Developer Testing Lab</span>
+              </h2>
               <p className="text-[11px] font-medium" style={{ color: 'var(--mc-muted)' }}>
                 Cheat codes, layout bounds &amp; human-readable network inspector
               </p>
