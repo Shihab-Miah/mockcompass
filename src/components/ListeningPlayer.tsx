@@ -5,6 +5,7 @@ import {
   Clock,
   ClipboardCheck,
   Eye,
+  GripVertical,
   Headphones,
   KeyRound,
   Loader2,
@@ -51,7 +52,43 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const lastAutoStartKeyRef = useRef<string>('');
   const hideBtnRef = useRef<HTMLButtonElement>(null);
-  const [restoreTopPx, setRestoreTopPx] = useState<number>(280);
+  const questionsBoxRef = useRef<HTMLElement>(null);
+  const splitContainerRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
+  const [restoreTopPx, setRestoreTopPx] = useState<number>(220);
+  const [splitPct, setSplitPct] = usePersistentState<number>('mockcompass:v2:listening-split-pct', 34);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isLgUp, setIsLgUp] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsLgUp(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  function startSplitDrag(e: React.PointerEvent) {
+    e.preventDefault();
+    draggingRef.current = true;
+    setIsDragging(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }
+  function onSplitDrag(e: React.PointerEvent) {
+    if (!draggingRef.current || !splitContainerRef.current) return;
+    const rect = splitContainerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    setSplitPct(Math.max(22, Math.min(66, pct)));
+  }
+  function stopSplitDrag() {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    setIsDragging(false);
+  }
 
   const [activePartNum, setActivePartNum] = useState(initialPart ?? parts[0]?.partNumber ?? 1);
   const [answers, setAnswers] = usePersistentState<Record<number, string>>(`mc:v2:${testId}:l-answers`, {});
@@ -442,11 +479,15 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     const targetObj = parts.find((p) => p.partNumber === nextPart);
     if (targetObj?.questions[0]) setActiveQ(targetObj.questions[0].number);
     setMobileTab('questions');
+    questionsBoxRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    if (transcriptBoxRef.current) transcriptBoxRef.current.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-col">
+    <div
+      className={`flex min-h-[calc(100vh-3.5rem)] flex-col lg:h-[calc(100dvh-6.25rem)] lg:min-h-0 lg:overflow-hidden ${isDragging ? 'select-none' : ''}`}
+    >
       {hasAudio && (
         <audio
           ref={audioRef}
@@ -509,39 +550,39 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         />
       )}
 
-      <div className="mx-auto w-full max-w-7xl flex-1 px-3 py-5 sm:px-6">
-        {/* Clean Part Banner: ONLY "Part X" above, "Listen and answer questions X to Y" below */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 py-2.5 sm:px-5 lg:min-h-0 lg:overflow-hidden lg:pb-[74px]">
+        {/* Slim Pinned Part & Audio Header (always visible on PC/laptop — never scrolls off) */}
         <section
-          className="rounded-2xl border p-4"
+          className="shrink-0 rounded-2xl border px-3.5 py-2.5 shadow-sm"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
               <span
-                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
                 style={{ backgroundColor: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' }}
               >
-                <Headphones className="h-4.5 w-4.5" />
+                <Headphones className="h-3.5 w-3.5" />
               </span>
-              <div>
-                <h1 className="font-display text-2xl font-extrabold leading-tight" style={{ color: 'var(--mc-text)' }}>
+              <div className="flex flex-wrap items-baseline gap-x-2">
+                <h1 className="font-display text-lg font-extrabold leading-none sm:text-xl" style={{ color: 'var(--mc-text)' }}>
                   Part {activePartNum}
                 </h1>
-                <p className="mt-0.5 text-xs font-semibold sm:text-sm" style={{ color: 'var(--mc-muted)' }}>
+                <p className="text-[11px] font-semibold sm:text-xs" style={{ color: 'var(--mc-muted)' }}>
                   Listen and answer questions {firstQ} to {lastQ}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span
-                className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
+                className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
                 style={{
                   borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
                   color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
                 }}
               >
-                <Clock className="h-3.5 w-3.5" />
+                <Clock className="h-3 w-3" />
                 {mm}:{ss}
               </span>
 
@@ -570,7 +611,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       }
                       setShowTranscript((v) => !v);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
                     style={{
                       borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
                       backgroundColor: showTranscript ? 'var(--mc-listening-soft)' : 'transparent',
@@ -583,43 +624,43 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     type="button"
                     aria-pressed={guidedMode}
                     onClick={() => setGuidedMode((g) => !g)}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
                     style={{
                       borderColor: guidedMode ? 'var(--mc-listening)' : 'var(--mc-border)',
                       backgroundColor: guidedMode ? 'var(--mc-listening-soft)' : 'transparent',
                       color: guidedMode ? 'var(--mc-listening)' : 'var(--mc-muted)',
                     }}
                   >
-                    <Eye className="h-3.5 w-3.5" />
+                    <Eye className="h-3 w-3" />
                     Guided {guidedMode ? 'ON' : 'OFF'}
                   </button>
                 </>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
-                  <Lock className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
+                  <Lock className="h-3 w-3" />
                   Exam Mode Locked
                 </span>
               )}
             </div>
           </div>
 
-          {/* Audio Controls Bar */}
+          {/* Compact Audio Controls Bar */}
           {hasAudio ? (
-            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 data-touch-target="true"
                 onClick={togglePlay}
                 aria-label={playing ? 'Pause audio' : 'Play audio'}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:opacity-90"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition hover:opacity-90"
                 style={{ backgroundColor: 'var(--mc-listening)' }}
               >
                 {loadingAudio ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : playing ? (
-                  <Pause className="h-4 w-4" />
+                  <Pause className="h-3.5 w-3.5" />
                 ) : (
-                  <Play className="h-4 w-4 translate-x-0.5" />
+                  <Play className="h-3.5 w-3.5 translate-x-0.5" />
                 )}
               </button>
 
@@ -629,28 +670,28 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     type="button"
                     onClick={() => seekToSec(currentTime - 10)}
                     aria-label="Rewind 10 seconds"
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold"
+                    className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
                     style={{ borderColor: 'var(--mc-border)' }}
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <RotateCcw className="h-3 w-3" />
                     -10s
                   </button>
                   <button
                     type="button"
                     onClick={() => seekToSec(currentTime + 10)}
                     aria-label="Forward 10 seconds"
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold"
+                    className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
                     style={{ borderColor: 'var(--mc-border)' }}
                   >
                     +10s
-                    <RotateCw className="h-3.5 w-3.5" />
+                    <RotateCw className="h-3 w-3" />
                   </button>
                 </>
               )}
 
-              <div className="flex min-w-[150px] flex-1 flex-col gap-1">
+              <div className="flex min-w-[140px] flex-1 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
                     {fmtSec(currentTime)}
                   </span>
                   <div className="relative flex flex-1 items-center">
@@ -669,7 +710,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       className="relative z-10 w-full"
                     />
                   </div>
-                  <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
                     {fmtSec(duration || part.durationSec)}
                   </span>
                 </div>
@@ -680,7 +721,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   aria-label="Playback speed"
                   value={speed}
                   onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="rounded-lg border px-2 py-1 text-xs font-bold"
+                  className="rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
                   style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
                 >
                   {[0.75, 1, 1.25, 1.5, 2].map((s) => (
@@ -691,12 +732,12 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 </select>
               )}
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setMuted((m) => !m)}
                   aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                  className="rounded-lg border p-1.5"
+                  className="rounded-md border p-1"
                   style={{ borderColor: 'var(--mc-border)' }}
                 >
                   {muted || volume === 0 ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
@@ -713,7 +754,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     setVolume(v);
                     if (v > 0 && muted) setMuted(false);
                   }}
-                  className="hidden w-16 sm:block"
+                  className="hidden w-14 sm:block"
                 />
               </div>
             </div>
@@ -825,24 +866,35 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           </div>
         )}
 
-        {/* Always Side-by-Side (Jumpinto style): Subtitles LEFT slide away & vanish when OFF; Questions fill 100% */}
-        <div className="mt-5 flex flex-col gap-5 overflow-x-clip md:pb-28 lg:flex-row lg:items-start">
-          {/* Transcript / Subtitles Panel (LEFT) */}
+        {/* Always Side-by-Side Resizable Split (independent scroll: questions never move subtitles!) */}
+        <div
+          ref={splitContainerRef}
+          onPointerMove={onSplitDrag}
+          onPointerUp={stopSplitDrag}
+          onPointerCancel={stopSplitDrag}
+          className="mt-3 flex flex-col gap-4 overflow-x-clip md:pb-28 lg:min-h-0 lg:flex-1 lg:flex-row lg:items-stretch lg:gap-0 lg:pb-0"
+        >
+          {/* Transcript / Subtitles Panel (LEFT — scrolls independently) */}
           <section
             aria-label="Listening subtitles"
             aria-hidden={!showTranscript && !isExamLocked}
             data-subtitles-state={showTranscript ? 'visible' : 'hidden'}
-            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} lg:block ${
+            style={
+              isLgUp && (showTranscript || isExamLocked)
+                ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 }
+                : undefined
+            }
+            className={`${mobileTab === 'transcript' ? 'block' : 'hidden'} lg:flex lg:min-h-0 lg:flex-col ${
               showTranscript || isExamLocked
-                ? 'lg:w-[370px] lg:shrink-0 lg:translate-x-0 lg:opacity-100'
-                : 'lg:pointer-events-none lg:-ml-5 lg:w-0 lg:min-w-0 lg:-translate-x-full lg:overflow-hidden lg:p-0 lg:opacity-0'
+                ? 'lg:min-w-0 lg:translate-x-0 lg:opacity-100'
+                : 'lg:pointer-events-none lg:w-0 lg:min-w-0 lg:shrink-0 lg:-translate-x-full lg:overflow-hidden lg:p-0 lg:opacity-0'
             }`}
           >
             <div
-              className="rounded-2xl border p-4 sm:p-5"
+              className="flex flex-col rounded-2xl border p-3.5 sm:p-4 lg:h-full lg:min-h-0"
               style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5" style={{ borderColor: 'var(--mc-border)' }}>
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b pb-2" style={{ borderColor: 'var(--mc-border)' }}>
                 <div>
                   <h2 className="text-xs font-extrabold uppercase tracking-wide sm:text-sm" style={{ color: 'var(--mc-listening)' }}>
                     Subtitles
@@ -879,7 +931,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <div
                   ref={transcriptBoxRef}
                   data-transcript-style="continuous-highlight"
-                  className="relative mt-3.5 max-h-[600px] space-y-4 overflow-y-auto pr-2"
+                  className="relative mt-3 max-h-[600px] space-y-4 overflow-y-auto pr-2 lg:min-h-0 lg:max-h-none lg:flex-1"
                 >
                     {speakerBlocks.map((blk, bIdx) => {
                       if (blk.kind === 'break') {
@@ -952,10 +1004,42 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             </div>
           </section>
 
-          {/* Questions Panel (expands to 100% width when Subtitles are OFF) */}
+          {/* Extendable Resizable Border between Subtitles and Questions (drag left/right; double-click resets) */}
+          {(showTranscript || isExamLocked) && (
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Drag left or right to resize subtitles and questions panels"
+              aria-valuenow={Math.round(splitPct)}
+              aria-valuemin={22}
+              aria-valuemax={66}
+              tabIndex={-1}
+              data-dragging={isDragging ? 'true' : 'false'}
+              title="Drag left or right to resize · Double-click to reset"
+              onPointerDown={startSplitDrag}
+              onDoubleClick={() => setSplitPct(34)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') setSplitPct((p) => Math.max(22, p - 4));
+                if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(66, p + 4));
+                if (e.key === 'Home') setSplitPct(34);
+              }}
+              className="mc-splitter relative z-10 mx-1 hidden w-3 shrink-0 items-center justify-center lg:flex"
+            >
+              <span aria-hidden="true" className="mc-splitter-line pointer-events-none h-full w-[2px]" />
+              <span
+                aria-hidden="true"
+                className="mc-splitter-grip pointer-events-none absolute flex h-12 w-4 items-center justify-center rounded-full border shadow-sm"
+              >
+                <GripVertical className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          )}
+
+          {/* Questions Panel (scrolls independently; expands to 100% width when Subtitles are OFF) */}
           <section
+            ref={questionsBoxRef}
             aria-label="Listening questions"
-            className={`min-w-0 flex-1 space-y-4 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block`}
+            className={`min-w-0 flex-1 space-y-4 lg:min-h-0 lg:h-full lg:overflow-y-auto lg:pr-1 lg:pb-6 ${mobileTab === 'questions' ? 'block' : 'hidden'} lg:block`}
           >
             {part.groups.map((grp) => (
               <QuestionGroupRenderer
