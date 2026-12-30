@@ -166,20 +166,32 @@ export function WritingWorkspace({
       setAiErrors((prev) => ({ ...prev, [targetTaskNum]: undefined }));
       setAiResults((prev) => ({ ...prev, [targetTaskNum]: undefined }));
 
+      let chartKey: string | undefined;
       let imageDataUrl: string | undefined;
       if (targetTaskNum === 1) {
-        if (targetTask.imageUrl) {
-          imageDataUrl = await imageUrlToDataUrl(targetTask.imageUrl, 1024);
-        } else if (targetTask.svgChart === 'applicants-2026') {
-          imageDataUrl = await svgElementToPngDataUrl(chartSvgRef.current, 1024);
+        if (targetTask.svgChart === 'applicants-2026') {
+          chartKey = 'applicants-2026';
+        } else if (targetTask.imageUrl) {
+          const m = targetTask.imageUrl.match(/\/([a-z0-9_-]+)\.(?:webp|png|jpe?g)(?:[?#].*)?$/i);
+          if (m?.[1]) chartKey = m[1].toLowerCase();
+        }
+        // Only rasterize/upload pixels if no canonical chart key is available (server holds hidden Task 1 facts).
+        if (!chartKey) {
+          if (targetTask.imageUrl) {
+            imageDataUrl = await imageUrlToDataUrl(targetTask.imageUrl, 1024);
+          } else if (targetTask.svgChart === 'applicants-2026') {
+            imageDataUrl = await svgElementToPngDataUrl(chartSvgRef.current, 1024);
+          }
         }
       }
 
+      const fullPrompt = [targetTask.title, ...targetTask.requirements].filter(Boolean).join('\n');
       const res = await evaluateWritingWithAi({
         taskType: targetTaskNum === 1 ? 'task1' : 'task2',
-        prompt: targetTask.requirements.join(' '),
+        prompt: fullPrompt,
         essay: essayText,
         wordCount: wc,
+        chartKey,
         imageDataUrl,
       });
 
@@ -641,7 +653,7 @@ export function WritingWorkspace({
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-1.5">
               {aiResult && activeTaskNum === 1 && aiResult.meta && (
-                aiResult.meta.usedImage ? (
+                aiResult.meta.usedChartFacts || aiResult.meta.usedImage ? (
                   <span
                     className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
                     style={{
@@ -651,11 +663,11 @@ export function WritingWorkspace({
                     }}
                   >
                     <CheckCircle2 className="h-3 w-3" />
-                    Chart analyzed
+                    Chart verified
                   </span>
                 ) : (
                   <span
-                    title="Text-only review: chart image was not read."
+                    title="Scored from the written prompt and essay."
                     className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
                     style={{
                       backgroundColor: 'var(--mc-brass-soft)',
@@ -664,7 +676,7 @@ export function WritingWorkspace({
                     }}
                   >
                     <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
-                    Text-only · chart not read
+                    Prompt &amp; essay review
                   </span>
                 )
               )}

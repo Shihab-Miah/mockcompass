@@ -437,7 +437,7 @@ function WritingReportBody({
           <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
             Band {data.overall_band.toFixed(1)}
           </p>
-          {data.meta?.usedImage ? (
+          {data.meta?.usedChartFacts || data.meta?.usedImage ? (
             <span
               className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
               style={{
@@ -447,11 +447,11 @@ function WritingReportBody({
               }}
             >
               <CheckCircle2 className="h-3 w-3" />
-              Chart image analyzed
+              Chart data verified
             </span>
           ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
             <span
-              title="Text-only review: chart image was not read."
+              title="Scored from the written prompt and essay."
               className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
               style={{
                 backgroundColor: 'var(--mc-surface)',
@@ -460,7 +460,7 @@ function WritingReportBody({
               }}
             >
               <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
-              Text-only review · chart not read
+              Scored from prompt &amp; essay
             </span>
           ) : null}
         </div>
@@ -604,6 +604,17 @@ function WritingReportBody({
         starredWords={starredWords}
         onStarVocab={onStarVocab}
       />
+
+      <p
+        className="rounded-xl border px-3 py-2 text-center text-[11px] font-medium"
+        style={{
+          backgroundColor: 'var(--mc-bg)',
+          borderColor: 'var(--mc-border)',
+          color: 'var(--mc-text-muted)',
+        }}
+      >
+        Estimated practice score — actual band scores may vary when reviewed by a certified human examiner.
+      </p>
     </div>
   );
 }
@@ -755,6 +766,17 @@ function SpeakingReportBody({
         starredWords={starredWords}
         onStarVocab={onStarVocab}
       />
+
+      <p
+        className="rounded-xl border px-3 py-2 text-center text-[11px] font-medium"
+        style={{
+          backgroundColor: 'var(--mc-bg)',
+          borderColor: 'var(--mc-border)',
+          color: 'var(--mc-text-muted)',
+        }}
+      >
+        Estimated practice score — actual band scores may vary when reviewed by a certified human examiner.
+      </p>
     </div>
   );
 }

@@ -63,6 +63,7 @@ export interface WritingEvaluationResult {
     model: string;
     latencyMs: number;
     usedImage: boolean;
+    usedChartFacts?: boolean;
     imageRequested?: boolean;
     usedFallback?: boolean;
     fallbackReason?: string;
@@ -428,6 +429,7 @@ export interface AiEvaluateRequestWriting {
   prompt: string;
   essay: string;
   wordCount: number;
+  chartKey?: string;
   imageDataUrl?: string;
 }
 
@@ -454,14 +456,18 @@ export function validateAiRequest(body: unknown): { ok: true; data: AiEvaluateRe
     const prompt = asString(r.prompt);
     const essay = asString(r.essay);
     if (!prompt || prompt.length > 4000) return { ok: false, error: 'Missing or oversized prompt.' };
-    if (!essay || essay.split(/\s+/).filter(Boolean).length < 10) {
-      return { ok: false, error: 'Please write at least 10 words before requesting AI evaluation.' };
+    const measuredWordCount = essay ? essay.split(/\s+/).filter(Boolean).length : 0;
+    if (!essay || measuredWordCount < 10) {
+      return { ok: false, error: 'Please write at least 10 words before requesting evaluation.' };
     }
     if (essay.length > 12000) return { ok: false, error: 'Essay exceeds maximum length (12,000 chars).' };
-    const imageDataUrl =
-      typeof r.imageDataUrl === 'string' && r.imageDataUrl.startsWith('data:image/') && r.imageDataUrl.length <= 2_500_000
-        ? r.imageDataUrl
-        : undefined;
+    const rawChartKey = typeof r.chartKey === 'string' ? r.chartKey.trim().toLowerCase() : '';
+    const chartKey = /^[a-z0-9_-]{1,40}$/.test(rawChartKey) ? rawChartKey : undefined;
+    const isAllowedImageMime =
+      typeof r.imageDataUrl === 'string' &&
+      /^data:image\/(?:png|jpeg|webp);base64,/i.test(r.imageDataUrl) &&
+      r.imageDataUrl.length <= 2_500_000;
+    const imageDataUrl = isAllowedImageMime ? (r.imageDataUrl as string) : undefined;
     return {
       ok: true,
       data: {
@@ -469,14 +475,17 @@ export function validateAiRequest(body: unknown): { ok: true; data: AiEvaluateRe
         taskType,
         prompt,
         essay,
-        wordCount: typeof r.wordCount === 'number' ? Math.max(0, Math.round(r.wordCount)) : essay.split(/\s+/).filter(Boolean).length,
+        // Always recompute word count server-side so client values cannot be spoofed.
+        wordCount: measuredWordCount,
+        chartKey,
         imageDataUrl,
       },
     };
   }
   if (r.skill === 'speaking') {
     const transcript = asString(r.transcript);
-    if (!transcript || transcript.split(/\s+/).filter(Boolean).length < 8) {
+    const measuredWordCount = transcript ? transcript.split(/\s+/).filter(Boolean).length : 0;
+    if (!transcript || measuredWordCount < 8) {
       return { ok: false, error: 'Please speak or enter at least 8 words of transcript before evaluation.' };
     }
     if (transcript.length > 12000) return { ok: false, error: 'Transcript exceeds maximum length (12,000 chars).' };
@@ -490,7 +499,8 @@ export function validateAiRequest(body: unknown): { ok: true; data: AiEvaluateRe
         prompts: asStringArray(r.prompts, 10),
         transcript,
         durationSeconds: Math.max(1, Math.min(900, Math.round(Number(r.durationSeconds) || 30))),
-        wordCount: typeof r.wordCount === 'number' ? Math.max(0, Math.round(r.wordCount)) : transcript.split(/\s+/).filter(Boolean).length,
+        // Always recompute word count server-side so client values cannot be spoofed.
+        wordCount: measuredWordCount,
       },
     };
   }
