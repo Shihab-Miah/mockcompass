@@ -489,7 +489,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
 
   return (
     <div
-      className={`flex min-h-[calc(100vh-3.5rem)] flex-col lg:h-[calc(100dvh-6.25rem)] lg:min-h-0 lg:overflow-hidden ${isDragging ? 'select-none' : ''}`}
+      className={`flex min-h-[calc(100vh-3.5rem)] flex-col lg:h-[calc(100dvh-3.5rem)] lg:min-h-0 lg:overflow-hidden ${isDragging ? 'select-none' : ''}`}
     >
       {hasAudio && (
         <audio

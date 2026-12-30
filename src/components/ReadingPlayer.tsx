@@ -478,7 +478,7 @@ export function ReadingPlayer({
 
   return (
     <div
-      className={`flex flex-col md:h-[calc(100dvh-6rem)] md:overflow-hidden ${isDragging ? 'select-none' : ''}`}
+      className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${isDragging ? 'select-none' : ''}`}
     >
       {/* Ultra-clean Reading Toolbar */}
       <div

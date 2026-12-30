@@ -476,6 +476,17 @@ textarea:user-invalid {
   0%, 100% { transform: scale(1) rotate(-3deg); }
   50% { transform: scale(1.1) rotate(3deg); }
 }
+@keyframes mc-eraser-wiggle {
+  0%, 55%, 100% { transform: rotate(0deg) scale(1); }
+  62% { transform: rotate(-16deg) scale(1.08); }
+  70% { transform: rotate(14deg) scale(1.08); }
+  78% { transform: rotate(-11deg) scale(1.05); }
+  86% { transform: rotate(9deg) scale(1.02); }
+}
+.mc-eraser-wiggle {
+  animation: mc-eraser-wiggle 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
 .mc-mascot-bob {
   animation: mc-mascot-bob 2.8s ease-in-out infinite;
   transform-origin: center bottom;
@@ -667,6 +678,7 @@ textarea:user-invalid {
   .mc-mascot-bob,
   .mc-mascot-eye,
   .mc-mini-flame,
+  .mc-eraser-wiggle,
   .mc-tools-fab,
   .mc-scroll-hint-arrow,
   .mc-kbd-wiggle,

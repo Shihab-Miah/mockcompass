@@ -1,5 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArrowLeft, RefreshCw, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, RefreshCw, ShieldAlert } from 'lucide-react';
+import {
+  clearListeningCacheKeys,
+  clearReadingCacheKeys,
+  clearSpeakingCacheKeys,
+  clearWritingCacheKeys,
+} from './utils/testCache';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
@@ -403,24 +409,19 @@ export function App() {
     setReloadTick((n) => n + 1);
   }, []);
 
-  const skillToolbar =
-    SKILL_VIEWS.has(activeView) && skillPageMode === 'player' ? (
-      <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
-        <button
-          type="button"
-          onClick={() => navigate(activeView, 'library')}
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition hover:opacity-90"
-          style={{
-            borderColor: 'var(--mc-border)',
-            backgroundColor: 'var(--mc-surface)',
-            color: 'var(--mc-text)',
-          }}
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All Academic {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
-        </button>
-      </div>
-    ) : null;
+  const handleClearTestAllSkills = useCallback(
+    (series: number, test: number) => {
+      const targetTestId = `ac-s${series}-t${test}`;
+      clearListeningCacheKeys(targetTestId);
+      clearReadingCacheKeys(targetTestId);
+      clearWritingCacheKeys(targetTestId);
+      clearSpeakingCacheKeys(targetTestId);
+      setVisitedList((prev) => prev.filter((k) => !k.startsWith(`${targetTestId}-`)));
+      setAttempts((prev) => prev.filter((a) => (a.testId ?? '') !== targetTestId));
+      setLastSession((prev) => (prev?.testId === targetTestId ? null : prev));
+    },
+    [setVisitedList, setAttempts, setLastSession]
+  );
 
   const loadingSkeleton = (
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6" aria-live="polite" aria-busy="true">
@@ -514,6 +515,7 @@ export function App() {
             visitedParts={visitedPartsSet}
             visitDays={visitDays}
             onLaunchSeriesPart={handleLaunchSeriesPart}
+            onClearTestData={handleClearTestAllSkills}
           />
         )}
 
@@ -527,8 +529,6 @@ export function App() {
             onLaunchPart={handleLaunchSeriesPart}
           />
         )}
-
-        {skillToolbar}
 
         {activeView === 'listening' &&
           skillPageMode === 'player' &&

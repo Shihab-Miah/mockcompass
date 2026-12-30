@@ -3,6 +3,7 @@ import {
   BookOpen,
   Check,
   ChevronsDown,
+  Eraser,
   Headphones,
   Mic,
   PenLine,
@@ -27,6 +28,7 @@ interface HomeViewProps {
   visitedParts: Set<string>;
   visitDays: string[];
   onLaunchSeriesPart: (series: number, test: number, skill: SkillId, part: number) => void;
+  onClearTestData?: (series: number, test: number) => void;
 }
 
 const ALL_SERIES_DESC = Array.from({ length: 21 }, (_, i) => 21 - i);
@@ -159,12 +161,21 @@ export function HomeView({
   visitedParts,
   visitDays,
   onLaunchSeriesPart,
+  onClearTestData,
 }: HomeViewProps) {
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllBooks, setShowAllBooks] = useState(false);
   const [showScrollHint, setShowScrollHint] = useState(false);
+  const [eraseToast, setEraseToast] = useState<string | null>(null);
+  const eraseToastTimerRef = useRef<number | null>(null);
   const libraryRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (eraseToastTimerRef.current) window.clearTimeout(eraseToastTimerRef.current);
+    };
+  }, []);
 
   // Show frosted-glass scroll-down arrow after 10s of inactivity near the top of Home
   useEffect(() => {
@@ -588,7 +599,7 @@ export function HomeView({
           delayClass="mc-stagger-3"
           title="Writing"
           subtitle="Spellcheck-off studio, chart zoom & AI rubric grader."
-          badge="AI Graded"
+          badge="2 Tasks"
           color="var(--mc-writing)"
           soft="var(--mc-writing-soft)"
           mastery={summary.bySkill.writing.masteryPct}
@@ -601,7 +612,7 @@ export function HomeView({
           delayClass="mc-stagger-4"
           title="Speaking"
           subtitle="Part 2 cue card (1m→2m), live STT & Band 8 coaching."
-          badge="AI Coached"
+          badge="3 Parts"
           color="var(--mc-speaking)"
           soft="var(--mc-speaking-soft)"
           mastery={summary.bySkill.speaking.masteryPct}
@@ -696,69 +707,25 @@ export function HomeView({
                   )}
                 </div>
 
-                {/* Jumpinto-inspired 2×2 Test Grid (Test 1 | Test 2 over Test 3 | Test 4) with balanced 4-skill buttons */}
+                {/* Jumpinto-inspired 2×2 Test Grid with 5s hover wiggling Eraser */}
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {[1, 2, 3, 4].map((tNum) => {
                     const isActiveTest = seriesNum === selectedSeries && tNum === selectedTest;
                     return (
-                      <div
+                      <TestBoxCard
                         key={tNum}
-                        className="rounded-xl border p-2.5"
-                        style={{
-                          backgroundColor: 'var(--mc-bg)',
-                          borderColor: isActiveTest ? 'var(--mc-pop)' : 'var(--mc-border)',
+                        seriesNum={seriesNum}
+                        testNum={tNum}
+                        isActiveTest={isActiveTest}
+                        visitedSkillKeys={visitedSkillKeys}
+                        onLaunchSeriesPart={onLaunchSeriesPart}
+                        onErase={() => {
+                          onClearTestData?.(seriesNum, tNum);
+                          setEraseToast(`Erased saved data for IELTS BOOK ${seriesNum} Test ${tNum}`);
+                          if (eraseToastTimerRef.current) window.clearTimeout(eraseToastTimerRef.current);
+                          eraseToastTimerRef.current = window.setTimeout(() => setEraseToast(null), 2600);
                         }}
-                      >
-                        <div className="mb-2 flex items-center justify-between gap-1">
-                          <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
-                            Test {tNum}
-                          </span>
-                          {seriesNum >= 20 && tNum === 1 && (
-                            <span
-                              className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
-                              style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
-                            >
-                              Recommended
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {SKILL_BUTTON_META.map((sk) => {
-                            const Icon = sk.icon;
-                            const visited = visitedSkillKeys.has(`ac-s${seriesNum}-t${tNum}-${sk.id}`);
-                            return (
-                              <button
-                                key={sk.id}
-                                type="button"
-                                aria-label={`Open IELTS BOOK ${seriesNum} Test ${tNum} ${sk.label}${visited ? ' (visited)' : ''}`}
-                                onClick={() => onLaunchSeriesPart(seriesNum, tNum, sk.id, 1)}
-                                className="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
-                                style={
-                                  visited
-                                    ? {
-                                        backgroundColor: 'var(--mc-visited-bg)',
-                                        borderColor: 'var(--mc-visited-border)',
-                                        color: 'var(--mc-visited-ink)',
-                                      }
-                                    : {
-                                        backgroundColor: sk.bg,
-                                        borderColor: `color-mix(in srgb, ${sk.color} 22%, transparent)`,
-                                        color: sk.color,
-                                      }
-                                }
-                              >
-                                {visited ? (
-                                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
-                                ) : (
-                                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                                )}
-                                <span className="truncate">{sk.label}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
+                      />
                     );
                   })}
                 </div>
@@ -788,6 +755,20 @@ export function HomeView({
         <p className="mt-1">{BUILD_META.disclaimer}</p>
       </footer>
 
+      {eraseToast && (
+        <div
+          role="status"
+          className="fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-2 text-xs font-bold shadow-xl md:bottom-5"
+          style={{
+            backgroundColor: 'var(--mc-surface)',
+            borderColor: 'var(--mc-brand)',
+            color: 'var(--mc-text)',
+          }}
+        >
+          {eraseToast}
+        </div>
+      )}
+
       {/* Frosted-Glass Scroll-Down Hint Arrow (appears after 10s idle near top) */}
       {showScrollHint && (
         <button
@@ -807,6 +788,216 @@ export function HomeView({
           <ChevronsDown className="mc-scroll-hint-arrow h-4 w-4" />
           <span>More below</span>
         </button>
+      )}
+    </div>
+  );
+}
+
+function TestBoxCard({
+  seriesNum,
+  testNum,
+  isActiveTest,
+  visitedSkillKeys,
+  onLaunchSeriesPart,
+  onErase,
+}: {
+  seriesNum: number;
+  testNum: number;
+  isActiveTest: boolean;
+  visitedSkillKeys: Set<string>;
+  onLaunchSeriesPart: (series: number, test: number, skill: SkillId, part: number) => void;
+  onErase: () => void;
+}) {
+  const [showEraser, setShowEraser] = useState(false);
+  const [hoveringEraser, setHoveringEraser] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const hoveringCardRef = useRef(false);
+  const hoveringEraserRef = useRef(false);
+  const confirmOpenRef = useRef(false);
+  const waitTimerRef = useRef<number | null>(null);
+  const hideTimerRef = useRef<number | null>(null);
+
+  const clearTimers = () => {
+    if (waitTimerRef.current !== null) {
+      window.clearTimeout(waitTimerRef.current);
+      waitTimerRef.current = null;
+    }
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  };
+
+  const scheduleCycle = () => {
+    clearTimers();
+    waitTimerRef.current = window.setTimeout(() => {
+      if (!hoveringCardRef.current) return;
+      setShowEraser(true);
+      hideTimerRef.current = window.setTimeout(() => {
+        if (hoveringEraserRef.current || confirmOpenRef.current) return;
+        setShowEraser(false);
+        if (hoveringCardRef.current) scheduleCycle();
+      }, 5000);
+    }, 5000);
+  };
+
+  useEffect(() => {
+    confirmOpenRef.current = confirmOpen;
+  }, [confirmOpen]);
+
+  useEffect(() => () => clearTimers(), []);
+
+  return (
+    <div
+      onMouseEnter={() => {
+        hoveringCardRef.current = true;
+        if (!showEraser && waitTimerRef.current === null) scheduleCycle();
+      }}
+      onMouseLeave={() => {
+        hoveringCardRef.current = false;
+        hoveringEraserRef.current = false;
+        setHoveringEraser(false);
+        setShowEraser(false);
+        setConfirmOpen(false);
+        clearTimers();
+      }}
+      className="relative rounded-xl border p-2.5"
+      style={{
+        backgroundColor: 'var(--mc-bg)',
+        borderColor: isActiveTest ? 'var(--mc-pop)' : 'var(--mc-border)',
+      }}
+    >
+      <div className="mb-2 flex items-center justify-between gap-1">
+        <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
+          Test {testNum}
+        </span>
+        <div className="flex items-center gap-1.5">
+          {seriesNum >= 20 && testNum === 1 && !showEraser && (
+            <span
+              className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
+              style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
+            >
+              Recommended
+            </span>
+          )}
+          {showEraser && (
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                hoveringEraserRef.current = true;
+                setHoveringEraser(true);
+                if (hideTimerRef.current !== null) {
+                  window.clearTimeout(hideTimerRef.current);
+                  hideTimerRef.current = null;
+                }
+              }}
+              onMouseLeave={() => {
+                hoveringEraserRef.current = false;
+                setHoveringEraser(false);
+                if (!confirmOpenRef.current && hoveringCardRef.current) {
+                  hideTimerRef.current = window.setTimeout(() => {
+                    if (hoveringEraserRef.current || confirmOpenRef.current) return;
+                    setShowEraser(false);
+                    if (hoveringCardRef.current) scheduleCycle();
+                  }, 5000);
+                }
+              }}
+            >
+              <button
+                type="button"
+                aria-label={`Erase saved data for IELTS BOOK ${seriesNum} Test ${testNum}`}
+                onClick={() => setConfirmOpen((v) => !v)}
+                className="flex h-6 w-6 items-center justify-center rounded-lg border shadow-sm transition hover:opacity-90"
+                style={{
+                  borderColor: '#dc2626',
+                  backgroundColor: '#fef2f2',
+                  color: '#dc2626',
+                }}
+              >
+                <Eraser className="mc-eraser-wiggle h-3.5 w-3.5" />
+              </button>
+              {hoveringEraser && !confirmOpen && (
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute -top-8 right-0 z-30 whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-bold shadow-lg"
+                  style={{
+                    backgroundColor: 'var(--mc-surface)',
+                    borderColor: 'var(--mc-border)',
+                    color: 'var(--mc-text)',
+                  }}
+                >
+                  Erase saved data for this test
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {confirmOpen ? (
+        <div
+          className="flex flex-col items-center justify-center gap-2 rounded-lg border p-2.5 text-center"
+          style={{ borderColor: '#dc2626', backgroundColor: '#fef2f2', color: '#7f1d1d' }}
+        >
+          <p className="text-[11px] font-extrabold">Erase saved data for Test {testNum}?</p>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                onErase();
+                setConfirmOpen(false);
+                setShowEraser(false);
+                clearTimers();
+              }}
+              className="rounded-md bg-rose-600 px-2.5 py-1 text-[11px] font-extrabold text-white hover:bg-rose-700"
+            >
+              Erase
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmOpen(false)}
+              className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-800 hover:bg-rose-50"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-1.5">
+          {SKILL_BUTTON_META.map((sk) => {
+            const Icon = sk.icon;
+            const visited = visitedSkillKeys.has(`ac-s${seriesNum}-t${testNum}-${sk.id}`);
+            return (
+              <button
+                key={sk.id}
+                type="button"
+                aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${visited ? ' (visited)' : ''}`}
+                onClick={() => onLaunchSeriesPart(seriesNum, testNum, sk.id, 1)}
+                className="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                style={
+                  visited
+                    ? {
+                        backgroundColor: 'var(--mc-visited-bg)',
+                        borderColor: 'var(--mc-visited-border)',
+                        color: 'var(--mc-visited-ink)',
+                      }
+                    : {
+                        backgroundColor: sk.bg,
+                        borderColor: `color-mix(in srgb, ${sk.color} 22%, transparent)`,
+                        color: sk.color,
+                      }
+                }
+              >
+                {visited ? (
+                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
+                ) : (
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                )}
+                <span className="truncate">{sk.label}</span>
+              </button>
+            );
+          })}
+        </div>
       )}
     </div>
   );

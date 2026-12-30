@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
   Compass,
   Headphones,
@@ -160,86 +161,110 @@ export function Header({
       />
 
       <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-2">
-        {/* Brand Logo stays at exact same position & size; floats in a refined glass pill when compact */}
-        <button
-          type="button"
-          onClick={() => {
-            setScrolledCompact(false);
-            onNavigate('home');
-          }}
-          className={`pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
-            compact ? 'border shadow-lg backdrop-blur-md' : 'border border-transparent'
-          }`}
-          style={
-            compact
-              ? {
-                  backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
-                  borderColor: 'color-mix(in srgb, var(--mc-brand) 28%, var(--mc-border))',
-                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.12)',
-                }
-              : undefined
-          }
-        >
-          <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
-            style={{ backgroundColor: 'var(--mc-brand)' }}
+        <div className="flex min-w-0 shrink-0 items-center gap-2">
+          {/* Brand Logo stays at exact same position & size; floats in a refined glass pill when compact */}
+          <button
+            type="button"
+            onClick={() => {
+              setScrolledCompact(false);
+              onNavigate('home');
+            }}
+            className={`pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
+              compact ? 'border shadow-lg backdrop-blur-md' : 'border border-transparent'
+            }`}
+            style={
+              compact
+                ? {
+                    backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
+                    borderColor: 'color-mix(in srgb, var(--mc-brand) 28%, var(--mc-border))',
+                    boxShadow: '0 8px 24px rgba(15, 23, 42, 0.12)',
+                  }
+                : undefined
+            }
           >
-            <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
-          </span>
-          <span className="hidden leading-tight md:block">
-            <span className="font-display block text-base font-bold tracking-tight">
-              {BUILD_META.appName}
-            </span>
             <span
-              className={`font-mono-num block text-[10px] font-medium transition-opacity ${glideEase} ${
-                compact ? 'h-0 overflow-hidden opacity-0' : 'opacity-100'
-              }`}
-              style={{ color: 'var(--mc-muted)' }}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
+              style={{ backgroundColor: 'var(--mc-brand)' }}
             >
-              IELTS · v{BUILD_META.version}
+              <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
             </span>
-          </span>
-        </button>
-
-        {/* Desktop Minimal Pill Nav (GPU-composited slide/fade on Home scroll only) */}
-        <nav
-          aria-label="Primary"
-          className={`hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 transition-[transform,opacity] will-change-transform md:flex ${glideEase} ${
-            compact ? 'pointer-events-none -translate-y-4 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
-          }`}
-          style={{
-            backgroundColor: 'var(--mc-surface-muted)',
-            borderColor: 'var(--mc-border)',
-          }}
-        >
-          {CORE_DOCK_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                aria-current={active ? 'page' : undefined}
-                data-active={active ? 'true' : 'false'}
-                title={item.label}
-                className="mc-nav-pill flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold lg:text-sm"
+            <span className="hidden leading-tight md:block">
+              <span className="font-display block text-base font-bold tracking-tight">
+                {BUILD_META.appName}
+              </span>
+              <span
+                className={`font-mono-num block text-[10px] font-medium transition-opacity ${glideEase} ${
+                  compact ? 'h-0 overflow-hidden opacity-0' : 'opacity-100'
+                }`}
+                style={{ color: 'var(--mc-muted)' }}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="hidden lg:inline">{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+                IELTS · v{BUILD_META.version}
+              </span>
+            </span>
+          </button>
+
+          {/* Jumpinto-style minimal "< Home" pill beside Logo when inside any active test */}
+          {isInTest && (
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              aria-label="Back to Home"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-85"
+              style={{
+                borderColor: 'var(--mc-border)',
+                backgroundColor: 'var(--mc-surface-muted)',
+                color: 'var(--mc-text)',
+              }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Home</span>
+            </button>
+          )}
+        </div>
+
+        {/* Desktop Minimal Pill Nav (hidden inside active tests — Jumpinto-clean distraction-free chrome!) */}
+        {!isInTest && (
+          <nav
+            aria-label="Primary"
+            className={`hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 transition-[transform,opacity] will-change-transform md:flex ${glideEase} ${
+              compact ? 'pointer-events-none -translate-y-4 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
+            }`}
+            style={{
+              backgroundColor: 'var(--mc-surface-muted)',
+              borderColor: 'var(--mc-border)',
+            }}
+          >
+            {CORE_DOCK_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  data-active={active ? 'true' : 'false'}
+                  title={item.label}
+                  className="mc-nav-pill flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold lg:text-sm"
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="hidden lg:inline">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
 
         {/* Mobile Compact Title Pill */}
-        <span
-          className={`font-display truncate text-base font-bold transition-[transform,opacity] will-change-transform md:hidden ${glideEase} ${
-            compact ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
-          }`}
-        >
-          {VIEW_TITLES[activeView] ?? BUILD_META.appName}
-        </span>
+        {!isInTest && (
+          <span
+            className={`font-display truncate text-base font-bold transition-[transform,opacity] will-change-transform md:hidden ${glideEase} ${
+              compact ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+            }`}
+          >
+            {VIEW_TITLES[activeView] ?? BUILD_META.appName}
+          </span>
+        )}
 
         <div
           className={`flex shrink-0 items-center gap-1.5 transition-[transform,opacity] will-change-transform ${glideEase} ${
