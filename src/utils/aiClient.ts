@@ -20,11 +20,28 @@ export interface AiCallError {
   message: string;
 }
 
+const EVALUATE_ENDPOINT = (() => {
+  try {
+    const custom = (import.meta.env as Record<string, string | undefined>).VITE_EVALUATE_API_URL?.trim();
+    return custom || '/api/ai/evaluate';
+  } catch {
+    return '/api/ai/evaluate';
+  }
+})();
+
+function formatEvalError(status: number, serverMessage?: string): string {
+  if (serverMessage) return serverMessage;
+  if (status === 405) {
+    return 'Evaluation failed (HTTP 405). This static site host does not accept POST requests — run locally with the review server or connect a serverless endpoint.';
+  }
+  return `Evaluation failed (HTTP ${status}).`;
+}
+
 export async function evaluateWritingWithAi(
   payload: Omit<AiEvaluateRequestWriting, 'skill'>
 ): Promise<AiCallResult<WritingEvaluationResult> | AiCallError> {
   try {
-    const res = await fetch('/api/ai/evaluate', {
+    const res = await fetch(EVALUATE_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ skill: 'writing', ...payload }),
@@ -39,7 +56,7 @@ export async function evaluateWritingWithAi(
       return {
         ok: false,
         code: json.error ?? `HTTP_${res.status}`,
-        message: json.message ?? `AI evaluation failed (HTTP ${res.status}).`,
+        message: formatEvalError(res.status, json.message),
       };
     }
     return { ok: true, result: json.result };
@@ -47,7 +64,7 @@ export async function evaluateWritingWithAi(
     return {
       ok: false,
       code: 'NETWORK_ERROR',
-      message: err instanceof Error ? err.message : 'Unable to reach /api/ai/evaluate.',
+      message: err instanceof Error ? `Evaluation failed: ${err.message}` : 'Evaluation failed. Unable to reach the review server.',
     };
   }
 }
@@ -56,7 +73,7 @@ export async function evaluateSpeakingWithAi(
   payload: Omit<AiEvaluateRequestSpeaking, 'skill'>
 ): Promise<AiCallResult<SpeakingEvaluationResult> | AiCallError> {
   try {
-    const res = await fetch('/api/ai/evaluate', {
+    const res = await fetch(EVALUATE_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ skill: 'speaking', ...payload }),
@@ -71,7 +88,7 @@ export async function evaluateSpeakingWithAi(
       return {
         ok: false,
         code: json.error ?? `HTTP_${res.status}`,
-        message: json.message ?? `AI evaluation failed (HTTP ${res.status}).`,
+        message: formatEvalError(res.status, json.message),
       };
     }
     return { ok: true, result: json.result };
@@ -79,7 +96,7 @@ export async function evaluateSpeakingWithAi(
     return {
       ok: false,
       code: 'NETWORK_ERROR',
-      message: err instanceof Error ? err.message : 'Unable to reach /api/ai/evaluate.',
+      message: err instanceof Error ? `Evaluation failed: ${err.message}` : 'Evaluation failed. Unable to reach the review server.',
     };
   }
 }
