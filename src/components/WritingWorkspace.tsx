@@ -7,19 +7,23 @@ import {
   Clock,
   Eye,
   EyeOff,
+  GripVertical,
   Lock,
   Maximize2,
   Minus,
   Plus,
   RotateCcw,
-  ShieldAlert,
   X,
 } from 'lucide-react';
 import { WRITING_APPLICANTS_CHART_DATA } from '../data/originalFullPack';
 import { usePersistentState } from '../hooks/usePersistentState';
 import type { NormalizedWritingTask, PracticeMode } from '../types/ielts';
 import { evaluateWritingWithAi, imageUrlToDataUrl, svgElementToPngDataUrl } from '../utils/aiClient';
-import type { SuggestedVocabItem, WritingEvaluationResult } from '../utils/aiParser';
+import {
+  detectModelSampleCopy,
+  type SuggestedVocabItem,
+  type WritingEvaluationResult,
+} from '../utils/aiParser';
 import { countWords } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
@@ -73,15 +77,14 @@ export function WritingWorkspace({
   const [showSample, setShowSample] = useState(false);
   const [chartZoomOpen, setChartZoomOpen] = useState(false);
   const [imgScale, setImgScale] = useState(100);
+  const [splitPct, setSplitPct] = usePersistentState<number>('mockcompass:v2:writing-split-pct', 50);
+  const [isDragging, setIsDragging] = useState(false);
+  const splitContainerRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
 
   const secondsLeft = activeTaskNum === 1 ? seconds1 : seconds2;
   const setSecondsLeft = activeTaskNum === 1 ? setSeconds1 : setSeconds2;
   const defaultSecondsForActive = TASK_DEFAULT_SECONDS[activeTaskNum];
-
-  // Anti-copy warning popup (1st attempt) -> friendly study tip notification (2nd+ attempt)
-  const copyAttemptsRef = useRef(0);
-  const noticeTimerRef = useRef<number | null>(null);
-  const [copyNotice, setCopyNotice] = useState<{ kind: 'warn' | 'tip'; text: string } | null>(null);
 
   // Review drawer state (tracked per task; no model names shown)
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -110,12 +113,6 @@ export function WritingWorkspace({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testId, submitted]);
-
-  useEffect(() => {
-    return () => {
-      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     onPartVisit?.(activeTaskNum);
@@ -185,6 +182,17 @@ export function WritingWorkspace({
         }
       }
 
+      const otherTask = tasks.find((t) => t.task !== targetTaskNum);
+      const otherDraft = targetTaskNum === 1 ? draft2 : draft1;
+      const otherTaskSampleCopied =
+        otherTask && otherDraft.trim() && otherTask.sampleParagraphs.length > 0
+          ? detectModelSampleCopy(otherDraft, otherTask.sampleParagraphs.join(' ')).copied
+          : false;
+      const sampleText =
+        targetTask.sampleParagraphs.length > 0
+          ? targetTask.sampleParagraphs.join('\n\n')
+          : undefined;
+
       const fullPrompt = [targetTask.title, ...targetTask.requirements].filter(Boolean).join('\n');
       const res = await evaluateWritingWithAi({
         taskType: targetTaskNum === 1 ? 'task1' : 'task2',
@@ -193,6 +201,8 @@ export function WritingWorkspace({
         wordCount: wc,
         chartKey,
         imageDataUrl,
+        sampleText,
+        otherTaskSampleCopied,
       });
 
       setAiLoadingTask((curr) => (curr === targetTaskNum ? null : curr));
@@ -253,25 +263,36 @@ export function WritingWorkspace({
     onSessionUpdate?.(activeTaskNum, words, task.minWords);
   }, [activeTaskNum, words, task.minWords, onSessionUpdate]);
 
-  function handleBlockPromptCopy(e: React.ClipboardEvent | React.MouseEvent | React.DragEvent) {
+  function startSplitDrag(e: React.PointerEvent) {
     e.preventDefault();
-    copyAttemptsRef.current += 1;
-    const count = copyAttemptsRef.current;
-    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    draggingRef.current = true;
+    setIsDragging(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }
+  function onSplitDrag(e: React.PointerEvent) {
+    if (!draggingRef.current || !splitContainerRef.current) return;
+    const rect = splitContainerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    setSplitPct(Math.max(24, Math.min(76, pct)));
+  }
+  function stopSplitDrag() {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    setIsDragging(false);
+  }
 
-    if (count === 1) {
-      setCopyNotice({
-        kind: 'warn',
-        text: "Can't copy content",
-      });
-      noticeTimerRef.current = window.setTimeout(() => setCopyNotice(null), 2600);
-    } else {
-      setCopyNotice({
-        kind: 'tip',
-        text: 'Tip: You can study or jot notes from this prompt for another purpose, just avoid copying it into an AI tool to write your answer.',
-      });
-      noticeTimerRef.current = window.setTimeout(() => setCopyNotice(null), 4800);
-    }
+  function handleZoomStep(delta: number) {
+    setImgScale((prev) => {
+      const next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, prev + delta));
+      // Widen the left pane smoothly when zooming in so charts stay readable without forced sideways scroll
+      if (delta > 0 && next > 100) {
+        setSplitPct((curr) => (curr < 62 ? Math.min(68, curr + 10) : curr));
+      } else if (delta < 0 && next <= 100) {
+        setSplitPct((curr) => (curr > 56 ? 50 : curr));
+      }
+      return next;
+    });
   }
 
   function handleSubmitAndRequestReview(openDrawerNow = false) {
@@ -334,10 +355,6 @@ export function WritingWorkspace({
   const ringC = 2 * Math.PI * ringR;
   const ringOff = ringC - (ringPct / 100) * ringC;
 
-  // Responsive layout expands the left visual column smoothly when user zooms image past 120%
-  const scaledHeightPx = Math.round((DEFAULT_BASE_HEIGHT_PX * imgScale) / 100);
-  const expandLeft = activeTaskNum === 1 && (Boolean(task.imageUrl) || task.svgChart === 'applicants-2026') && imgScale > 120;
-
   const renderTaskSwitcher = (placement: 'top' | 'bottom') => (
     <div
       className="flex flex-wrap items-center gap-2"
@@ -368,7 +385,7 @@ export function WritingWorkspace({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
       {/* Top Studio Toolbar: Task Switcher (always visible bg on both) + Auto-started Timer + Clear */}
       <div className="mc-card mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
         {renderTaskSwitcher('top')}
@@ -447,19 +464,21 @@ export function WritingWorkspace({
         </div>
       </div>
 
-      {/* Responsive Two-Column Split Studio (left expands dynamically when zooming image >120%) */}
+      {/* Expandable Left-to-Right Two-Column Split Studio (matches Reading draggable divider) */}
       <div
-        className={`grid gap-4 transition-all duration-200 ${
-          expandLeft ? 'lg:grid-cols-[1.35fr_0.65fr]' : 'lg:grid-cols-2'
-        }`}
+        ref={splitContainerRef}
+        onPointerMove={onSplitDrag}
+        onPointerUp={stopSplitDrag}
+        onPointerCancel={stopSplitDrag}
+        className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-0"
       >
-        {/* Left: Protected Question Prompt + Bigger Zoomable Chart/Image */}
+        {/* Left: Question Prompt + Expandable Responsive Chart/Image */}
         <div
-          className="mc-card mc-enter rounded-2xl p-5"
-          onCopy={handleBlockPromptCopy}
-          onCut={handleBlockPromptCopy}
-          onContextMenu={handleBlockPromptCopy}
-          onDragStart={handleBlockPromptCopy}
+          className="mc-card mc-enter min-w-0 rounded-2xl p-5 lg:shrink-0"
+          style={{
+            flexBasis: `${splitPct}%`,
+            maxWidth: '100%',
+          }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
@@ -470,7 +489,7 @@ export function WritingWorkspace({
             </span>
           </div>
 
-          <div className="select-none" onCopy={handleBlockPromptCopy} onCut={handleBlockPromptCopy}>
+          <div>
             <h1 className="font-display mt-1 text-xl font-bold">{task.title}</h1>
 
             <div
@@ -483,15 +502,14 @@ export function WritingWorkspace({
             </div>
           </div>
 
-          {/* Task 1 Chart / Diagram (+20% bigger default, Zoom + / - stacked controls, responsive surrounding UI) */}
+          {/* Task 1 Chart / Diagram — scales smoothly with left pane width & avoids sideways scroll */}
           {(task.imageUrl || task.svgChart === 'applicants-2026') && (
             <div className="relative mt-4">
               <div
-                className="overflow-auto rounded-xl border p-3 transition-all duration-200"
+                className="overflow-x-auto overflow-y-hidden rounded-xl border p-3"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-bg)',
-                  minHeight: `${Math.min(scaledHeightPx + 24, 620)}px`,
                 }}
               >
                 {task.imageUrl ? (
@@ -499,18 +517,17 @@ export function WritingWorkspace({
                     src={task.imageUrl}
                     alt={task.title}
                     draggable={false}
-                    className="mx-auto block rounded-lg object-contain transition-all duration-200"
+                    className="mx-auto block h-auto rounded-lg object-contain"
                     style={{
-                      width: `${imgScale}%`,
+                      width: imgScale <= 100 ? `${imgScale}%` : `${imgScale}%`,
                       maxWidth: imgScale <= 100 ? '100%' : 'none',
-                      height: 'auto',
-                      maxHeight: imgScale <= 100 ? `${DEFAULT_BASE_HEIGHT_PX}px` : `${scaledHeightPx}px`,
+                      minHeight: `${Math.min(DEFAULT_BASE_HEIGHT_PX, 220)}px`,
                     }}
                   />
                 ) : (
                   <div
-                    className="mx-auto transition-all duration-200"
-                    style={{ width: `${imgScale}%`, minWidth: imgScale > 100 ? `${imgScale}%` : '100%' }}
+                    className="mx-auto"
+                    style={{ width: `${imgScale}%`, maxWidth: imgScale <= 100 ? '100%' : 'none' }}
                   >
                     <ApplicantsChart svgRef={chartSvgRef} />
                   </div>
@@ -519,44 +536,56 @@ export function WritingWorkspace({
 
               {/* Compact Zoom + stacked + / - controls */}
               <div
-                className="absolute right-2.5 top-2.5 flex flex-col items-stretch gap-1 rounded-xl border p-1 shadow-sm"
-                style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
+                className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5"
+                style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
               >
-                <button
-                  type="button"
-                  onClick={() => setChartZoomOpen(true)}
-                  aria-label="Open fullscreen zoom"
-                  className="inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition hover:opacity-85"
-                  style={{ color: 'var(--mc-text)', backgroundColor: 'var(--mc-surface-muted)' }}
-                >
-                  <Maximize2 className="h-3 w-3" />
-                  <span>Zoom</span>
-                </button>
+                <span className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                  Tip: Drag the center border right to enlarge the chart cleanly.
+                </span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     aria-label="Decrease image size"
                     disabled={imgScale <= MIN_SCALE}
-                    onClick={() => setImgScale((s) => Math.max(MIN_SCALE, s - 20))}
-                    className="flex flex-1 items-center justify-center rounded-lg border py-1 transition hover:opacity-85 disabled:opacity-40"
-                    style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
+                    onClick={() => handleZoomStep(-20)}
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border transition hover:opacity-85 disabled:opacity-40"
+                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
+                    onClick={() => {
+                      setImgScale(100);
+                      setSplitPct(50);
+                    }}
+                    title="Reset image zoom and split width"
+                    className="font-mono-num min-w-[46px] rounded-lg border px-1.5 py-1 text-center text-[11px] font-bold transition hover:opacity-85"
+                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+                  >
+                    {imgScale}%
+                  </button>
+                  <button
+                    type="button"
                     aria-label="Increase image size"
                     disabled={imgScale >= MAX_SCALE}
-                    onClick={() => setImgScale((s) => Math.min(MAX_SCALE, s + 20))}
-                    className="flex flex-1 items-center justify-center rounded-lg border py-1 transition hover:opacity-85 disabled:opacity-40"
-                    style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
+                    onClick={() => handleZoomStep(20)}
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border transition hover:opacity-85 disabled:opacity-40"
+                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setChartZoomOpen(true)}
+                    aria-label="Open fullscreen zoom"
+                    className="ml-1 inline-flex h-7 items-center justify-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold transition hover:opacity-85"
+                    style={{ color: 'var(--mc-text)', borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
+                  >
+                    <Maximize2 className="h-3 w-3" />
+                    <span>Zoom</span>
+                  </button>
                 </div>
-                <span className="font-mono-num text-center text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
-                  {imgScale}%
-                </span>
               </div>
             </div>
           )}
@@ -602,8 +631,37 @@ export function WritingWorkspace({
           </div>
         </div>
 
-        {/* Right Column: Essay Editor (spellcheck ALWAYS OFF, user can freely edit/paste their own writing) */}
-        <div className="mc-card mc-enter mc-stagger-1 flex flex-col rounded-2xl p-5">
+        {/* Tactile, Extendable Resizable Border (drag left or right; double-click to reset 50/50) */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Drag left or right to resize prompt and editor panels"
+          aria-valuenow={Math.round(splitPct)}
+          aria-valuemin={24}
+          aria-valuemax={76}
+          tabIndex={0}
+          data-dragging={isDragging ? 'true' : 'false'}
+          title="Drag left or right to resize · Double-click to reset 50/50"
+          onPointerDown={startSplitDrag}
+          onDoubleClick={() => setSplitPct(50)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') setSplitPct((p) => Math.max(24, p - 4));
+            if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(76, p + 4));
+            if (e.key === 'Home') setSplitPct(50);
+          }}
+          className="mc-splitter relative z-10 mx-1 hidden w-3 shrink-0 items-center justify-center lg:flex"
+        >
+          <span aria-hidden="true" className="mc-splitter-line pointer-events-none h-full w-[2px]" />
+          <span
+            aria-hidden="true"
+            className="mc-splitter-grip pointer-events-none absolute flex h-12 w-4 items-center justify-center rounded-full border shadow-sm"
+          >
+            <GripVertical className="h-3.5 w-3.5" />
+          </span>
+        </div>
+
+        {/* Right Column: Essay Editor (user can freely edit/paste their own writing) */}
+        <div className="mc-card mc-enter mc-stagger-1 flex min-w-0 flex-1 flex-col rounded-2xl p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <svg width="40" height="40" viewBox="0 0 40 40" className="-rotate-90" aria-hidden="true">
@@ -765,26 +823,6 @@ export function WritingWorkspace({
           Task {activeTaskNum} of {tasks.length} · {words} words written
         </p>
       </div>
-
-      {/* Anti-Copy Warning / Friendly Study Tip Popup */}
-      {copyNotice && (
-        <div
-          role="alert"
-          aria-live="assertive"
-          className="fixed bottom-16 left-1/2 z-50 flex max-w-md -translate-x-1/2 items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-bold shadow-2xl md:bottom-6"
-          style={{
-            backgroundColor: copyNotice.kind === 'warn' ? '#fef2f2' : 'var(--mc-surface)',
-            borderColor: copyNotice.kind === 'warn' ? '#dc2626' : 'var(--mc-brand)',
-            color: copyNotice.kind === 'warn' ? '#991b1b' : 'var(--mc-text)',
-          }}
-        >
-          <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0"
-            style={{ color: copyNotice.kind === 'warn' ? '#dc2626' : 'var(--mc-brand)' }}
-          />
-          <span>{copyNotice.text}</span>
-        </div>
-      )}
 
       {/* Task 1 Chart Zoom Lightbox (with + / - controls too) */}
       {chartZoomOpen && (

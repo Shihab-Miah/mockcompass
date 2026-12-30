@@ -5,6 +5,7 @@ import {
   AI_PRIMARY_MODEL,
   clampHalfBand,
   computeSpeakingMetrics,
+  detectModelSampleCopy,
   extractJsonObject,
   parseSpeakingEvaluation,
   parseWritingEvaluation,
@@ -461,6 +462,69 @@ test('task1ChartFacts covers all 84 Writing Task 1 charts plus demo and injects 
     assert.equal(res.meta?.usedImage, false);
     // Raw reference facts block must NEVER be echoed back in API response!
     assert.ok(!JSON.stringify(out.body).includes('EXACT TIES & CROSSINGS'));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('detectModelSampleCopy flags copied Band 8 model samples and sets task1 / both scope in handleAiEvaluate', async () => {
+  const sample =
+    'The line graph illustrates employment levels across four economic sectors between 1960 and 2020. Overall, manufacturing and agriculture declined noticeably while healthcare and retail grew steadily over the sixty-year period.';
+  const original =
+    'Between 1960 and 2020, US workers shifted strongly away from farms and factories toward shops and hospitals. Healthcare saw the steepest jump while agriculture dropped by roughly two thirds.';
+  assert.equal(detectModelSampleCopy(sample, sample).copied, true);
+  assert.equal(detectModelSampleCopy(original, sample).copied, false);
+
+  let captured = '';
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    captured = String(init?.body ?? '');
+    return new Response(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                overall_band: 4.0,
+                criteria: {
+                  task_achievement_or_response: { band: 4.0, feedback: 'Copied from sample.', evidence: [] },
+                  coherence_and_cohesion: { band: 4.0, feedback: 'Write in your own words.', evidence: [] },
+                  lexical_resource: { band: 4.0, feedback: 'Use your own vocabulary.', evidence: [] },
+                  grammatical_range_and_accuracy: { band: 4.0, feedback: 'Practice original sentences.', evidence: [] },
+                },
+                word_count_penalty_note: null,
+                top_strengths: ['Completed submission'],
+                priority_improvements: ['Do not copy from the sample'],
+                line_by_line_corrections: [],
+                upgraded_paragraph_example: 'Try writing your own overview first.',
+                suggested_vocab_to_star: [],
+              }),
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  };
+
+  try {
+    const out = await handleAiEvaluate(
+      {
+        skill: 'writing',
+        taskType: 'task1',
+        prompt: 'Describe US employment trends.',
+        essay: sample,
+        wordCount: 30,
+        sampleText: sample,
+        otherTaskSampleCopied: true,
+      },
+      'dummy-key'
+    );
+    assert.equal(out.status, 200);
+    const parsedReq = JSON.parse(captured) as { messages: Array<{ content: string }> };
+    assert.ok(parsedReq.messages[1].content.includes('<sample_copy_detected scope="both">'));
+    const res = out.body.result as { meta?: { copiedSampleScope?: string } };
+    assert.equal(res.meta?.copiedSampleScope, 'both');
   } finally {
     globalThis.fetch = origFetch;
   }

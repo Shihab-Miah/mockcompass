@@ -478,6 +478,53 @@ function WritingReportBody({
         )}
       </div>
 
+      {/* Model Sample Copy Warning & Tailored Writing Tips (Task 1, Task 2, or Both) */}
+      {data.meta?.copiedSampleScope && data.meta.copiedSampleScope !== 'none' && (
+        <section
+          role="alert"
+          className="rounded-2xl border p-4"
+          style={{
+            backgroundColor: '#fef2f2',
+            borderColor: '#dc2626',
+            color: '#7f1d1d',
+          }}
+        >
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: '#dc2626' }} />
+            <div className="space-y-2 text-xs">
+              <p className="font-extrabold">
+                {data.meta.copiedSampleScope === 'both'
+                  ? 'Please do not copy from the Band 8 model samples (Task 1 & Task 2).'
+                  : `Please do not copy from the Band 8 model sample (${data.meta.copiedSampleScope === 'task1' ? 'Task 1' : 'Task 2'}).`}
+              </p>
+              <p className="leading-relaxed">
+                Copying a model answer won&apos;t help you grow — on test day, memorized or copied text is marked down heavily. Try rewriting in your own words using these tips:
+              </p>
+              {(data.meta.copiedSampleScope === 'task1' || data.meta.copiedSampleScope === 'both') && (
+                <div>
+                  <p className="font-extrabold">Task 1 Writing Tips</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                    <li>Paraphrase the chart title and question in your own opening sentence.</li>
+                    <li>Write a clear 1–2 sentence overview naming the biggest trends without listing raw numbers.</li>
+                    <li>Group similar lines, bars, or stages together and compare peaks, lows, and ties accurately.</li>
+                  </ul>
+                </div>
+              )}
+              {(data.meta.copiedSampleScope === 'task2' || data.meta.copiedSampleScope === 'both') && (
+                <div>
+                  <p className="font-extrabold">Task 2 Writing Tips</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                    <li>State a clear opinion or position in your introduction and echo it in your conclusion.</li>
+                    <li>Plan 2 focused body paragraphs with one central idea each (Point → Explain → Example → Link).</li>
+                    <li>Use natural wording you actually own instead of memorized template sentences.</li>
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 4 Official Criteria */}
       <div className="grid gap-3 sm:grid-cols-2">
         <CriterionBar

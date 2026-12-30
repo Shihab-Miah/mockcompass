@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowLeft, RefreshCw } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, ArrowLeft, RefreshCw, ShieldAlert } from 'lucide-react';
 import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './components/Header';
 import { HomeView, makeVisitedKey } from './components/HomeView';
 import { RightToolRail } from './components/RightToolRail';
@@ -75,6 +75,47 @@ export function App() {
 
   const [typingTestOpen, setTypingTestOpen] = useState(false);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
+
+  // Global copy guard across ALL readable text on the site:
+  // 1st attempt is blocked ("Can't copy content"); 2nd+ attempt IS ALLOWED with a study-only warning.
+  const copyAttemptCountRef = useRef(0);
+  const copyToastTimerRef = useRef<number | null>(null);
+  const [globalCopyNotice, setGlobalCopyNotice] = useState<{ kind: 'block' | 'warn'; text: string } | null>(null);
+
+  useEffect(() => {
+    const onGlobalCopy = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement ||
+          target.isContentEditable)
+      ) {
+        return; // Allow editing/copying inside user's own typed drafts & notes
+      }
+      copyAttemptCountRef.current += 1;
+      const attempt = copyAttemptCountRef.current;
+      if (copyToastTimerRef.current) window.clearTimeout(copyToastTimerRef.current);
+
+      if (attempt === 1) {
+        e.preventDefault();
+        setGlobalCopyNotice({ kind: 'block', text: "Can't copy content" });
+        copyToastTimerRef.current = window.setTimeout(() => setGlobalCopyNotice(null), 2600);
+      } else {
+        // 2nd+ attempt: allow copying with a clear study-only warning
+        setGlobalCopyNotice({
+          kind: 'warn',
+          text: 'Warning: Copy allowed for study notes only — do not paste prompts or samples into AI tools to write answers.',
+        });
+        copyToastTimerRef.current = window.setTimeout(() => setGlobalCopyNotice(null), 4500);
+      }
+    };
+    document.addEventListener('copy', onGlobalCopy);
+    return () => {
+      document.removeEventListener('copy', onGlobalCopy);
+      if (copyToastTimerRef.current) window.clearTimeout(copyToastTimerRef.current);
+    };
+  }, []);
 
   const useLiveGithub = sourceMode === 'github' && HAS_LIVE_DATA_BRANCHES;
   const activeTestId = useLiveGithub ? `ac-s${selectedSeries}-t${selectedTest}` : ORIGINAL_FULL_TEST.id;
@@ -643,6 +684,26 @@ export function App() {
             soundEnabled={soundEnabled}
           />
         </Suspense>
+      )}
+
+      {/* Global Anti-Copy Popup (1st blocked, 2nd+ allowed with warning) */}
+      {globalCopyNotice && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="fixed bottom-16 left-1/2 z-[60] flex max-w-md -translate-x-1/2 items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-bold shadow-2xl md:bottom-6"
+          style={{
+            backgroundColor: globalCopyNotice.kind === 'block' ? '#fef2f2' : 'var(--mc-surface)',
+            borderColor: globalCopyNotice.kind === 'block' ? '#dc2626' : 'var(--mc-brand)',
+            color: globalCopyNotice.kind === 'block' ? '#991b1b' : 'var(--mc-text)',
+          }}
+        >
+          <ShieldAlert
+            className="mt-0.5 h-4 w-4 shrink-0"
+            style={{ color: globalCopyNotice.kind === 'block' ? '#dc2626' : 'var(--mc-brand)' }}
+          />
+          <span>{globalCopyNotice.text}</span>
+        </div>
       )}
 
       {/* Re-open saved AI Examiner reports directly from Progress History */}

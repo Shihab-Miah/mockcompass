@@ -310,7 +310,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
     [finished, countdown, soundEnabled, advanceToNextChunk]
   );
 
-  const handleRetryFresh = () => {
+  const handleRetryFresh = useCallback(() => {
     warmupAudio(soundEnabled);
     const fresh = queuedLiveDeckRef.current ?? {
       ...deckRef.current,
@@ -319,7 +319,20 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
     queuedLiveDeckRef.current = null;
     resetRun(duration, fresh, true);
     queueNextRandomDeck();
-  };
+  }, [soundEnabled, duration, resetRun, queueNextRandomDeck]);
+
+  // Press Enter on the result screen to Run Again instantly.
+  useEffect(() => {
+    if (!open || !finished) return;
+    const onResultEnter = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        handleRetryFresh();
+      }
+    };
+    window.addEventListener('keydown', onResultEnter);
+    return () => window.removeEventListener('keydown', onResultEnter);
+  }, [open, finished, handleRetryFresh]);
 
   if (!open) return null;
 
@@ -547,6 +560,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               >
                 <RotateCcw className="h-4 w-4" />
                 Run Again
+                <kbd className="ml-1 rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] font-bold">Enter</kbd>
               </button>
             </div>
           </div>

@@ -64,6 +64,7 @@ export interface WritingEvaluationResult {
     latencyMs: number;
     usedImage: boolean;
     usedChartFacts?: boolean;
+    copiedSampleScope?: 'none' | 'task1' | 'task2' | 'both';
     imageRequested?: boolean;
     usedFallback?: boolean;
     fallbackReason?: string;
@@ -431,6 +432,67 @@ export interface AiEvaluateRequestWriting {
   wordCount: number;
   chartKey?: string;
   imageDataUrl?: string;
+  sampleText?: string;
+  otherTaskSampleCopied?: boolean;
+}
+
+/**
+ * Detects whether a student pasted directly from a Band 8 model sample.
+ * Uses normalized n-gram containment (4-grams, or 3-grams for short drafts) plus
+ * longest consecutive verbatim word run so harmless shared phrases never false-trigger.
+ */
+export function detectModelSampleCopy(
+  essay: string,
+  sample: string
+): { copied: boolean; overlapRatio: number; longestRun: number } {
+  const tokenize = (s: string) =>
+    String(s ?? '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+  const eWords = tokenize(essay);
+  const sWords = tokenize(sample);
+  if (eWords.length < 15 || sWords.length < 15) {
+    return { copied: false, overlapRatio: 0, longestRun: 0 };
+  }
+
+  const n = eWords.length >= 25 ? 4 : 3;
+  const sampleNgrams = new Set<string>();
+  for (let i = 0; i <= sWords.length - n; i++) {
+    sampleNgrams.add(sWords.slice(i, i + n).join(' '));
+  }
+
+  const totalNgrams = Math.max(1, eWords.length - n + 1);
+  let matchedNgrams = 0;
+  for (let i = 0; i <= eWords.length - n; i++) {
+    if (sampleNgrams.has(eWords.slice(i, i + n).join(' '))) matchedNgrams += 1;
+  }
+  const overlapRatio = Number((matchedNgrams / totalNgrams).toFixed(3));
+
+  // Longest contiguous matching word run via position index of sample words
+  const posMap = new Map<string, number[]>();
+  for (let j = 0; j < sWords.length; j++) {
+    const arr = posMap.get(sWords[j]);
+    if (arr) arr.push(j);
+    else posMap.set(sWords[j], [j]);
+  }
+  let longestRun = 0;
+  for (let i = 0; i < eWords.length; i++) {
+    const starts = posMap.get(eWords[i]);
+    if (!starts) continue;
+    for (const j0 of starts) {
+      let len = 1;
+      while (i + len < eWords.length && j0 + len < sWords.length && eWords[i + len] === sWords[j0 + len]) {
+        len += 1;
+      }
+      if (len > longestRun) longestRun = len;
+    }
+  }
+
+  const copied = overlapRatio >= 0.35 || longestRun >= 12;
+  return { copied, overlapRatio, longestRun };
 }
 
 export interface AiEvaluateRequestSpeaking {
@@ -468,6 +530,11 @@ export function validateAiRequest(body: unknown): { ok: true; data: AiEvaluateRe
       /^data:image\/(?:png|jpeg|webp);base64,/i.test(r.imageDataUrl) &&
       r.imageDataUrl.length <= 2_500_000;
     const imageDataUrl = isAllowedImageMime ? (r.imageDataUrl as string) : undefined;
+    const sampleText =
+      typeof r.sampleText === 'string' && r.sampleText.trim().length > 0
+        ? r.sampleText.slice(0, 8000)
+        : undefined;
+    const otherTaskSampleCopied = r.otherTaskSampleCopied === true;
     return {
       ok: true,
       data: {
@@ -479,6 +546,8 @@ export function validateAiRequest(body: unknown): { ok: true; data: AiEvaluateRe
         wordCount: measuredWordCount,
         chartKey,
         imageDataUrl,
+        sampleText,
+        otherTaskSampleCopied,
       },
     };
   }

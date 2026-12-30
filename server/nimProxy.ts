@@ -9,6 +9,7 @@ import {
   AI_FALLBACK_TEXT_MODEL,
   AI_PRIMARY_MODEL,
   computeSpeakingMetrics,
+  detectModelSampleCopy,
   parseSpeakingEvaluation,
   parseWritingEvaluation,
   validateAiRequest,
@@ -258,9 +259,22 @@ export async function handleAiEvaluate(
   if (req.skill === 'writing') {
     const wReq = req as AiEvaluateRequestWriting;
     const chartFact = wReq.taskType === 'task1' ? lookupTask1ChartFact(wReq.chartKey) : undefined;
+    // Detect direct copying from the Band 8 model sample (server-verified).
+    const activeCopyCheck = wReq.sampleText ? detectModelSampleCopy(wReq.essay, wReq.sampleText) : { copied: false, overlapRatio: 0, longestRun: 0 };
+    const copiedSampleScope: 'none' | 'task1' | 'task2' | 'both' = activeCopyCheck.copied
+      ? wReq.otherTaskSampleCopied
+        ? 'both'
+        : wReq.taskType
+      : 'none';
     // Use hidden server-side chart facts first (zero VL 503 outages, zero extra cost, full data accuracy).
     const useChartFacts = Boolean(chartFact);
     const useImage = wReq.taskType === 'task1' && !useChartFacts && Boolean(wReq.imageDataUrl);
+    const sampleCopyInstruction =
+      copiedSampleScope === 'none'
+        ? null
+        : copiedSampleScope === 'both'
+          ? '<sample_copy_detected scope="both">\nThe student copied directly from the Band 8 model sample for BOTH Task 1 and Task 2. Directly and respectfully tell the student NOT to copy from the model sample (explain that copying prevents real improvement and loses marks in the real exam). Do NOT praise the copied sample as their own Band 8-9 writing. In priority_improvements and feedback, give clear, practical writing tips specifically for BOTH Task 1 (paraphrase prompt, write a data-free overview, group trends & compare accurately) AND Task 2 (clear position, plan 2 focused body paragraphs, use PEEL: Point-Explain-Example-Link, write in original words).\n</sample_copy_detected>'
+          : `<sample_copy_detected scope="${copiedSampleScope}">\nThe student copied directly from the Band 8 model sample for ${copiedSampleScope === 'task1' ? 'Task 1' : 'Task 2'}. Directly and respectfully tell the student NOT to copy from the model sample (explain that copying prevents real improvement and loses marks in the real exam). Do NOT praise the copied sample as their own Band 8-9 writing. In priority_improvements and feedback, give clear, practical writing tips specifically for ${copiedSampleScope === 'task1' ? 'Task 1 (paraphrase the prompt in your own words, write a crisp overview with no raw data, group key trends, and compare peaks/lows/ties accurately)' : 'Task 2 (state a clear opinion in intro & conclusion, plan 2 focused body paragraphs, develop each idea with PEEL: Point-Explain-Example-Link, and avoid memorized templates)'}.\n</sample_copy_detected>`;
     const userTextParts = [
       `TASK TYPE: ${wReq.taskType === 'task1' ? 'Academic Writing Task 1 (min 150 words)' : 'IELTS Writing Task 2 (min 250 words)'}`,
       `MEASURED WORD COUNT (server-verified): ${wReq.wordCount}`,
@@ -268,12 +282,15 @@ export async function handleAiEvaluate(
       ...(chartFact
         ? [`<reference_chart_facts>\n${chartFact.context}\n</reference_chart_facts>`]
         : []),
+      ...(sampleCopyInstruction ? [sampleCopyInstruction] : []),
       `<student_essay>\n${sanitizeTaggedInput(wReq.essay)}\n</student_essay>`,
-      useChartFacts
-        ? 'Strictly cross-check every reported figure, peak, low, trend, tie vs overtake, map change, or process step against <reference_chart_facts> (allow fair rounding tolerance for "~" points). Do NOT quote or dump the entire reference block back to the student; cite only specific inaccuracies or accurate highlights relevant to their essay.'
-        : useImage
-          ? 'Check the attached visual chart carefully: reward accurate numbers, rankings, trends, and comparisons.'
-          : 'Evaluate fairly and accurately against the prompt and the official band anchors above.',
+      copiedSampleScope !== 'none'
+        ? 'IMPORTANT: Address the copied model sample directly at the start of task_achievement_or_response feedback, remind the student not to copy from the sample, and give tailored tips for writing their own response.'
+        : useChartFacts
+          ? 'Strictly cross-check every reported figure, peak, low, trend, tie vs overtake, map change, or process step against <reference_chart_facts> (allow fair rounding tolerance for "~" points). Do NOT quote or dump the entire reference block back to the student; cite only specific inaccuracies or accurate highlights relevant to their essay.'
+          : useImage
+            ? 'Check the attached visual chart carefully: reward accurate numbers, rankings, trends, and comparisons.'
+            : 'Evaluate fairly and accurately against the prompt and the official band anchors above.',
     ];
     const userText = userTextParts.join('\n\n');
 
@@ -325,6 +342,7 @@ export async function handleAiEvaluate(
         latencyMs: Date.now() - startedAt,
         usedImage: useImage && !usedFallback && nimRes.model === AI_PRIMARY_MODEL,
         usedChartFacts: useChartFacts,
+        copiedSampleScope,
         imageRequested: useImage,
         usedFallback,
         ...(fallbackReason ? { fallbackReason } : {}),
