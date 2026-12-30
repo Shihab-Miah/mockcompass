@@ -1133,30 +1133,71 @@ export function adaptWritingPayload(rawTasks: RawWritingTask[], testId: string, 
   }));
 }
 
-/** Adapts a Speaking JSON payload (ARRAY of 3 parts). Part 2 blank audio stays blank! */
+/** Adapts a Speaking JSON payload (ARRAY of 3 parts). Part 2 blank audio stays blank and real (0,3,0) cue-card splits merge into 1 official card! */
 export function adaptSpeakingPayload(rawParts: RawSpeakingPart[], ctx?: AdaptContext): NormalizedSpeakingPart[] {
   if (!Array.isArray(rawParts)) throw new Error('Speaking payload must be an array of part objects.');
-  return rawParts.map((p) => ({
-    partNumber: p.part,
-    title: p.title ?? `Speaking Part ${p.part}`,
-    instruction:
-      p.instruction ??
-      (p.part === 1
-        ? 'Answer everyday questions naturally in 2–3 sentences.'
-        : p.part === 2
-          ? 'You have 1 minute to prepare and up to 2 minutes to speak.'
-          : 'Discuss broader ideas with clear reasons and examples.'),
-    topics: (p.topics ?? []).map((t) => {
+  return rawParts.map((p) => {
+    const rawTopics = Array.isArray(p.topics) ? p.topics : [];
+    const mappedTopics = rawTopics.map((t) => {
       const audioList = t.local_audio_files ?? t.audio_urls ?? [];
+      const items = Array.isArray(t.items) ? t.items : [];
       return {
-        title: t.title,
-        items: t.items ?? [],
+        title: (t.title ?? '').trim(),
+        items,
         // Preserve '' intentionally so Part 2 cue cards never render broken audio elements
-        audioKeys: audioList.map((k) => (k && k.trim() ? resolveAudioUrl(k, ctx?.audioBaseUrl) : '')),
+        audioKeys: items.map((_, idx) => {
+          const k = audioList[idx] ?? '';
+          return k && k.trim() ? resolveAudioUrl(k, ctx?.audioBaseUrl) : '';
+        }),
         isCueCard: p.part === 2,
       };
-    }),
-  }));
+    });
+
+    // Real Academic Series 1–21 Part 2 stores every cue card as 3 separate entries:
+    // [0]: "Describe ..." (0 items), [1]: "You should say:" (3 bullets), [2]: "and explain ..." (0 items).
+    // Merge them into 1 crisp official Cue Card topic with all bullets and empty audio entries.
+    if (p.part === 2 && mappedTopics.length >= 2) {
+      const withBullets = mappedTopics.filter((t) => t.items.length > 0);
+      if (withBullets.length > 0) {
+        const leadTopic = mappedTopics.find((t) => t.items.length === 0 && !/^you should say/i.test(t.title));
+        const leadIdx = leadTopic ? mappedTopics.indexOf(leadTopic) : -1;
+        const closingLines = mappedTopics
+          .filter((t, idx) => t.items.length === 0 && idx !== leadIdx && t.title && !/^you should say/i.test(t.title))
+          .map((t) => t.title);
+        const mergedBullets = [
+          ...withBullets.flatMap((t) => t.items),
+          ...closingLines,
+        ];
+        return {
+          partNumber: p.part,
+          title: p.title ?? `Speaking Part ${p.part}`,
+          instruction:
+            p.instruction ?? 'You have 1 minute to prepare and up to 2 minutes to speak.',
+          topics: [
+            {
+              title: leadTopic?.title || p.title || 'Cue Card',
+              items: mergedBullets,
+              audioKeys: mergedBullets.map(() => ''),
+              isCueCard: true,
+            },
+          ],
+        };
+      }
+    }
+
+    return {
+      partNumber: p.part,
+      title: p.title ?? `Speaking Part ${p.part}`,
+      instruction:
+        p.instruction ??
+        (p.part === 1
+          ? 'Answer everyday questions naturally in 2–3 sentences.'
+          : p.part === 2
+            ? 'You have 1 minute to prepare and up to 2 minutes to speak.'
+            : 'Discuss broader ideas with clear reasons and examples.'),
+      topics: mappedTopics,
+    };
+  });
 }
 
 /* ============================================================

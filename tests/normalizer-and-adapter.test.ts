@@ -125,7 +125,7 @@ test('adaptReadingPartPayload reads unwrapped questions array and computes shift
   assert.equal(part1.questions[1].explanation, 'Check sentence A.');
 });
 
-test('adaptSpeakingPayload preserves blank Part 2 audio entries safely', () => {
+test('adaptSpeakingPayload preserves blank Part 2 audio entries safely and collapses (0,3,0) cue cards', () => {
   const speaking = adaptSpeakingPayload([
     {
       part: 2,
@@ -134,6 +134,27 @@ test('adaptSpeakingPayload preserves blank Part 2 audio entries safely', () => {
   ]);
   assert.equal(speaking[0].topics[0].isCueCard, true);
   assert.equal(speaking[0].topics[0].audioKeys[0], '');
+
+  const realBook21 = adaptSpeakingPayload([
+    {
+      part: 2,
+      title: 'A time when you used information for tourists',
+      topics: [
+        { title: 'Describe a time when you used information for tourists.', items: [], local_audio_files: [] },
+        { title: 'You should say:', items: ['where you got it', 'what place it was', 'what you learned'], local_audio_files: ['', '', ''] },
+        { title: 'and explain whether this information was very helpful.', items: [], local_audio_files: [] },
+      ],
+    },
+  ]);
+  assert.equal(realBook21[0].topics.length, 1);
+  assert.equal(realBook21[0].topics[0].title, 'Describe a time when you used information for tourists.');
+  assert.deepEqual(realBook21[0].topics[0].items, [
+    'where you got it',
+    'what place it was',
+    'what you learned',
+    'and explain whether this information was very helpful.',
+  ]);
+  assert.deepEqual(realBook21[0].topics[0].audioKeys, ['', '', '', '']);
 });
 
 test('adaptWritingPayload leaves Task 2 imageUrl null and strips blocked Jumpinto hotlinks', () => {

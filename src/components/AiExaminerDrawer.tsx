@@ -730,6 +730,24 @@ function SpeakingReportBody({
         <CriterionBar label="Pronunciation (est.)" band={data.criteria.pronunciation_estimated.band} feedback={data.criteria.pronunciation_estimated.feedback} delayMs={220} />
       </div>
 
+      {data.strengths.length > 0 && (
+        <div
+          className="rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: 'var(--mc-bg)',
+            borderColor: 'var(--mc-border)',
+            color: 'var(--mc-text)',
+          }}
+        >
+          <h3 className="mb-2 font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-reading)' }}>
+            Top Strengths
+          </h3>
+          <ul className="list-disc space-y-1.5 pl-4" style={{ color: 'var(--mc-text)' }}>
+            {data.strengths.map((s, i) => <li key={i}>{s}</li>)}
+          </ul>
+        </div>
+      )}
+
       {data.fixes.length > 0 && (
         <section>
           <h3 className="mb-2 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
