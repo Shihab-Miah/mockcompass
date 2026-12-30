@@ -7,6 +7,15 @@ routes = [
   { pattern = "mockcompass.app/api/*", zone_name = "mockcompass.app" },
 ]
 
-# Do NOT put API keys here! Add them as Encrypted Secrets in Cloudflare Dashboard or via CLI:
+[[d1_databases]]
+binding = "DB"
+database_name = "mockcompass-db"
+database_id = "23e3ac1e-9664-4039-a052-82a98df40e35"
+migrations_dir = "migrations"
+
+# Do NOT put secrets here! Add them as Encrypted Secrets in Cloudflare Dashboard or via CLI:
 #   npx wrangler secret put NVIDIA_API_KEY_1
 #   npx wrangler secret put NVIDIA_API_KEY_2
+#   npx wrangler secret put GOOGLE_CLIENT_ID
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET
+#   npx wrangler secret put SESSION_SECRET

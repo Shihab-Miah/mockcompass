@@ -1396,9 +1396,637 @@ async function handler(request, env) {
   return jsonResponse(status, out, allowedOrigin);
 }
 
+// worker/db.ts
+var schemaInitialized = false;
+var SCHEMA_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL DEFAULT '',
+    avatar_url TEXT NOT NULL DEFAULT '',
+    google_sub TEXT NOT NULL UNIQUE,
+    created_at INTEGER NOT NULL,
+    last_login_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+    id_hash TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at)`,
+  `CREATE TABLE IF NOT EXISTS user_settings (
+    user_id TEXT PRIMARY KEY,
+    data_json TEXT NOT NULL DEFAULT '{}',
+    updated_at INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS test_states (
+    user_id TEXT NOT NULL,
+    test_key TEXT NOT NULL,
+    listening_json TEXT,
+    reading_json TEXT,
+    writing_json TEXT,
+    speaking_json TEXT,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, test_key),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_test_states_updated ON test_states(user_id, updated_at)`,
+  `CREATE TABLE IF NOT EXISTS attempts (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    skill TEXT NOT NULL,
+    test_key TEXT,
+    title TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    band REAL,
+    raw_score REAL,
+    total_questions INTEGER,
+    duration_sec INTEGER,
+    summary_json TEXT,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_attempts_user_time ON attempts(user_id, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS vocab_cards (
+    user_id TEXT NOT NULL,
+    word_key TEXT NOT NULL,
+    data_json TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, word_key),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_vocab_updated ON vocab_cards(user_id, updated_at)`,
+  `CREATE TABLE IF NOT EXISTS study_notes (
+    user_id TEXT NOT NULL,
+    note_id TEXT NOT NULL,
+    data_json TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, note_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_notes_updated ON study_notes(user_id, updated_at)`,
+  `CREATE TABLE IF NOT EXISTS ai_quota (
+    user_id TEXT NOT NULL,
+    day_utc TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, day_utc),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  )`
+];
+async function ensureSchema(db) {
+  if (schemaInitialized) return;
+  await db.batch(SCHEMA_STATEMENTS.map((sql) => db.prepare(sql)));
+  schemaInitialized = true;
+}
+
+// worker/auth.ts
+var SESSION_COOKIE_NAME = "mc_session";
+var OAUTH_STATE_COOKIE_NAME = "mc_oauth_state";
+var SESSION_TTL_SEC = 60 * 60 * 24 * 30;
+var OAUTH_COOKIE_TTL_SEC = 60 * 10;
+var ALLOWED_APP_ORIGINS = /* @__PURE__ */ new Set([
+  "https://mockcompass.app",
+  "https://www.mockcompass.app",
+  "https://shihab-miah.github.io",
+  "http://localhost:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:4173"
+]);
+function getAllowedOrigin2(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return null;
+  return ALLOWED_APP_ORIGINS.has(origin) ? origin : null;
+}
+function securityJson(status, body, request, extraHeaders) {
+  const origin = getAllowedOrigin2(request);
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    Vary: "Origin",
+    ...extraHeaders
+  };
+  if (origin) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Credentials"] = "true";
+    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type";
+    headers["Access-Control-Max-Age"] = "600";
+  }
+  return new Response(JSON.stringify(body), { status, headers });
+}
+function base64UrlEncode(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function randomToken(byteLen = 32) {
+  const bytes = new Uint8Array(byteLen);
+  crypto.getRandomValues(bytes);
+  return base64UrlEncode(bytes);
+}
+async function sha256Hex(input) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function pkceChallenge(verifier) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  return base64UrlEncode(new Uint8Array(digest));
+}
+function parseCookies(header) {
+  const out = {};
+  if (!header) return out;
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) out[key] = decodeURIComponent(val);
+  }
+  return out;
+}
+function cookieAttr(name, value, maxAgeSec, secure) {
+  const attrs = [
+    `${name}=${encodeURIComponent(value)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${maxAgeSec}`
+  ];
+  if (secure) attrs.push("Secure");
+  return attrs.join("; ");
+}
+function resolveCanonicalOrigin(request, env) {
+  if (env.APP_ORIGIN?.trim()) return env.APP_ORIGIN.trim().replace(/\/+$/, "");
+  const u = new URL(request.url);
+  if (u.hostname === "www.mockcompass.app" || u.hostname === "mockcompass.app") {
+    return "https://mockcompass.app";
+  }
+  return u.origin;
+}
+async function getSessionUser(request, db) {
+  const cookies = parseCookies(request.headers.get("Cookie"));
+  const rawToken = cookies[SESSION_COOKIE_NAME];
+  if (!rawToken || rawToken.length < 20) return null;
+  await ensureSchema(db);
+  const tokenHash = await sha256Hex(`mc-sess-v1:${rawToken}`);
+  const now = Date.now();
+  const row = await db.prepare(
+    `SELECT u.id, u.email, u.name, u.avatar_url, s.expires_at
+       FROM sessions s
+       INNER JOIN users u ON u.id = s.user_id
+       WHERE s.id_hash = ?1`
+  ).bind(tokenHash).first();
+  if (!row || row.expires_at <= now) {
+    if (row) {
+      await db.prepare("DELETE FROM sessions WHERE id_hash = ?1").bind(tokenHash).run();
+    }
+    return null;
+  }
+  return {
+    tokenHash,
+    user: {
+      id: row.id,
+      email: row.email,
+      name: row.name,
+      avatarUrl: row.avatar_url
+    }
+  };
+}
+function redirectResponse(location, setCookies = []) {
+  const headers = new Headers({
+    Location: location,
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff"
+  });
+  for (const c of setCookies) headers.append("Set-Cookie", c);
+  return new Response(null, { status: 302, headers });
+}
+async function handleAuthRoute(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "");
+  const origin = resolveCanonicalOrigin(request, env);
+  const isSecure = origin.startsWith("https://");
+  if (request.method === "OPTIONS") {
+    const allowed = getAllowedOrigin2(request);
+    if (!allowed) return securityJson(403, { error: "ORIGIN_FORBIDDEN" }, request);
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": allowed,
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Access-Control-Max-Age": "600",
+        Vary: "Origin"
+      }
+    });
+  }
+  if (path === "/api/auth/me" && request.method === "GET") {
+    if (!env.DB) return securityJson(200, { user: null, configured: false }, request);
+    const session = await getSessionUser(request, env.DB);
+    return securityJson(
+      200,
+      {
+        user: session?.user ?? null,
+        configured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)
+      },
+      request
+    );
+  }
+  if (path === "/api/auth/logout" && request.method === "POST") {
+    const allowed = getAllowedOrigin2(request);
+    if (!allowed) return securityJson(403, { error: "ORIGIN_FORBIDDEN", message: "Invalid origin." }, request);
+    if (env.DB) {
+      const cookies = parseCookies(request.headers.get("Cookie"));
+      const rawToken = cookies[SESSION_COOKIE_NAME];
+      if (rawToken) {
+        await ensureSchema(env.DB);
+        const tokenHash = await sha256Hex(`mc-sess-v1:${rawToken}`);
+        await env.DB.prepare("DELETE FROM sessions WHERE id_hash = ?1").bind(tokenHash).run();
+      }
+    }
+    return securityJson(200, { ok: true }, request, {
+      "Set-Cookie": cookieAttr(SESSION_COOKIE_NAME, "", 0, isSecure)
+    });
+  }
+  if (path === "/api/auth/google/start" && request.method === "GET") {
+    if (!env.DB || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      return redirectResponse(`${origin}/?authError=not_configured`);
+    }
+    const state = randomToken(24);
+    const verifier = randomToken(32);
+    const challenge = await pkceChallenge(verifier);
+    const redirectUri = `${origin}/api/auth/google/callback`;
+    const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+    authUrl.searchParams.set("redirect_uri", redirectUri);
+    authUrl.searchParams.set("response_type", "code");
+    authUrl.searchParams.set("scope", "openid email profile");
+    authUrl.searchParams.set("state", state);
+    authUrl.searchParams.set("code_challenge", challenge);
+    authUrl.searchParams.set("code_challenge_method", "S256");
+    authUrl.searchParams.set("prompt", "select_account");
+    const packedState = `${state}.${verifier}`;
+    return redirectResponse(authUrl.toString(), [
+      cookieAttr(OAUTH_STATE_COOKIE_NAME, packedState, OAUTH_COOKIE_TTL_SEC, isSecure)
+    ]);
+  }
+  if (path === "/api/auth/google/callback" && request.method === "GET") {
+    const clearStateCookie = cookieAttr(OAUTH_STATE_COOKIE_NAME, "", 0, isSecure);
+    if (!env.DB || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      return redirectResponse(`${origin}/?authError=not_configured`, [clearStateCookie]);
+    }
+    const code = url.searchParams.get("code") ?? "";
+    const returnedState = url.searchParams.get("state") ?? "";
+    const errorParam = url.searchParams.get("error");
+    if (errorParam || !code || !returnedState) {
+      return redirectResponse(`${origin}/?authError=cancelled`, [clearStateCookie]);
+    }
+    const cookies = parseCookies(request.headers.get("Cookie"));
+    const packed = cookies[OAUTH_STATE_COOKIE_NAME] ?? "";
+    const [expectedState, verifier] = packed.split(".");
+    if (!expectedState || !verifier || expectedState !== returnedState) {
+      return redirectResponse(`${origin}/?authError=state_mismatch`, [clearStateCookie]);
+    }
+    const redirectUri = `${origin}/api/auth/google/callback`;
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: redirectUri,
+        grant_type: "authorization_code",
+        code_verifier: verifier
+      })
+    });
+    if (!tokenRes.ok) {
+      return redirectResponse(`${origin}/?authError=token_exchange_failed`, [clearStateCookie]);
+    }
+    const tokenJson = await tokenRes.json().catch(() => ({}));
+    if (!tokenJson.access_token) {
+      return redirectResponse(`${origin}/?authError=missing_token`, [clearStateCookie]);
+    }
+    const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { Authorization: `Bearer ${tokenJson.access_token}` }
+    });
+    if (!infoRes.ok) {
+      return redirectResponse(`${origin}/?authError=userinfo_failed`, [clearStateCookie]);
+    }
+    const info = await infoRes.json().catch(() => ({}));
+    if (!info.sub || !info.email || info.email_verified === false) {
+      return redirectResponse(`${origin}/?authError=email_unverified`, [clearStateCookie]);
+    }
+    await ensureSchema(env.DB);
+    const now = Date.now();
+    const cleanEmail = info.email.trim().toLowerCase();
+    const cleanName = (info.name ?? "").trim().slice(0, 120);
+    const cleanAvatar = (info.picture ?? "").trim().slice(0, 500);
+    const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?1 OR email = ?2").bind(info.sub, cleanEmail).first();
+    const userId = existing?.id ?? `u_${randomToken(12)}`;
+    if (existing) {
+      await env.DB.prepare("UPDATE users SET email = ?1, name = ?2, avatar_url = ?3, google_sub = ?4, last_login_at = ?5 WHERE id = ?6").bind(cleanEmail, cleanName, cleanAvatar, info.sub, now, userId).run();
+    } else {
+      await env.DB.prepare(
+        "INSERT INTO users (id, email, name, avatar_url, google_sub, created_at, last_login_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)"
+      ).bind(userId, cleanEmail, cleanName, cleanAvatar, info.sub, now, now).run();
+    }
+    const rawSession = randomToken(32);
+    const sessionHash = await sha256Hex(`mc-sess-v1:${rawSession}`);
+    const expiresAt = now + SESSION_TTL_SEC * 1e3;
+    await env.DB.prepare("INSERT INTO sessions (id_hash, user_id, expires_at, created_at) VALUES (?1, ?2, ?3, ?4)").bind(sessionHash, userId, expiresAt, now).run();
+    await env.DB.prepare("DELETE FROM sessions WHERE expires_at <= ?1").bind(now).run();
+    return redirectResponse(`${origin}/?signedIn=1`, [
+      clearStateCookie,
+      cookieAttr(SESSION_COOKIE_NAME, rawSession, SESSION_TTL_SEC, isSecure)
+    ]);
+  }
+  return securityJson(404, { error: "NOT_FOUND" }, request);
+}
+
+// worker/sync.ts
+var MAX_SYNC_BODY_BYTES = 2e6;
+var MAX_BATCH_ITEMS = 250;
+function safeTimestamp(v, fallback) {
+  const n = typeof v === "number" && Number.isFinite(v) ? Math.floor(v) : fallback;
+  return n > 0 ? n : fallback;
+}
+function safeJsonStr(v, maxLen) {
+  if (v === void 0 || v === null) return null;
+  const s = JSON.stringify(v);
+  if (s.length > maxLen) throw new Error("Payload entry exceeds allowed size.");
+  return s;
+}
+async function handleSyncRoute(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "");
+  if (request.method === "OPTIONS") {
+    const allowed = getAllowedOrigin2(request);
+    if (!allowed) return securityJson(403, { error: "ORIGIN_FORBIDDEN" }, request);
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": allowed,
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Access-Control-Max-Age": "600",
+        Vary: "Origin"
+      }
+    });
+  }
+  if (!env.DB) {
+    return securityJson(503, { error: "DB_UNAVAILABLE", message: "Sync database is not configured." }, request);
+  }
+  const session = await getSessionUser(request, env.DB);
+  if (!session) {
+    return securityJson(401, { error: "UNAUTHORIZED", message: "Sign in required to sync data." }, request);
+  }
+  const userId = session.user.id;
+  await ensureSchema(env.DB);
+  if (path === "/api/sync/pull" && request.method === "GET") {
+    const sinceParam = Number(url.searchParams.get("since") ?? "0");
+    const since = Number.isFinite(sinceParam) && sinceParam > 0 ? Math.floor(sinceParam) : 0;
+    const serverTime = Date.now();
+    const [settingsRow, testRows, attemptRows, vocabRows, noteRows] = await Promise.all([
+      env.DB.prepare("SELECT data_json, updated_at FROM user_settings WHERE user_id = ?1 AND updated_at > ?2").bind(userId, since).first(),
+      env.DB.prepare(
+        "SELECT test_key, listening_json, reading_json, writing_json, speaking_json, updated_at FROM test_states WHERE user_id = ?1 AND updated_at > ?2"
+      ).bind(userId, since).all(),
+      env.DB.prepare(
+        "SELECT id, skill, test_key, title, mode, band, raw_score, total_questions, duration_sec, summary_json, created_at FROM attempts WHERE user_id = ?1 AND created_at > ?2 ORDER BY created_at DESC LIMIT 300"
+      ).bind(userId, since).all(),
+      env.DB.prepare("SELECT word_key, data_json, updated_at, deleted FROM vocab_cards WHERE user_id = ?1 AND updated_at > ?2").bind(userId, since).all(),
+      env.DB.prepare("SELECT note_id, data_json, updated_at, deleted FROM study_notes WHERE user_id = ?1 AND updated_at > ?2").bind(userId, since).all()
+    ]);
+    const parseOpt = (s) => {
+      if (!s) return void 0;
+      try {
+        return JSON.parse(s);
+      } catch {
+        return void 0;
+      }
+    };
+    return securityJson(
+      200,
+      {
+        ok: true,
+        serverTime,
+        settings: settingsRow ? { data: parseOpt(settingsRow.data_json) ?? {}, updatedAt: settingsRow.updated_at } : null,
+        testStates: (testRows.results ?? []).map((r) => ({
+          testKey: r.test_key,
+          listening: parseOpt(r.listening_json),
+          reading: parseOpt(r.reading_json),
+          writing: parseOpt(r.writing_json),
+          speaking: parseOpt(r.speaking_json),
+          updatedAt: r.updated_at
+        })),
+        attempts: (attemptRows.results ?? []).map((r) => ({
+          id: r.id,
+          skill: r.skill,
+          testKey: r.test_key,
+          title: r.title,
+          mode: r.mode,
+          band: r.band,
+          rawScore: r.raw_score,
+          totalQuestions: r.total_questions,
+          durationSec: r.duration_sec,
+          summary: parseOpt(r.summary_json),
+          createdAt: r.created_at
+        })),
+        vocabCards: (vocabRows.results ?? []).map((r) => ({
+          wordKey: r.word_key,
+          data: parseOpt(r.data_json) ?? {},
+          updatedAt: r.updated_at,
+          deleted: Boolean(r.deleted)
+        })),
+        notes: (noteRows.results ?? []).map((r) => ({
+          noteId: r.note_id,
+          data: parseOpt(r.data_json) ?? {},
+          updatedAt: r.updated_at,
+          deleted: Boolean(r.deleted)
+        }))
+      },
+      request
+    );
+  }
+  if (path === "/api/sync/push" && request.method === "POST") {
+    const allowed = getAllowedOrigin2(request);
+    if (!allowed) return securityJson(403, { error: "ORIGIN_FORBIDDEN", message: "Invalid origin." }, request);
+    const ct = request.headers.get("Content-Type") ?? "";
+    if (!ct.toLowerCase().includes("application/json")) {
+      return securityJson(415, { error: "UNSUPPORTED_MEDIA_TYPE", message: "Use application/json." }, request);
+    }
+    const rawText = await request.text();
+    if (rawText.length > MAX_SYNC_BODY_BYTES) {
+      return securityJson(413, { error: "PAYLOAD_TOO_LARGE", message: "Sync batch too large." }, request);
+    }
+    let body;
+    try {
+      body = JSON.parse(rawText || "{}");
+    } catch {
+      return securityJson(400, { error: "BAD_JSON", message: "Malformed JSON body." }, request);
+    }
+    const now = Date.now();
+    const stmts = [];
+    let count = 0;
+    try {
+      if (body.settings && typeof body.settings.data === "object" && body.settings.data !== null) {
+        const dataJson = safeJsonStr(body.settings.data, 2e5) ?? "{}";
+        const updatedAt = safeTimestamp(body.settings.updatedAt, now);
+        stmts.push(
+          env.DB.prepare(
+            `INSERT INTO user_settings (user_id, data_json, updated_at) VALUES (?1, ?2, ?3)
+               ON CONFLICT(user_id) DO UPDATE SET
+                 data_json = CASE WHEN excluded.updated_at >= user_settings.updated_at THEN excluded.data_json ELSE user_settings.data_json END,
+                 updated_at = MAX(user_settings.updated_at, excluded.updated_at)`
+          ).bind(userId, dataJson, updatedAt)
+        );
+        count += 1;
+      }
+      for (const ts of (body.testStates ?? []).slice(0, MAX_BATCH_ITEMS)) {
+        const testKey = String(ts.testKey ?? "").trim().slice(0, 64);
+        if (!testKey) continue;
+        const updatedAt = safeTimestamp(ts.updatedAt, now);
+        const lJson = safeJsonStr(ts.listening, 2e5);
+        const rJson = safeJsonStr(ts.reading, 2e5);
+        const wJson = safeJsonStr(ts.writing, 25e4);
+        const sJson = safeJsonStr(ts.speaking, 35e4);
+        stmts.push(
+          env.DB.prepare(
+            `INSERT INTO test_states (user_id, test_key, listening_json, reading_json, writing_json, speaking_json, updated_at)
+               VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+               ON CONFLICT(user_id, test_key) DO UPDATE SET
+                 listening_json = COALESCE(excluded.listening_json, test_states.listening_json),
+                 reading_json = COALESCE(excluded.reading_json, test_states.reading_json),
+                 writing_json = COALESCE(excluded.writing_json, test_states.writing_json),
+                 speaking_json = COALESCE(excluded.speaking_json, test_states.speaking_json),
+                 updated_at = MAX(test_states.updated_at, excluded.updated_at)`
+          ).bind(userId, testKey, lJson, rJson, wJson, sJson, updatedAt)
+        );
+        count += 1;
+      }
+      for (const att of (body.attempts ?? []).slice(0, MAX_BATCH_ITEMS)) {
+        const id = String(att.id ?? "").trim().slice(0, 100);
+        const skill = String(att.skill ?? "").trim().slice(0, 24);
+        if (!id || !skill) continue;
+        const summaryJson = safeJsonStr(att.summary, 2e5);
+        stmts.push(
+          env.DB.prepare(
+            `INSERT OR IGNORE INTO attempts
+                (id, user_id, skill, test_key, title, mode, band, raw_score, total_questions, duration_sec, summary_json, created_at)
+               VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`
+          ).bind(
+            id,
+            userId,
+            skill,
+            att.testKey ? String(att.testKey).slice(0, 64) : null,
+            String(att.title ?? "").slice(0, 200),
+            String(att.mode ?? "practice").slice(0, 24),
+            typeof att.band === "number" ? att.band : null,
+            typeof att.rawScore === "number" ? att.rawScore : null,
+            typeof att.totalQuestions === "number" ? Math.floor(att.totalQuestions) : null,
+            typeof att.durationSec === "number" ? Math.floor(att.durationSec) : null,
+            summaryJson,
+            safeTimestamp(att.createdAt, now)
+          )
+        );
+        count += 1;
+      }
+      for (const vc of (body.vocabCards ?? []).slice(0, MAX_BATCH_ITEMS)) {
+        const wordKey = String(vc.wordKey ?? "").trim().toLowerCase().slice(0, 100);
+        if (!wordKey) continue;
+        const dataJson = safeJsonStr(vc.data ?? {}, 2e4) ?? "{}";
+        const updatedAt = safeTimestamp(vc.updatedAt, now);
+        stmts.push(
+          env.DB.prepare(
+            `INSERT INTO vocab_cards (user_id, word_key, data_json, updated_at, deleted)
+               VALUES (?1, ?2, ?3, ?4, ?5)
+               ON CONFLICT(user_id, word_key) DO UPDATE SET
+                 data_json = CASE WHEN excluded.updated_at >= vocab_cards.updated_at THEN excluded.data_json ELSE vocab_cards.data_json END,
+                 deleted = CASE WHEN excluded.updated_at >= vocab_cards.updated_at THEN excluded.deleted ELSE vocab_cards.deleted END,
+                 updated_at = MAX(vocab_cards.updated_at, excluded.updated_at)`
+          ).bind(userId, wordKey, dataJson, updatedAt, vc.deleted ? 1 : 0)
+        );
+        count += 1;
+      }
+      for (const n of (body.notes ?? []).slice(0, MAX_BATCH_ITEMS)) {
+        const noteId = String(n.noteId ?? "").trim().slice(0, 100);
+        if (!noteId) continue;
+        const dataJson = safeJsonStr(n.data ?? {}, 6e4) ?? "{}";
+        const updatedAt = safeTimestamp(n.updatedAt, now);
+        stmts.push(
+          env.DB.prepare(
+            `INSERT INTO study_notes (user_id, note_id, data_json, updated_at, deleted)
+               VALUES (?1, ?2, ?3, ?4, ?5)
+               ON CONFLICT(user_id, note_id) DO UPDATE SET
+                 data_json = CASE WHEN excluded.updated_at >= study_notes.updated_at THEN excluded.data_json ELSE study_notes.data_json END,
+                 deleted = CASE WHEN excluded.updated_at >= study_notes.updated_at THEN excluded.deleted ELSE study_notes.deleted END,
+                 updated_at = MAX(study_notes.updated_at, excluded.updated_at)`
+          ).bind(userId, noteId, dataJson, updatedAt, n.deleted ? 1 : 0)
+        );
+        count += 1;
+      }
+    } catch (err) {
+      return securityJson(
+        413,
+        { error: "ENTRY_TOO_LARGE", message: err instanceof Error ? err.message : "Entry too large." },
+        request
+      );
+    }
+    if (stmts.length > 0) {
+      for (let i = 0; i < stmts.length; i += 45) {
+        await env.DB.batch(stmts.slice(i, i + 45));
+      }
+    }
+    return securityJson(200, { ok: true, applied: count, serverTime: now }, request);
+  }
+  return securityJson(404, { error: "NOT_FOUND" }, request);
+}
+
 // worker/index.ts
 var index_default = {
   async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    const normalized = pathname.replace(/\/+$/, "");
+    if (normalized === "/api/health") {
+      let dbOk = false;
+      if (env.DB) {
+        try {
+          await ensureSchema(env.DB);
+          const row = await env.DB.prepare("SELECT COUNT(*) AS cnt FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'").first();
+          dbOk = typeof row?.cnt === "number" && row.cnt >= 8;
+        } catch {
+          dbOk = false;
+        }
+      }
+      return securityJson(
+        200,
+        {
+          ok: true,
+          db: dbOk,
+          authConfigured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)
+        },
+        request
+      );
+    }
+    if (normalized.startsWith("/api/auth/")) {
+      return handleAuthRoute(request, env);
+    }
+    if (normalized.startsWith("/api/sync/")) {
+      return handleSyncRoute(request, env);
+    }
     return handler(request, env);
   }
 };
