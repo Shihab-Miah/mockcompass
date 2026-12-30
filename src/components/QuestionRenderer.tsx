@@ -175,6 +175,7 @@ export function QuestionGroupRenderer({
           {isLastSlot && (
             <button
               type="button"
+              tabIndex={-1}
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleFlag(qNum);
@@ -435,6 +436,7 @@ export function QuestionGroupRenderer({
                       />
                       <button
                         type="button"
+                        tabIndex={-1}
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleFlag(cell.questionNumber!);
@@ -662,6 +664,7 @@ export function QuestionGroupRenderer({
                     )}
                     <button
                       type="button"
+                      tabIndex={-1}
                       onClick={(e) => {
                         e.stopPropagation();
                         onToggleFlag(q.number);

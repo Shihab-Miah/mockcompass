@@ -826,7 +826,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         )}
 
         {/* Always Side-by-Side (Jumpinto style): Subtitles LEFT slide away & vanish when OFF; Questions fill 100% */}
-        <div className="mt-5 flex flex-col gap-5 overflow-x-clip lg:flex-row lg:items-start">
+        <div className="mt-5 flex flex-col gap-5 overflow-x-clip md:pb-28 lg:flex-row lg:items-start">
           {/* Transcript / Subtitles Panel (LEFT) */}
           <section
             aria-label="Listening subtitles"
@@ -979,10 +979,10 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             ))}
           </section>
         </div>
-        {/* Slim Active-Part Question Navigator (ONLY current part's exact boxes + proportional grid) */}
+        {/* Slim Active-Part Question Navigator (pinned permanently to bottom of PC/laptop viewport) */}
         <section
           aria-label="Listening part and question navigation"
-          className="mt-6 overflow-hidden rounded-2xl border"
+          className="mt-6 overflow-hidden rounded-2xl border md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:rounded-none md:border-x-0 md:border-b-0 md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
           {/* Thin overall progress bar across all parts */}
@@ -993,7 +993,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
             />
           </div>
 
-          <div className="flex flex-col gap-3 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:gap-4">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:gap-4">
             {/* Active part title + count */}
             <div className="flex shrink-0 items-center justify-between gap-2 lg:flex-col lg:items-start lg:gap-0.5 lg:min-w-[82px]">
               <span className="text-sm font-extrabold" style={{ color: 'var(--mc-listening)' }}>

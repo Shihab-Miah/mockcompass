@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, Eye, EyeOff, LocateFixed, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, KeyRound, LocateFixed, RotateCcw, X } from 'lucide-react';
 import { usePersistentState } from '../hooks/usePersistentState';
 import type { ReviewItem } from '../types/ielts';
 import { scaledRawToBand } from '../utils/answerNormalizer';
@@ -30,11 +30,13 @@ export function ReadingReviewDrawer({
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const [partScope, setPartScope] = useState<'active' | 'all'>(defaultPartFilter ? 'active' : 'all');
   const [showUnanswered, setShowUnanswered] = usePersistentState<boolean>('mc:v2:show-unanswered-answers', false);
+  const [revealedIds, setRevealedIds] = useState<Set<number>>(() => new Set());
 
   useEffect(() => {
     if (open) {
       setPartScope(defaultPartFilter ? 'active' : 'all');
       setFilter('all');
+      setRevealedIds(new Set());
     }
   }, [open, drawerMode, defaultPartFilter]);
 
@@ -244,7 +246,7 @@ export function ReadingReviewDrawer({
                     const hasMultiple = item.acceptedVariants.length > 1;
                     const userDisplay = item.userAnswer.trim();
                     const isUnanswered = item.status === 'unanswered';
-                    const blurred = isUnanswered && !showUnanswered;
+                    const blurred = isUnanswered && !showUnanswered && !revealedIds.has(item.number);
                     const rowBg = isUnanswered
                       ? 'rgba(217,119,6,0.08)'
                       : item.isCorrect
@@ -330,9 +332,27 @@ export function ReadingReviewDrawer({
                             ))}
                           </div>
                           {blurred ? (
-                            <span className="mt-0.5 block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
-                              Hidden to avoid spoilers
-                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRevealedIds((prev) => {
+                                  const next = new Set(prev);
+                                  next.add(item.number);
+                                  return next;
+                                })
+                              }
+                              aria-label={`Reveal answer for question ${item.number}`}
+                              title="Tap key to reveal this answer"
+                              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition hover:opacity-90"
+                              style={{
+                                borderColor: 'var(--mc-reading)',
+                                backgroundColor: 'var(--mc-reading-soft)',
+                                color: 'var(--mc-reading)',
+                              }}
+                            >
+                              <KeyRound className="mc-key-wiggle h-3 w-3 shrink-0" />
+                              <span>Hidden to avoid spoilers</span>
+                            </button>
                           ) : (
                             hasMultiple && (
                               <span className="mt-0.5 block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>

@@ -648,7 +648,7 @@ export function ReadingPlayer({
             if (touchSelTimerRef.current) window.clearTimeout(touchSelTimerRef.current);
             touchSelTimerRef.current = window.setTimeout(handleSelectionEnd, 120);
           }}
-          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full`}
+          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full md:pb-28`}
           style={isMdUp ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 } : undefined}
         >
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
@@ -863,7 +863,7 @@ export function ReadingPlayer({
         <section
           ref={questionsRef}
           aria-label="Reading questions"
-          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0`}
+          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0 md:pb-28`}
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
           <div className="space-y-4">
@@ -891,10 +891,10 @@ export function ReadingPlayer({
         </section>
       </div>
 
-      {/* Slim Active-Passage Question Navigator (ONLY current passage's exact boxes; balanced <=10/row; zero mobile nav overlap) */}
+      {/* Slim Active-Passage Question Navigator (pinned permanently to bottom of PC/laptop viewport) */}
       <footer
         aria-label="Reading passage and question navigation"
-        className="mt-2 shrink-0 overflow-hidden border-t md:mt-0"
+        className="mt-2 shrink-0 overflow-hidden border-t md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         {/* Thin overall progress bar across all passages */}
