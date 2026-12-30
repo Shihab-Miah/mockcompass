@@ -43,6 +43,8 @@ export function clearWritingCacheKeys(testId: string): void {
   removeStorageKeys([
     `mc:v2:${testId}:w1-draft`,
     `mc:v2:${testId}:w2-draft`,
+    `mc:v2:${testId}:w1-timer`,
+    `mc:v2:${testId}:w2-timer`,
     `mc:v2:${testId}:w-submitted`,
     `mc:v2:${testId}:w-timer`,
   ]);

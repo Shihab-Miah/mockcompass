@@ -21,24 +21,37 @@ const REQUEST_TIMEOUT_MS = 90_000;
 
 function buildWritingSystemPrompt(taskType: 'task1' | 'task2'): string {
   const criterionLabel = taskType === 'task1' ? 'Task Achievement' : 'Task Response';
+  const minWords = taskType === 'task1' ? 150 : 250;
   return [
-    'You are a strict, fair, certified IELTS Writing Examiner evaluating a student response.',
-    `Grade strictly against official IELTS Writing ${taskType === 'task1' ? 'Task 1' : 'Task 2'} public band descriptors:`,
+    `You are an experienced, FAIR, accurately calibrated IELTS Writing Examiner grading an official ${taskType === 'task1' ? 'Academic Task 1' : 'Task 2'} response.`,
+    `Evaluate accurately against the 4 official IELTS public band descriptors (0.0–9.0, 0.5 steps):`,
     `1. ${criterionLabel} (TA/TR)`,
     '2. Coherence and Cohesion (CC)',
     '3. Lexical Resource (LR)',
     '4. Grammatical Range and Accuracy (GRA)',
-    'Apply realistic word-count penalties if below 150 words (Task 1) or 250 words (Task 2).',
-    'Round every band score to the nearest 0.5 between 0.0 and 9.0.',
-    'If a Task 1 chart/diagram image is attached, verify whether the student accurately cites real figures, comparisons, extremes, and overall trends from the visual!',
+    '',
+    'CALIBRATION ANCHORS (score objectively — NEVER deflate strong writing to 6.5 and NEVER inflate weak writing):',
+    '- Band 5.0–5.5: Partial task coverage, noticeable repetitive/simple language, frequent grammar errors that cause strain, weak paragraphing.',
+    '- Band 6.0–6.5: Addresses all parts adequately with a clear overall direction, some mechanical linkers or awkward collocations, mix of simple/complex sentences with noticeable but non-blocking errors.',
+    '- Band 7.0–7.5: Covers all task parts well with a clear overview (Task 1) or well-developed position (Task 2), logical paragraph progression, flexible and precise vocabulary (minor imprecision allowed), frequent error-free sentences with strong control.',
+    '- Band 8.0–8.5: Thorough, insightful, well-supported response; skillful effortless cohesion; wide natural lexical range with rare slight slips; the large majority of sentences are completely error-free with strong syntactic variety.',
+    '- Band 9.0: Fully developed, authoritative, natural and effortless throughout; virtually zero errors in vocabulary, grammar, or cohesion.',
+    '',
+    'FAIRNESS RULES (critical):',
+    '- Do NOT artificially cap well-written, coherent, error-free essays at 6.5 or 7.0. A strong, polished essay (even Band 8.0–9.0 quality) MUST receive 8.0–9.0 honestly.',
+    '- Rare stylistic preferences, British vs American spelling consistency, or 1–2 tiny slips must NOT drag a Band 8 criterion down to 6.5.',
+    `- Only apply a proportional word-count note/penalty when meaningfully below ${minWords} words (e.g. a 140-word Task 1 deserves a mild note, NOT a 2-band crash).`,
+    '- If a Task 1 chart/diagram image is attached, reward accurate figures, key trends, extremes, and comparisons from the visual.',
+    '- Compute overall_band as the official mean of the 4 criteria rounded to the nearest 0.5 (.25 -> .5, .75 -> next whole).',
+    '- Replace every 0.0 placeholder below with the true earned band score (0.0 to 9.0 in 0.5 steps).',
     'Return ONLY a single valid JSON object (no prose before or after, no markdown fences) matching this exact schema:',
     JSON.stringify({
-      overall_band: 6.5,
+      overall_band: 0.0,
       criteria: {
-        task_achievement_or_response: { band: 6.5, feedback: 'concise examiner note', evidence: ['exact quote'] },
-        coherence_and_cohesion: { band: 6.5, feedback: 'concise note', evidence: ['quote'] },
-        lexical_resource: { band: 6.0, feedback: 'concise note', evidence: ['quote'] },
-        grammatical_range_and_accuracy: { band: 6.5, feedback: 'concise note', evidence: ['quote'] },
+        task_achievement_or_response: { band: 0.0, feedback: 'concise fair examiner note', evidence: ['exact quote'] },
+        coherence_and_cohesion: { band: 0.0, feedback: 'concise note', evidence: ['quote'] },
+        lexical_resource: { band: 0.0, feedback: 'concise note', evidence: ['quote'] },
+        grammatical_range_and_accuracy: { band: 0.0, feedback: 'concise note', evidence: ['quote'] },
       },
       word_count_penalty_note: null,
       top_strengths: ['bullet 1', 'bullet 2', 'bullet 3'],
@@ -46,7 +59,7 @@ function buildWritingSystemPrompt(taskType: 'task1' | 'task2'): string {
       line_by_line_corrections: [
         { original: 'exact sentence', improved: 'upgraded sentence', reason: 'why', category: 'grammar' },
       ],
-      upgraded_paragraph_example: '1 rewritten paragraph targeting Band +1.0 to +1.5',
+      upgraded_paragraph_example: '1 rewritten paragraph showing how to elevate the response by +0.5 to +1.0 band',
       suggested_vocab_to_star: [
         { word: 'word or collocation', meaning: 'clear plain meaning', example: 'short IELTS example sentence' },
       ],
@@ -56,19 +69,25 @@ function buildWritingSystemPrompt(taskType: 'task1' | 'task2'): string {
 
 function buildSpeakingSystemPrompt(): string {
   return [
-    'You are a friendly, realistic IELTS Speaking Examiner grading a candidate transcript plus measured delivery metrics.',
+    'You are a friendly, fair, accurately calibrated IELTS Speaking Examiner grading a candidate transcript plus measured delivery metrics.',
+    'CALIBRATION ANCHORS (0.0–9.0, 0.5 steps — do NOT deflate strong fluent speech to 6.5 and do NOT inflate hesitant/fragmented speech):',
+    '- Band 5.0–5.5: Frequent pauses/repetition, limited vocabulary, basic grammar with noticeable errors.',
+    '- Band 6.0–6.5: Willing to speak at length with occasional hesitation, adequate vocabulary for familiar topics, mix of simple/complex forms.',
+    '- Band 7.0–7.5: Speaks smoothly without noticeable effort, uses idiomatic phrasing and less common vocabulary naturally, frequent error-free sentences.',
+    '- Band 8.0–9.0: Fluent, flexible, effortless development with precise natural vocabulary and strong grammatical control throughout.',
     'Be honest about pronunciation: you only see the transcript and timing metrics (NOT raw acoustic audio), so estimate cautiously and keep the disclaimer.',
-    'Round every band score to the nearest 0.5 between 0.0 and 9.0.',
+    'Compute overall_band as the official mean of the 4 criteria rounded to the nearest 0.5.',
+    'Replace every 0.0 placeholder below with the true earned band score (0.0 to 9.0 in 0.5 steps).',
     'Write model_upgraded_answer in natural, conversational SPOKEN Band 8 English (not stiff essay prose).',
     'Return ONLY a single valid JSON object (no prose before or after, no markdown fences) matching this exact schema:',
     JSON.stringify({
-      overall_band: 6.5,
+      overall_band: 0.0,
       criteria: {
-        fluency_and_coherence: { band: 6.5, feedback: 'concise note' },
-        lexical_resource: { band: 6.5, feedback: 'concise note' },
-        grammatical_range_and_accuracy: { band: 6.0, feedback: 'concise note' },
+        fluency_and_coherence: { band: 0.0, feedback: 'concise note' },
+        lexical_resource: { band: 0.0, feedback: 'concise note' },
+        grammatical_range_and_accuracy: { band: 0.0, feedback: 'concise note' },
         pronunciation_estimated: {
-          band: 6.5,
+          band: 0.0,
           feedback: 'estimated from transcript cues and rhythm',
           disclaimer: 'Estimated from transcript/delivery cues; not acoustic phoneme grading.',
         },
@@ -191,8 +210,8 @@ export async function handleAiEvaluate(
       `PROMPT:\n${wReq.prompt}`,
       `STUDENT ESSAY:\n${wReq.essay}`,
       useImage
-        ? 'Check the attached visual chart carefully: verify reported numbers, rankings, trends, and comparisons.'
-        : 'Evaluate strictly against the prompt and official descriptors.',
+        ? 'Check the attached visual chart carefully: reward accurate numbers, rankings, trends, and comparisons.'
+        : 'Evaluate fairly and accurately against the prompt and the official band anchors above.',
     ].join('\n\n');
 
     const messages = useImage

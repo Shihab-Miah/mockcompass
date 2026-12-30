@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Clock,
   Eye,
+  EyeOff,
   Lock,
   Maximize2,
   Minus,
@@ -40,7 +41,10 @@ interface WritingWorkspaceProps {
   onPartVisit?: (part: number) => void;
 }
 
-const TOTAL_WRITING_SECONDS = 60 * 60;
+const TASK_DEFAULT_SECONDS: Record<1 | 2, number> = {
+  1: 20 * 60, // Matches official IELTS & Jumpinto Task 1 default (20m)
+  2: 40 * 60, // Matches official IELTS & Jumpinto Task 2 default (40m)
+};
 const MIN_SCALE = 80;
 const MAX_SCALE = 220;
 const DEFAULT_BASE_HEIGHT_PX = 346; // +20% larger than old max-h-72 (288px)
@@ -62,11 +66,17 @@ export function WritingWorkspace({
   const [draft1, setDraft1] = usePersistentState<string>(`mc:v2:${testId}:w1-draft`, '');
   const [draft2, setDraft2] = usePersistentState<string>(`mc:v2:${testId}:w2-draft`, '');
   const [submitted, setSubmitted] = usePersistentState<boolean>(`mc:v2:${testId}:w-submitted`, false);
-  const [secondsLeft, setSecondsLeft] = usePersistentState<number>(`mc:v2:${testId}:w-timer`, TOTAL_WRITING_SECONDS);
+  const [seconds1, setSeconds1] = usePersistentState<number>(`mc:v2:${testId}:w1-timer`, TASK_DEFAULT_SECONDS[1]);
+  const [seconds2, setSeconds2] = usePersistentState<number>(`mc:v2:${testId}:w2-timer`, TASK_DEFAULT_SECONDS[2]);
   const [running, setRunning] = useState(!submitted);
+  const [spellCheck, setSpellCheck] = useState(false); // Starts OFF (CD-IELTS style); user can toggle ON anytime
   const [showSample, setShowSample] = useState(false);
   const [chartZoomOpen, setChartZoomOpen] = useState(false);
   const [imgScale, setImgScale] = useState(100);
+
+  const secondsLeft = activeTaskNum === 1 ? seconds1 : seconds2;
+  const setSecondsLeft = activeTaskNum === 1 ? setSeconds1 : setSeconds2;
+  const defaultSecondsForActive = TASK_DEFAULT_SECONDS[activeTaskNum];
 
   // Anti-copy warning popup (1st attempt) -> friendly study tip notification (2nd+ attempt)
   const copyAttemptsRef = useRef(0);
@@ -119,8 +129,8 @@ export function WritingWorkspace({
   const paragraphs = currentText.trim() ? currentText.trim().split(/\n\s*\n/).filter(Boolean).length : 0;
   const meetsMin = words >= task.minWords;
   const isExamLocked = mode === 'exam' && !submitted;
-  const elapsedSec = Math.max(0, TOTAL_WRITING_SECONDS - secondsLeft);
-  const timerState = secondsLeft < 120 && !submitted ? 'crimson' : secondsLeft < 600 && !submitted ? 'amber' : 'calm';
+  const elapsedSec = Math.max(0, defaultSecondsForActive - secondsLeft);
+  const timerState = secondsLeft < 120 && !submitted ? 'crimson' : secondsLeft < 300 && !submitted ? 'amber' : 'calm';
 
   const aiResult = aiResults[activeTaskNum] ?? null;
   const aiError = aiErrors[activeTaskNum] ?? null;
@@ -191,11 +201,11 @@ export function WritingWorkspace({
         mode,
         timestamp: Date.now(),
         band: res.result.overall_band,
-        durationSec: Math.max(60, TOTAL_WRITING_SECONDS - secondsLeft),
+        durationSec: Math.max(60, defaultSecondsForActive - secondsLeft),
         aiSummary: res.result,
       });
     },
-    [tasks, draft1, draft2, soundEnabled, mode, secondsLeft, onRecordAttempt]
+    [tasks, draft1, draft2, soundEnabled, mode, defaultSecondsForActive, secondsLeft, onRecordAttempt]
   );
 
   // Timer tick -> automatically submits & sends active task for review at 0:00
@@ -290,7 +300,8 @@ export function WritingWorkspace({
     setDraft2('');
     setSubmitted(false);
     setRunning(true);
-    setSecondsLeft(TOTAL_WRITING_SECONDS);
+    setSeconds1(TASK_DEFAULT_SECONDS[1]);
+    setSeconds2(TASK_DEFAULT_SECONDS[2]);
     setAiResults({});
     setAiErrors({});
     setAiLoadingTask(null);
@@ -353,6 +364,21 @@ export function WritingWorkspace({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={spellCheck}
+            onClick={() => setSpellCheck((s) => !s)}
+            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition"
+            style={{
+              borderColor: spellCheck ? 'var(--mc-brand)' : 'var(--mc-border)',
+              backgroundColor: spellCheck ? 'var(--mc-brand-soft)' : 'var(--mc-bg)',
+              color: spellCheck ? 'var(--mc-brand)' : 'var(--mc-text)',
+            }}
+          >
+            {spellCheck ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+            <span>Spellcheck {spellCheck ? 'ON' : 'OFF'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setRunning((r) => !r)}
             className={`font-mono-num inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${timerState === 'crimson' ? 'mc-timer-urgent' : ''}`}
             style={{
@@ -379,12 +405,12 @@ export function WritingWorkspace({
             type="button"
             onClick={() => {
               autoTriggeredRef.current = false;
-              setSecondsLeft(TOTAL_WRITING_SECONDS);
+              setSecondsLeft(defaultSecondsForActive);
               setSubmitted(false);
               setRunning(true);
             }}
             aria-label="Reset writing timer"
-            title="Reset 60:00 timer"
+            title={`Reset Task ${activeTaskNum} timer (${activeTaskNum === 1 ? '20:00' : '40:00'})`}
             className="rounded-lg border p-1.5"
             style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
           >
@@ -400,7 +426,8 @@ export function WritingWorkspace({
               Boolean(draft2.trim()) ||
               submitted ||
               Object.keys(aiResults).length > 0 ||
-              secondsLeft < TOTAL_WRITING_SECONDS
+              seconds1 < TASK_DEFAULT_SECONDS[1] ||
+              seconds2 < TASK_DEFAULT_SECONDS[2]
             }
             onClearPart={clearCurrentTask}
             onClearAll={(rmHist) => clearAllWriting(rmHist)}
@@ -595,10 +622,10 @@ export function WritingWorkspace({
           <textarea
             aria-label={`Essay editor for ${task.label}`}
             disabled={submitted}
-            spellCheck={false}
-            autoCorrect="off"
-            autoCapitalize="none"
-            autoComplete="off"
+            spellCheck={spellCheck}
+            autoCorrect={spellCheck ? 'on' : 'off'}
+            autoCapitalize="sentences"
+            autoComplete={spellCheck ? 'on' : 'off'}
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
             placeholder="Begin writing your response here…"
