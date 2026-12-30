@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Mic,
   RefreshCw,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react';
@@ -54,9 +53,11 @@ export function AiExaminerDrawer({
 
   if (!open) return null;
 
+  const isWriting = /writing/i.test(sourceLabel);
+
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/45"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -64,76 +65,71 @@ export function AiExaminerDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="AI Examiner Report"
+        aria-label={isWriting ? 'Writing Review' : 'Performance Review'}
         className="mc-drawer flex h-full w-full max-w-xl flex-col border-l shadow-2xl"
-        style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
+        style={{
+          backgroundColor: 'var(--mc-surface)',
+          borderColor: 'var(--mc-border)',
+          color: 'var(--mc-text)',
+        }}
       >
         {/* Drawer Header */}
         <div
           className="flex items-center justify-between gap-2 border-b px-5 py-4"
-          style={{ borderColor: 'var(--mc-border)' }}
+          style={{
+            backgroundColor: 'var(--mc-surface)',
+            borderColor: 'var(--mc-border)',
+          }}
         >
-          <div className="flex items-center gap-2.5">
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg"
-              style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
-            >
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <div>
-              <h2 className="font-display text-lg font-bold leading-tight">AI Examiner Report</h2>
-              <p className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
-                {result?.meta?.model
-                  ? `${result.meta.model} · ${(result.meta.latencyMs / 1000).toFixed(1)}s`
-                  : sourceLabel}
-              </p>
-            </div>
+          <div>
+            <h2 className="font-display text-lg font-extrabold leading-tight" style={{ color: 'var(--mc-text)' }}>
+              {isWriting ? 'Writing Review' : 'Speaking Review'}
+            </h2>
+            <p className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+              {result?.meta?.latencyMs
+                ? `${sourceLabel} · ${(result.meta.latencyMs / 1000).toFixed(1)}s`
+                : sourceLabel}
+            </p>
           </div>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close AI Examiner report"
-            className="rounded-lg border p-1.5"
-            style={{ borderColor: 'var(--mc-border)' }}
+            aria-label="Close review"
+            className="rounded-lg border p-1.5 transition hover:opacity-80"
+            style={{
+              borderColor: 'var(--mc-border)',
+              backgroundColor: 'var(--mc-bg)',
+              color: 'var(--mc-text)',
+            }}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto p-5">
-          {loading && (
-            <div className="space-y-4" aria-live="polite" aria-busy="true">
-              <div className="rounded-xl border p-4" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}>
-                <p className="text-sm font-bold" style={{ color: 'var(--mc-brand)' }}>
-                  Grading strictly against official IELTS descriptors…
-                </p>
-                <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
-                  Analyzing task response, coherence, lexical precision, and grammar with Nemotron 3.5 Super VL. This typically takes 8–35 seconds.
-                </p>
-              </div>
-              <div className="mc-skeleton h-20 rounded-xl" />
-              <div className="grid grid-cols-2 gap-3">
-                <div className="mc-skeleton h-16 rounded-xl" />
-                <div className="mc-skeleton h-16 rounded-xl" />
-                <div className="mc-skeleton h-16 rounded-xl" />
-                <div className="mc-skeleton h-16 rounded-xl" />
-              </div>
-              <div className="mc-skeleton h-28 rounded-xl" />
-            </div>
-          )}
+        <div
+          className="flex-1 space-y-5 overflow-y-auto p-5"
+          style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+        >
+          {loading && <ReviewWritingCompassLoader />}
 
           {!loading && error && (
             <div
               className="rounded-2xl border p-5"
-              style={{ borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.06)' }}
+              style={{
+                borderColor: '#dc2626',
+                backgroundColor: 'var(--mc-surface-muted)',
+                color: 'var(--mc-text)',
+              }}
             >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: '#dc2626' }} />
                 <div>
-                  <h3 className="text-sm font-bold text-rose-700 dark:text-rose-400">
-                    {error.code === 'AI_KEY_MISSING' ? 'Server AI Key Not Configured' : 'Evaluation Interrupted'}
+                  <h3 className="text-sm font-extrabold" style={{ color: '#b91c1c' }}>
+                    {error.code === 'AI_KEY_MISSING'
+                      ? 'Automated Review Unavailable'
+                      : 'Review Interrupted'}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
                     {error.message}
@@ -142,7 +138,11 @@ export function AiExaminerDrawer({
                     type="button"
                     onClick={onRetry}
                     className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
-                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
+                    style={{
+                      borderColor: 'var(--mc-border)',
+                      backgroundColor: 'var(--mc-surface)',
+                      color: 'var(--mc-text)',
+                    }}
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Try Again
@@ -176,9 +176,136 @@ export function AiExaminerDrawer({
   );
 }
 
-function CriterionBar({ label, band, feedback, evidence, delayMs }: { label: string; band: number; feedback: string; evidence?: string[]; delayMs: number }) {
+/** Custom animated fountain pen writing + orienting compass loader (zero model names). */
+function ReviewWritingCompassLoader() {
+  return (
+    <div
+      className="flex flex-col items-center justify-center gap-5 rounded-2xl border px-6 py-10 text-center"
+      style={{
+        borderColor: 'var(--mc-border)',
+        backgroundColor: 'var(--mc-bg)',
+        color: 'var(--mc-text)',
+      }}
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div className="flex items-center justify-center gap-6">
+        {/* Animated Fountain Pen Writing on Lined Paper */}
+        <div className="relative h-24 w-32" aria-hidden="true">
+          <svg viewBox="0 0 128 96" className="h-full w-full overflow-visible">
+            {/* Soft paper card */}
+            <rect
+              x="6"
+              y="18"
+              width="116"
+              height="68"
+              rx="10"
+              fill="var(--mc-surface)"
+              stroke="var(--mc-border)"
+              strokeWidth="2"
+            />
+            {/* Faint guide lines */}
+            <line x1="18" y1="40" x2="110" y2="40" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="18" y1="56" x2="110" y2="56" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="18" y1="72" x2="90" y2="72" stroke="var(--mc-border)" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Animated ink stroke drawn by the pen */}
+            <path
+              className="mc-ink-line"
+              d="M 18 55 Q 30 48, 42 55 T 66 55 T 92 54"
+              fill="none"
+              stroke="var(--mc-brand)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            {/* Gliding Pen */}
+            <g className="mc-pen-anim">
+              <path
+                d="M 18 55 L 25 36 L 36 16 L 44 21 L 32 41 Z"
+                fill="var(--mc-writing)"
+                stroke="var(--mc-text)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <circle cx="29" cy="36" r="1.7" fill="#ffffff" />
+            </g>
+          </svg>
+        </div>
+
+        {/* Animated Seeking Compass */}
+        <div className="relative h-20 w-20" aria-hidden="true">
+          <svg viewBox="0 0 80 80" className="h-full w-full">
+            <circle
+              cx="40"
+              cy="40"
+              r="34"
+              fill="var(--mc-surface)"
+              stroke="var(--mc-pop)"
+              strokeWidth="3"
+            />
+            <circle
+              cx="40"
+              cy="40"
+              r="28"
+              fill="none"
+              stroke="var(--mc-border)"
+              strokeWidth="1.5"
+              strokeDasharray="3 4"
+            />
+            {/* Cardinal ticks */}
+            <text x="40" y="16" textAnchor="middle" fontSize="9" fontWeight="800" fill="var(--mc-brand)">
+              N
+            </text>
+            <text x="40" y="70" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
+              S
+            </text>
+            <text x="65" y="43" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
+              E
+            </text>
+            <text x="15" y="43" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--mc-muted)">
+              W
+            </text>
+            {/* Seeking needle */}
+            <g className="mc-compass-needle">
+              <polygon points="40,18 45,40 40,36 35,40" fill="var(--mc-brand)" />
+              <polygon points="40,62 45,40 40,44 35,40" fill="var(--mc-pop)" />
+              <circle cx="40" cy="40" r="3.5" fill="var(--mc-surface)" stroke="var(--mc-text)" strokeWidth="1.8" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <h3 className="font-display text-lg font-extrabold" style={{ color: 'var(--mc-brand)' }}>
+          Reviewing your response…
+        </h3>
+        <p className="max-w-sm text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+          Evaluating task coverage, coherence, vocabulary, and grammar against official band descriptors. Your feedback will appear here automatically.
+        </p>
+      </div>
+
+      <div className="grid w-full grid-cols-2 gap-2.5 pt-2">
+        <div className="mc-skeleton h-12 rounded-xl" />
+        <div className="mc-skeleton h-12 rounded-xl" />
+      </div>
+    </div>
+  );
+}
+
+function CriterionBar({
+  label,
+  band,
+  feedback,
+  evidence,
+  delayMs,
+}: {
+  label: string;
+  band: number;
+  feedback: string;
+  evidence?: string[];
+  delayMs: number;
+}) {
   const pct = Math.min(100, Math.round((band / 9) * 100));
-  const color = band >= 7.5 ? '#1b6e4a' : band >= 6 ? '#0f4c5c' : '#b45309';
+  const color = band >= 7.5 ? 'var(--mc-reading)' : band >= 6 ? 'var(--mc-pop)' : 'var(--mc-brand)';
 
   return (
     <div
@@ -186,23 +313,30 @@ function CriterionBar({ label, band, feedback, evidence, delayMs }: { label: str
       style={{
         backgroundColor: 'var(--mc-bg)',
         borderColor: 'var(--mc-border)',
+        color: 'var(--mc-text)',
         animationDelay: `${delayMs}ms`,
       }}
     >
-      <div className="flex items-center justify-between gap-2 text-xs font-bold">
+      <div className="flex items-center justify-between gap-2 text-xs font-bold" style={{ color: 'var(--mc-text)' }}>
         <span>{label}</span>
         <span className="font-mono-num text-sm font-extrabold" style={{ color }}>
           {band.toFixed(1)}
         </span>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-black/10">
-        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: color }} />
+      <div
+        className="mt-2 h-2 w-full overflow-hidden rounded-full"
+        style={{ backgroundColor: 'var(--mc-surface-muted)' }}
+      >
+        <div
+          className="h-full rounded-full transition-all duration-500"
+          style={{ width: `${pct}%`, backgroundColor: color }}
+        />
       </div>
-      <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+      <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--mc-text)' }}>
         {feedback}
       </p>
       {evidence && evidence.length > 0 && (
-        <ul className="mt-2 space-y-1 text-[11px] italic" style={{ color: 'var(--mc-text)' }}>
+        <ul className="mt-2 space-y-1 text-[11px] italic" style={{ color: 'var(--mc-muted)' }}>
           {evidence.map((ev, i) => (
             <li key={i} className="rounded border-l-2 pl-2" style={{ borderColor: color }}>
               &ldquo;{ev}&rdquo;
@@ -228,8 +362,8 @@ function VocabStarChips({
   if (items.length === 0) return null;
   return (
     <section>
-      <h3 className="mb-2 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brass)' }}>
-        Upgrade Vocabulary (Star to SM-2 Deck)
+      <h3 className="mb-2 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+        Upgrade Vocabulary (Save to Vocab)
       </h3>
       <div className="space-y-2">
         {items.map((v) => {
@@ -238,25 +372,33 @@ function VocabStarChips({
             <div
               key={v.word}
               className="flex items-start justify-between gap-3 rounded-xl border p-3 text-xs"
-              style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
+              style={{
+                backgroundColor: 'var(--mc-bg)',
+                borderColor: 'var(--mc-border)',
+                color: 'var(--mc-text)',
+              }}
             >
               <div>
-                <p className="font-bold">{v.word}</p>
+                <p className="font-bold" style={{ color: 'var(--mc-text)' }}>{v.word}</p>
                 <p className="mt-0.5" style={{ color: 'var(--mc-muted)' }}>{v.meaning}</p>
-                {v.example && <p className="mt-1 italic">&ldquo;{v.example}&rdquo;</p>}
+                {v.example && (
+                  <p className="mt-1 italic" style={{ color: 'var(--mc-text)' }}>
+                    &ldquo;{v.example}&rdquo;
+                  </p>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => onStarVocab(v, sourceLabel)}
                 className="inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
                 style={{
-                  borderColor: isStarred ? 'var(--mc-brass)' : 'var(--mc-border)',
-                  backgroundColor: isStarred ? 'var(--mc-brass-soft)' : 'var(--mc-surface)',
-                  color: isStarred ? 'var(--mc-brass)' : 'var(--mc-text)',
+                  borderColor: isStarred ? 'var(--mc-reading)' : 'var(--mc-border)',
+                  backgroundColor: isStarred ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
+                  color: isStarred ? 'var(--mc-reading)' : 'var(--mc-text)',
                 }}
               >
                 <Star className="h-3 w-3" fill={isStarred ? 'currentColor' : 'none'} />
-                {isStarred ? 'Starred' : 'Star'}
+                {isStarred ? 'Saved' : 'Save'}
               </button>
             </div>
           );
@@ -278,39 +420,59 @@ function WritingReportBody({
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
 }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
       {/* Overall Band Banner */}
       <div
         className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4"
-        style={{ backgroundColor: 'var(--mc-brand-soft)', borderColor: 'var(--mc-brand)' }}
+        style={{
+          backgroundColor: 'var(--mc-brand-soft)',
+          borderColor: 'var(--mc-brand)',
+          color: 'var(--mc-text)',
+        }}
       >
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+          <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
             Estimated Overall Writing Band
           </p>
-          <p className="font-display text-4xl font-bold" style={{ color: 'var(--mc-brand)' }}>
+          <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
             Band {data.overall_band.toFixed(1)}
           </p>
           {data.meta?.usedImage ? (
-            <span className="mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-reading)' }}>
+            <span
+              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+              style={{
+                backgroundColor: 'var(--mc-surface)',
+                borderColor: 'var(--mc-reading)',
+                color: 'var(--mc-reading)',
+              }}
+            >
               <CheckCircle2 className="h-3 w-3" />
-              Visual chart verified by VL examiner
+              Chart image analyzed
             </span>
           ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
             <span
-              title={
-                data.meta.fallbackReason ??
-                `Chart image was not read (${data.meta.model}). Evaluate visual numbers carefully.`
-              }
-              className="mt-1 inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200"
+              title="Text-only review: chart image was not read."
+              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+              style={{
+                backgroundColor: 'var(--mc-surface)',
+                borderColor: 'var(--mc-brass)',
+                color: 'var(--mc-text)',
+              }}
             >
-              <AlertTriangle className="h-3 w-3 shrink-0" />
-              Text-only fallback · Chart not read ({data.meta.model.split('/').pop()})
+              <AlertTriangle className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brass)' }} />
+              Text-only review · chart not read
             </span>
           ) : null}
         </div>
         {data.word_count_penalty_note && (
-          <p className="max-w-xs rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] font-medium text-amber-800 dark:text-amber-200">
+          <p
+            className="max-w-xs rounded-lg border p-2.5 text-[11px] font-semibold"
+            style={{
+              backgroundColor: 'var(--mc-surface)',
+              borderColor: 'var(--mc-brass)',
+              color: 'var(--mc-text)',
+            }}
+          >
             {data.word_count_penalty_note}
           </p>
         )}
@@ -350,19 +512,33 @@ function WritingReportBody({
 
       {/* Strengths & Priorities */}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border p-3.5 text-xs" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
+        <div
+          className="rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: 'var(--mc-bg)',
+            borderColor: 'var(--mc-border)',
+            color: 'var(--mc-text)',
+          }}
+        >
           <h3 className="mb-2 font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-reading)' }}>
             Top Strengths
           </h3>
-          <ul className="space-y-1.5 pl-4 list-disc">
+          <ul className="list-disc space-y-1.5 pl-4" style={{ color: 'var(--mc-text)' }}>
             {data.top_strengths.map((s, i) => <li key={i}>{s}</li>)}
           </ul>
         </div>
-        <div className="rounded-xl border p-3.5 text-xs" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
+        <div
+          className="rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: 'var(--mc-bg)',
+            borderColor: 'var(--mc-border)',
+            color: 'var(--mc-text)',
+          }}
+        >
           <h3 className="mb-2 font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
             Priority Improvements
           </h3>
-          <ul className="space-y-1.5 pl-4 list-disc">
+          <ul className="list-disc space-y-1.5 pl-4" style={{ color: 'var(--mc-text)' }}>
             {data.priority_improvements.map((s, i) => <li key={i}>{s}</li>)}
           </ul>
         </div>
@@ -376,11 +552,22 @@ function WritingReportBody({
           </h3>
           <div className="space-y-2.5">
             {data.line_by_line_corrections.map((c, i) => (
-              <div key={i} className="rounded-xl border p-3 text-xs" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
-                <span className="mb-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-brand)' }}>
+              <div
+                key={i}
+                className="rounded-xl border p-3 text-xs"
+                style={{
+                  backgroundColor: 'var(--mc-bg)',
+                  borderColor: 'var(--mc-border)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <span
+                  className="mb-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                  style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-brand)' }}
+                >
                   {c.category}
                 </span>
-                <p className="line-through opacity-70">{c.original}</p>
+                <p className="line-through opacity-75" style={{ color: 'var(--mc-text)' }}>{c.original}</p>
                 <p className="mt-1 flex items-start gap-1.5 font-semibold" style={{ color: 'var(--mc-reading)' }}>
                   <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>{c.improved}</span>
@@ -394,11 +581,18 @@ function WritingReportBody({
 
       {/* Upgraded Paragraph Example */}
       {data.upgraded_paragraph_example && (
-        <section className="rounded-xl border p-4" style={{ backgroundColor: 'var(--mc-reading-soft)', borderColor: 'var(--mc-reading)' }}>
+        <section
+          className="rounded-xl border p-4"
+          style={{
+            backgroundColor: 'var(--mc-reading-soft)',
+            borderColor: 'var(--mc-reading)',
+            color: 'var(--mc-text)',
+          }}
+        >
           <h3 className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-reading)' }}>
             Upgraded Paragraph (+1.0 to +1.5 Band Rewrite)
           </h3>
-          <p className="mt-2 font-reading-serif text-sm leading-relaxed">
+          <p className="font-reading-serif mt-2 text-sm leading-relaxed" style={{ color: 'var(--mc-text)' }}>
             {data.upgraded_paragraph_example}
           </p>
         </section>
@@ -428,23 +622,27 @@ function SpeakingReportBody({
   onPracticeFollowUp?: (question: string) => void;
 }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
       <div
         className="rounded-2xl border p-4"
-        style={{ backgroundColor: 'var(--mc-speaking-soft)', borderColor: 'var(--mc-speaking)' }}
+        style={{
+          backgroundColor: 'var(--mc-speaking-soft)',
+          borderColor: 'var(--mc-speaking)',
+          color: 'var(--mc-text)',
+        }}
       >
-        <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+        <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
           Estimated Overall Speaking Band
         </p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
-          <p className="font-display text-4xl font-bold" style={{ color: 'var(--mc-speaking)' }}>
+          <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
             Band {data.overall_band.toFixed(1)}
           </p>
-          <div className="flex flex-wrap gap-1.5 font-mono-num text-[11px] font-bold">
-            <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)' }}>
+          <div className="font-mono-num flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}>
               {data.delivery_metrics.wpm} WPM
             </span>
-            <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)' }}>
+            <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}>
               {data.delivery_metrics.filler_count} fillers
             </span>
           </div>
@@ -454,8 +652,17 @@ function SpeakingReportBody({
         </p>
       </div>
 
-      <p className="rounded-lg border px-3 py-2 text-[11px]" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}>
-        <strong>Honest pronunciation note:</strong> {data.criteria.pronunciation_estimated.disclaimer ?? 'Estimated from speech cues & transcript — raw audio accent grading is approximate.'}
+      <p
+        className="rounded-lg border px-3 py-2 text-[11px]"
+        style={{
+          borderColor: 'var(--mc-border)',
+          backgroundColor: 'var(--mc-surface-muted)',
+          color: 'var(--mc-text)',
+        }}
+      >
+        <strong>Pronunciation note:</strong>{' '}
+        {data.criteria.pronunciation_estimated.disclaimer ??
+          'Estimated from speech cues & transcript — raw audio accent grading is approximate.'}
       </p>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -472,8 +679,16 @@ function SpeakingReportBody({
           </h3>
           <div className="space-y-2">
             {data.fixes.map((f, i) => (
-              <div key={i} className="rounded-xl border p-3 text-xs" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
-                <p className="line-through opacity-70">{f.original_phrase}</p>
+              <div
+                key={i}
+                className="rounded-xl border p-3 text-xs"
+                style={{
+                  backgroundColor: 'var(--mc-bg)',
+                  borderColor: 'var(--mc-border)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <p className="line-through opacity-75" style={{ color: 'var(--mc-text)' }}>{f.original_phrase}</p>
                 <p className="mt-1 font-semibold" style={{ color: 'var(--mc-reading)' }}>→ {f.more_natural_band8}</p>
                 <p className="mt-1" style={{ color: 'var(--mc-muted)' }}>{f.why}</p>
               </div>
@@ -483,11 +698,20 @@ function SpeakingReportBody({
       )}
 
       {data.model_upgraded_answer && (
-        <section className="rounded-xl border p-4" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
+        <section
+          className="rounded-xl border p-4"
+          style={{
+            backgroundColor: 'var(--mc-bg)',
+            borderColor: 'var(--mc-border)',
+            color: 'var(--mc-text)',
+          }}
+        >
           <h3 className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
             Natural Spoken Band 8 Answer
           </h3>
-          <p className="mt-2 font-reading-serif text-sm leading-relaxed">{data.model_upgraded_answer}</p>
+          <p className="font-reading-serif mt-2 text-sm leading-relaxed" style={{ color: 'var(--mc-text)' }}>
+            {data.model_upgraded_answer}
+          </p>
         </section>
       )}
 
@@ -498,8 +722,16 @@ function SpeakingReportBody({
           </h3>
           <div className="space-y-2">
             {data.follow_up_questions.map((fq, i) => (
-              <div key={i} className="flex items-center justify-between gap-2 rounded-xl border p-3 text-xs" style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}>
-                <span className="font-medium">{fq}</span>
+              <div
+                key={i}
+                className="flex items-center justify-between gap-2 rounded-xl border p-3 text-xs"
+                style={{
+                  backgroundColor: 'var(--mc-bg)',
+                  borderColor: 'var(--mc-border)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <span className="font-medium" style={{ color: 'var(--mc-text)' }}>{fq}</span>
                 {onPracticeFollowUp && (
                   <button
                     type="button"

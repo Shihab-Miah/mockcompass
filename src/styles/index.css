@@ -581,6 +581,39 @@ textarea:user-invalid {
   animation: mc-flag-wave-right 480ms ease-in-out infinite;
 }
 
+/* Writing Review Loader: gliding fountain pen + seeking compass needle */
+@keyframes mc-pen-glide {
+  0% { transform: translate(0px, 0px) rotate(-18deg); }
+  22% { transform: translate(24px, -2px) rotate(-12deg); }
+  48% { transform: translate(50px, 1px) rotate(-20deg); }
+  74% { transform: translate(76px, -2px) rotate(-13deg); }
+  100% { transform: translate(0px, 0px) rotate(-18deg); }
+}
+@keyframes mc-ink-draw {
+  0% { stroke-dashoffset: 90; opacity: 0.4; }
+  75% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 0.2; }
+  100% { stroke-dashoffset: 90; opacity: 0.4; }
+}
+@keyframes mc-compass-seek {
+  0%, 100% { transform: rotate(-22deg); }
+  28% { transform: rotate(42deg); }
+  55% { transform: rotate(-8deg); }
+  78% { transform: rotate(16deg); }
+}
+.mc-pen-anim {
+  transform-origin: 18% 88%;
+  animation: mc-pen-glide 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.mc-ink-line {
+  stroke-dasharray: 90;
+  animation: mc-ink-draw 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.mc-compass-needle {
+  transform-origin: 50% 50%;
+  animation: mc-compass-seek 2.8s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
   .mc-fire-fill,
@@ -589,7 +622,10 @@ textarea:user-invalid {
   .mc-kbd-wiggle,
   .mc-caret,
   .mc-flag-left,
-  .mc-flag-right {
+  .mc-flag-right,
+  .mc-pen-anim,
+  .mc-ink-line,
+  .mc-compass-needle {
     animation: none;
   }
   .mc-nav-pill,

@@ -33,7 +33,7 @@ export function ListeningReviewDrawer({
 
   useEffect(() => {
     if (open) {
-      setPartScope(drawerMode === 'answer-keys' && defaultPartFilter ? 'active' : 'all');
+      setPartScope(defaultPartFilter ? 'active' : 'all');
       setFilter('all');
     }
   }, [open, drawerMode, defaultPartFilter]);
