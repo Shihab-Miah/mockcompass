@@ -82,6 +82,18 @@ function resolveAutoSttLang(): string {
   return 'en-US';
 }
 
+function getSpeechCtor(): (new () => BrowserSpeechRecognition) | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as {
+    SpeechRecognition?: new () => BrowserSpeechRecognition;
+    webkitSpeechRecognition?: new () => BrowserSpeechRecognition;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+const FATAL_STT_ERRORS = new Set(['not-allowed', 'service-not-allowed', 'audio-capture', 'network']);
+const MAX_STT_EMPTY_RESTARTS = 4;
+
 function fmtSec(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -199,6 +211,10 @@ export function SpeakingSimulator({
   const sttWantedRef = useRef(false);
   const sttActiveSlotRef = useRef('');
   const sttInterimRef = useRef<{ slotKey: string; text: string }>({ slotKey: '', text: '' });
+  const sttRestartTimerRef = useRef<number | null>(null);
+  const sttFailCountRef = useRef(0);
+  const sttGotResultRef = useRef(false);
+  const sttErrorShownRef = useRef(false);
   const pendingFinalizerRef = useRef<{
     slotKey: string;
     sr: BrowserSpeechRecognition;
@@ -210,6 +226,10 @@ export function SpeakingSimulator({
   const recordSecRef = useRef(0);
   const wrapupChimedRef = useRef(false);
   const prefersManualRef = useRef(false);
+  // Mutually exclusive capture mode (matches Jumpinto — Android Chrome forbids MediaRecorder + SpeechRecognition sharing the mic!)
+  const [captureMode, setCaptureMode] = useState<'live' | 'record'>(() => (getSpeechCtor() ? 'live' : 'record'));
+  const captureModeRef = useRef<'live' | 'record'>(captureMode);
+  const [sttCanSwitchRecord, setSttCanSwitchRecord] = useState(false);
 
   const [recording, setRecording] = useState(false);
   const [recordPaused, setRecordPaused] = useState(false);
@@ -279,6 +299,10 @@ export function SpeakingSimulator({
   useEffect(() => {
     recordingRef.current = recording;
   }, [recording]);
+
+  useEffect(() => {
+    captureModeRef.current = captureMode;
+  }, [captureMode]);
 
   const releaseWarmStream = useCallback(() => {
     micWarmTokenRef.current += 1;
@@ -481,15 +505,39 @@ export function SpeakingSimulator({
     });
   }, [commitPendingInterim]);
 
+  const clearSttRestartTimer = useCallback(() => {
+    if (sttRestartTimerRef.current !== null) {
+      window.clearTimeout(sttRestartTimerRef.current);
+      sttRestartTimerRef.current = null;
+    }
+  }, []);
+
   const stopRecognition = useCallback(
-    (allowBackgroundFlush = false) => {
+    (allowBackgroundFlush = false, checkZeroWordsAfterSec = 0) => {
       sttWantedRef.current = false;
+      clearSttRestartTimer();
       const sr = sttRef.current;
       const slotKey = sttActiveSlotRef.current;
       sttRef.current = null;
       setSttActive(false);
+
+      const reportIfEmpty = (targetKey: string) => {
+        if (checkZeroWordsAfterSec < 3 || sttErrorShownRef.current || !targetKey) return;
+        const text = (transcriptsRef.current[targetKey] ?? '').trim();
+        if (!text && !sttInterimRef.current.text.trim()) {
+          sttErrorShownRef.current = true;
+          setSttNotice(
+            'No speech words were captured on this clip. Check mic permission, speak closer to your phone, or type your answer below.'
+          );
+          setSttCanSwitchRecord(true);
+        }
+      };
+
       if (!sr) {
-        if (slotKey) commitPendingInterim(slotKey);
+        if (slotKey) {
+          commitPendingInterim(slotKey);
+          reportIfEmpty(slotKey);
+        }
         return;
       }
 
@@ -512,6 +560,7 @@ export function SpeakingSimulator({
             delete next[slotKey];
             return next;
           });
+          reportIfEmpty(slotKey);
         };
         sr.onend = done;
         sr.onerror = done;
@@ -525,7 +574,10 @@ export function SpeakingSimulator({
         return;
       }
 
-      if (slotKey) commitPendingInterim(slotKey);
+      if (slotKey) {
+        commitPendingInterim(slotKey);
+        reportIfEmpty(slotKey);
+      }
       sr.onend = null;
       sr.onerror = null;
       sr.onresult = null;
@@ -535,7 +587,7 @@ export function SpeakingSimulator({
         // Ignore already-stopped recognition
       }
     },
-    [commitPendingInterim, flushPendingFinalizer]
+    [clearSttRestartTimer, commitPendingInterim, flushPendingFinalizer]
   );
 
   const releaseRecordedUrls = useCallback((keys?: Iterable<string>) => {
@@ -831,7 +883,7 @@ export function SpeakingSimulator({
         });
     }
 
-    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia && !warmStreamRef.current && !recordingRef.current) {
+    if (captureModeRef.current === 'record' && typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia && !warmStreamRef.current && !recordingRef.current) {
       const warmTok = (micWarmTokenRef.current += 1);
       navigator.mediaDevices
         .getUserMedia({ audio: true })
@@ -899,27 +951,33 @@ export function SpeakingSimulator({
     setGuidedStage('manual');
   }
 
-  function startSpeechRecognition(slotKey: string, seedText: string) {
-    const SpeechCtor =
-      (window as unknown as { SpeechRecognition?: new () => BrowserSpeechRecognition; webkitSpeechRecognition?: new () => BrowserSpeechRecognition })
-        .SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: new () => BrowserSpeechRecognition }).webkitSpeechRecognition;
+  function startSpeechRecognition(slotKey: string, seedText: string, resetRetryCount = true): boolean {
+    const SpeechCtor = getSpeechCtor();
 
     if (!SpeechCtor) {
       setSttActive(false);
-      setSttNotice('Live speech-to-text is unavailable in this browser. Your voice is still recorded — type your answer below for review.');
-      return;
+      setSttNotice('Live speech-to-text is unavailable in this browser. Switch to Record mode or type your answer below.');
+      setSttCanSwitchRecord(true);
+      sttErrorShownRef.current = true;
+      return false;
     }
 
     // Browsers only allow one active SpeechRecognition at a time -> flush any background finalizer cleanly first!
+    clearSttRestartTimer();
     flushPendingFinalizer();
     stopRecognition(false);
     sttBaseRef.current = seedText.trim();
     sttActiveSlotRef.current = slotKey;
     sttInterimRef.current = { slotKey, text: '' };
+    sttGotResultRef.current = false;
+    if (resetRetryCount) {
+      sttFailCountRef.current = 0;
+      sttErrorShownRef.current = false;
+      setSttCanSwitchRecord(false);
+      setSttNotice(null);
+    }
     setLiveInterim(null);
     sttWantedRef.current = true;
-    setSttNotice(null);
 
     try {
       const sr = new SpeechCtor();
@@ -939,6 +997,10 @@ export function SpeakingSimulator({
           .replace(/\s+/g, ' ')
           .trim();
         const interim = interimChunk.replace(/\s+/g, ' ').trim();
+        if (finalChunk.trim() || interim) {
+          sttGotResultRef.current = true;
+          sttFailCountRef.current = 0;
+        }
         sttInterimRef.current = { slotKey, text: interim };
         setLiveInterim(interim ? { slotKey, text: interim } : null);
         setTranscripts((prev) => {
@@ -947,56 +1009,109 @@ export function SpeakingSimulator({
         });
       };
       sr.onerror = (ev) => {
-        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        const code = ev.error ?? '';
+        if (FATAL_STT_ERRORS.has(code)) {
           sttWantedRef.current = false;
+          sttErrorShownRef.current = true;
+          clearSttRestartTimer();
           setSttActive(false);
-          setSttNotice('Live transcription permission denied. Type or paste your answer below for review.');
+          setSttCanSwitchRecord(true);
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            setSttNotice('Microphone permission denied for Live Transcript. Allow mic access in browser settings, or switch to Record / type below.');
+          } else if (code === 'audio-capture') {
+            setSttNotice('Microphone is busy or blocked for Live Transcript. Close other apps using the mic, or switch to Record / type below.');
+          } else {
+            setSttNotice('Speech service could not connect (check internet). Tap Retry or switch to Record / type below.');
+          }
         } else {
           setSttActive(false);
         }
       };
       sr.onend = () => {
-        // Android Chrome stops SpeechRecognition silently after pauses; sync honestly and restart once if recording
         setSttActive(false);
-        if (sttWantedRef.current && recorderRef.current?.state === 'recording') {
-          window.setTimeout(() => {
-            if (!sttWantedRef.current || recorderRef.current?.state !== 'recording') return;
-            try {
-              setTranscripts((curr) => {
-                sttBaseRef.current = (curr[slotKey] ?? '').trim();
-                return curr;
-              });
-              sr.start();
-              setSttActive(true);
-            } catch {
-              sttWantedRef.current = false;
-              setSttNotice('Live transcription paused by browser. Tap Resume or type the rest below.');
-            }
-          }, 250);
+        if (!sttWantedRef.current || !recordingRef.current) return;
+        commitPendingInterim(slotKey);
+
+        // Fresh instance + Jumpinto-style jittered restart (100-300ms) or backoff (300ms * attempt, max 4)
+        let delayMs: number;
+        if (sttGotResultRef.current) {
+          sttFailCountRef.current = 0;
+          delayMs = 100 + Math.random() * 200;
+        } else {
+          sttFailCountRef.current += 1;
+          if (sttFailCountRef.current > MAX_STT_EMPTY_RESTARTS) {
+            sttWantedRef.current = false;
+            sttErrorShownRef.current = true;
+            setSttCanSwitchRecord(true);
+            setSttNotice('Live Transcript is not responding on this device. Switch to Record mode or type your answer below.');
+            return;
+          }
+          delayMs = 300 * sttFailCountRef.current;
         }
+
+        clearSttRestartTimer();
+        sttRestartTimerRef.current = window.setTimeout(() => {
+          sttRestartTimerRef.current = null;
+          if (!sttWantedRef.current || !recordingRef.current || captureModeRef.current !== 'live') return;
+          const latestSeed = (transcriptsRef.current[slotKey] ?? '').trim();
+          startSpeechRecognition(slotKey, latestSeed, false);
+        }, delayMs);
       };
       sr.start();
       sttRef.current = sr;
       setSttActive(true);
+      return true;
     } catch {
       sttWantedRef.current = false;
+      sttErrorShownRef.current = true;
       setSttActive(false);
+      setSttCanSwitchRecord(true);
+      setSttNotice('Live Transcript could not start automatically. Tap Start Recording (or switch to Record mode / type below).');
+      return false;
     }
   }
 
   async function startRecording(useWarmStream = false) {
     setMicError(null);
     setSttNotice(null);
+    setSttCanSwitchRecord(false);
+    sttErrorShownRef.current = false;
+
+    const slotKey = currentSlotKey;
+    recordSlotKeyRef.current = slotKey;
+    stoppedSecRef.current = 0;
+
+    // MODE 1 (Default — Jumpinto parity): SpeechRecognition ALONE. Never opens getUserMedia/MediaRecorder so Android Chrome never locks the mic!
+    if (captureModeRef.current === 'live') {
+      releaseWarmStream();
+      setRecordSec(0);
+      recordSecRef.current = 0;
+      wrapupChimedRef.current = false;
+      cancelAutoNext();
+      setLastCompletedMsg(null);
+      setRecordPaused(false);
+      const ok = startSpeechRecognition(slotKey, transcriptsRef.current[slotKey] ?? '', true);
+      if (ok) {
+        recordingRef.current = true;
+        setRecording(true);
+        if (guidedStageRef.current !== 'manual') {
+          setGuidedStage('recording');
+        }
+      } else {
+        recordingRef.current = false;
+        setRecording(false);
+        setGuidedStage('manual');
+      }
+      return;
+    }
+
+    // MODE 2 (Fallback — Record audio only): MediaRecorder ALONE. Never opens SpeechRecognition alongside it!
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
       releaseWarmStream();
       setMicError('Microphone recording is unavailable in this browser. Type or paste your spoken answer below for review.');
       setGuidedStage('manual');
       return;
     }
-
-    const slotKey = currentSlotKey;
-    recordSlotKeyRef.current = slotKey;
-    stoppedSecRef.current = 0;
 
     try {
       const candidate = useWarmStream ? warmStreamRef.current : null;
@@ -1034,8 +1149,6 @@ export function SpeakingSimulator({
         pump();
       }
 
-      startSpeechRecognition(slotKey, transcripts[slotKey] ?? '');
-
       recorder.ondataavailable = (ev) => {
         if (ev.data.size > 0) chunksRef.current.push(ev.data);
       };
@@ -1060,6 +1173,7 @@ export function SpeakingSimulator({
       setLastCompletedMsg(null);
       setRecordPaused(false);
       recorder.start();
+      recordingRef.current = true;
       setRecording(true);
       if (guidedStageRef.current !== 'manual') {
         setGuidedStage('recording');
@@ -1073,11 +1187,31 @@ export function SpeakingSimulator({
   }
 
   function togglePauseRecording() {
+    if (captureModeRef.current === 'live') {
+      if (!recordPaused) {
+        stopRecognition(true, 0);
+        setRecordPaused(true);
+        if (guidedStageRef.current === 'recording') {
+          setGuidedStage('paused-rec');
+        }
+      } else {
+        setRecordPaused(false);
+        if (guidedStageRef.current === 'paused-rec') {
+          setGuidedStage('recording');
+        }
+        startSpeechRecognition(
+          recordSlotKeyRef.current,
+          transcriptsRef.current[recordSlotKeyRef.current] ?? '',
+          true
+        );
+      }
+      return;
+    }
+
     const rec = recorderRef.current;
     if (!rec) return;
     if (!recordPaused && rec.state === 'recording' && typeof rec.pause === 'function') {
       rec.pause();
-      stopRecognition(false);
       setRecordPaused(true);
       setMicLevel(0);
       if (guidedStageRef.current === 'recording') {
@@ -1089,13 +1223,25 @@ export function SpeakingSimulator({
       if (guidedStageRef.current === 'paused-rec') {
         setGuidedStage('recording');
       }
-      startSpeechRecognition(recordSlotKeyRef.current, transcripts[recordSlotKeyRef.current] ?? '');
     }
   }
 
   function stopRecording(enterManual = true, flushTranscriptInBg = true, offerAutoNext = false) {
-    stoppedSecRef.current = Math.max(1, recordSecRef.current);
-    stopRecognition(flushTranscriptInBg);
+    const elapsed = Math.max(1, recordSecRef.current);
+    const activeKey = recordSlotKeyRef.current || currentSlotKey;
+    stoppedSecRef.current = elapsed;
+    recordingRef.current = false;
+
+    if (captureModeRef.current === 'live') {
+      // Save real speaking duration immediately in Live Transcript mode (no MediaRecorder onstop!)
+      if (activeKey) {
+        setDurations((prev) => ({ ...prev, [activeKey]: elapsed }));
+      }
+      stopRecognition(flushTranscriptInBg, elapsed);
+    } else {
+      stopRecognition(false, 0);
+    }
+
     releaseWarmStream();
     const rec = recorderRef.current;
     if (rec && rec.state !== 'inactive') {
@@ -2070,7 +2216,24 @@ export function SpeakingSimulator({
             }
           >
             {guidedStage === 'manual' && !recording && (
-              <div className="mb-2.5 flex justify-end">
+              <div className="mb-2.5 flex items-center justify-end gap-2">
+                {getSpeechCtor() && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCaptureMode((m) => (m === 'live' ? 'record' : 'live'));
+                      setSttNotice(null);
+                      setSttCanSwitchRecord(false);
+                    }}
+                    className="rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition hover:opacity-85"
+                    style={{
+                      borderColor: 'var(--mc-border)',
+                      color: 'var(--mc-muted)',
+                    }}
+                  >
+                    {captureMode === 'live' ? 'Switch to Record' : 'Switch to Live Text'}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -2094,11 +2257,11 @@ export function SpeakingSimulator({
 
             <div className="flex flex-wrap items-center gap-3">
               <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-100"
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 transition-transform duration-100 ${recording && !recordPaused && captureMode === 'live' && sttActive ? 'animate-pulse' : ''}`}
                 style={{
                   borderColor: recording && !recordPaused ? 'var(--mc-speaking)' : 'var(--mc-border)',
                   backgroundColor: recording && !recordPaused ? 'var(--mc-speaking-soft)' : 'var(--mc-surface-muted)',
-                  transform: `scale(${recording && !recordPaused ? 1 + micLevel * 0.25 : 1})`,
+                  transform: `scale(${recording && !recordPaused && captureMode === 'record' ? 1 + micLevel * 0.25 : 1})`,
                 }}
               >
                 <Mic className="h-5 w-5" style={{ color: recording && !recordPaused ? 'var(--mc-speaking)' : 'var(--mc-muted)' }} />
@@ -2114,9 +2277,9 @@ export function SpeakingSimulator({
                       style={{ backgroundColor: 'var(--mc-speaking)' }}
                     >
                       <Mic className="h-4 w-4" />
-                      <span>{activeRecordedUrl ? 'Record Again' : 'Start Recording'}</span>
+                      <span>{activeRecordedUrl || currentRecordedSec > 0 ? 'Record Again' : 'Start Recording'}</span>
                     </button>
-                    {(activeRecordedUrl || currentTranscript.trim().length > 0 || autoNextCountdown !== null) &&
+                    {(activeRecordedUrl || currentRecordedSec > 0 || currentTranscript.trim().length > 0 || autoNextCountdown !== null) &&
                       hasNextQuestion &&
                       !customFollowUp &&
                       activePartNum !== 2 && (
@@ -2179,8 +2342,8 @@ export function SpeakingSimulator({
               </div>
             </div>
 
-            {/* Real-time Word-by-Word Live Caption Stream (keyboard voice-typing style) */}
-            {recording && !recordPaused && (
+            {/* Real-time Word-by-Word Live Caption Stream (Live Text mode only — zero mic conflict on Android Chrome!) */}
+            {recording && !recordPaused && captureMode === 'live' && (
               <div
                 aria-live="polite"
                 className="mt-3 rounded-xl border px-3 py-2 text-xs leading-relaxed sm:text-sm"
@@ -2353,7 +2516,9 @@ export function SpeakingSimulator({
             </div>
 
             <p className="mt-2 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
-              Audio stays local in your browser. Only transcript text &amp; speaking duration are sent for review.
+              {captureMode === 'live'
+                ? 'Live Transcript runs standalone (no mic conflict on Android Chrome). Only transcript text & speaking duration are sent for review.'
+                : 'Audio-only recording saved locally for playback. Type your answer below for review, or switch back to Live Text.'}
             </p>
 
             {micError && (
@@ -2363,9 +2528,22 @@ export function SpeakingSimulator({
               </div>
             )}
             {sttNotice && (
-              <p className="mt-2 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium" style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}>
-                {sttNotice}
-              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
+                <span>{sttNotice}</span>
+                {sttCanSwitchRecord && captureMode === 'live' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCaptureMode('record');
+                      setSttNotice(null);
+                      setSttCanSwitchRecord(false);
+                    }}
+                    className="shrink-0 rounded-md border border-amber-600/40 bg-white/70 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-black/30 dark:text-amber-100"
+                  >
+                    Switch to Record
+                  </button>
+                )}
+              </div>
             )}
 
             {activeRecordedUrl && !recording && (
