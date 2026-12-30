@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
   Clock,
   ClipboardCheck,
   Eye,
@@ -56,6 +58,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const splitContainerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
   const [restoreTopPx, setRestoreTopPx] = useState<number>(220);
+  const [topCompact, setTopCompact] = usePersistentState<boolean>('mockcompass:v2:listening-topbar-compact', false);
   const [splitPct, setSplitPct] = usePersistentState<number>('mockcompass:v2:listening-split-pct', 34);
   const [isDragging, setIsDragging] = useState(false);
   const [isLgUp, setIsLgUp] = useState<boolean>(() =>
@@ -550,151 +553,46 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
         />
       )}
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 py-2.5 sm:px-5 lg:min-h-0 lg:overflow-hidden lg:pb-[74px]">
-        {/* Slim Pinned Part & Audio Header (always visible on PC/laptop — never scrolls off) */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 py-2 sm:px-5 lg:min-h-0 lg:overflow-hidden lg:pb-[52px]">
+        {/* Slim Pinned Part & Audio Header (with centered Hide/Show toggle that shrinks to essential strip) */}
         <section
-          className="shrink-0 rounded-2xl border px-3.5 py-2.5 shadow-sm"
+          className={`relative shrink-0 rounded-2xl border shadow-sm transition-all duration-200 ${
+            topCompact ? 'px-3 py-1.5' : 'px-3.5 py-2'
+          }`}
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          {topCompact ? (
+            /* Ultra-Slim Essential Strip (keeps Part #, Play/Pause, seek bar & timer) */
             <div className="flex items-center gap-2">
               <span
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                className="shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-extrabold"
                 style={{ backgroundColor: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' }}
               >
-                <Headphones className="h-3.5 w-3.5" />
-              </span>
-              <div className="flex flex-wrap items-baseline gap-x-2">
-                <h1 className="font-display text-lg font-extrabold leading-none sm:text-xl" style={{ color: 'var(--mc-text)' }}>
-                  Part {activePartNum}
-                </h1>
-                <p className="text-[11px] font-semibold sm:text-xs" style={{ color: 'var(--mc-muted)' }}>
-                  Listen and answer questions {firstQ} to {lastQ}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span
-                className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
-                style={{
-                  borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
-                  color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
-                }}
-              >
-                <Clock className="h-3 w-3" />
-                {mm}:{ss}
+                Part {activePartNum}
               </span>
 
-              <ClearAnswersMenu
-                skillLabel="Listening"
-                partLabel={`Part ${activePartNum}`}
-                hasPartData={
-                  activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number))
-                }
-                hasAllData={
-                  totalAnsweredCount > 0 || flaggedList.length > 0 || submitted || secondsLeft < 30 * 60
-                }
-                onClearPart={clearCurrentPart}
-                onClearAll={(rmHist) => resetAll(rmHist)}
-              />
-
-              {!isExamLocked ? (
+              {hasAudio && (
                 <>
                   <button
                     type="button"
-                    aria-pressed={showTranscript}
-                    onClick={() => {
-                      if (showTranscript && hideBtnRef.current) {
-                        const t = hideBtnRef.current.getBoundingClientRect().top;
-                        if (t > 0) setRestoreTopPx(Math.max(72, Math.min(window.innerHeight - 190, Math.round(t))));
-                      }
-                      setShowTranscript((v) => !v);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
-                    style={{
-                      borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
-                      backgroundColor: showTranscript ? 'var(--mc-listening-soft)' : 'transparent',
-                      color: showTranscript ? 'var(--mc-listening)' : 'var(--mc-muted)',
-                    }}
+                    onClick={togglePlay}
+                    aria-label={playing ? 'Pause audio' : 'Play audio'}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-listening)' }}
                   >
-                    Subtitles {showTranscript ? 'ON' : 'OFF'}
+                    {loadingAudio ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : playing ? (
+                      <Pause className="h-3 w-3" />
+                    ) : (
+                      <Play className="h-3 w-3 translate-x-0.5" />
+                    )}
                   </button>
-                  <button
-                    type="button"
-                    aria-pressed={guidedMode}
-                    onClick={() => setGuidedMode((g) => !g)}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
-                    style={{
-                      borderColor: guidedMode ? 'var(--mc-listening)' : 'var(--mc-border)',
-                      backgroundColor: guidedMode ? 'var(--mc-listening-soft)' : 'transparent',
-                      color: guidedMode ? 'var(--mc-listening)' : 'var(--mc-muted)',
-                    }}
-                  >
-                    <Eye className="h-3 w-3" />
-                    Guided {guidedMode ? 'ON' : 'OFF'}
-                  </button>
-                </>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
-                  <Lock className="h-3 w-3" />
-                  Exam Mode Locked
-                </span>
-              )}
-            </div>
-          </div>
 
-          {/* Compact Audio Controls Bar */}
-          {hasAudio ? (
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                data-touch-target="true"
-                onClick={togglePlay}
-                aria-label={playing ? 'Pause audio' : 'Play audio'}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition hover:opacity-90"
-                style={{ backgroundColor: 'var(--mc-listening)' }}
-              >
-                {loadingAudio ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : playing ? (
-                  <Pause className="h-3.5 w-3.5" />
-                ) : (
-                  <Play className="h-3.5 w-3.5 translate-x-0.5" />
-                )}
-              </button>
-
-              {!isExamLocked && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => seekToSec(currentTime - 10)}
-                    aria-label="Rewind 10 seconds"
-                    className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
-                    style={{ borderColor: 'var(--mc-border)' }}
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    -10s
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => seekToSec(currentTime + 10)}
-                    aria-label="Forward 10 seconds"
-                    className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
-                    style={{ borderColor: 'var(--mc-border)' }}
-                  >
-                    +10s
-                    <RotateCw className="h-3 w-3" />
-                  </button>
-                </>
-              )}
-
-              <div className="flex min-w-[140px] flex-1 flex-col gap-0.5">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num shrink-0 text-[10px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
                     {fmtSec(currentTime)}
                   </span>
-                  <div className="relative flex flex-1 items-center">
+                  <div className="relative flex min-w-[70px] flex-1 items-center">
                     <div className="pointer-events-none absolute inset-x-0 h-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }}>
                       <div className="h-full rounded-full" style={{ width: `${bufferedPct}%`, backgroundColor: 'color-mix(in srgb, var(--mc-listening) 32%, transparent)' }} />
                     </div>
@@ -710,81 +608,256 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       className="relative z-10 w-full"
                     />
                   </div>
-                  <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num hidden shrink-0 text-[10px] font-semibold sm:inline" style={{ color: 'var(--mc-muted)' }}>
                     {fmtSec(duration || part.durationSec)}
                   </span>
+                </>
+              )}
+
+              <span
+                className={`font-mono-num ml-auto inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
+                style={{
+                  borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
+                  color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
+                }}
+              >
+                <Clock className="h-2.5 w-2.5" />
+                {mm}:{ss}
+              </span>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                    style={{ backgroundColor: 'var(--mc-listening-soft)', color: 'var(--mc-listening)' }}
+                  >
+                    <Headphones className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <h1 className="font-display text-base font-extrabold leading-none sm:text-lg" style={{ color: 'var(--mc-text)' }}>
+                      Part {activePartNum}
+                    </h1>
+                    <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                      Listen and answer questions {firstQ} to {lastQ}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
+                    style={{
+                      borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
+                      color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
+                    }}
+                  >
+                    <Clock className="h-3 w-3" />
+                    {mm}:{ss}
+                  </span>
+
+                  <ClearAnswersMenu
+                    skillLabel="Listening"
+                    partLabel={`Part ${activePartNum}`}
+                    hasPartData={
+                      activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number))
+                    }
+                    hasAllData={
+                      totalAnsweredCount > 0 || flaggedList.length > 0 || submitted || secondsLeft < 30 * 60
+                    }
+                    onClearPart={clearCurrentPart}
+                    onClearAll={(rmHist) => resetAll(rmHist)}
+                  />
+
+                  {!isExamLocked ? (
+                    <>
+                      <button
+                        type="button"
+                        aria-pressed={showTranscript}
+                        onClick={() => {
+                          if (showTranscript && hideBtnRef.current) {
+                            const t = hideBtnRef.current.getBoundingClientRect().top;
+                            if (t > 0) setRestoreTopPx(Math.max(72, Math.min(window.innerHeight - 190, Math.round(t))));
+                          }
+                          setShowTranscript((v) => !v);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
+                        style={{
+                          borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
+                          backgroundColor: showTranscript ? 'var(--mc-listening-soft)' : 'transparent',
+                          color: showTranscript ? 'var(--mc-listening)' : 'var(--mc-muted)',
+                        }}
+                      >
+                        Subtitles {showTranscript ? 'ON' : 'OFF'}
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={guidedMode}
+                        onClick={() => setGuidedMode((g) => !g)}
+                        className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
+                        style={{
+                          borderColor: guidedMode ? 'var(--mc-listening)' : 'var(--mc-border)',
+                          backgroundColor: guidedMode ? 'var(--mc-listening-soft)' : 'transparent',
+                          color: guidedMode ? 'var(--mc-listening)' : 'var(--mc-muted)',
+                        }}
+                      >
+                        <Eye className="h-3 w-3" />
+                        Guided {guidedMode ? 'ON' : 'OFF'}
+                      </button>
+                    </>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold" style={{ borderColor: '#d97706', color: '#d97706' }}>
+                      <Lock className="h-3 w-3" />
+                      Exam Mode Locked
+                    </span>
+                  )}
                 </div>
               </div>
 
-              {!isExamLocked && (
-                <select
-                  aria-label="Playback speed"
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
-                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
-                >
-                  {[0.75, 1, 1.25, 1.5, 2].map((s) => (
-                    <option key={s} value={s}>
-                      {s}x
-                    </option>
-                  ))}
-                </select>
-              )}
+              {/* Compact Audio Controls Bar */}
+              {hasAudio ? (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-touch-target="true"
+                    onClick={togglePlay}
+                    aria-label={playing ? 'Pause audio' : 'Play audio'}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-listening)' }}
+                  >
+                    {loadingAudio ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : playing ? (
+                      <Pause className="h-3.5 w-3.5" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5 translate-x-0.5" />
+                    )}
+                  </button>
 
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setMuted((m) => !m)}
-                  aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                  className="rounded-md border p-1"
-                  style={{ borderColor: 'var(--mc-border)' }}
+                  {!isExamLocked && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => seekToSec(currentTime - 10)}
+                        aria-label="Rewind 10 seconds"
+                        className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
+                        style={{ borderColor: 'var(--mc-border)' }}
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        -10s
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => seekToSec(currentTime + 10)}
+                        aria-label="Forward 10 seconds"
+                        className="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
+                        style={{ borderColor: 'var(--mc-border)' }}
+                      >
+                        +10s
+                        <RotateCw className="h-3 w-3" />
+                      </button>
+                    </>
+                  )}
+
+                  <div className="flex min-w-[140px] flex-1 flex-col gap-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                        {fmtSec(currentTime)}
+                      </span>
+                      <div className="relative flex flex-1 items-center">
+                        <div className="pointer-events-none absolute inset-x-0 h-1 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }}>
+                          <div className="h-full rounded-full" style={{ width: `${bufferedPct}%`, backgroundColor: 'color-mix(in srgb, var(--mc-listening) 32%, transparent)' }} />
+                        </div>
+                        <input
+                          type="range"
+                          aria-label="Audio seek position"
+                          disabled={isExamLocked}
+                          min={0}
+                          max={duration || part.durationSec || 1}
+                          step={0.1}
+                          value={Math.min(currentTime, duration || part.durationSec || 1)}
+                          onChange={(e) => seekToSec(Number(e.target.value))}
+                          className="relative z-10 w-full"
+                        />
+                      </div>
+                      <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                        {fmtSec(duration || part.durationSec)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {!isExamLocked && (
+                    <select
+                      aria-label="Playback speed"
+                      value={speed}
+                      onChange={(e) => setSpeed(Number(e.target.value))}
+                      className="rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
+                      style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
+                    >
+                      {[0.75, 1, 1.25, 1.5, 2].map((s) => (
+                        <option key={s} value={s}>
+                          {s}x
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setMuted((m) => !m)}
+                      aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+                      className="rounded-md border p-1"
+                      style={{ borderColor: 'var(--mc-border)' }}
+                    >
+                      {muted || volume === 0 ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    </button>
+                    <input
+                      type="range"
+                      aria-label="Volume"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={muted ? 0 : volume}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        setVolume(v);
+                        if (v > 0 && muted) setMuted(false);
+                      }}
+                      className="hidden w-14 sm:block"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="mt-2 rounded-xl border p-2.5 text-xs"
+                  style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                 >
-                  {muted || volume === 0 ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                </button>
-                <input
-                  type="range"
-                  aria-label="Volume"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={muted ? 0 : volume}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    setVolume(v);
-                    if (v > 0 && muted) setMuted(false);
-                  }}
-                  className="hidden w-14 sm:block"
-                />
-              </div>
-            </div>
-          ) : (
-            <div
-              className="mt-3 rounded-xl border p-3 text-xs"
-              style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
-            >
-              Interactive schema preview (no MP3 bound to Part {part.partNumber} in the bundled demo pack — attach authorized audio via <code>VITE_AUDIO_CDN_BASE_URL</code> or explore the Map Labeling, Multi-Select MCQ, and Silent Break transcript preview below).
-            </div>
+                  Interactive schema preview (no MP3 bound to Part {part.partNumber} in the bundled demo pack — attach authorized audio via <code>VITE_AUDIO_CDN_BASE_URL</code> or explore the Map Labeling, Multi-Select MCQ, and Silent Break transcript preview below).
+                </div>
+              )}
+            </>
           )}
 
           {autoplayBlocked && !playing && hasAudio && !audioErr && (
             <button
               type="button"
               onClick={togglePlay}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold"
+              className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
               style={{
                 borderColor: 'var(--mc-listening)',
                 backgroundColor: 'var(--mc-listening-soft)',
                 color: 'var(--mc-listening)',
               }}
             >
-              <Play className="h-3.5 w-3.5 fill-current" />
+              <Play className="h-3 w-3 fill-current" />
               Tap to start audio (browser blocked autoplay)
             </button>
           )}
 
           {audioErr && (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-600">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-600">
               <span>{audioErr}</span>
               <button
                 type="button"
@@ -798,6 +871,33 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               </button>
             </div>
           )}
+
+          {/* Centered Hide / Show Controls Pill */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-expanded={!topCompact}
+            aria-label={topCompact ? 'Expand listening controls' : 'Minimize listening controls'}
+            onClick={() => setTopCompact((c) => !c)}
+            className="absolute -bottom-3 left-1/2 z-20 inline-flex h-5 -translate-x-1/2 items-center gap-1 rounded-full border px-2.5 text-[10px] font-extrabold shadow-sm transition hover:opacity-90"
+            style={{
+              backgroundColor: 'var(--mc-surface)',
+              borderColor: 'var(--mc-border)',
+              color: 'var(--mc-listening)',
+            }}
+          >
+            {topCompact ? (
+              <>
+                <ChevronDown className="h-3 w-3" />
+                <span>More</span>
+              </>
+            ) : (
+              <>
+                <ChevronUp className="h-3 w-3" />
+                <span>Hide</span>
+              </>
+            )}
+          </button>
         </section>
 
         {/* Mobile Single-Column Tabs */}
@@ -872,7 +972,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           onPointerMove={onSplitDrag}
           onPointerUp={stopSplitDrag}
           onPointerCancel={stopSplitDrag}
-          className="mt-3 flex flex-col gap-4 overflow-x-clip md:pb-28 lg:min-h-0 lg:flex-1 lg:flex-row lg:items-stretch lg:gap-0 lg:pb-0"
+          className="mt-4 flex flex-col gap-4 overflow-x-clip md:pb-20 lg:min-h-0 lg:flex-1 lg:flex-row lg:items-stretch lg:gap-0 lg:pb-0"
         >
           {/* Transcript / Subtitles Panel (LEFT — scrolls independently) */}
           <section
@@ -1070,25 +1170,25 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
           {/* Thin overall progress bar across all parts */}
-          <div className="h-1 w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
+          <div className="h-[2px] w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
             <div
               className="h-full transition-all duration-300"
               style={{ width: `${overallPct}%`, backgroundColor: '#16a34a' }}
             />
           </div>
 
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:gap-4">
-            {/* Active part title + count */}
-            <div className="flex shrink-0 items-center justify-between gap-2 lg:flex-col lg:items-start lg:gap-0.5 lg:min-w-[82px]">
-              <span className="text-sm font-extrabold" style={{ color: 'var(--mc-listening)' }}>
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-1.5 sm:px-4 sm:py-2 lg:flex-row lg:items-center lg:gap-3">
+            {/* Active part title + count (slimmed ~30%) */}
+            <div className="flex shrink-0 items-center justify-between gap-2 lg:min-w-[72px] lg:flex-col lg:items-start lg:gap-0">
+              <span className="text-xs font-extrabold leading-tight" style={{ color: 'var(--mc-listening)' }}>
                 Part {activePartNum}
               </span>
-              <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              <span className="font-mono-num text-[10px] font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
                 {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
               </span>
             </div>
 
-            {/* Active part's exact question boxes */}
+            {/* Active part's exact question boxes (~30% shorter) */}
             <div
               className="mc-part-qgrid min-w-0 flex-1"
               style={{
@@ -1125,12 +1225,12 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     onClick={() => handlePaletteSelect(activePartNum, q.number)}
                     aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}`}
                     aria-current={isCurrent ? 'step' : undefined}
-                    className="font-mono-num flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-9"
+                    className="font-mono-num flex h-6 w-full min-w-0 items-center justify-center rounded-md border text-[11px] font-bold transition hover:opacity-90 sm:h-7"
                     style={{
                       backgroundColor: bg,
                       borderColor: border,
                       color,
-                      boxShadow: isCurrent ? '0 0 0 2px var(--mc-listening)' : undefined,
+                      boxShadow: isCurrent ? '0 0 0 1.5px var(--mc-listening)' : undefined,
                     }}
                   >
                     {q.number}
@@ -1139,8 +1239,8 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
               })}
             </div>
 
-            {/* Clean Action Controls */}
-            <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+            {/* Clean Slim Action Controls */}
+            <div className="flex flex-wrap items-center justify-end gap-1.5 lg:shrink-0">
               {!isExamLocked && (
                 <button
                   type="button"
@@ -1148,14 +1248,14 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     setDrawerMode(submitted ? 'review' : 'answer-keys');
                     setReviewOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
                   style={{
                     borderColor: 'var(--mc-listening)',
                     backgroundColor: 'var(--mc-listening-soft)',
                     color: 'var(--mc-listening)',
                   }}
                 >
-                  <KeyRound className="h-3.5 w-3.5 shrink-0" />
+                  <KeyRound className="h-3 w-3 shrink-0" />
                   <span>Answer Keys</span>
                 </button>
               )}
@@ -1164,10 +1264,10 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <button
                   type="button"
                   onClick={() => goToPart(prevPartNum)}
-                  className="inline-flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
                   style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
                 >
-                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <ArrowLeft className="h-3 w-3" />
                   <span>Part {prevPartNum}</span>
                 </button>
               )}
@@ -1176,12 +1276,12 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 <button
                   type="button"
                   onClick={() => goToPart(nextPartNum)}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
                   style={{ backgroundColor: 'var(--mc-listening)' }}
                 >
                   <span>Next · Part {nextPartNum}</span>
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/20">
+                    <ArrowRight className="h-2.5 w-2.5" strokeWidth={2.5} />
                   </span>
                 </button>
               ) : (
@@ -1196,26 +1296,26 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                         submitListening({ openReview: true });
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:opacity-90"
                     style={{ backgroundColor: 'var(--mc-listening)' }}
                   >
-                    <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
+                    <ClipboardCheck className="h-3 w-3 shrink-0" />
                     <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => submitListening({ goReading: true })}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
                     style={{ backgroundColor: 'var(--mc-reading)' }}
                   >
                     <span>Submit &amp; Go to Reading Section</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    <ArrowRight className="h-3 w-3 shrink-0" />
                   </button>
                   {submitted && (
                     <button
                       type="button"
                       onClick={() => resetAll(false)}
-                      className="rounded-full border px-3 py-2 text-xs font-bold"
+                      className="rounded-full border px-2.5 py-1 text-[11px] font-bold"
                       style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                     >
                       Reset

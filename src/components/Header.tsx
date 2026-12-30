@@ -80,7 +80,54 @@ export function Header({
   isInTest = false,
 }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [scrolledCompact, setScrolledCompact] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setScrolledCompact(false);
+  }, [activeView]);
+
+  // Collapse header chrome on scroll down (logo stays visible!); reveal again on scroll up.
+  // Uses capturing listener so it catches both window scroll and Listening/Reading split-pane scroll!
+  useEffect(() => {
+    const lastPos = new WeakMap<EventTarget, number>();
+    const onAnyScroll = (e: Event) => {
+      const target = e.target;
+      let curr = 0;
+      let key: EventTarget;
+
+      if (target === document || target === window || !target) {
+        curr = window.scrollY || document.documentElement.scrollTop || 0;
+        key = document;
+      } else if (target instanceof HTMLElement) {
+        const label = target.getAttribute('aria-label') ?? '';
+        const isMainScroller =
+          label === 'Listening questions' ||
+          label === 'Reading questions' ||
+          target.tagName === 'ARTICLE';
+        if (!isMainScroller || target.scrollHeight <= target.clientHeight + 80) return;
+        curr = target.scrollTop;
+        key = target;
+      } else {
+        return;
+      }
+
+      const prev = lastPos.get(key) ?? curr;
+      const delta = curr - prev;
+      lastPos.set(key, curr);
+
+      if (curr <= 24) {
+        setScrolledCompact(false);
+      } else if (delta > 8 && curr > 52) {
+        setScrolledCompact(true);
+      } else if (delta < -8) {
+        setScrolledCompact(false);
+      }
+    };
+
+    document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', onAnyScroll, { capture: true });
+  }, []);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -94,40 +141,75 @@ export function Header({
     }
   }, [settingsOpen]);
 
+  const compact = scrolledCompact && !settingsOpen;
+
   return (
     <header
-      className="sticky top-0 z-40 border-b px-2.5 backdrop-blur-md sm:px-5"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
-        borderColor: 'var(--mc-border)',
+      onMouseEnter={() => {
+        if (scrolledCompact) setScrolledCompact(false);
       }}
+      data-header-compact={compact ? 'true' : 'false'}
+      className={`sticky top-0 z-40 px-2.5 transition-all duration-200 sm:px-5 ${
+        compact ? 'border-b border-transparent bg-transparent pointer-events-none' : 'border-b backdrop-blur-md'
+      }`}
+      style={
+        compact
+          ? undefined
+          : {
+              backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
+              borderColor: 'var(--mc-border)',
+            }
+      }
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 transition-all duration-200 ${
+          compact ? 'h-10' : 'h-14'
+        }`}
+      >
         <button
           type="button"
-          onClick={() => onNavigate('home')}
-          className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 text-left transition hover:opacity-90"
+          onClick={() => {
+            setScrolledCompact(false);
+            onNavigate('home');
+          }}
+          className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-xl px-1.5 py-1 text-left transition-all duration-200 hover:opacity-90 ${
+            compact ? 'border shadow-md backdrop-blur-md' : ''
+          }`}
+          style={
+            compact
+              ? {
+                  backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
+                  borderColor: 'var(--mc-border)',
+                }
+              : undefined
+          }
         >
           <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-white shadow-sm"
+            className={`flex items-center justify-center rounded-lg text-white shadow-sm transition-all duration-200 ${
+              compact ? 'h-6 w-6' : 'h-8 w-8'
+            }`}
             style={{ backgroundColor: 'var(--mc-brand)' }}
           >
-            <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
+            <Compass className={compact ? 'h-3.5 w-3.5' : 'h-4.5 w-4.5'} strokeWidth={2.2} />
           </span>
           <span className="hidden leading-tight md:block">
-            <span className="font-display block text-base font-bold tracking-tight">
+            <span className={`font-display block font-bold tracking-tight ${compact ? 'text-xs' : 'text-base'}`}>
               {BUILD_META.appName}
             </span>
-            <span className="font-mono-num block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
-              IELTS · v{BUILD_META.version}
-            </span>
+            {!compact && (
+              <span className="font-mono-num block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
+                IELTS · v{BUILD_META.version}
+              </span>
+            )}
           </span>
         </button>
 
-        {/* Desktop Minimal Pill Nav (5 Core Views · Calm Hover) */}
+        {/* Desktop Minimal Pill Nav (5 Core Views · hides smoothly on scroll down) */}
         <nav
           aria-label="Primary"
-          className="hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 md:flex"
+          className={`hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 transition-all duration-200 md:flex ${
+            compact ? 'pointer-events-none -translate-y-2 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
+          }`}
           style={{
             backgroundColor: 'var(--mc-surface-muted)',
             borderColor: 'var(--mc-border)',
@@ -154,11 +236,19 @@ export function Header({
         </nav>
 
         {/* Mobile Compact Title Pill */}
-        <span className="font-display truncate text-base font-bold md:hidden">
+        <span
+          className={`font-display truncate text-base font-bold transition-all duration-200 md:hidden ${
+            compact ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
+          }`}
+        >
           {VIEW_TITLES[activeView] ?? BUILD_META.appName}
         </span>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div
+          className={`flex shrink-0 items-center gap-1.5 transition-all duration-200 ${
+            compact ? 'pointer-events-none -translate-y-2 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
+          }`}
+        >
           <button
             type="button"
             onClick={onOpenTypingTest}
