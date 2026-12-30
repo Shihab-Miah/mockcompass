@@ -16,6 +16,11 @@ import { handleAiEvaluate, parseApiKeys } from '../server/nimProxy.ts';
 import evalHandler, { __resetRateLimitForTests, BURST_LIMIT, MAX_BODY_BYTES } from '../api/ai-evaluate.ts';
 import { TASK1_CHART_FACTS, lookupTask1ChartFact } from '../server/data/task1ChartFacts.ts';
 import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
+import {
+  getSpeakingPaceMessage,
+  getSpeakingPacePhase,
+  getSpeakingTimingSpec,
+} from '../src/utils/speakingTiming.ts';
 
 test('clampHalfBand and roundOfficialBandAverage enforce official 0.5 IELTS increments', () => {
   assert.equal(clampHalfBand(11), 9.0);
@@ -559,4 +564,31 @@ test('parseWritingEvaluation and parseSpeakingEvaluation fall back to official m
     m
   );
   assert.equal(s.overall_band, 7.5); // (7.5+7.0+7.5+7.0)/4 = 7.25 -> 7.5
+});
+
+test('speakingTiming enforces official IELTS pacing phases and follow-up mapping', () => {
+  const p1 = getSpeakingTimingSpec(1);
+  assert.equal(p1.sweetSpotSec, 15);
+  assert.equal(p1.warnSec, 20);
+  assert.equal(p1.limitSec, 25);
+  assert.equal(getSpeakingPacePhase(0, p1), 'building');
+  assert.equal(getSpeakingPacePhase(15, p1), 'sweet');
+  assert.equal(getSpeakingPacePhase(20, p1), 'warn');
+  assert.equal(getSpeakingPacePhase(25, p1), 'wrapup');
+  assert.match(getSpeakingPaceMessage(26, p1, true), /Next Q/);
+
+  const p2 = getSpeakingTimingSpec(2);
+  assert.equal(p2.sweetSpotSec, 60);
+  assert.equal(p2.warnSec, 110);
+  assert.equal(p2.limitSec, 120);
+  assert.equal(getSpeakingPacePhase(59, p2), 'building');
+  assert.equal(getSpeakingPacePhase(60, p2), 'sweet');
+  assert.equal(getSpeakingPacePhase(110, p2), 'warn');
+  assert.equal(getSpeakingPacePhase(120, p2), 'wrapup');
+
+  const fu = getSpeakingTimingSpec(1, true);
+  assert.equal(fu.part, 3);
+  assert.equal(fu.limitSec, 55);
+  assert.equal(getSpeakingPacePhase(45, fu), 'warn');
+  assert.equal(getSpeakingPacePhase(55, fu), 'wrapup');
 });

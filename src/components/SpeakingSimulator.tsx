@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   Clock,
   GripVertical,
+  Loader2,
   Mic,
   Pause,
   Play,
@@ -24,6 +25,11 @@ import {
 } from '../utils/aiParser';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playRaceWhistle, playSoftCue, warmupAudio } from '../utils/soundCue';
+import {
+  getSpeakingPaceMessage,
+  getSpeakingPacePhase,
+  getSpeakingTimingSpec,
+} from '../utils/speakingTiming';
 import { clearSpeakingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
@@ -191,9 +197,17 @@ export function SpeakingSimulator({
   const sttRef = useRef<BrowserSpeechRecognition | null>(null);
   const sttBaseRef = useRef('');
   const sttWantedRef = useRef(false);
-  const recordedUrlRef = useRef<string | null>(null);
+  const sttActiveSlotRef = useRef('');
+  const pendingFinalizerRef = useRef<{
+    slotKey: string;
+    sr: BrowserSpeechRecognition;
+    timerId: number;
+  } | null>(null);
+  const transcriptsRef = useRef<Record<string, string>>(transcripts);
+  const recordedUrlsRef = useRef<Record<string, string>>({});
   const recordSlotKeyRef = useRef<string>('');
   const recordSecRef = useRef(0);
+  const wrapupChimedRef = useRef(false);
 
   const [recording, setRecording] = useState(false);
   const [recordPaused, setRecordPaused] = useState(false);
@@ -201,9 +215,10 @@ export function SpeakingSimulator({
   const [micLevel, setMicLevel] = useState(0);
   const [sttActive, setSttActive] = useState(false);
   const [sttNotice, setSttNotice] = useState<string | null>(null);
-  const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
-  const [recordedForKey, setRecordedForKey] = useState<string | null>(null);
+  const [finalizingSlots, setFinalizingSlots] = useState<Record<string, boolean>>({});
+  const [recordedUrlsBySlot, setRecordedUrlsBySlot] = useState<Record<string, string>>({});
   const [micError, setMicError] = useState<string | null>(null);
+  const [lastCompletedMsg, setLastCompletedMsg] = useState<string | null>(null);
 
   // Review Drawer state
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -237,8 +252,12 @@ export function SpeakingSimulator({
   }, [recordSec]);
 
   useEffect(() => {
-    recordedUrlRef.current = recordedUrl;
-  }, [recordedUrl]);
+    transcriptsRef.current = transcripts;
+  }, [transcripts]);
+
+  useEffect(() => {
+    recordedUrlsRef.current = recordedUrlsBySlot;
+  }, [recordedUrlsBySlot]);
 
   useEffect(() => {
     guidedStageRef.current = guidedStage;
@@ -290,6 +309,7 @@ export function SpeakingSimulator({
     setAudioErr(null);
     setSttNotice(null);
     setMicError(null);
+    setLastCompletedMsg(null);
     setGuidedStage('ready');
     setGuidedCountdown(3);
   }, [testId, initialPart, clearHandoffTimer, releaseWarmStream]);
@@ -311,19 +331,6 @@ export function SpeakingSimulator({
     () => (currentTranscript.trim() ? currentTranscript.trim().split(/\s+/).filter(Boolean).length : 0),
     [currentTranscript]
   );
-
-  const partCombinedTranscript = useMemo(() => {
-    if (customFollowUp) return (transcripts.fu ?? '').trim();
-    if (activePartNum === 2) return (transcripts.p2 ?? '').trim();
-    const lines: string[] = [];
-    for (const s of partSlots) {
-      const ans = (transcripts[s.key] ?? '').trim();
-      if (ans) {
-        lines.push(`Q: ${splitPromptHints(s.prompt).main}\nA: ${ans}`);
-      }
-    }
-    return lines.join('\n\n');
-  }, [customFollowUp, activePartNum, partSlots, transcripts]);
 
   const partWordCount = useMemo(() => {
     if (customFollowUp) return currentWords;
@@ -427,11 +434,67 @@ export function SpeakingSimulator({
     }
   }, []);
 
-  const stopRecognition = useCallback(() => {
-    sttWantedRef.current = false;
-    const sr = sttRef.current;
-    sttRef.current = null;
-    if (sr) {
+  const flushPendingFinalizer = useCallback(() => {
+    const pf = pendingFinalizerRef.current;
+    if (!pf) return;
+    pendingFinalizerRef.current = null;
+    window.clearTimeout(pf.timerId);
+    pf.sr.onend = null;
+    pf.sr.onerror = null;
+    pf.sr.onresult = null;
+    try {
+      pf.sr.stop();
+    } catch {
+      // Ignore already-stopped recognition
+    }
+    setFinalizingSlots((prev) => {
+      if (!prev[pf.slotKey]) return prev;
+      const next = { ...prev };
+      delete next[pf.slotKey];
+      return next;
+    });
+  }, []);
+
+  const stopRecognition = useCallback(
+    (allowBackgroundFlush = false) => {
+      sttWantedRef.current = false;
+      const sr = sttRef.current;
+      const slotKey = sttActiveSlotRef.current;
+      sttRef.current = null;
+      setSttActive(false);
+      if (!sr) return;
+
+      if (allowBackgroundFlush && slotKey) {
+        // Detach live STT so the user can move on immediately while final words finish landing!
+        flushPendingFinalizer();
+        setFinalizingSlots((prev) => ({ ...prev, [slotKey]: true }));
+        const done = () => {
+          if (pendingFinalizerRef.current?.sr === sr) {
+            window.clearTimeout(pendingFinalizerRef.current.timerId);
+            pendingFinalizerRef.current = null;
+          }
+          sr.onend = null;
+          sr.onerror = null;
+          sr.onresult = null;
+          setFinalizingSlots((prev) => {
+            if (!prev[slotKey]) return prev;
+            const next = { ...prev };
+            delete next[slotKey];
+            return next;
+          });
+        };
+        sr.onend = done;
+        sr.onerror = done;
+        const timerId = window.setTimeout(done, 2500);
+        pendingFinalizerRef.current = { slotKey, sr, timerId };
+        try {
+          sr.stop();
+        } catch {
+          done();
+        }
+        return;
+      }
+
       sr.onend = null;
       sr.onerror = null;
       sr.onresult = null;
@@ -440,27 +503,41 @@ export function SpeakingSimulator({
       } catch {
         // Ignore already-stopped recognition
       }
+    },
+    [flushPendingFinalizer]
+  );
+
+  const releaseRecordedUrls = useCallback((keys?: Iterable<string>) => {
+    if (!keys) {
+      Object.values(recordedUrlsRef.current).forEach((url) => URL.revokeObjectURL(url));
+      recordedUrlsRef.current = {};
+      setRecordedUrlsBySlot({});
+      return;
     }
-    setSttActive(false);
+    const keySet = new Set(keys);
+    setRecordedUrlsBySlot((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const k of keySet) {
+        if (next[k]) {
+          URL.revokeObjectURL(next[k]);
+          delete next[k];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
   }, []);
 
-  const releaseRecordedUrl = useCallback(() => {
-    if (recordedUrlRef.current) {
-      URL.revokeObjectURL(recordedUrlRef.current);
-      recordedUrlRef.current = null;
-    }
-    setRecordedUrl(null);
-    setRecordedForKey(null);
-  }, []);
-
-  // Safe resource cleanup on unmount (closes AudioContext, revokes blob URL, guards recorder.state)
+  // Safe resource cleanup on unmount (closes AudioContext, revokes all blob URLs, guards recorder.state)
   useEffect(() => {
     return () => {
       unlockTokenRef.current += 1;
       clearHandoffTimer();
       releaseWarmStream();
       promptAudioRef.current?.pause();
-      stopRecognition();
+      flushPendingFinalizer();
+      stopRecognition(false);
       stopAudioMeter();
       const rec = recorderRef.current;
       if (rec && rec.state !== 'inactive') {
@@ -472,12 +549,10 @@ export function SpeakingSimulator({
       }
       streamRef.current?.getTracks().forEach((tr) => tr.stop());
       streamRef.current = null;
-      if (recordedUrlRef.current) {
-        URL.revokeObjectURL(recordedUrlRef.current);
-        recordedUrlRef.current = null;
-      }
+      Object.values(recordedUrlsRef.current).forEach((url) => URL.revokeObjectURL(url));
+      recordedUrlsRef.current = {};
     };
-  }, [stopRecognition, stopAudioMeter, clearHandoffTimer, releaseWarmStream]);
+  }, [flushPendingFinalizer, stopRecognition, stopAudioMeter, clearHandoffTimer, releaseWarmStream]);
 
   // Pause examiner audio and cancel in-flight guided states when changing part
   useEffect(() => {
@@ -768,8 +843,11 @@ export function SpeakingSimulator({
       return;
     }
 
-    stopRecognition();
+    // Browsers only allow one active SpeechRecognition at a time -> flush any background finalizer cleanly first!
+    flushPendingFinalizer();
+    stopRecognition(false);
     sttBaseRef.current = seedText.trim();
+    sttActiveSlotRef.current = slotKey;
     sttWantedRef.current = true;
     setSttNotice(null);
 
@@ -886,11 +964,11 @@ export function SpeakingSimulator({
       };
       recorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
-        if (recordedUrlRef.current) URL.revokeObjectURL(recordedUrlRef.current);
         const url = URL.createObjectURL(blob);
-        recordedUrlRef.current = url;
-        setRecordedUrl(url);
-        setRecordedForKey(slotKey);
+        setRecordedUrlsBySlot((prev) => {
+          if (prev[slotKey]) URL.revokeObjectURL(prev[slotKey]);
+          return { ...prev, [slotKey]: url };
+        });
         const elapsed = Math.max(1, stoppedSecRef.current || recordSecRef.current);
         setDurations((prev) => ({ ...prev, [slotKey]: elapsed }));
         stopAudioMeter();
@@ -900,6 +978,8 @@ export function SpeakingSimulator({
 
       setRecordSec(0);
       recordSecRef.current = 0;
+      wrapupChimedRef.current = false;
+      setLastCompletedMsg(null);
       setRecordPaused(false);
       recorder.start();
       setRecording(true);
@@ -919,7 +999,7 @@ export function SpeakingSimulator({
     if (!rec) return;
     if (!recordPaused && rec.state === 'recording' && typeof rec.pause === 'function') {
       rec.pause();
-      stopRecognition();
+      stopRecognition(false);
       setRecordPaused(true);
       setMicLevel(0);
       if (guidedStageRef.current === 'recording') {
@@ -935,9 +1015,9 @@ export function SpeakingSimulator({
     }
   }
 
-  function stopRecording(enterManual = true) {
+  function stopRecording(enterManual = true, flushTranscriptInBg = true) {
     stoppedSecRef.current = Math.max(1, recordSecRef.current);
-    stopRecognition();
+    stopRecognition(flushTranscriptInBg);
     releaseWarmStream();
     const rec = recorderRef.current;
     if (rec && rec.state !== 'inactive') {
@@ -949,20 +1029,24 @@ export function SpeakingSimulator({
     }
     setRecording(false);
     setRecordPaused(false);
+    wrapupChimedRef.current = false;
     if (enterManual) {
       setGuidedStage('manual');
     }
   }
 
   function stopAndNextQuestion() {
-    stopRecording(false);
+    // Let the finished question's transcript finish finalizing in the background while jumping to the next Q!
+    stopRecording(false, true);
     if (!activeSlot || partSlots.length === 0) {
+      setLastCompletedMsg(`Part ${activePartNum} saved! Tap ${activePartNum === 3 ? 'Submit' : 'Unlock Review'} when ready.`);
       setGuidedStage('manual');
       return;
     }
     const idx = partSlots.findIndex((s) => s.key === activeSlot.key);
     const next = partSlots[idx + 1];
     if (!next) {
+      setLastCompletedMsg(`All ${partSlots.length} Part ${activePartNum} questions recorded! Tap ${activePartNum === 3 ? 'Submit' : 'Unlock Review'} below.`);
       setGuidedStage('manual');
       return;
     }
@@ -980,7 +1064,18 @@ export function SpeakingSimulator({
 
   async function runSpeakingEvaluation() {
     const evalPart = activePartNum;
-    const textToGrade = partCombinedTranscript.trim().length >= 8 ? partCombinedTranscript : currentTranscript.trim();
+    const latestTranscripts = transcriptsRef.current;
+    const textToGrade = customFollowUp
+      ? (latestTranscripts.fu ?? '').trim()
+      : activePartNum === 2
+        ? (latestTranscripts.p2 ?? '').trim()
+        : partSlots
+            .map((s) => {
+              const ans = (latestTranscripts[s.key] ?? '').trim();
+              return ans ? `Q: ${splitPromptHints(s.prompt).main}\nA: ${ans}` : '';
+            })
+            .filter(Boolean)
+            .join('\n\n') || (latestTranscripts[currentSlotKey] ?? '').trim();
     const wc = textToGrade ? textToGrade.split(/\s+/).filter(Boolean).length : 0;
 
     if (wc < 8) {
@@ -1088,21 +1183,21 @@ export function SpeakingSimulator({
       delete next[activePartNum];
       return next;
     });
-    if (recordedForKey && keysToDrop.has(recordedForKey)) {
-      releaseRecordedUrl();
-    }
+    releaseRecordedUrls(keysToDrop);
     if (activePartNum === 2) {
       setCueStage('idle');
       setCueRunning(false);
       setCueSecLeft(60);
     }
     setCustomFollowUp(null);
+    setLastCompletedMsg(null);
     setDrawerOpen(false);
     cancelGuidedToReady();
   }
 
   function clearAllSpeaking(removeHistory = false) {
-    if (recording) stopRecording(false);
+    flushPendingFinalizer();
+    if (recording) stopRecording(false, false);
     setNotes({});
     setTranscripts({});
     setDurations({});
@@ -1114,8 +1209,9 @@ export function SpeakingSimulator({
     setCueRunning(false);
     setCueSecLeft(60);
     setCustomFollowUp(null);
+    setLastCompletedMsg(null);
     setDrawerOpen(false);
-    releaseRecordedUrl();
+    releaseRecordedUrls();
     setRecordSec(0);
     cancelGuidedToReady();
     clearSpeakingCacheKeys(safeTestId);
@@ -1141,8 +1237,8 @@ export function SpeakingSimulator({
       Object.values(transcripts).some((v) => v.trim().length > 0) ||
       Object.values(notes).some((v) => v.trim().length > 0) ||
       Object.keys(aiResults).length > 0 ||
-      Boolean(recordedUrl),
-    [transcripts, notes, aiResults, recordedUrl]
+      Object.keys(recordedUrlsBySlot).length > 0,
+    [transcripts, notes, aiResults, recordedUrlsBySlot]
   );
 
   const partNums = parts.map((p) => p.partNumber);
@@ -1150,6 +1246,32 @@ export function SpeakingSimulator({
   const nextPartNum = currentIdx >= 0 && currentIdx < partNums.length - 1 ? partNums[currentIdx + 1] : null;
   const activeSlotIdx = activeSlot ? partSlots.findIndex((s) => s.key === activeSlot.key) : -1;
   const hasNextQuestion = activeSlotIdx >= 0 && activeSlotIdx < partSlots.length - 1;
+  const activeRecordedUrl = recordedUrlsBySlot[currentSlotKey] ?? null;
+  const finalizingCount = Object.keys(finalizingSlots).length;
+
+  // Official IELTS per-question / per-part pacing target -> red glow + wiggle Stop / Next Q!
+  const timingSpec = useMemo(
+    () => getSpeakingTimingSpec(activePartNum, Boolean(customFollowUp)),
+    [activePartNum, customFollowUp]
+  );
+  const pacePhase = useMemo(
+    () => getSpeakingPacePhase(recordSec, timingSpec),
+    [recordSec, timingSpec]
+  );
+  const isWrapupAlert = recording && !recordPaused && pacePhase === 'wrapup';
+  const paceMessage = useMemo(
+    () => getSpeakingPaceMessage(recordSec, timingSpec, hasNextQuestion && !customFollowUp && activePartNum !== 2),
+    [recordSec, timingSpec, hasNextQuestion, customFollowUp, activePartNum]
+  );
+
+  // Fire one gentle wrap-up chime when crossing the official IELTS target threshold
+  useEffect(() => {
+    if (!recording || recordPaused) return;
+    if (pacePhase === 'wrapup' && !wrapupChimedRef.current) {
+      wrapupChimedRef.current = true;
+      playSoftCue('tick', soundEnabled);
+    }
+  }, [recording, recordPaused, pacePhase, soundEnabled]);
 
   const cueCardTopic = activePartNum === 2 ? part?.topics[0] : null;
   const cueClosingLine =
@@ -1485,6 +1607,7 @@ export function SpeakingSimulator({
                         const { main, hints } = splitPromptHints(rawLine);
                         const isActive = activeSlot?.key === key;
                         const hasDraft = Boolean((transcripts[key] ?? '').trim());
+                        const isFinalizing = Boolean(finalizingSlots[key]);
                         const wasPlayed = Boolean(playedMap[key]);
                         const url = toPlayableAudioUrl(topic.audioKeys[iIdx] ?? '');
                         const isPlaying = Boolean(url) && playingAudioUrl === url;
@@ -1526,6 +1649,15 @@ export function SpeakingSimulator({
                                     style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-muted)' }}
                                   >
                                     {hints.join(' · ')}
+                                  </span>
+                                )}
+                                {isFinalizing && (
+                                  <span
+                                    className="ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                                    style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
+                                  >
+                                    <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                                    Transcribing…
                                   </span>
                                 )}
                               </span>
@@ -1840,8 +1972,18 @@ export function SpeakingSimulator({
             </div>
           )}
 
-          {/* Voice Recorder with Accent Selector & Pause/Resume */}
-          <div className="mc-card rounded-2xl p-4">
+          {/* Voice Recorder with Official IELTS Pacing Bar, Wrap-Up Glow & Pause/Resume */}
+          <div
+            className={`mc-card rounded-2xl p-4 transition-[border-color,box-shadow] ${isWrapupAlert ? 'mc-rec-wrapup-glow border-2' : ''}`}
+            style={
+              isWrapupAlert
+                ? {
+                    borderColor: '#dc2626',
+                    backgroundColor: 'color-mix(in srgb, #dc2626 6%, var(--mc-surface))',
+                  }
+                : undefined
+            }
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
@@ -1910,7 +2052,7 @@ export function SpeakingSimulator({
                     style={{ backgroundColor: 'var(--mc-speaking)' }}
                   >
                     <Mic className="h-4 w-4" />
-                    <span>{recordedForKey === currentSlotKey && recordedUrl ? 'Record Again' : 'Start Recording'}</span>
+                    <span>{activeRecordedUrl ? 'Record Again' : 'Start Recording'}</span>
                   </button>
                 ) : (
                   <>
@@ -1930,7 +2072,7 @@ export function SpeakingSimulator({
                     <button
                       type="button"
                       onClick={() => stopRecording(true)}
-                      className="font-mono-num inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-700 sm:text-sm"
+                      className={`font-mono-num inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-700 sm:text-sm ${isWrapupAlert && !(hasNextQuestion && !customFollowUp && activePartNum !== 2) ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
                     >
                       <Square className="h-3.5 w-3.5" />
                       <span>Stop ({fmtSec(recordSec)})</span>
@@ -1939,8 +2081,8 @@ export function SpeakingSimulator({
                       <button
                         type="button"
                         onClick={stopAndNextQuestion}
-                        className="inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
-                        style={{ backgroundColor: 'var(--mc-brand)' }}
+                        className={`inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm ${isWrapupAlert ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
+                        style={{ backgroundColor: isWrapupAlert ? '#dc2626' : 'var(--mc-brand)' }}
                       >
                         <span>Next Q</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -1951,22 +2093,112 @@ export function SpeakingSimulator({
               </div>
             </div>
 
-            {recording && !recordPaused && (
-              <p
-                aria-live="polite"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-                style={{ backgroundColor: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--mc-speaking)' }} />
-                <span>
-                  {recordSec < 8
-                    ? 'Listening… speak naturally.'
-                    : recordSec < 20
-                      ? 'Good work so far! Add a reason or example.'
-                      : 'Keep it up! Wrap up when you are ready.'}
+            {/* Official IELTS Per-Question Pacing Bar + Wrap-Up Alert */}
+            <div className="mt-3 space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span style={{ color: 'var(--mc-muted)' }}>
+                  IELTS Part {timingSpec.part} target: <span className="font-mono-num">{timingSpec.rangeLabel}</span>
                 </span>
-              </p>
-            )}
+                <span
+                  className="font-mono-num"
+                  style={{
+                    color:
+                      !recording
+                        ? 'var(--mc-muted)'
+                        : pacePhase === 'wrapup'
+                          ? '#dc2626'
+                          : pacePhase === 'warn'
+                            ? '#b45309'
+                            : pacePhase === 'sweet'
+                              ? 'var(--mc-reading)'
+                              : 'var(--mc-speaking)',
+                  }}
+                >
+                  {fmtSec(recording ? recordSec : currentRecordedSec)} / {fmtSec(timingSpec.limitSec)}
+                </span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="relative h-2 w-full overflow-hidden rounded-full"
+                style={{ backgroundColor: 'var(--mc-surface-muted)' }}
+              >
+                <div
+                  className="h-full rounded-full transition-[width,background-color] duration-300"
+                  style={{
+                    width: `${Math.min(100, ((recording ? recordSec : currentRecordedSec) / timingSpec.limitSec) * 100)}%`,
+                    backgroundColor:
+                      !recording && currentRecordedSec === 0
+                        ? 'transparent'
+                        : pacePhase === 'wrapup'
+                          ? '#dc2626'
+                          : pacePhase === 'warn'
+                            ? '#d97706'
+                            : pacePhase === 'sweet'
+                              ? 'var(--mc-reading)'
+                              : 'var(--mc-speaking)',
+                  }}
+                />
+                {/* Sweet-spot minimum marker (15s P1 / 60s P2 / 30s P3) */}
+                <span
+                  title={`Ideal minimum: ${timingSpec.sweetSpotSec}s`}
+                  className="absolute inset-y-0 w-[2px] opacity-80"
+                  style={{
+                    left: `${Math.round((timingSpec.sweetSpotSec / timingSpec.limitSec) * 100)}%`,
+                    backgroundColor: 'var(--mc-text)',
+                  }}
+                />
+              </div>
+
+              {recording && !recordPaused && (
+                <p
+                  aria-live="polite"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isWrapupAlert ? 'ring-1 ring-red-500/60' : ''}`}
+                  style={{
+                    backgroundColor:
+                      pacePhase === 'wrapup'
+                        ? 'rgba(220,38,38,0.14)'
+                        : pacePhase === 'warn'
+                          ? 'rgba(217,119,6,0.14)'
+                          : pacePhase === 'sweet'
+                            ? 'var(--mc-reading-soft)'
+                            : 'var(--mc-speaking-soft)',
+                    color:
+                      pacePhase === 'wrapup'
+                        ? '#b91c1c'
+                        : pacePhase === 'warn'
+                          ? '#92400e'
+                          : pacePhase === 'sweet'
+                            ? 'var(--mc-reading)'
+                            : 'var(--mc-speaking)',
+                  }}
+                >
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{
+                      backgroundColor:
+                        pacePhase === 'wrapup'
+                          ? '#dc2626'
+                          : pacePhase === 'warn'
+                            ? '#d97706'
+                            : pacePhase === 'sweet'
+                              ? 'var(--mc-reading)'
+                              : 'var(--mc-speaking)',
+                    }}
+                  />
+                  <span>{paceMessage}</span>
+                </p>
+              )}
+
+              {!recording && lastCompletedMsg && (
+                <p
+                  className="rounded-lg px-2.5 py-1.5 text-[11px] font-bold"
+                  style={{ backgroundColor: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' }}
+                >
+                  {lastCompletedMsg}
+                </p>
+              )}
+            </div>
 
             <p className="mt-2 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
               Audio stays local in your browser. Only transcript text &amp; speaking duration are sent for review.
@@ -1984,12 +2216,12 @@ export function SpeakingSimulator({
               </p>
             )}
 
-            {recordedUrl && recordedForKey === currentSlotKey && !recording && (
+            {activeRecordedUrl && !recording && (
               <div className="mt-3 space-y-1.5">
                 <p className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-reading)' }}>
                   Playback ({fmtSec(durations[currentSlotKey] ?? recordSec)})
                 </p>
-                <audio controls src={recordedUrl} className="w-full" />
+                <audio controls src={activeRecordedUrl} className="w-full" />
               </div>
             )}
           </div>
@@ -2185,6 +2417,15 @@ export function SpeakingSimulator({
             <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
               Part {activePartNum} of {parts.length} · {partWordCount} words
             </span>
+            {finalizingCount > 0 && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold"
+                style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
+              >
+                <Loader2 className="h-3 w-3 animate-spin" />
+                Finalizing transcript in background…
+              </span>
+            )}
             {aiLoading && (
               <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-brand)' }}>
                 Preparing review…
