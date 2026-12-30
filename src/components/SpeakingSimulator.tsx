@@ -55,7 +55,7 @@ type CueStage = 'idle' | 'prep' | 'speak' | 'done';
 type GuidedStage = 'ready' | 'countdown' | 'briefing' | 'asking' | 'paused-ask' | 'prep' | 'recording' | 'paused-rec' | 'manual';
 
 const PART2_BRIEFING_CAPTION =
-  "Alright, let's move on to Part Two. I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you begin, you have one minute to think about what you want to say, and you can jot down a few notes if you'd like. The bullet points on your card are there to guide your answer. Take a moment to look at the topic card. Your quiet one-minute preparation time starts now.";
+  "Let's move on to Part Two. I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you begin, you have one minute to think about what you want to say, and you can write down some notes if you'd like. Take a moment to look at the cue card, and your one-minute preparation time starts now.";
 
 function getPart2BriefingUrl(): string {
   try {
