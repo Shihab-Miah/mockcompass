@@ -5,12 +5,14 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Eraser,
   Eye,
   EyeOff,
   GripVertical,
   Lock,
   Maximize2,
   Minus,
+  Pencil,
   Plus,
   RotateCcw,
   X,
@@ -93,7 +95,11 @@ export function WritingWorkspace({
   const [aiResults, setAiResults] = useState<Partial<Record<1 | 2, WritingEvaluationResult>>>({});
 
   const chartSvgRef = useRef<SVGSVGElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const lastTapRef = useRef<number>(0);
   const autoTriggeredRef = useRef(false);
+  const [editPromptOpen, setEditPromptOpen] = useState(false);
+  const [confirmEraseAll, setConfirmEraseAll] = useState(false);
 
   useEffect(() => {
     setActiveTaskNum(initialTask ?? 1);
@@ -102,9 +108,18 @@ export function WritingWorkspace({
     setAiLoadingTask(null);
     setDrawerOpen(false);
     setShowSample(false);
+    setEditPromptOpen(false);
+    setConfirmEraseAll(false);
     setImgScale(100);
     autoTriggeredRef.current = false;
   }, [testId, initialTask]);
+
+  useEffect(() => {
+    if (!submitted) {
+      setEditPromptOpen(false);
+      setConfirmEraseAll(false);
+    }
+  }, [submitted, activeTaskNum]);
 
   // Auto-start timer immediately whenever entering Writing (Task 1 or Task 2) if not yet submitted
   useEffect(() => {
@@ -310,6 +325,16 @@ export function WritingWorkspace({
     }
   }
 
+  function handleUnlockForEdit() {
+    setSubmitted(false);
+    setEditPromptOpen(false);
+    setConfirmEraseAll(false);
+    setRunning(false);
+    window.requestAnimationFrame(() => {
+      textareaRef.current?.focus();
+    });
+  }
+
   function clearCurrentTask() {
     if (activeTaskNum === 1) setDraft1('');
     else setDraft2('');
@@ -340,6 +365,8 @@ export function WritingWorkspace({
     setAiLoadingTask(null);
     setDrawerOpen(false);
     setShowSample(false);
+    setEditPromptOpen(false);
+    setConfirmEraseAll(false);
     setImgScale(100);
     autoTriggeredRef.current = false;
     clearWritingCacheKeys(testId);
@@ -687,25 +714,190 @@ export function WritingWorkspace({
                 </p>
               </div>
             </div>
+            {submitted && (
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmEraseAll(false);
+                  setEditPromptOpen((v) => !v);
+                }}
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-surface-muted)',
+                  color: 'var(--mc-muted)',
+                }}
+              >
+                <Lock className="h-3 w-3" />
+                <span>Double-tap to edit</span>
+              </button>
+            )}
           </div>
 
-          <textarea
-            aria-label={`Essay editor for ${task.label}`}
-            disabled={submitted}
-            spellCheck={spellCheck}
-            autoCorrect={spellCheck ? 'on' : 'off'}
-            autoCapitalize="sentences"
-            autoComplete={spellCheck ? 'on' : 'off'}
-            value={currentText}
-            onChange={(e) => setCurrentText(e.target.value)}
-            placeholder="Begin writing your response here…"
-            className="min-h-[380px] w-full flex-1 resize-y rounded-xl border p-4 text-sm leading-relaxed"
-            style={{
-              borderColor: 'var(--mc-border)',
-              backgroundColor: 'var(--mc-bg)',
-              color: 'var(--mc-text)',
-            }}
-          />
+          <div className="relative flex flex-1 flex-col">
+            <textarea
+              ref={textareaRef}
+              aria-label={`Essay editor for ${task.label}`}
+              readOnly={submitted}
+              spellCheck={spellCheck}
+              autoCorrect={spellCheck ? 'on' : 'off'}
+              autoCapitalize="sentences"
+              autoComplete={spellCheck ? 'on' : 'off'}
+              value={currentText}
+              onChange={(e) => {
+                if (!submitted) setCurrentText(e.target.value);
+              }}
+              onClick={() => {
+                if (submitted) {
+                  setEditPromptOpen(true);
+                }
+              }}
+              onDoubleClick={() => {
+                if (submitted) handleUnlockForEdit();
+              }}
+              onTouchEnd={() => {
+                if (!submitted) return;
+                const now = Date.now();
+                if (now - lastTapRef.current < 380) {
+                  lastTapRef.current = 0;
+                  handleUnlockForEdit();
+                } else {
+                  lastTapRef.current = now;
+                  setEditPromptOpen(true);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (!submitted) return;
+                if (e.key === 'Escape') {
+                  setEditPromptOpen(false);
+                  setConfirmEraseAll(false);
+                  return;
+                }
+                const isNav =
+                  e.key.startsWith('Arrow') ||
+                  e.key === 'Tab' ||
+                  e.key === 'Shift' ||
+                  e.key === 'Control' ||
+                  e.key === 'Alt' ||
+                  e.key === 'Meta' ||
+                  ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'a'));
+                if (!isNav) {
+                  setEditPromptOpen(true);
+                }
+              }}
+              placeholder="Begin writing your response here…"
+              className={`min-h-[380px] w-full flex-1 resize-y rounded-xl border p-4 text-sm leading-relaxed transition ${
+                submitted ? 'cursor-pointer opacity-95' : ''
+              }`}
+              style={{
+                borderColor: submitted && editPromptOpen ? 'var(--mc-brand)' : 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-text)',
+              }}
+            />
+
+            {submitted && editPromptOpen && (
+              <div
+                role="dialog"
+                aria-label="Unlock essay to edit or erase"
+                className="mc-sheet absolute left-1/2 top-4 z-20 w-[min(92%,360px)] -translate-x-1/2 rounded-2xl border p-3.5 shadow-2xl"
+                style={{
+                  backgroundColor: 'var(--mc-surface)',
+                  borderColor: 'var(--mc-brand)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2">
+                    <span
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                      style={{ backgroundColor: 'var(--mc-brand-soft)', color: 'var(--mc-brand)' }}
+                    >
+                      <Lock className="h-3.5 w-3.5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-extrabold">Essay locked after review</p>
+                      <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--mc-muted)' }}>
+                        Double-tap the text to edit, or erase content to start fresh.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Dismiss edit prompt"
+                    onClick={() => {
+                      setEditPromptOpen(false);
+                      setConfirmEraseAll(false);
+                    }}
+                    className="rounded-lg p-1 transition hover:opacity-75"
+                    style={{ color: 'var(--mc-muted)' }}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                {!confirmEraseAll ? (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleUnlockForEdit}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                      style={{ backgroundColor: 'var(--mc-brand)' }}
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span>Edit essay</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmEraseAll(true)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:opacity-90 dark:text-rose-300"
+                    >
+                      <Eraser className="h-3.5 w-3.5" />
+                      <span>Erase all</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-3 space-y-2 border-t pt-2.5" style={{ borderColor: 'var(--mc-border)' }}>
+                    <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                      Clear saved draft and review?
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearCurrentTask();
+                          setEditPromptOpen(false);
+                          setConfirmEraseAll(false);
+                          window.requestAnimationFrame(() => textareaRef.current?.focus());
+                        }}
+                        className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:bg-rose-700"
+                      >
+                        Erase Task {activeTaskNum}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearAllWriting(false);
+                          window.requestAnimationFrame(() => textareaRef.current?.focus());
+                        }}
+                        className="rounded-lg border border-rose-500/50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-500/10 dark:text-rose-300"
+                      >
+                        Erase both
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmEraseAll(false)}
+                        className="ml-auto rounded-lg border px-2.5 py-1 text-[11px] font-semibold"
+                        style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
