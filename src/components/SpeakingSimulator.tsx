@@ -23,11 +23,12 @@ import {
   type SuggestedVocabItem,
 } from '../utils/aiParser';
 import type { AttemptRecord } from '../utils/historyStore';
-import { playSoftCue } from '../utils/soundCue';
+import { playRaceWhistle, playSoftCue, warmupAudio } from '../utils/soundCue';
 import { clearSpeakingCacheKeys } from '../utils/testCache';
 import { AiExaminerDrawer } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { Mascot } from './Mascot';
+import { RacingFlags } from './RacingFlags';
 
 interface SpeakingSimulatorProps {
   parts: NormalizedSpeakingPart[];
@@ -44,6 +45,7 @@ interface SpeakingSimulatorProps {
 }
 
 type CueStage = 'idle' | 'prep' | 'speak' | 'done';
+type GuidedStage = 'ready' | 'countdown' | 'asking' | 'paused-ask' | 'prep' | 'recording' | 'paused-rec' | 'manual';
 type SttLang = 'en-GB' | 'en-IN' | 'en-US' | 'en-AU';
 
 interface BrowserSpeechRecognition {
@@ -157,7 +159,24 @@ export function SpeakingSimulator({
   // Examiner prompt audio
   const promptAudioRef = useRef<HTMLAudioElement>(null);
   const [playingAudioUrl, setPlayingAudioUrl] = useState<string | null>(null);
+  const [audioTime, setAudioTime] = useState(0);
+  const [audioDur, setAudioDur] = useState(0);
   const [audioErr, setAudioErr] = useState<string | null>(null);
+
+  // Guided Flags + Resume flow (Typing Skill style 3-2-1 blur + whistle -> question audio -> auto mic)
+  const [guidedStage, setGuidedStage] = useState<GuidedStage>('ready');
+  const [guidedCountdown, setGuidedCountdown] = useState(3);
+  const guidedStageRef = useRef<GuidedStage>('ready');
+  const whistlePlayedRef = useRef(false);
+  const unlockTokenRef = useRef(0);
+  const micWarmTokenRef = useRef(0);
+  const warmStreamRef = useRef<MediaStream | null>(null);
+  const handoffTimerRef = useRef<number | null>(null);
+  const autoMicOnPrepEndRef = useRef(false);
+  const stoppedSecRef = useRef(0);
+  const activePartNumRef = useRef<1 | 2 | 3>(activePartNum);
+  const activeSlotUrlRef = useRef('');
+  const recordingRef = useRef(false);
 
   // Split drag refs
   const splitContainerRef = useRef<HTMLDivElement>(null);
@@ -221,8 +240,43 @@ export function SpeakingSimulator({
     recordedUrlRef.current = recordedUrl;
   }, [recordedUrl]);
 
+  useEffect(() => {
+    guidedStageRef.current = guidedStage;
+  }, [guidedStage]);
+
+  useEffect(() => {
+    activePartNumRef.current = activePartNum;
+  }, [activePartNum]);
+
+  useEffect(() => {
+    activeSlotUrlRef.current = activeSlot?.audioUrl ?? '';
+  }, [activeSlot]);
+
+  useEffect(() => {
+    recordingRef.current = recording;
+  }, [recording]);
+
+  const releaseWarmStream = useCallback(() => {
+    micWarmTokenRef.current += 1;
+    if (warmStreamRef.current) {
+      warmStreamRef.current.getTracks().forEach((tr) => tr.stop());
+      warmStreamRef.current = null;
+    }
+  }, []);
+
+  const clearHandoffTimer = useCallback(() => {
+    if (handoffTimerRef.current !== null) {
+      window.clearTimeout(handoffTimerRef.current);
+      handoffTimerRef.current = null;
+    }
+  }, []);
+
   // Reset transient UI state when switching tests
   useEffect(() => {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    releaseWarmStream();
+    autoMicOnPrepEndRef.current = false;
     setActivePartNum(initialPart ?? 1);
     setCustomFollowUp(null);
     setAiErrors({});
@@ -231,10 +285,14 @@ export function SpeakingSimulator({
     setCueStage('idle');
     setCueRunning(false);
     setCueSecLeft(60);
+    setAudioTime(0);
+    setAudioDur(0);
     setAudioErr(null);
     setSttNotice(null);
     setMicError(null);
-  }, [testId, initialPart]);
+    setGuidedStage('ready');
+    setGuidedCountdown(3);
+  }, [testId, initialPart, clearHandoffTimer, releaseWarmStream]);
 
   // Ensure active question slot matches active part
   useEffect(() => {
@@ -333,11 +391,20 @@ export function SpeakingSimulator({
       playSoftCue('tick', soundEnabled);
       setCueStage('speak');
       setCueSecLeft(120);
+      if (autoMicOnPrepEndRef.current && !recordingRef.current) {
+        autoMicOnPrepEndRef.current = false;
+        setGuidedStage('recording');
+        void startRecording(true);
+      }
     } else if (cueStage === 'speak') {
       playSoftCue('timer-end', soundEnabled);
       setCueStage('done');
       setCueRunning(false);
+      if (recordingRef.current) {
+        stopRecording(true);
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cueRunning, cueSecLeft, cueStage, soundEnabled]);
 
   // Recording elapsed timer (pauses cleanly when recorder is paused)
@@ -389,6 +456,9 @@ export function SpeakingSimulator({
   // Safe resource cleanup on unmount (closes AudioContext, revokes blob URL, guards recorder.state)
   useEffect(() => {
     return () => {
+      unlockTokenRef.current += 1;
+      clearHandoffTimer();
+      releaseWarmStream();
       promptAudioRef.current?.pause();
       stopRecognition();
       stopAudioMeter();
@@ -407,14 +477,84 @@ export function SpeakingSimulator({
         recordedUrlRef.current = null;
       }
     };
-  }, [stopRecognition, stopAudioMeter]);
+  }, [stopRecognition, stopAudioMeter, clearHandoffTimer, releaseWarmStream]);
 
-  // Pause examiner audio when changing part
+  // Pause examiner audio and cancel in-flight guided states when changing part
   useEffect(() => {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
     promptAudioRef.current?.pause();
     setPlayingAudioUrl(null);
+    setAudioTime(0);
+    setAudioDur(0);
     setAudioErr(null);
+    releaseWarmStream();
+    if (recordingRef.current) {
+      stopRecording(true);
+    } else if (guidedStageRef.current !== 'manual') {
+      setGuidedStage('ready');
+    }
+    autoMicOnPrepEndRef.current = false;
+    setCueRunning(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activePartNum]);
+
+  // 3 → 2 (checkered flags wave + whistle) → 1 → start question audio (or Part 2 prep) → auto mic!
+  useEffect(() => {
+    if (guidedStage !== 'countdown') return;
+
+    if (guidedCountdown === 2 && !whistlePlayedRef.current) {
+      whistlePlayedRef.current = true;
+      playRaceWhistle(soundEnabled);
+    }
+
+    if (guidedCountdown <= 0) {
+      const url = activeSlotUrlRef.current;
+      if (activePartNumRef.current === 2 && !customFollowUp) {
+        autoMicOnPrepEndRef.current = true;
+        setCueStage('prep');
+        setCueSecLeft(60);
+        setCueRunning(true);
+        setGuidedStage('prep');
+        return;
+      }
+      if (!url) {
+        setGuidedStage('recording');
+        void startRecording(true);
+        return;
+      }
+      const el = promptAudioRef.current;
+      if (!el) {
+        setGuidedStage('recording');
+        void startRecording(true);
+        return;
+      }
+      setAudioErr(null);
+      setAudioTime(0);
+      if (el.src !== url) el.src = url;
+      el.muted = false;
+      el.currentTime = 0;
+      el.playbackRate = audioSpeed;
+      setGuidedStage('asking');
+      el.play()
+        .then(() => {
+          setPlayingAudioUrl(url);
+          if (activeSlot?.key) {
+            setPlayedMap((prev) => ({ ...prev, [activeSlot.key]: true }));
+          }
+        })
+        .catch(() => {
+          setAudioErr('Examiner audio could not auto-play here. Tap Start Mic Now or retry audio.');
+        });
+      return;
+    }
+
+    const id = window.setTimeout(() => {
+      setGuidedCountdown((c) => Math.max(0, c - 1));
+    }, 1000);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guidedStage, guidedCountdown, soundEnabled, customFollowUp, audioSpeed, activeSlot]);
 
   function startSplitDrag(e: React.PointerEvent) {
     e.preventDefault();
@@ -466,15 +606,154 @@ export function SpeakingSimulator({
       .catch(() => setAudioErr('Could not play examiner prompt audio. Tap again to retry.'));
   }
 
+  function selectQuestionSlot(key: string) {
+    if (key === activeSlot?.key && guidedStage !== 'manual') return;
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioTime(0);
+    setAudioDur(0);
+    setAudioErr(null);
+    if (recordingRef.current) {
+      stopRecording(guidedStageRef.current === 'manual');
+    }
+    releaseWarmStream();
+    setActiveQKey(key);
+    if (guidedStageRef.current !== 'manual') {
+      setGuidedStage('ready');
+    }
+  }
+
   function handleNextQuestion(autoPlay = false) {
     if (!activeSlot || partSlots.length === 0) return;
     const idx = partSlots.findIndex((s) => s.key === activeSlot.key);
     const next = partSlots[idx + 1];
     if (!next) return;
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioTime(0);
+    setAudioDur(0);
     setActiveQKey(next.key);
     if (autoPlay && next.audioUrl) {
       window.setTimeout(() => toggleExaminerAudio(next.audioUrl, next.key), 80);
+    } else if (guidedStageRef.current !== 'manual') {
+      releaseWarmStream();
+      setGuidedStage('ready');
     }
+  }
+
+  function handleResumeGuided() {
+    warmupAudio(soundEnabled);
+    setAudioErr(null);
+    setMicError(null);
+
+    if (guidedStage === 'paused-ask') {
+      const el = promptAudioRef.current;
+      if (el && activeSlot?.audioUrl) {
+        el.muted = false;
+        setGuidedStage('asking');
+        el.play()
+          .then(() => setPlayingAudioUrl(activeSlot.audioUrl))
+          .catch(() => setAudioErr('Could not resume examiner audio. Tap Start Mic Now below.'));
+      } else {
+        setGuidedStage('recording');
+        void startRecording(true);
+      }
+      return;
+    }
+
+    if (guidedStage === 'paused-rec') {
+      togglePauseRecording();
+      return;
+    }
+
+    // Fresh guided start: pre-unlock <audio> & warm microphone permission inside user gesture!
+    const token = (unlockTokenRef.current += 1);
+    const el = promptAudioRef.current;
+    const targetUrl = activePartNum === 2 && !customFollowUp ? '' : activeSlot?.audioUrl ?? '';
+    if (el && targetUrl) {
+      if (el.src !== targetUrl) el.src = targetUrl;
+      el.muted = true;
+      el.play()
+        .then(() => {
+          if (unlockTokenRef.current === token && guidedStageRef.current === 'countdown') {
+            el.pause();
+            el.currentTime = 0;
+          }
+          el.muted = false;
+        })
+        .catch(() => {
+          el.muted = false;
+        });
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia && !warmStreamRef.current && !recordingRef.current) {
+      const warmTok = (micWarmTokenRef.current += 1);
+      navigator.mediaDevices
+        .getUserMedia({ audio: true })
+        .then((stream) => {
+          if (
+            micWarmTokenRef.current !== warmTok ||
+            guidedStageRef.current === 'ready' ||
+            guidedStageRef.current === 'manual'
+          ) {
+            stream.getTracks().forEach((tr) => tr.stop());
+            return;
+          }
+          warmStreamRef.current = stream;
+        })
+        .catch(() => {
+          // Graceful fallback handled cleanly when startRecording triggers
+        });
+    }
+
+    whistlePlayedRef.current = false;
+    setGuidedCountdown(3);
+    setGuidedStage('countdown');
+  }
+
+  function cancelGuidedToReady() {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    releaseWarmStream();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioErr(null);
+    if (activePartNum === 2) {
+      autoMicOnPrepEndRef.current = false;
+      setCueRunning(false);
+    }
+    setGuidedStage('ready');
+  }
+
+  function skipToMicNow() {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioErr(null);
+    if (activePartNum === 2 && !customFollowUp) {
+      autoMicOnPrepEndRef.current = false;
+      setCueStage('speak');
+      setCueSecLeft(120);
+      setCueRunning(true);
+    }
+    setGuidedStage('recording');
+    void startRecording(true);
+  }
+
+  function switchToManualMode() {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    releaseWarmStream();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioErr(null);
+    autoMicOnPrepEndRef.current = false;
+    setGuidedStage('manual');
   }
 
   function startSpeechRecognition(slotKey: string, seedText: string) {
@@ -550,19 +829,25 @@ export function SpeakingSimulator({
     }
   }
 
-  async function startRecording() {
+  async function startRecording(useWarmStream = false) {
     setMicError(null);
     setSttNotice(null);
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      releaseWarmStream();
       setMicError('Microphone recording is unavailable in this browser. Type or paste your spoken answer below for review.');
+      setGuidedStage('manual');
       return;
     }
 
     const slotKey = currentSlotKey;
     recordSlotKeyRef.current = slotKey;
+    stoppedSecRef.current = 0;
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const candidate = useWarmStream ? warmStreamRef.current : null;
+      warmStreamRef.current = null;
+      const warmIsLive = candidate && candidate.getTracks().some((t) => t.readyState === 'live');
+      const stream = warmIsLive ? candidate : await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       chunksRef.current = [];
       const mimeType = MediaRecorder.isTypeSupported('audio/webm')
@@ -606,7 +891,7 @@ export function SpeakingSimulator({
         recordedUrlRef.current = url;
         setRecordedUrl(url);
         setRecordedForKey(slotKey);
-        const elapsed = Math.max(1, recordSecRef.current);
+        const elapsed = Math.max(1, stoppedSecRef.current || recordSecRef.current);
         setDurations((prev) => ({ ...prev, [slotKey]: elapsed }));
         stopAudioMeter();
         stream.getTracks().forEach((t) => t.stop());
@@ -618,9 +903,14 @@ export function SpeakingSimulator({
       setRecordPaused(false);
       recorder.start();
       setRecording(true);
+      if (guidedStageRef.current !== 'manual') {
+        setGuidedStage('recording');
+      }
     } catch {
+      releaseWarmStream();
       stopAudioMeter();
       setMicError('Microphone permission denied or unavailable. You can still type or paste your spoken answer below for instant feedback.');
+      setGuidedStage('manual');
     }
   }
 
@@ -632,15 +922,23 @@ export function SpeakingSimulator({
       stopRecognition();
       setRecordPaused(true);
       setMicLevel(0);
+      if (guidedStageRef.current === 'recording') {
+        setGuidedStage('paused-rec');
+      }
     } else if (recordPaused && rec.state === 'paused' && typeof rec.resume === 'function') {
       rec.resume();
       setRecordPaused(false);
+      if (guidedStageRef.current === 'paused-rec') {
+        setGuidedStage('recording');
+      }
       startSpeechRecognition(recordSlotKeyRef.current, transcripts[recordSlotKeyRef.current] ?? '');
     }
   }
 
-  function stopRecording() {
+  function stopRecording(enterManual = true) {
+    stoppedSecRef.current = Math.max(1, recordSecRef.current);
     stopRecognition();
+    releaseWarmStream();
     const rec = recorderRef.current;
     if (rec && rec.state !== 'inactive') {
       try {
@@ -651,6 +949,33 @@ export function SpeakingSimulator({
     }
     setRecording(false);
     setRecordPaused(false);
+    if (enterManual) {
+      setGuidedStage('manual');
+    }
+  }
+
+  function stopAndNextQuestion() {
+    stopRecording(false);
+    if (!activeSlot || partSlots.length === 0) {
+      setGuidedStage('manual');
+      return;
+    }
+    const idx = partSlots.findIndex((s) => s.key === activeSlot.key);
+    const next = partSlots[idx + 1];
+    if (!next) {
+      setGuidedStage('manual');
+      return;
+    }
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    setActiveQKey(next.key);
+    if (autoPlayNext) {
+      whistlePlayedRef.current = false;
+      setGuidedCountdown(3);
+      setGuidedStage('countdown');
+    } else {
+      setGuidedStage('ready');
+    }
   }
 
   async function runSpeakingEvaluation() {
@@ -773,10 +1098,11 @@ export function SpeakingSimulator({
     }
     setCustomFollowUp(null);
     setDrawerOpen(false);
+    cancelGuidedToReady();
   }
 
   function clearAllSpeaking(removeHistory = false) {
-    if (recording) stopRecording();
+    if (recording) stopRecording(false);
     setNotes({});
     setTranscripts({});
     setDurations({});
@@ -791,6 +1117,7 @@ export function SpeakingSimulator({
     setDrawerOpen(false);
     releaseRecordedUrl();
     setRecordSec(0);
+    cancelGuidedToReady();
     clearSpeakingCacheKeys(safeTestId);
     if (removeHistory) onClearHistory?.();
   }
@@ -843,15 +1170,35 @@ export function SpeakingSimulator({
     <div className={`mx-auto max-w-[1440px] px-4 py-4 sm:px-6 md:pb-20 ${isDragging ? 'select-none' : ''}`}>
       <audio
         ref={promptAudioRef}
+        onLoadedMetadata={(e) => {
+          const d = e.currentTarget.duration;
+          setAudioDur(Number.isFinite(d) && d > 0 ? d : 0);
+        }}
+        onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime || 0)}
         onEnded={() => {
           setPlayingAudioUrl(null);
+          if (guidedStageRef.current === 'asking') {
+            clearHandoffTimer();
+            handoffTimerRef.current = window.setTimeout(() => {
+              handoffTimerRef.current = null;
+              if (guidedStageRef.current !== 'asking') return;
+              playSoftCue('tick', soundEnabled);
+              setGuidedStage('recording');
+              void startRecording(true);
+            }, 280);
+            return;
+          }
           if (autoPlayNext && hasNextQuestion && activeSlot) {
             handleNextQuestion(true);
           }
         }}
         onError={() => {
           setPlayingAudioUrl(null);
-          setAudioErr('Examiner audio could not be loaded. Tap retry once online.');
+          setAudioErr(
+            guidedStageRef.current === 'asking'
+              ? 'Examiner audio could not load. Tap Start Mic Now to answer right away.'
+              : 'Examiner audio could not be loaded. Tap retry once online.'
+          );
         }}
       />
 
@@ -1145,7 +1492,7 @@ export function SpeakingSimulator({
                         return (
                           <li
                             key={key}
-                            onClick={() => setActiveQKey(key)}
+                            onClick={() => selectQuestionSlot(key)}
                             className="flex cursor-pointer items-start justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition hover:opacity-95 sm:text-sm"
                             style={{
                               borderColor: isActive ? 'var(--mc-speaking)' : hasDraft ? 'var(--mc-reading)' : 'var(--mc-border)',
@@ -1188,8 +1535,10 @@ export function SpeakingSimulator({
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  setActiveQKey(key);
-                                  toggleExaminerAudio(url, key);
+                                  selectQuestionSlot(key);
+                                  if (guidedStageRef.current === 'manual') {
+                                    toggleExaminerAudio(url, key);
+                                  }
                                 }}
                                 aria-label={isPlaying ? 'Pause question audio' : 'Play question audio'}
                                 className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold text-white"
@@ -1253,8 +1602,160 @@ export function SpeakingSimulator({
           </span>
         </div>
 
-        {/* RIGHT COLUMN: Cue Timer (P2) + Recorder + Active Transcript */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
+        {/* RIGHT COLUMN: Typing-Skill-style Blurred Flags + Resume Gate -> Question Audio -> Auto Mic */}
+        <div className="relative flex min-w-0 flex-1 flex-col gap-4">
+          {guidedStage === 'asking' && (
+            <div
+              className="mc-card rounded-2xl border-2 p-4"
+              style={{ borderColor: 'var(--mc-speaking)', backgroundColor: 'var(--mc-speaking-soft)' }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                    style={{ backgroundColor: 'var(--mc-speaking)', color: '#fff' }}
+                  >
+                    <span className="flex h-4 items-end gap-0.5">
+                      {[0, 120, 240, 80].map((delay, i) => (
+                        <span
+                          key={i}
+                          className="mc-voice-bar block h-4 w-1 rounded-full bg-white"
+                          style={{ animationDelay: `${delay}ms` }}
+                        />
+                      ))}
+                    </span>
+                  </span>
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+                      Examiner speaking…
+                    </p>
+                    <p className="text-xs font-semibold" style={{ color: 'var(--mc-text)' }}>
+                      Listen carefully — your mic starts automatically when finished.
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className="font-mono-num rounded-lg px-2.5 py-1 text-xs font-extrabold"
+                  style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-speaking)' }}
+                >
+                  {fmtSec(audioTime)}{audioDur > 0 ? ` / ${fmtSec(audioDur)}` : ''}
+                </span>
+              </div>
+
+              {audioErr && (
+                <p className="mt-2.5 rounded-lg bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-200">
+                  {audioErr}
+                </p>
+              )}
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    promptAudioRef.current?.pause();
+                    setPlayingAudioUrl(null);
+                    setGuidedStage('paused-ask');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition hover:opacity-90"
+                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+                >
+                  <Pause className="h-3.5 w-3.5" />
+                  <span>Pause</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={skipToMicNow}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-speaking)' }}
+                >
+                  <Mic className="h-3.5 w-3.5" />
+                  <span>Start Mic Now</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={cancelGuidedToReady}
+                  className="ml-auto text-xs font-bold underline"
+                  style={{ color: 'var(--mc-muted)' }}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {guidedStage === 'prep' && activePartNum === 2 && !customFollowUp && (
+            <div
+              className="mc-card flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border-2 px-4 py-3"
+              style={{ borderColor: 'var(--mc-speaking)', backgroundColor: 'var(--mc-speaking-soft)' }}
+            >
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+                  1-Min Prep Active
+                </p>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-text)' }}>
+                  Jot notes on the left — your mic opens automatically at 0:00.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={skipToMicNow}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                style={{ backgroundColor: 'var(--mc-speaking)' }}
+              >
+                <Mic className="h-3.5 w-3.5" />
+                <span>Skip Prep → Speak Now</span>
+              </button>
+            </div>
+          )}
+
+          {guidedStage === 'paused-rec' && (
+            <div
+              className="mc-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3"
+              style={{ borderColor: 'var(--mc-brand)', backgroundColor: 'var(--mc-brand-soft)' }}
+            >
+              <div className="flex items-center gap-2.5">
+                <RacingFlags waving={false} size="sm" />
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+                    Recording Paused · {fmtSec(recordSec)}
+                  </p>
+                  <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-text)' }}>
+                    Tap Resume to keep answering, or Stop to save.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResumeGuided}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--mc-brand)' }}
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  <span>Resume</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stopRecording(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold"
+                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+                >
+                  <Square className="h-3 w-3" />
+                  <span>Stop</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div
+            className={`flex min-w-0 flex-1 flex-col gap-4 ${
+              guidedStage === 'ready' || guidedStage === 'countdown' || guidedStage === 'paused-ask'
+                ? 'pointer-events-none select-none opacity-45 blur-[7px]'
+                : ''
+            }`}
+            aria-hidden={guidedStage === 'ready' || guidedStage === 'countdown' || guidedStage === 'paused-ask'}
+          >
           {activePartNum === 2 && !customFollowUp && (
             <div className="mc-card rounded-2xl p-4" style={{ borderColor: 'var(--mc-speaking)' }}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1342,9 +1843,29 @@ export function SpeakingSimulator({
           {/* Voice Recorder with Accent Selector & Pause/Resume */}
           <div className="mc-card rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
-                Voice Recorder
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+                  Voice Recorder
+                </p>
+                {guidedStage === 'manual' && !recording && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      releaseWarmStream();
+                      setGuidedStage('ready');
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition hover:opacity-85"
+                    style={{
+                      borderColor: 'var(--mc-speaking)',
+                      backgroundColor: 'var(--mc-speaking-soft)',
+                      color: 'var(--mc-speaking)',
+                    }}
+                  >
+                    <Play className="h-2.5 w-2.5" />
+                    <span>Guided Start</span>
+                  </button>
+                )}
+              </div>
               <div className="flex items-center gap-1" role="group" aria-label="Speech recognition accent">
                 {STT_LANG_OPTIONS.map((opt) => {
                   const active = sttLang === opt.code;
@@ -1384,7 +1905,7 @@ export function SpeakingSimulator({
                 {!recording ? (
                   <button
                     type="button"
-                    onClick={startRecording}
+                    onClick={() => void startRecording(false)}
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
                     style={{ backgroundColor: 'var(--mc-speaking)' }}
                   >
@@ -1408,16 +1929,44 @@ export function SpeakingSimulator({
                     </button>
                     <button
                       type="button"
-                      onClick={stopRecording}
+                      onClick={() => stopRecording(true)}
                       className="font-mono-num inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-700 sm:text-sm"
                     >
                       <Square className="h-3.5 w-3.5" />
                       <span>Stop ({fmtSec(recordSec)})</span>
                     </button>
+                    {hasNextQuestion && !customFollowUp && activePartNum !== 2 && (
+                      <button
+                        type="button"
+                        onClick={stopAndNextQuestion}
+                        className="inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
+                        style={{ backgroundColor: 'var(--mc-brand)' }}
+                      >
+                        <span>Next Q</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </>
                 )}
               </div>
             </div>
+
+            {recording && !recordPaused && (
+              <p
+                aria-live="polite"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                style={{ backgroundColor: 'var(--mc-speaking-soft)', color: 'var(--mc-speaking)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--mc-speaking)' }} />
+                <span>
+                  {recordSec < 8
+                    ? 'Listening… speak naturally.'
+                    : recordSec < 20
+                      ? 'Good work so far! Add a reason or example.'
+                      : 'Keep it up! Wrap up when you are ready.'}
+                </span>
+              </p>
+            )}
 
             <p className="mt-2 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
               Audio stays local in your browser. Only transcript text &amp; speaking duration are sent for review.
@@ -1498,6 +2047,126 @@ export function SpeakingSimulator({
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
             />
           </div>
+          </div>
+
+          {/* Typing-Skill-style Blurred Racing Flags + Resume Overlay */}
+          {(guidedStage === 'ready' || guidedStage === 'countdown' || guidedStage === 'paused-ask') && (
+            <div
+              aria-live="polite"
+              className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl p-4 sm:p-6"
+              style={{ backgroundColor: 'color-mix(in srgb, var(--mc-surface) 58%, transparent)', backdropFilter: 'blur(2px)' }}
+            >
+              <div
+                className="mc-sheet flex w-full max-w-sm flex-col items-center gap-2.5 rounded-2xl border-2 px-5 py-6 text-center shadow-xl sm:px-7"
+                style={{
+                  borderColor: 'color-mix(in srgb, var(--mc-speaking) 45%, var(--mc-border))',
+                  backgroundColor: 'var(--mc-surface)',
+                }}
+              >
+                <RacingFlags waving={guidedStage === 'countdown'} size="lg" />
+
+                {guidedStage === 'countdown' ? (
+                  <>
+                    <span
+                      className="font-mono-num text-5xl font-extrabold leading-none sm:text-6xl"
+                      style={{ color: 'var(--mc-speaking)' }}
+                    >
+                      {guidedCountdown}
+                    </span>
+                    <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-text)' }}>
+                      {guidedCountdown === 3
+                        ? 'Preparing mic & audio…'
+                        : guidedCountdown === 2
+                          ? 'On your marks!'
+                          : activePartNum === 2 && !customFollowUp
+                            ? 'Prep starting!'
+                            : 'Listen carefully!'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={cancelGuidedToReady}
+                      className="mt-1 text-xs font-bold underline"
+                      style={{ color: 'var(--mc-muted)' }}
+                    >
+                      Cancel
+                    </button>
+                  </>
+                ) : guidedStage === 'paused-ask' ? (
+                  <>
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
+                      Paused · Examiner Audio
+                    </p>
+                    <p className="text-sm font-bold" style={{ color: 'var(--mc-text)' }}>
+                      Ready to continue listening?
+                    </p>
+                    <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
+                      Press Resume to finish the question — your mic starts right after.
+                    </p>
+                    <div className="mt-2 flex w-full flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={handleResumeGuided}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold text-white shadow-md transition hover:opacity-90"
+                        style={{ backgroundColor: 'var(--mc-speaking)' }}
+                      >
+                        <Play className="h-4 w-4" />
+                        <span>Resume</span>
+                      </button>
+                      <div className="flex items-center justify-center gap-4 text-xs font-bold">
+                        <button type="button" onClick={skipToMicNow} style={{ color: 'var(--mc-brand)' }}>
+                          Skip to Mic
+                        </button>
+                        <button type="button" onClick={switchToManualMode} className="underline" style={{ color: 'var(--mc-muted)' }}>
+                          Manual mode
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
+                      {customFollowUp
+                        ? 'Examiner Follow-Up'
+                        : activePartNum === 2
+                          ? 'Part 2 · Cue Card'
+                          : `Part ${activePartNum} · Q${activeSlotIdx + 1} of ${partSlots.length}`}
+                    </p>
+                    <p className="font-display text-lg font-extrabold leading-snug" style={{ color: 'var(--mc-text)' }}>
+                      {activePartNum === 2 && !customFollowUp
+                        ? '1 min prep → automatic mic'
+                        : activeSlot?.audioUrl
+                          ? 'Listen first, then speak'
+                          : 'Ready to speak'}
+                    </p>
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+                      {activePartNum === 2 && !customFollowUp
+                        ? 'Press Resume to wave the flags and start 1 minute of prep. Your mic starts automatically at 0:00.'
+                        : activeSlot?.audioUrl
+                          ? 'Press Resume to play the examiner question. Your mic opens right after it finishes.'
+                          : 'Press Resume for the 3-2-1 countdown. Your mic opens automatically.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleResumeGuided}
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold text-white shadow-md transition hover:opacity-90"
+                      style={{ backgroundColor: 'var(--mc-speaking)' }}
+                    >
+                      <Play className="h-4 w-4" />
+                      <span>Resume</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={switchToManualMode}
+                      className="mt-1 text-xs font-semibold underline"
+                      style={{ color: 'var(--mc-muted)' }}
+                    >
+                      Or open manual mode (type / record separately)
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -1582,6 +2251,7 @@ export function SpeakingSimulator({
           setDrawerOpen(false);
           setActivePartNum(3);
           setCustomFollowUp(fq);
+          cancelGuidedToReady();
           // Dedicated 'fu' slot — NEVER overwrites saved Part 1/2/3 transcripts!
         }}
       />

@@ -7,6 +7,7 @@ import {
   type TypingDeck,
 } from '../utils/typingPassages';
 import { Mascot } from './Mascot';
+import { RacingFlags } from './RacingFlags';
 
 interface TypingTestModalProps {
   open: boolean;
@@ -26,38 +27,6 @@ function readBestWpm(): number {
   } catch {
     return 0;
   }
-}
-
-/** Crisp two crossed checkered racing flags SVG (shown at 2s & 1s during the race countdown). */
-function RacingFlagsSvg() {
-  return (
-    <div className="flex items-center justify-center gap-1" aria-hidden="true">
-      <svg className="mc-flag-left h-11 w-11 sm:h-12 sm:w-12" viewBox="0 0 48 48">
-        <line x1="12" y1="42" x2="12" y2="8" stroke="#3a2c22" strokeWidth="3" strokeLinecap="round" />
-        <g transform="translate(13,9)">
-          <rect width="26" height="18" rx="2" fill="#ffffff" stroke="#1f1812" strokeWidth="1.5" />
-          <rect x="0" y="0" width="6.5" height="6" fill="#1f1812" />
-          <rect x="13" y="0" width="6.5" height="6" fill="#1f1812" />
-          <rect x="6.5" y="6" width="6.5" height="6" fill="#1f1812" />
-          <rect x="19.5" y="6" width="6.5" height="6" fill="#1f1812" />
-          <rect x="0" y="12" width="6.5" height="6" fill="#1f1812" />
-          <rect x="13" y="12" width="6.5" height="6" fill="#1f1812" />
-        </g>
-      </svg>
-      <svg className="mc-flag-right h-11 w-11 sm:h-12 sm:w-12" viewBox="0 0 48 48">
-        <line x1="36" y1="42" x2="36" y2="8" stroke="#3a2c22" strokeWidth="3" strokeLinecap="round" />
-        <g transform="translate(9,9)">
-          <rect width="26" height="18" rx="2" fill="#ffffff" stroke="#1f1812" strokeWidth="1.5" />
-          <rect x="0" y="0" width="6.5" height="6" fill="#1f1812" />
-          <rect x="13" y="0" width="6.5" height="6" fill="#1f1812" />
-          <rect x="6.5" y="6" width="6.5" height="6" fill="#1f1812" />
-          <rect x="19.5" y="6" width="6.5" height="6" fill="#1f1812" />
-          <rect x="0" y="12" width="6.5" height="6" fill="#1f1812" />
-          <rect x="13" y="12" width="6.5" height="6" fill="#1f1812" />
-        </g>
-      </svg>
-    </div>
-  );
 }
 
 export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModalProps) {
@@ -531,7 +500,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 aria-label={`Starting in ${countdown} seconds`}
                 className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-[color-mix(in_srgb,var(--mc-surface)_58%,transparent)] backdrop-blur-[2px]"
               >
-                {countdown <= 2 && <RacingFlagsSvg />}
+                {countdown <= 2 && <RacingFlags waving />}
                 <span
                   className="font-mono-num text-5xl font-extrabold leading-none sm:text-6xl"
                   style={{ color: 'var(--mc-brand)' }}

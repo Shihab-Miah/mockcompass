@@ -634,6 +634,24 @@ textarea:user-invalid {
   transform-origin: 75% 88%;
   animation: mc-flag-wave-right 480ms ease-in-out infinite;
 }
+.mc-flag-idle-left {
+  transform-origin: 25% 88%;
+  transform: rotate(-16deg);
+}
+.mc-flag-idle-right {
+  transform-origin: 75% 88%;
+  transform: rotate(16deg);
+}
+
+/* Speaking examiner audio equalizer bars (GPU transform-only) */
+@keyframes mc-voice-pulse {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+.mc-voice-bar {
+  transform-origin: bottom center;
+  animation: mc-voice-pulse 720ms ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mc-flame-svg,
@@ -646,7 +664,8 @@ textarea:user-invalid {
   .mc-subtitle-wiggle,
   .mc-caret,
   .mc-flag-left,
-  .mc-flag-right {
+  .mc-flag-right,
+  .mc-voice-bar {
     animation: none;
   }
   .mc-nav-pill,
