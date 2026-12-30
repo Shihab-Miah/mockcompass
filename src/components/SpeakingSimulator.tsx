@@ -52,7 +52,19 @@ interface SpeakingSimulatorProps {
 }
 
 type CueStage = 'idle' | 'prep' | 'speak' | 'done';
-type GuidedStage = 'ready' | 'countdown' | 'asking' | 'paused-ask' | 'prep' | 'recording' | 'paused-rec' | 'manual';
+type GuidedStage = 'ready' | 'countdown' | 'briefing' | 'asking' | 'paused-ask' | 'prep' | 'recording' | 'paused-rec' | 'manual';
+
+const PART2_BRIEFING_CAPTION =
+  "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say, and you can make some notes if you wish. Your cue card will appear as soon as I finish, and your silent one-minute preparation time will begin straight away.";
+
+function getPart2BriefingUrl(): string {
+  try {
+    const base = import.meta.env.BASE_URL || '/';
+    return `${base.replace(/\/+$/, '')}/audio/part2-briefing.mp3`;
+  } catch {
+    return '/audio/part2-briefing.mp3';
+  }
+}
 
 interface BrowserSpeechRecognition {
   lang: string;
@@ -189,7 +201,9 @@ export function SpeakingSimulator({
   // Guided Flags + Resume flow (Typing Skill style 3-2-1 blur + whistle -> question audio -> auto mic)
   const [guidedStage, setGuidedStage] = useState<GuidedStage>('ready');
   const [guidedCountdown, setGuidedCountdown] = useState(3);
+  const [p2CueRevealed, setP2CueRevealed] = useState(false);
   const guidedStageRef = useRef<GuidedStage>('ready');
+  const pausedAudioStageRef = useRef<'asking' | 'briefing'>('asking');
   const whistlePlayedRef = useRef(false);
   const unlockTokenRef = useRef(0);
   const micWarmTokenRef = useRef(0);
@@ -349,6 +363,7 @@ export function SpeakingSimulator({
     setAutoNextSlotKey(null);
     setLiveInterim(null);
     prefersManualRef.current = false;
+    setP2CueRevealed(Boolean((transcripts.p2 ?? '').trim() || (notes.p2 ?? '').trim()));
     setGuidedStage('ready');
     setGuidedCountdown(3);
   }, [testId, initialPart, clearHandoffTimer, releaseWarmStream]);
@@ -434,7 +449,8 @@ export function SpeakingSimulator({
   useEffect(() => {
     if (!cueRunning || cueSecLeft > 0) return;
     if (cueStage === 'prep') {
-      playSoftCue('tick', soundEnabled);
+      // Part 2 1-minute prep runs silently -> seamlessly reveal/keep Cue Card & start 2:15 speaking turn + auto-mic!
+      setP2CueRevealed(true);
       setCueStage('speak');
       setCueSecLeft(PART2_CUE_SPEAK_SEC);
       if (autoMicOnPrepEndRef.current && !recordingRef.current) {
@@ -662,6 +678,10 @@ export function SpeakingSimulator({
     setCueRunning(false);
     setAutoNextCountdown(null);
     setAutoNextSlotKey(null);
+    if (activePartNum === 2) {
+      const hasSavedP2 = Boolean((transcriptsRef.current.p2 ?? '').trim() || (notes.p2 ?? '').trim());
+      setP2CueRevealed(hasSavedP2 || guidedStageRef.current === 'manual');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activePartNum]);
 
@@ -703,11 +723,30 @@ export function SpeakingSimulator({
     if (guidedCountdown <= 0) {
       const url = activeSlotUrlRef.current;
       if (activePartNumRef.current === 2 && !customFollowUp) {
-        autoMicOnPrepEndRef.current = true;
-        setCueStage('prep');
-        setCueSecLeft(60);
-        setCueRunning(true);
-        setGuidedStage('prep');
+        // Part 2: keep Cue Card sealed until British examiner briefing finishes!
+        const briefingUrl = getPart2BriefingUrl();
+        const el = promptAudioRef.current;
+        if (!el) {
+          revealCueCardAndStartSilentPrep();
+          return;
+        }
+        setAudioErr(null);
+        setAudioTime(0);
+        setP2CueRevealed(false);
+        el.src = briefingUrl;
+        el.muted = false;
+        el.currentTime = 0;
+        el.playbackRate = 1;
+        setGuidedStage('briefing');
+        el.play()
+          .then(() => {
+            setPlayingAudioUrl(briefingUrl);
+          })
+          .catch(() => {
+            revealCueCardAndStartSilentPrep(
+              'Briefing audio could not auto-play here — Cue Card revealed & silent 1-min prep started!'
+            );
+          });
         return;
       }
       if (!url) {
@@ -880,12 +919,22 @@ export function SpeakingSimulator({
 
     if (guidedStage === 'paused-ask') {
       const el = promptAudioRef.current;
-      if (el && activeSlot?.audioUrl) {
+      const resumeStage = pausedAudioStageRef.current;
+      const expectedUrl = resumeStage === 'briefing' ? getPart2BriefingUrl() : activeSlot?.audioUrl ?? '';
+      if (el && expectedUrl) {
         el.muted = false;
-        setGuidedStage('asking');
+        setGuidedStage(resumeStage);
         el.play()
-          .then(() => setPlayingAudioUrl(activeSlot.audioUrl))
-          .catch(() => setAudioErr('Could not resume examiner audio. Tap Start Mic Now below.'));
+          .then(() => setPlayingAudioUrl(expectedUrl))
+          .catch(() => {
+            if (resumeStage === 'briefing') {
+              revealCueCardAndStartSilentPrep();
+            } else {
+              setAudioErr('Could not resume examiner audio. Tap Start Mic Now below.');
+            }
+          });
+      } else if (resumeStage === 'briefing') {
+        revealCueCardAndStartSilentPrep();
       } else {
         setGuidedStage('recording');
         void startRecording(true);
@@ -901,7 +950,7 @@ export function SpeakingSimulator({
     // Fresh guided start: pre-unlock <audio> & warm microphone permission inside user gesture!
     const token = (unlockTokenRef.current += 1);
     const el = promptAudioRef.current;
-    const targetUrl = activePartNum === 2 && !customFollowUp ? '' : activeSlot?.audioUrl ?? '';
+    const targetUrl = activePartNum === 2 && !customFollowUp ? getPart2BriefingUrl() : activeSlot?.audioUrl ?? '';
     if (el && targetUrl) {
       if (el.src !== targetUrl) el.src = targetUrl;
       el.muted = true;
@@ -957,6 +1006,22 @@ export function SpeakingSimulator({
     setGuidedStage('ready');
   }
 
+  function revealCueCardAndStartSilentPrep(notice?: string) {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioTime(0);
+    setAudioDur(0);
+    setAudioErr(notice ?? null);
+    setP2CueRevealed(true);
+    autoMicOnPrepEndRef.current = true;
+    setCueStage('prep');
+    setCueSecLeft(60);
+    setCueRunning(true);
+    setGuidedStage('prep');
+  }
+
   function skipToMicNow() {
     unlockTokenRef.current += 1;
     clearHandoffTimer();
@@ -964,6 +1029,7 @@ export function SpeakingSimulator({
     setPlayingAudioUrl(null);
     setAudioErr(null);
     if (activePartNum === 2 && !customFollowUp) {
+      setP2CueRevealed(true);
       autoMicOnPrepEndRef.current = false;
       setCueStage('speak');
       setCueSecLeft(PART2_CUE_SPEAK_SEC);
@@ -983,6 +1049,9 @@ export function SpeakingSimulator({
     setPlayingAudioUrl(null);
     setAudioErr(null);
     autoMicOnPrepEndRef.current = false;
+    if (activePartNum === 2) {
+      setP2CueRevealed(true);
+    }
     setGuidedStage('manual');
   }
 
@@ -1539,6 +1608,7 @@ export function SpeakingSimulator({
       setCueStage('idle');
       setCueRunning(false);
       setCueSecLeft(60);
+      setP2CueRevealed(false);
     }
     setCustomFollowUp(null);
     setLastCompletedMsg(null);
@@ -1561,6 +1631,7 @@ export function SpeakingSimulator({
     setCueStage('idle');
     setCueRunning(false);
     setCueSecLeft(60);
+    setP2CueRevealed(false);
     setCustomFollowUp(null);
     setLastCompletedMsg(null);
     cancelAutoNext();
@@ -1714,6 +1785,11 @@ export function SpeakingSimulator({
         onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime || 0)}
         onEnded={() => {
           setPlayingAudioUrl(null);
+          if (guidedStageRef.current === 'briefing') {
+            // Briefing finished -> float the Cue Card in & start silent 1-minute preparation!
+            revealCueCardAndStartSilentPrep();
+            return;
+          }
           if (guidedStageRef.current === 'asking') {
             clearHandoffTimer();
             handoffTimerRef.current = window.setTimeout(() => {
@@ -1731,6 +1807,12 @@ export function SpeakingSimulator({
         }}
         onError={() => {
           setPlayingAudioUrl(null);
+          if (guidedStageRef.current === 'briefing') {
+            revealCueCardAndStartSilentPrep(
+              'Briefing audio unavailable offline — Cue Card revealed & silent 1-min prep started!'
+            );
+            return;
+          }
           setAudioErr(
             guidedStageRef.current === 'asking'
               ? 'Examiner audio could not load. Tap Start Mic Now to answer right away.'
@@ -1865,36 +1947,72 @@ export function SpeakingSimulator({
                 <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
                   Candidate Task Card · Part 2
                 </p>
-                <div
-                  className="mt-2.5 rounded-2xl border-2 p-5"
-                  style={{
-                    borderColor: 'color-mix(in srgb, var(--mc-speaking) 45%, var(--mc-border))',
-                    backgroundColor: 'var(--mc-bg)',
-                  }}
-                >
-                  <h1 className="font-display text-lg font-extrabold leading-snug sm:text-xl" style={{ color: 'var(--mc-text)' }}>
-                    {cueCardTopic.title}
-                  </h1>
-                  <p className="mt-3 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
-                    You should say:
-                  </p>
-                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed" style={{ color: 'var(--mc-text)' }}>
-                    {cueBullets.map((b, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--mc-speaking)' }} />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {cueClosingLine && (
-                    <p
-                      className="mt-3 border-t pt-3 text-sm font-semibold leading-relaxed"
-                      style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
-                    >
-                      {cueClosingLine}
+                {p2CueRevealed ? (
+                  <div
+                    className="mc-cue-float-in mt-2.5 rounded-2xl border-2 p-5 shadow-md"
+                    style={{
+                      borderColor: 'color-mix(in srgb, var(--mc-speaking) 45%, var(--mc-border))',
+                      backgroundColor: 'var(--mc-bg)',
+                    }}
+                  >
+                    <h1 className="font-display text-lg font-extrabold leading-snug sm:text-xl" style={{ color: 'var(--mc-text)' }}>
+                      {cueCardTopic.title}
+                    </h1>
+                    <p className="mt-3 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+                      You should say:
                     </p>
-                  )}
-                </div>
+                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed" style={{ color: 'var(--mc-text)' }}>
+                      {cueBullets.map((b, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--mc-speaking)' }} />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {cueClosingLine && (
+                      <p
+                        className="mt-3 border-t pt-3 text-sm font-semibold leading-relaxed"
+                        style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
+                      >
+                        {cueClosingLine}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <div
+                    className="mt-2.5 flex min-h-[210px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center"
+                    style={{
+                      borderColor: 'color-mix(in srgb, var(--mc-speaking) 40%, var(--mc-border))',
+                      backgroundColor: 'var(--mc-bg)',
+                    }}
+                  >
+                    <Mascot pose={guidedStage === 'briefing' ? 'listening' : 'exam_lock'} size={64} motion="hover" />
+                    <div className="space-y-1">
+                      <p className="font-display text-base font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                        {guidedStage === 'briefing'
+                          ? 'Listening to examiner briefing…'
+                          : guidedStage === 'countdown'
+                            ? 'Getting your Cue Card ready…'
+                            : 'Cue Card sealed until you start'}
+                      </p>
+                      <p className="mx-auto max-w-xs text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+                        {guidedStage === 'briefing'
+                          ? 'Your topic card will float in the moment the examiner finishes explaining your preparation time.'
+                          : 'Press Resume to hear the examiner instructions first — then the card floats in with a silent 1:00 prep timer.'}
+                      </p>
+                    </div>
+                    {guidedStage === 'ready' && (
+                      <button
+                        type="button"
+                        onClick={() => setP2CueRevealed(true)}
+                        className="text-[11px] font-bold underline"
+                        style={{ color: 'var(--mc-muted)' }}
+                      >
+                        Peek card early
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -2151,7 +2269,7 @@ export function SpeakingSimulator({
 
         {/* RIGHT COLUMN: Typing-Skill-style Blurred Flags + Resume Gate -> Question Audio -> Auto Mic */}
         <div className="relative flex min-w-0 flex-1 flex-col gap-4">
-          {guidedStage === 'asking' && (
+          {(guidedStage === 'asking' || guidedStage === 'briefing') && (
             <div
               className="mc-card rounded-2xl border-2 p-4"
               style={{ borderColor: 'var(--mc-speaking)', backgroundColor: 'var(--mc-speaking-soft)' }}
@@ -2175,10 +2293,12 @@ export function SpeakingSimulator({
                   </span>
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
-                      Examiner speaking…
+                      {guidedStage === 'briefing' ? 'Examiner briefing…' : 'Examiner speaking…'}
                     </p>
                     <p className="text-xs font-semibold" style={{ color: 'var(--mc-text)' }}>
-                      Listen carefully — your mic starts automatically when finished.
+                      {guidedStage === 'briefing'
+                        ? 'Cue Card floats in automatically as soon as this finishes.'
+                        : 'Listen carefully — your mic starts automatically when finished.'}
                     </p>
                   </div>
                 </div>
@@ -2190,6 +2310,15 @@ export function SpeakingSimulator({
                 </span>
               </div>
 
+              {guidedStage === 'briefing' && (
+                <p
+                  className="mt-2.5 rounded-xl border px-3 py-2 text-xs leading-relaxed"
+                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
+                >
+                  “{PART2_BRIEFING_CAPTION}”
+                </p>
+              )}
+
               {audioErr && (
                 <p className="mt-2.5 rounded-lg bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-200">
                   {audioErr}
@@ -2200,6 +2329,7 @@ export function SpeakingSimulator({
                 <button
                   type="button"
                   onClick={() => {
+                    pausedAudioStageRef.current = guidedStage === 'briefing' ? 'briefing' : 'asking';
                     promptAudioRef.current?.pause();
                     setPlayingAudioUrl(null);
                     setGuidedStage('paused-ask');
@@ -2210,15 +2340,27 @@ export function SpeakingSimulator({
                   <Pause className="h-3.5 w-3.5" />
                   <span>Pause</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={skipToMicNow}
-                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
-                  style={{ backgroundColor: 'var(--mc-speaking)' }}
-                >
-                  <Mic className="h-3.5 w-3.5" />
-                  <span>Start Mic Now</span>
-                </button>
+                {guidedStage === 'briefing' ? (
+                  <button
+                    type="button"
+                    onClick={() => revealCueCardAndStartSilentPrep()}
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-speaking)' }}
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>Skip to Cue Card</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={skipToMicNow}
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:opacity-90"
+                    style={{ backgroundColor: 'var(--mc-speaking)' }}
+                  >
+                    <Mic className="h-3.5 w-3.5" />
+                    <span>Start Mic Now</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={cancelGuidedToReady}
@@ -3060,7 +3202,19 @@ export function SpeakingSimulator({
                   backgroundColor: 'var(--mc-surface)',
                 }}
               >
-                <RacingFlags waving={guidedStage === 'countdown'} size="lg" />
+                <div className="relative flex items-center justify-center">
+                  {guidedStage === 'countdown' && guidedCountdown <= 2 && (
+                    <span
+                      aria-hidden="true"
+                      className="mc-flag-flash pointer-events-none absolute inset-0 -m-3 rounded-full"
+                      style={{
+                        background:
+                          'radial-gradient(circle, rgba(255,214,102,0.85) 0%, rgba(255,138,76,0.4) 45%, transparent 72%)',
+                      }}
+                    />
+                  )}
+                  <RacingFlags waving={guidedStage === 'countdown'} size="lg" className="relative z-10" />
+                </div>
 
                 {guidedStage === 'countdown' ? (
                   <>
@@ -3076,7 +3230,7 @@ export function SpeakingSimulator({
                         : guidedCountdown === 2
                           ? 'On your marks!'
                           : activePartNum === 2 && !customFollowUp
-                            ? 'Prep starting!'
+                            ? 'Briefing starting!'
                             : 'Listen carefully!'}
                     </p>
                     <button
@@ -3091,13 +3245,17 @@ export function SpeakingSimulator({
                 ) : guidedStage === 'paused-ask' ? (
                   <>
                     <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
-                      Paused · Examiner Audio
+                      {pausedAudioStageRef.current === 'briefing'
+                        ? 'Paused · Examiner Briefing'
+                        : 'Paused · Examiner Audio'}
                     </p>
                     <p className="text-sm font-bold" style={{ color: 'var(--mc-text)' }}>
                       Ready to continue listening?
                     </p>
                     <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
-                      Press Resume to finish the question — your mic starts right after.
+                      {pausedAudioStageRef.current === 'briefing'
+                        ? 'Press Resume to finish the briefing — your Cue Card floats in right after.'
+                        : 'Press Resume to finish the question — your mic starts right after.'}
                     </p>
                     <div className="mt-2 flex w-full flex-col gap-2">
                       <button
@@ -3110,9 +3268,15 @@ export function SpeakingSimulator({
                         <span>Resume</span>
                       </button>
                       <div className="flex items-center justify-center gap-4 text-xs font-bold">
-                        <button type="button" onClick={skipToMicNow} style={{ color: 'var(--mc-brand)' }}>
-                          Skip to Mic
-                        </button>
+                        {pausedAudioStageRef.current === 'briefing' ? (
+                          <button type="button" onClick={() => revealCueCardAndStartSilentPrep()} style={{ color: 'var(--mc-brand)' }}>
+                            Skip to Cue Card
+                          </button>
+                        ) : (
+                          <button type="button" onClick={skipToMicNow} style={{ color: 'var(--mc-brand)' }}>
+                            Skip to Mic
+                          </button>
+                        )}
                         <button type="button" onClick={switchToManualMode} className="underline" style={{ color: 'var(--mc-muted)' }}>
                           Manual mode
                         </button>
@@ -3130,14 +3294,14 @@ export function SpeakingSimulator({
                     </p>
                     <p className="font-display text-lg font-extrabold leading-snug" style={{ color: 'var(--mc-text)' }}>
                       {activePartNum === 2 && !customFollowUp
-                        ? '1 min prep → automatic mic'
+                        ? 'Briefing → Cue Card → 1m prep → 2:15 talk'
                         : activeSlot?.audioUrl
                           ? 'Listen first, then speak'
                           : 'Ready to speak'}
                     </p>
                     <p className="text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
                       {activePartNum === 2 && !customFollowUp
-                        ? 'Press Resume to wave the flags and start 1 minute of prep. Your mic starts automatically at 0:00.'
+                        ? 'Press Resume for the flash & whistle, examiner briefing audio, floating Cue Card, silent 1:00 prep, and automatic 2:15 speaking turn.'
                         : activeSlot?.audioUrl
                           ? 'Press Resume to play the examiner question. Your mic opens right after it finishes.'
                           : 'Press Resume for the 3-2-1 countdown. Your mic opens automatically.'}

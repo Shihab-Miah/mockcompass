@@ -688,6 +688,33 @@ textarea:user-invalid {
 .mc-unstable-shake {
   animation: mc-unstable-shake 420ms ease-in-out infinite;
 }
+/* Part 2 floating Cue Card reveal (slides/floats onto desk once briefing finishes) */
+@keyframes mc-cue-float-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94) rotate(-1.5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01) rotate(0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+.mc-cue-float-in {
+  animation: mc-cue-float-in 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Quick subtle flash burst behind waving flags at whistle (2s) */
+@keyframes mc-flag-flash {
+  0% { opacity: 0; transform: scale(0.75); }
+  25% { opacity: 0.72; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+.mc-flag-flash {
+  animation: mc-flag-flash 520ms ease-out forwards;
+}
 :root[data-contrast="black-on-yellow"] .mc-rec-wrapup-glow,
 :root[data-contrast="yellow-black"] .mc-rec-wrapup-glow,
 :root[data-contrast="yellow-on-black"] .mc-rec-wrapup-glow,
@@ -713,7 +740,9 @@ textarea:user-invalid {
   .mc-voice-bar,
   .mc-rec-wrapup-glow,
   .mc-stop-wiggle,
-  .mc-unstable-shake {
+  .mc-unstable-shake,
+  .mc-cue-float-in,
+  .mc-flag-flash {
     animation: none;
   }
   .mc-nav-pill,
