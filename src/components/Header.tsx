@@ -43,6 +43,8 @@ interface HeaderProps {
   onChangeContrastMode: (mode: ContrastMode) => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  subtitleWiggleEnabled?: boolean;
+  onToggleSubtitleWiggle?: () => void;
   onOpenTypingTest: () => void;
   onOpenDevLab?: () => void;
   devActive?: boolean;
@@ -83,6 +85,8 @@ export function Header({
   onChangeContrastMode,
   soundEnabled,
   onToggleSound,
+  subtitleWiggleEnabled = true,
+  onToggleSubtitleWiggle,
   onOpenTypingTest,
   onOpenDevLab,
   devActive = false,
@@ -411,6 +415,31 @@ export function Header({
                       {soundEnabled ? 'ON' : 'OFF'}
                     </span>
                   </button>
+
+                  {onToggleSubtitleWiggle && (
+                    <button
+                      type="button"
+                      aria-pressed={subtitleWiggleEnabled}
+                      onClick={onToggleSubtitleWiggle}
+                      className="mt-2 flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition"
+                      style={{
+                        borderColor: subtitleWiggleEnabled ? 'var(--mc-listening)' : 'var(--mc-border)',
+                        backgroundColor: subtitleWiggleEnabled ? 'var(--mc-listening-soft)' : 'transparent',
+                        color: subtitleWiggleEnabled ? 'var(--mc-listening)' : 'var(--mc-text)',
+                      }}
+                    >
+                      <span>{subtitleWiggleEnabled ? 'Subtitle wiggle (15s)' : 'Subtitle wiggle off'}</span>
+                      <span
+                        className="rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase"
+                        style={{
+                          backgroundColor: subtitleWiggleEnabled ? 'var(--mc-listening)' : 'var(--mc-surface-muted)',
+                          color: subtitleWiggleEnabled ? '#fff' : 'var(--mc-muted)',
+                        }}
+                      >
+                        {subtitleWiggleEnabled ? 'ON' : 'OFF'}
+                      </span>
+                    </button>
+                  )}
                 </div>
 
                 <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--mc-border)' }}>

@@ -37,6 +37,7 @@ interface ListeningPlayerProps {
   initialPart?: number;
   mode: PracticeMode;
   soundEnabled: boolean;
+  subtitleWiggleEnabled?: boolean;
   onRecordAttempt: (attempt: AttemptRecord) => void;
   onClearHistory?: () => void;
   onSessionUpdate?: (part: number, answered: number, total: number) => void;
@@ -49,7 +50,7 @@ function fmtSec(sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, onRecordAttempt, onClearHistory, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
+export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled, subtitleWiggleEnabled = true, onRecordAttempt, onClearHistory, onSessionUpdate, onPartVisit, onGoToReading }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const transcriptBoxRef = useRef<HTMLDivElement>(null);
   const lastAutoStartKeyRef = useRef<string>('');
@@ -111,7 +112,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
 
-  const [showTranscript, setShowTranscript] = useState(mode === 'practice');
+  const [showTranscript, setShowTranscript] = useState(false);
   const [guidedMode, setGuidedMode] = useState(false);
   const [activeQ, setActiveQ] = useState(1);
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -635,26 +636,29 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   >
                     <Headphones className="h-3.5 w-3.5" />
                   </span>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <h1
-                      className="font-display rounded-lg border px-2.5 py-0.5 text-sm font-extrabold leading-tight sm:text-base"
-                      style={{
-                        borderColor: 'var(--mc-listening)',
-                        backgroundColor: 'var(--mc-listening-soft)',
-                        color: 'var(--mc-listening)',
-                      }}
-                    >
-                      Part {activePartNum}
-                    </h1>
-                    {parts
-                      .filter((p) => p.partNumber !== activePartNum)
-                      .map((p) => (
+                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Listening part tabs">
+                    {parts.map((p) => {
+                      const active = p.partNumber === activePartNum;
+                      return active ? (
+                        <h1
+                          key={p.partNumber}
+                          aria-current="page"
+                          className="font-display rounded-lg border px-3 py-1 text-sm font-extrabold leading-tight sm:text-base"
+                          style={{
+                            borderColor: 'var(--mc-listening)',
+                            backgroundColor: 'var(--mc-listening-soft)',
+                            color: 'var(--mc-listening)',
+                          }}
+                        >
+                          Part {p.partNumber}
+                        </h1>
+                      ) : (
                         <button
                           key={p.partNumber}
                           type="button"
                           aria-label={`Jump to Part ${p.partNumber}`}
                           onClick={() => goToPart(p.partNumber)}
-                          className="font-mono-num flex h-6 min-w-7 items-center justify-center rounded-md border px-1.5 text-[11px] font-bold transition hover:opacity-90"
+                          className="font-mono-num flex h-7 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-bold transition hover:opacity-90"
                           style={{
                             borderColor: 'var(--mc-border)',
                             backgroundColor: 'var(--mc-bg)',
@@ -663,7 +667,8 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                         >
                           P{p.partNumber}
                         </button>
-                      ))}
+                      );
+                    })}
                     <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
                       Listen and answer questions {firstQ} to {lastQ}
                     </p>
@@ -707,7 +712,9 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                           }
                           setShowTranscript((v) => !v);
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold"
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
+                          !showTranscript && !isExamLocked && subtitleWiggleEnabled ? 'mc-subtitle-wiggle' : ''
+                        }`}
                         style={{
                           borderColor: showTranscript ? 'var(--mc-listening)' : 'var(--mc-border)',
                           backgroundColor: showTranscript ? 'var(--mc-listening-soft)' : 'transparent',
@@ -939,7 +946,9 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 setMobileTab(t.id);
                 if (t.id === 'transcript') setShowTranscript(true);
               }}
-              className="flex-1 rounded-xl border py-2 text-xs font-bold disabled:opacity-50"
+              className={`flex-1 rounded-xl border py-2 text-xs font-bold disabled:opacity-50 ${
+                t.id === 'transcript' && !showTranscript && !isExamLocked && subtitleWiggleEnabled ? 'mc-subtitle-wiggle' : ''
+              }`}
               style={{
                 borderColor: mobileTab === t.id ? 'var(--mc-listening)' : 'var(--mc-border)',
                 backgroundColor: mobileTab === t.id ? 'var(--mc-listening-soft)' : 'var(--mc-surface)',
@@ -1372,7 +1381,9 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
           type="button"
           aria-label="Show subtitles panel"
           onClick={() => setShowTranscript(true)}
-          className="fixed left-0.5 z-40 hidden flex-col items-center gap-1 rounded-r-xl border border-l-0 border-white/35 px-1.5 py-2.5 text-[9px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95 lg:flex"
+          className={`fixed left-0.5 z-40 hidden flex-col items-center gap-1 rounded-r-xl border border-l-0 border-white/35 px-1.5 py-2.5 text-[9px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95 lg:flex ${
+            subtitleWiggleEnabled ? 'mc-subtitle-wiggle' : ''
+          }`}
           style={{ top: `${restoreTopPx}px`, backgroundColor: 'var(--mc-listening)' }}
         >
           <PanelLeftOpen className="h-3.5 w-3.5 shrink-0" />

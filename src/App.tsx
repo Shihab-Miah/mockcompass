@@ -61,6 +61,7 @@ export function App() {
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
   const practiceMode: PracticeMode = 'practice';
   const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>('mockcompass:v2:sound-enabled', true);
+  const [subtitleWiggleEnabled, setSubtitleWiggleEnabled] = usePersistentState<boolean>('mockcompass:v2:subtitle-wiggle', true);
   const [targetBand, setTargetBand] = usePersistentState<number>('mockcompass:v2:target-band', 7.5);
   const [vocabCards, setVocabCards] = usePersistentState<VocabCard[]>('mockcompass:vocab-cards', []);
   const [notes, setNotes] = usePersistentState<StudyNote[]>('mockcompass:v2:notes', []);
@@ -546,6 +547,8 @@ export function App() {
         onChangeContrastMode={setContrastMode}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((s) => !s)}
+        subtitleWiggleEnabled={subtitleWiggleEnabled}
+        onToggleSubtitleWiggle={() => setSubtitleWiggleEnabled((v) => !v)}
         onOpenTypingTest={handleOpenTypingTest}
         onOpenDevLab={() => setDevLabOpen(true)}
         devActive={devBoundsOn || devInspectorOn}
@@ -606,6 +609,7 @@ export function App() {
                     initialPart={launchPart}
                     mode={practiceMode}
                     soundEnabled={soundEnabled}
+                    subtitleWiggleEnabled={subtitleWiggleEnabled}
                     onRecordAttempt={handleRecordAttempt}
                     onClearHistory={() => handleClearTestAttempts('listening')}
                     onSessionUpdate={handleListeningUpdate}
@@ -620,6 +624,7 @@ export function App() {
                   testId={activeTestId}
                   mode={practiceMode}
                   soundEnabled={soundEnabled}
+                  subtitleWiggleEnabled={subtitleWiggleEnabled}
                   onRecordAttempt={handleRecordAttempt}
                   onClearHistory={() => handleClearTestAttempts('listening')}
                   onSessionUpdate={handleListeningUpdate}

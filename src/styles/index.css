@@ -576,6 +576,19 @@ textarea:user-invalid {
   transform-origin: center center;
 }
 
+/* Attention wiggle every 15s on closed Listening Subtitles controls */
+@keyframes mc-subtitle-wiggle {
+  0%, 93%, 100% { transform: translateX(0) rotate(0deg); }
+  94.5% { transform: translateX(3px) rotate(6deg); }
+  96% { transform: translateX(1px) rotate(-5deg); }
+  97.5% { transform: translateX(3px) rotate(4deg); }
+  99% { transform: translateX(0px) rotate(-2deg); }
+}
+.mc-subtitle-wiggle {
+  animation: mc-subtitle-wiggle 15s ease-in-out infinite;
+  transform-origin: left center;
+}
+
 @keyframes mc-caret-blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -682,6 +695,7 @@ textarea:user-invalid {
   .mc-tools-fab,
   .mc-scroll-hint-arrow,
   .mc-kbd-wiggle,
+  .mc-subtitle-wiggle,
   .mc-caret,
   .mc-flag-left,
   .mc-flag-right,
