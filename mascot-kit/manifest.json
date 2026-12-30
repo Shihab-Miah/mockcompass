@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "branch": "maskkot",
-  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
   "masterStyle": "option_07_compass_surfer",
   "excludedThirdPartyFiles": "Two Dreamstime-watermarked user inspiration references were intentionally excluded from this PUBLIC repo; their non-copyrightable trait notes are preserved in STYLE_GUIDE.md and PROMPTS.md.",
   "concepts": [
@@ -17,14 +17,42 @@
     { "id": 10, "file": "concepts/option_10_compass_staff.jpg",          "name": "North-Pointer Captain",  "batch": 2, "palette": "cobalt-navy-vermilion",   "status": "concept_fill_dial",  "bestFor": "Band-9 celebration cape & staff" }
   ],
   "vectors": {
-    "interactivePreview": "vectors/option7_poses_11_15.html",
-    "verifiedContactSheet": "vectors/option7_poses_11_15_sheet.jpg",
+    "interactivePreviews": [
+      "vectors/option7_poses_11_15.html",
+      "vectors/option7_mockcompass_10pack.html",
+      "vectors/option7_gaps_26_33.html"
+    ],
+    "verifiedContactSheets": [
+      "vectors/option7_poses_11_15_sheet.jpg",
+      "vectors/mockcompass_10pack_light.jpg",
+      "vectors/mockcompass_10pack_dark.jpg",
+      "vectors/mockcompass_gaps_26_33_light.jpg",
+      "vectors/mockcompass_gaps_26_33_dark.jpg"
+    ],
     "svgs": [
-      { "id": 11, "file": "vectors/svg/option_11_victory_jump.svg",  "name": "Band-9 Victory Jump",     "viewBox": "0 0 240 240", "animated": true, "primarySlot": "7-day streak & Band 7.0+ celebration" },
-      { "id": 12, "file": "vectors/svg/option_12_thinker.svg",       "name": "Compass-Hugging Thinker", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "AI Writing/Speaking grading spinner" },
-      { "id": 13, "file": "vectors/svg/option_13_streak_sprint.svg", "name": "Streak-Rescue Sprint",    "viewBox": "0 0 240 240", "animated": true, "primarySlot": "2:00 timer warning & streak-at-risk" },
-      { "id": 14, "file": "vectors/svg/option_14_peek_buddy.svg",    "name": "Peeking Compass Buddy",   "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Header logo, favicon & Streak Card avatar" },
-      { "id": 15, "file": "vectors/svg/option_15_spin_guide.svg",    "name": "Compass-Spinning Guide",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Home welcome guide & empty states" }
+      { "id": 11, "file": "vectors/svg/option_11_victory_jump.svg",   "name": "Band-9 Victory Jump",         "batch": "core", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "7-day streak & Band 7.0+ celebration" },
+      { "id": 12, "file": "vectors/svg/option_12_thinker.svg",        "name": "Compass-Hugging Thinker",     "batch": "core", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "AI Writing/Speaking grading spinner" },
+      { "id": 13, "file": "vectors/svg/option_13_streak_sprint.svg",  "name": "Streak-Rescue Sprint",        "batch": "core", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "2:00 timer warning & streak-at-risk" },
+      { "id": 14, "file": "vectors/svg/option_14_peek_buddy.svg",     "name": "Peeking Compass Buddy",       "batch": "core", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Header logo, favicon & Streak Card avatar" },
+      { "id": 15, "file": "vectors/svg/option_15_spin_guide.svg",     "name": "Compass-Spinning Guide",      "batch": "core", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "Home welcome guide & empty states" },
+      { "id": 16, "file": "vectors/svg/option_16_listening.svg",      "name": "Listening Audio Bunny",       "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "ListeningPlayer.tsx / Home Listening Card" },
+      { "id": 17, "file": "vectors/svg/option_17_reading.svg",        "name": "Reading Passage Detective",   "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "ReadingPlayer.tsx / Home Reading Card" },
+      { "id": 18, "file": "vectors/svg/option_18_writing.svg",        "name": "Writing Chart & Pen Architect","batch": "site10","viewBox": "0 0 240 240", "animated": true, "primarySlot": "WritingWorkspace.tsx / Home Writing Card" },
+      { "id": 19, "file": "vectors/svg/option_19_speaking.svg",       "name": "Speaking Studio Coach",       "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "SpeakingSimulator.tsx / Home Speaking Card" },
+      { "id": 20, "file": "vectors/svg/option_20_typing_test.svg",    "name": "Typing Speed Turbo",          "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "TypingTestModal.tsx WPM result" },
+      { "id": 21, "file": "vectors/svg/option_21_band_calc.svg",      "name": "Band Score Calculator",       "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "BandCalculator.tsx gauge" },
+      { "id": 22, "file": "vectors/svg/option_22_vocab_sm2.svg",      "name": "SM-2 Vocab Card Keeper",      "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "VocabNotebook.tsx flashcards" },
+      { "id": 23, "file": "vectors/svg/option_23_study_notes.svg",    "name": "Study Notes Collector",       "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "NotesView.tsx empty state" },
+      { "id": 24, "file": "vectors/svg/option_24_progress.svg",       "name": "Progress Analytics Explorer", "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "ProgressView.tsx empty state & sparkline" },
+      { "id": 25, "file": "vectors/svg/option_25_copy_guard.svg",     "name": "Copy-Guard & Eraser Buddy",   "batch": "site10", "viewBox": "0 0 240 240", "animated": true, "primarySlot": "WritingWorkspace 2-step copy rule & HomeView eraser" },
+      { "id": 26, "file": "vectors/svg/option_26_ai_verified.svg",    "name": "AI Examiner Verified",        "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "AiExaminerDrawer.tsx completed / Chart verified" },
+      { "id": 27, "file": "vectors/svg/option_27_offline_retry.svg",  "name": "Offline & Retry Helper",      "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "App.tsx load error / Listening audio error / Demo Pack" },
+      { "id": 28, "file": "vectors/svg/option_28_mic_fallback.svg",   "name": "Mic Denied / Type Fallback",  "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "SpeakingSimulator.tsx mic permission denied" },
+      { "id": 29, "file": "vectors/svg/option_29_exam_lock.svg",      "name": "Exam Mode Lock Guardian",     "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "WritingWorkspace & ListeningPlayer Exam Mode lock" },
+      { "id": 30, "file": "vectors/svg/option_30_series_library.svg", "name": "Series 1–21 Book Stack",      "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "HomeView & SkillLibraryView books / empty search" },
+      { "id": 31, "file": "vectors/svg/option_31_dev_lab.svg",        "name": "Dev Lab Builder Bunny",       "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "DevLab.tsx cheat codes, layout bounds & inspector" },
+      { "id": 32, "file": "vectors/svg/option_32_streak_lost.svg",    "name": "Streak-Lost Comeback",        "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "HomeView.tsx 0-day streak / RESETSTREAK state" },
+      { "id": 33, "file": "vectors/svg/option_33_key_reveal.svg",     "name": "Answer-Key Reveal",           "batch": "gaps8",  "viewBox": "0 0 240 240", "animated": true, "primarySlot": "ReviewDashboard & Listening/Reading ReviewDrawers KeyRound" }
     ]
   },
   "docs": [

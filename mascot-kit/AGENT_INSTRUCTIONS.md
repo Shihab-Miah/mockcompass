@@ -19,17 +19,34 @@ Read this before modifying any MockCompass UI component, adding SVG assets, or g
 
 ## 2. How to Integrate Existing SVGs into MockCompass React
 
-All 5 files in `mascot-kit/vectors/svg/` are standalone, XML-valid, `viewBox="0 0 240 240"` SVGs (`~9–10 KB` each) with embedded keyframes and `@media (prefers-reduced-motion: reduce)`.
+All 23 files in `mascot-kit/vectors/svg/` (`option_11`..`option_33`) are standalone, XML-valid, `viewBox="0 0 240 240"` SVGs (`~9–11 KB` each) with embedded keyframes and `@media (prefers-reduced-motion: reduce)`.
 
-### Recommended Slot Mapping
-| MockCompass Location | File / Pose | Recommended Size | Dynamic Trigger |
+### Complete Verified Slot Mapping (Options 11–33)
+| MockCompass Location | File / Pose | Recommended Size | Dynamic Trigger / Purpose |
 |---|---|---|---|
-| **Header Logo / Favicon / PWA Icon** | `option_14_peek_buddy.svg` *(or Option 6 tile)* | `32px–40px` (`180px/512px` PWA) | Always calm (`gentle peek` only on hover) |
-| **Home Left Streak Card (`src/components/HomeView.tsx`)** | `option_14_peek_buddy.svg` *(default)* → `option_11_victory_jump.svg` *(streak >= 7)* → `option_13_streak_sprint.svg` *(0 min today late evening)* | `64px–96px` | Based on `calendarInfo.streak` & `summary.todayMinutes` |
-| **AI Examiner Grading Loading (`src/components/AiExaminerDrawer.tsx`)** | `option_12_thinker.svg` | `96px–140px` | Shown while Cloudflare Worker evaluates Writing/Speaking |
-| **Post-Submit Band Celebration / Review** | `option_11_victory_jump.svg` (`Band >= 7.0`) / `option_15_spin_guide.svg` (`< 7.0` encouragement) | `112px–160px` | Shown in summary header beside speech bubble |
-| **Timer Warning (`2:00` left, non-intrusive toast/badge)** | `option_13_streak_sprint.svg` | `40px–56px` | Subtle corner pulse only when user enables hints/badges |
-| **Empty States (Notes / Vocab / Progress)** | `option_15_spin_guide.svg` | `120px–160px` | Friendly guide prompt with CTA below |
+| **Header Logo / Favicon / PWA Icon** | `option_14_peek_buddy.svg` *(or Option 6 tile)* | `32px–40px` (`180/512` PWA) | Calm logo mark (`gentle peek` on hover only) |
+| **Home Left Streak Card (`HomeView.tsx`)** | `option_14_peek_buddy.svg` (1–6d) / `option_11_victory_jump.svg` (7d+) / `option_32_streak_lost.svg` (0d) / `option_13_streak_sprint.svg` (late reminder) | `64px–96px` | Tracks `calendarInfo.streak` & `summary.todayMinutes` |
+| **Home Welcome & Empty Prompts** | `option_15_spin_guide.svg` | `120px–160px` | First-time onboarding / resume guide |
+| **Listening Card / Player Empty** | `option_16_listening.svg` | `64px–120px` | Compass headphones + sound waves (never animates loudly mid-test!) |
+| **Reading Card / Highlight Prompt** | `option_17_reading.svg` | `64px–120px` | Open book + blue token-highlight + compass magnifying glass |
+| **Writing Card / Prompt Header** | `option_18_writing.svg` | `64px–120px` | Task 1 bar-chart pad + vermilion fountain pen |
+| **Speaking Card / Studio Idle** | `option_19_speaking.svg` | `64px–120px` | Berry studio mic (`--mc-speaking`) + Part 2 Cue Card |
+| **Typing Speed Test (`TypingTestModal.tsx`)** | `option_20_typing_test.svg` | `88px–128px` | WPM result screen (`Enter` = Run Again) |
+| **Band Calculator (`BandCalculator.tsx`)** | `option_21_band_calc.svg` | `96px–136px` | 0–40 → Band 9.0 gauge dial |
+| **SM-2 Vocab Notebook (`VocabNotebook.tsx`)** | `option_22_vocab_sm2.svg` | `96px–140px` | Due review header / empty cards state |
+| **Study Notes (`NotesView.tsx`)** | `option_23_study_notes.svg` | `104px–140px` | Empty state (`"Tap New Note"`) |
+| **Progress Analytics (`ProgressView.tsx`)** | `option_24_progress.svg` | `112px–156px` | Empty state & rising band-trend sparkline |
+| **Copy Guard / Test Eraser (`WritingWorkspace` + `HomeView`)** | `option_25_copy_guard.svg` | `56px–96px` | 2-step copy rule warning, sample-copy tips & eraser confirm |
+| **AI Grading Loading (`AiExaminerDrawer.tsx`)** | `option_12_thinker.svg` | `96px–140px` | While Cloudflare Worker evaluates Writing/Speaking |
+| **AI Grading Done / Chart Verified (`AiExaminerDrawer.tsx`)** | `option_26_ai_verified.svg` | `72px–112px` | Completed evaluation & `"Chart verified"` badge |
+| **Offline / Load Error / Demo Pack (`App.tsx` + `ListeningPlayer`)** | `option_27_offline_retry.svg` | `104px–148px` | `"Could not load ..."` retry / switch to Demo Pack |
+| **Mic Denied / Type Fallback (`SpeakingSimulator.tsx`)** | `option_28_mic_fallback.svg` | `64px–96px` | Reassuring fallback beside editable transcript box |
+| **Exam Mode Locked (`WritingWorkspace` + `ListeningPlayer`)** | `option_29_exam_lock.svg` | `72px–112px` | Transcript & Band 8 sample locked until submit |
+| **Series 1–21 Library / Empty Search (`HomeView` + `SkillLibraryView`)** | `option_30_series_library.svg` | `96px–140px` | Book stack header / zero search matches |
+| **Developer Testing Lab (`DevLab.tsx`)** | `option_31_dev_lab.svg` | `64px–96px` | Cheat codes, Layout Bounds HUD & Network Inspector |
+| **Streak Lost / Comeback (`HomeView.tsx`)** | `option_32_streak_lost.svg` | `72px–112px` | Empathetic desaturated slate-blue `0`-day streak reset |
+| **Answer-Key Reveal & Review (`ReviewDashboard` + `*ReviewDrawer`)** | `option_33_key_reveal.svg` | `64px–112px` | Wiggling `KeyRound` spoiler reveal & post-submit review |
+| **Post-Submit Band Celebration** | `option_11_victory_jump.svg` (`Band >= 7.0`) | `112px–160px` | Upper-center celebration beside speech bubble |
 
 ### Integration Options
 - **Option A (Fastest — Static `<img>` or Vite asset import)**:
@@ -86,9 +103,7 @@ When image-gen quota is exhausted or when shipping production UI assets:
 
 ---
 
-## 5. Recommended Future Poses to Build Next (Options 16+)
-- **Option 16 — Band-8/9 Sunglasses Cool**: Option 7 bunny leaning on the compass wearing flat rounded sunshine-gold sunglasses (mirroring Duolingo's milestone cool pose!).
-- **Option 17 — Sleeping / Rest Day**: Curled softly beside the resting compass (`needle` vertical calm, tiny floating `Z` pill shapes — zero text noise!).
-- **Option 18 — Speaking Mic Coach**: Holding a rounded flat cobalt-and-gold microphone in one paw while pointing the orange needle with the other (for `SpeakingSimulator.tsx`!).
-- **Option 19 — Writing Pencil Buddy**: Holding an oversized rounded orange-and-gold pencil beside the compass (`WritingWorkspace.tsx` empty prompt state!).
-- **Option 20 — Sad Streak-Lost Rain**: Drooping floppy ear, calm desaturated slate-blue halo (`-50%` saturation!), tiny cobalt teardrop (respecting Duolingo's state-based color-grading rule!).
+## 5. Next Expansion Ideas (Options 34+)
+- **Option 34 — Band-8/9 Sunglasses Cool**: Option 7 bunny wearing rounded sunshine-gold sunglasses (mirroring Duolingo's milestone cool pose!).
+- **Option 35 — Rest Day / Sleepy**: Curled softly beside the calm resting compass (zero loud text; tiny pill Z accents).
+- **Option 36 — High-Contrast CD-IELTS Monochrome Variant**: Auto-themed stroke-clean SVG mode specifically for `data-contrast="black-on-yellow"` and `yellow-on-black`.

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MockCompass Mascot 10-Pack — Options 16–25</title>
+<style>
+  :root {
+    --bg: #FFF9F3;
+    --card: #FFFFFF;
+    --border: #F2D8BF;
+    --ink: #2B2118;
+    --muted: #665242;
+    --pill-shadow: #E4DCD1;
+    --badge-bg: #E5F0FF;
+    --badge-ink: #1C4ED8;
+  }
+  body.dark {
+    --bg: #17120E;
+    --card: #221B15;
+    --border: #3E3126;
+    --ink: #FAF3EB;
+    --muted: #C2AF9B;
+    --pill-shadow: rgba(0, 0, 0, 0.44);
+    --badge-bg: #142642;
+    --badge-ink: #7CC4FF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.015em; }
+  .sub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  button:active { transform: scale(0.95); }
+  button.on { background: #1D5EFF; color: #FFFFFF; border-color: #13317A; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 90%, transparent);
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .card:hover { transform: translateY(-2px); }
+  .stage {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .stage > svg { width: 100%; height: 100%; display: block; }
+  .mini {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    display: grid;
+    place-items: center;
+  }
+  .mini svg { width: 32px; height: 32px; display: block; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .meta strong { font-size: 12.2px; line-height: 1.2; }
+  .tag {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    white-space: nowrap;
+  }
+  .file { font-family: ui-monospace, monospace; font-size: 9.5px; color: var(--muted); }
+  .desc { margin: 0; font-size: 10.8px; line-height: 1.38; color: var(--muted); }
+  .ground-pill { fill: var(--pill-shadow); }
+
+  /* Motion Director Keyframes (zero linear on organic movement!) */
+  body.anim .bob { animation: bob 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 135px; }
+  body.anim .groove { animation: groove 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 120px 135px; }
+  body.anim .type-bounce { animation: typeFast 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; transform-origin: 120px 150px; }
+  body.anim .ear-lag { animation: earWave 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 82% 88%; }
+  body.anim .ear-up { animation: earUp 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 90ms; transform-box: fill-box; transform-origin: 42% 95%; }
+  body.anim .scarf-flutter { animation: scarf 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 95% 25%; }
+  body.anim .needle-tick { animation: tick 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  body.anim .gauge-seek { animation: gauge 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 85%; }
+  body.anim .wave-1 { animation: pulse 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  body.anim .wave-2 { animation: pulse 1.2s ease-out infinite 260ms; transform-box: fill-box; transform-origin: center; }
+  body.anim .spark { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-box: fill-box; transform-origin: center; }
+  body.anim .spark-2 { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 200ms; transform-box: fill-box; transform-origin: center; }
+  body.anim .eyes-blink { animation: blink 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  body.anim .wag { animation: wag 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 20% 85%; }
+  body.anim .pen-move { animation: penDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+  @keyframes groove { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+  @keyframes typeFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @keyframes earWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes earUp { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes scarf { 0%, 100% { transform: rotate(0deg) skewY(0deg); } 50% { transform: rotate(4.5deg) skewY(-2.5deg); } }
+  @keyframes tick { 0%, 30%, 100% { transform: rotate(0deg); } 45% { transform: rotate(14deg); } 70% { transform: rotate(-9deg); } }
+  @keyframes gauge { 0%, 20%, 100% { transform: rotate(40deg); } 52% { transform: rotate(52deg); } 76% { transform: rotate(22deg); } }
+  @keyframes pulse { 0% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0.25; transform: scale(0.92); } }
+  @keyframes sparkPop { 0%, 100% { transform: scale(0.86); opacity: 0.72; } 50% { transform: scale(1.2); opacity: 1; } }
+  @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+  @keyframes wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+  @keyframes penDraw { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(3px, -3px) rotate(-5deg); } }
+</style>
+</head>
+<body class="anim">
+  <div class="top">
+    <div>
+      <h1>MockCompass Mascot 10-Pack (Options 16–25)</h1>
+      <p class="sub">Every pose maps 1-to-1 to a real live feature on MockCompass `main` · Option 7 style lock</p>
+    </div>
+    <div class="btns">
+      <button class="filter on" data-cat="all">All 10</button>
+      <button class="filter" data-cat="skill">4 Core Skills</button>
+      <button class="filter" data-cat="tool">Tools &amp; States</button>
+      <button id="btnHalo">Halo: Sky #57C4FC</button>
+      <button id="btnTheme">Dark Mode</button>
+      <button id="btnAnim" class="on">Motion: ON</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+  // Verified Option 7 master tokens + minimal MockCompass skill prop accents
+  const C = {
+    halo: '#57C4FC',
+    white: '#FFFFFF',
+    ice: '#DCE7F9',
+    cobalt: '#2067D9',
+    cobaltDk: '#1857B6',
+    pink: '#FF94A6',
+    nose: '#FF8FA1',
+    tongue: '#FE8D9F',
+    mouth: '#B24C61',
+    navy: '#1F2A48',
+    teal: '#01A59A',
+    tealMid: '#028887',
+    tealDk: '#006C66',
+    tick: '#0B5D59',
+    orange: '#FE5722',
+    gold: '#F0B60A',
+    goldDk: '#E1A006',
+    yellow: '#FEC506',
+    // Role-locked MockCompass skill accents (used sparingly on props!)
+    readingGreen: '#168053',
+    readingLight: '#28A870',
+    speakingBerry: '#BE2568',
+    speakingLight: '#E04488',
+  };
+
+  function headSvg(opts = {}) {
+    const {
+      px = 2.0, py = -1.6, px2 = 1.8, py2 = -1.5,
+      mouthType = 'laugh',
+      browType = 'none',
+      flopRot = 0, upRot = 0,
+      happyClosed = false,
+      winkRight = false,
+    } = opts;
+
+    const eyes = happyClosed ? `
+      <g>
+        <ellipse cx="-8.5" cy="-7" rx="11.5" ry="12.5" fill="${C.ice}"/>
+        <ellipse cx="9.5" cy="-8" rx="10.2" ry="11.2" fill="${C.ice}"/>
+        <ellipse cx="-8.5" cy="-7" rx="9" ry="9.8" fill="${C.white}"/>
+        <ellipse cx="9.5" cy="-8" rx="7.8" ry="8.8" fill="${C.white}"/>
+        <path d="M-14 -6.5 C-11 -11.5 -5.5 -11.5 -2.5 -6.5" fill="none" stroke="${C.navy}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M4 -7.5 C7 -12 12.2 -12 15 -7.5" fill="none" stroke="${C.navy}" stroke-width="3.0" stroke-linecap="round"/>
+      </g>
+    ` : winkRight ? `
+      <g class="eyes-blink">
+        <ellipse cx="-8.5" cy="-7" rx="12" ry="13.5" fill="${C.ice}"/>
+        <ellipse cx="9.5" cy="-8" rx="10.5" ry="12" fill="${C.ice}"/>
+        <ellipse cx="-8.5" cy="-7" rx="9.4" ry="10.8" fill="${C.white}"/>
+        <ellipse cx="9.5" cy="-8" rx="8.2" ry="9.4" fill="${C.white}"/>
+        <ellipse cx="${-8.5+px}" cy="${-7+py}" rx="4.4" ry="5.2" fill="${C.navy}"/>
+        <circle cx="${-7+px}" cy="${-8.9+py}" r="1.6" fill="${C.white}"/>
+        <path d="M4 -7 C7.2 -12 12.8 -12 15.8 -7" fill="none" stroke="${C.navy}" stroke-width="3.1" stroke-linecap="round"/>
+      </g>
+    ` : `
+      <g class="eyes-blink">
+        <ellipse cx="-8.5" cy="-7" rx="12" ry="13.5" fill="${C.ice}"/>
+        <ellipse cx="9.5" cy="-8" rx="10.5" ry="12" fill="${C.ice}"/>
+        <ellipse cx="-8.5" cy="-7" rx="9.5" ry="10.9" fill="${C.white}"/>
+        <ellipse cx="9.5" cy="-8" rx="8.1" ry="9.4" fill="${C.white}"/>
+        <ellipse cx="${-8.5+px}" cy="${-7+py}" rx="4.3" ry="5.1" fill="${C.navy}"/>
+        <ellipse cx="${9.5+px2}" cy="${-8+py2}" rx="3.7" ry="4.4" fill="${C.navy}"/>
+        <circle cx="${-7+px}" cy="${-8.9+py}" r="1.55" fill="${C.white}"/>
+        <circle cx="${10.8+px2}" cy="${-9.6+py2}" r="1.35" fill="${C.white}"/>
+      </g>
+    `;
+
+    const brows = browType === 'cheeky' ? `
+      <path d="M-16.5 -23 Q-9.5 -27.5 -2.5 -23.5" fill="none" stroke="${C.navy}" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M4.5 -22.5 Q10.5 -24 16.5 -26.5" fill="none" stroke="${C.navy}" stroke-width="2.5" stroke-linecap="round"/>
+    ` : browType === 'focus' ? `
+      <path d="M-16 -22 L-4 -20" fill="none" stroke="${C.navy}" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M4 -20.5 L16 -23.5" fill="none" stroke="${C.navy}" stroke-width="2.5" stroke-linecap="round"/>
+    ` : browType === 'wink' ? `
+      <path d="M4 -25 Q10.5 -29 16.5 -24" fill="none" stroke="${C.navy}" stroke-width="2.4" stroke-linecap="round"/>
+    ` : '';
+
+    let mouth = '';
+    if (mouthType === 'laugh') {
+      mouth = `
+        <path d="M-12.5 9.5 C-2 12.2 4 12.2 14.5 9.2 C14.5 19.2 7.8 24.4 0.5 24.4 C-7.2 24.4 -12.5 18.8 -12.5 9.5 Z" fill="${C.mouth}"/>
+        <ellipse cx="-2.2" cy="20.6" rx="6.6" ry="3.6" fill="${C.tongue}"/>
+        <rect x="-5.4" y="9.4" width="6.2" height="8.5" rx="2.7" fill="${C.white}"/>
+        <rect x="1.3" y="9.4" width="6.2" height="8.5" rx="2.7" fill="${C.white}"/>
+      `;
+    } else if (mouthType === 'smirk') {
+      mouth = `
+        <path d="M-9.5 10 C-2 12 6 12 13.5 9 C13.5 16 7.8 20 1.8 20 C-4.2 20 -9.5 15.8 -9.5 10 Z" fill="${C.mouth}"/>
+        <rect x="-4.7" y="9.4" width="5.8" height="7.6" rx="2.5" fill="${C.white}"/>
+        <rect x="1.7" y="9.4" width="5.8" height="7.6" rx="2.5" fill="${C.white}"/>
+      `;
+    } else {
+      mouth = `
+        <path d="M-11.5 9.5 C-1 11.8 5 11.8 14 9.5 C14 18.2 7.8 23.2 1 23.2 C-6 23.2 -11.5 18 -11.5 9.5 Z" fill="${C.mouth}"/>
+        <ellipse cx="-1.5" cy="19.8" rx="6" ry="3.2" fill="${C.tongue}"/>
+        <rect x="-5.2" y="9.4" width="6" height="8" rx="2.6" fill="${C.white}"/>
+        <rect x="1.4" y="9.4" width="6" height="8" rx="2.6" fill="${C.white}"/>
+      `;
+    }
+
+    return `
+      <g class="ear-lag" transform="rotate(${flopRot} -15 -20)">
+        <path d="M-9 -17 C-11 -31 -17 -46 -26 -50 C-35 -54 -44 -41 -44 -29 C-44 -21 -37 -18 -31 -24 C-27 -28 -25 -35 -24 -36 C-21 -31 -19 -24 -18 -16 Z" fill="${C.white}"/>
+        <path d="M-11 -18 C-13 -31 -19 -44 -25 -47 C-24 -40 -23 -36 -21 -28 L-18 -16 Z" fill="${C.ice}"/>
+        <path d="M-12 -19 C-14 -30 -18 -40 -22 -42 C-24 -43 -25 -39 -23 -33 L-18 -18 Z" fill="${C.pink}"/>
+        <path d="M-24 -49 C-34 -53 -44 -41 -44 -29 C-44 -21 -36 -18 -31 -24 C-26 -29 -23 -40 -24 -49 Z" fill="${C.white}"/>
+      </g>
+      <g class="ear-up" transform="rotate(${upRot} 10 -20)">
+        <path d="M0 -18 C-5 -42 -13 -66 -2 -70 C9 -74 18 -51 16 -18 Z" fill="${C.white}"/>
+        <path d="M0 -19 C-5 -42 -12 -65 -3 -69 C0 -70 3 -65 1 -57 C1 -43 3 -29 5 -19 Z" fill="${C.ice}"/>
+        <path d="M4 -21 C0 -41 -4 -57 2 -59 C8 -61 13 -45 12 -21 Z" fill="${C.pink}"/>
+      </g>
+      <path d="M-34 9 C-38 -1 -30 -9 -22 -11 C-20 -24 -9 -29 2 -29 C14 -29 24 -21 25 -8 C33 -6 37 3 34 13 C31 23 19 28 0 28 C-19 28 -30 22 -34 9 Z" fill="${C.white}"/>
+      <path d="M-27 19 C-19 26 -7 28 4 28 C20 28 32 21 34 11 C35 8 34 6 33 5 C31 15 20 22 4 22 C-11 22 -22 20 -27 19 Z" fill="${C.ice}"/>
+      ${eyes}
+      ${brows}
+      <path d="M-6 1.2 C-6 -2.4 -2.2 -3.4 1.5 -3.4 C5.8 -3.4 9.2 -2 9.2 1.6 C9.2 5.4 3.8 7.5 0.8 7.5 C-2.6 7.5 -6 4.6 -6 1.2 Z" fill="${C.nose}"/>
+      ${mouth}
+    `;
+  }
+
+  function miniCompassBadge(r = 13, angle = 38) {
+    return `
+      <g>
+        <circle cx="0" cy="2" r="${r}" fill="${C.tealDk}"/>
+        <circle cx="0" cy="0" r="${r}" fill="${C.teal}"/>
+        <circle cx="0" cy="0.5" r="${r*0.76}" fill="${C.white}"/>
+        <g class="needle-tick" transform="rotate(${angle})">
+          <path d="M0 ${-r*0.58} L3.4 0 L-3.4 0 Z" fill="${C.orange}"/>
+          <path d="M0 ${r*0.56} L3 0 L-3 0 Z" fill="${C.ice}"/>
+          <circle cx="0" cy="0" r="2.2" fill="${C.orange}"/>
+        </g>
+      </g>
+    `;
+  }
+
+  const items = [
+    {
+      id: 16, cat: 'skill', title: '16 · Listening Audio Bunny', badge: 'Listening',
+      file: 'ListeningPlayer.tsx',
+      desc: 'Lagoon Teal compass headphones, happy closed-eye groove, cobalt scarf compass pin & animated Bee Yellow sound-wave arcs.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 16 Listening Audio Bunny">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="72" y="201" width="96" height="10.5" rx="5.25"/>
+          <g class="wave-1">
+            <path d="M51 98 A24 24 0 0 0 51 130" fill="none" stroke="${C.yellow}" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M189 98 A24 24 0 0 1 189 130" fill="none" stroke="${C.yellow}" stroke-width="5.2" stroke-linecap="round"/>
+          </g>
+          <g class="wave-2">
+            <path d="M40 90 A36 36 0 0 0 40 138" fill="none" stroke="${C.yellow}" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M200 90 A36 36 0 0 1 200 138" fill="none" stroke="${C.yellow}" stroke-width="4.6" stroke-linecap="round"/>
+          </g>
+          <g class="groove">
+            <rect x="86" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="126" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 134 C78 138 66 146 58 145 L62 155 C73 155 86 147 103 141 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="120" cy="160" rx="31" ry="30" fill="${C.white}"/>
+            <!-- Happy tapping paws -->
+            <circle cx="84" cy="154" r="10.5" fill="${C.ice}"/>
+            <circle cx="83" cy="152" r="9.5" fill="${C.white}"/>
+            <circle cx="156" cy="148" r="10.5" fill="${C.ice}"/>
+            <circle cx="157" cy="146" r="9.5" fill="${C.white}"/>
+            <!-- Cobalt scarf + mini compass brooch -->
+            <path d="M94 132 C107 141 134 141 146 132 L146 143 C134 152 106 152 93 142 Z" fill="${C.cobalt}"/>
+            <g transform="translate(120, 147)">${miniCompassBadge(12, 34)}</g>
+            <!-- Head -->
+            <g transform="translate(120, 102) scale(1.06)">${headSvg({ happyClosed: true, mouthType: 'laugh', flopRot: -4, upRot: 4 })}</g>
+            <!-- Chunky Lagoon Teal Over-Ear Headphones (with mini compass earcups!) -->
+            <path d="M77 98 C77 56 163 56 163 98" fill="none" stroke="${C.tealDk}" stroke-width="11" stroke-linecap="round"/>
+            <path d="M77 96 C77 57 163 57 163 96" fill="none" stroke="${C.teal}" stroke-width="7.5" stroke-linecap="round"/>
+            <g transform="translate(76, 108)">
+              <rect x="-12" y="-18" width="24" height="36" rx="11" fill="${C.tealDk}"/>
+              <rect x="-14" y="-19" width="22" height="34" rx="10" fill="${C.teal}"/>
+              <circle cx="-3" cy="-2" r="7.5" fill="${C.white}"/>
+              <path d="M-3 -7.5 L-0.5 -2 L-5.5 -2 Z" fill="${C.orange}"/>
+            </g>
+            <g transform="translate(164, 108)">
+              <rect x="-12" y="-18" width="24" height="36" rx="11" fill="${C.tealDk}"/>
+              <rect x="-8" y="-19" width="22" height="34" rx="10" fill="${C.teal}"/>
+              <circle cx="3" cy="-2" r="7.5" fill="${C.white}"/>
+              <path d="M3 -7.5 L5.5 -2 L0.5 -2 Z" fill="${C.orange}"/>
+            </g>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 17, cat: 'skill', title: '17 · Reading Passage Detective', badge: 'Reading',
+      file: 'ReadingPlayer.tsx',
+      desc: 'Open emerald IELTS book with blue token-highlight bars + Sunshine Gold compass-bezel magnifying glass inspecting the passage.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 17 Reading Passage Detective">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="68" y="201" width="104" height="10.5" rx="5.25"/>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C80 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="120" cy="148" rx="32" ry="40" fill="${C.white}"/>
+            <path d="M94 110 C106 119 134 119 146 110 L146 121 C134 130 106 130 94 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(116, 86) rotate(-3)">${headSvg({ px: 2.2, py: 2.4, px2: 2.0, py2: 2.2, browType: 'focus', mouthType: 'smirk', flopRot: -3, upRot: 3 })}</g>
+            <!-- Open Reading Book (emerald cover + white pages + sky highlight strip!) -->
+            <g transform="translate(116, 168) rotate(-4)">
+              <rect x="-46" y="-22" width="92" height="46" rx="8" fill="${C.readingGreen}"/>
+              <rect x="-41" y="-24" width="40" height="42" rx="5" fill="${C.white}"/>
+              <rect x="1" y="-24" width="40" height="42" rx="5" fill="${C.ice}"/>
+              <rect x="-34" y="-14" width="26" height="5" rx="2.5" fill="${C.ice}"/>
+              <rect x="-34" y="-4" width="28" height="6.5" rx="3.2" fill="#BAE6FD"/>
+              <rect x="-34" y="7" width="22" height="5" rx="2.5" fill="${C.ice}"/>
+              <rect x="8" y="-14" width="26" height="5" rx="2.5" fill="${C.white}"/>
+              <rect x="8" y="-4" width="22" height="5" rx="2.5" fill="${C.white}"/>
+              <rect x="8" y="6" width="27" height="5" rx="2.5" fill="${C.white}"/>
+              <!-- Spine -->
+              <rect x="-2" y="-24" width="4" height="44" rx="2" fill="${C.readingGreen}"/>
+            </g>
+            <!-- Holding Paws -->
+            <circle cx="74" cy="166" r="9.5" fill="${C.white}"/>
+            <!-- Sunshine Gold Compass-Bezel Magnifying Glass -->
+            <g class="pen-move" transform="translate(152, 146) rotate(28)">
+              <rect x="-5" y="18" width="10" height="30" rx="5" fill="${C.tealDk}"/>
+              <rect x="-4" y="18" width="8" height="28" rx="4" fill="${C.teal}"/>
+              <circle cx="0" cy="0" r="22" fill="${C.goldDk}"/>
+              <circle cx="0" cy="-1.5" r="22" fill="${C.gold}"/>
+              <circle cx="0" cy="-1.5" r="15.5" fill="#E6F5FF"/>
+              <path d="M-8 -8 A11 11 0 0 1 6 -9" fill="none" stroke="${C.white}" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Tiny compass tick pips on magnifying rim -->
+              <circle cx="0" cy="-20" r="1.8" fill="${C.orange}"/>
+              <circle cx="0" cy="17" r="1.8" fill="${C.navy}"/>
+              <circle cx="-18.5" cy="-1.5" r="1.8" fill="${C.navy}"/>
+              <circle cx="18.5" cy="-1.5" r="1.8" fill="${C.navy}"/>
+            </g>
+            <circle cx="163" cy="168" r="9.2" fill="${C.ice}"/>
+            <circle cx="161" cy="166" r="8.6" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 18, cat: 'skill', title: '18 · Writing Chart & Pen Architect', badge: 'Writing',
+      file: 'WritingWorkspace.tsx',
+      desc: 'Draws a Task 1 bar-chart trend with an oversized vermilion fountain pen, compass scarf pin & confident Band 8 smirk.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 18 Writing Chart and Pen Architect">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="66" y="201" width="108" height="10.5" rx="5.25"/>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C79 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="118" cy="148" rx="32" ry="40" fill="${C.white}"/>
+            <path d="M92 110 C104 119 133 119 145 110 L145 121 C133 130 104 130 92 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(119, 125)">${miniCompassBadge(10.5, 42)}</g>
+            <g transform="translate(116, 86) rotate(3)">${headSvg({ px: 2.2, py: 2.0, px2: 2.0, py2: 1.8, mouthType: 'smirk', flopRot: -4, upRot: 5 })}</g>
+            <!-- Mini Task 1 Chart Pad -->
+            <g transform="translate(99, 162) rotate(-7)">
+              <rect x="-32" y="-26" width="64" height="52" rx="9" fill="${C.tealDk}"/>
+              <rect x="-32" y="-29" width="64" height="50" rx="9" fill="${C.white}"/>
+              <rect x="-22" y="11" width="44" height="4" rx="2" fill="${C.ice}"/>
+              <rect x="-20" y="0" width="9" height="12" rx="3" fill="${C.teal}"/>
+              <rect x="-7" y="-8" width="9" height="20" rx="3" fill="${C.cobalt}"/>
+              <rect x="6" y="-16" width="9" height="28" rx="3" fill="${C.orange}"/>
+              <rect x="19" y="-11" width="6" height="23" rx="3" fill="${C.gold}"/>
+            </g>
+            <!-- Holding left paw -->
+            <circle cx="71" cy="160" r="9.2" fill="${C.ice}"/>
+            <circle cx="70" cy="158" r="8.6" fill="${C.white}"/>
+            <!-- Oversized Vermilion-Orange Rounded Pen (clear of feet!) -->
+            <g class="pen-move" transform="translate(154, 140) rotate(22)">
+              <rect x="-8" y="-34" width="16" height="48" rx="6" fill="${C.orange}"/>
+              <rect x="-8" y="-34" width="16" height="12" rx="5" fill="${C.gold}"/>
+              <path d="M-8 14 L8 14 L0 28 Z" fill="${C.ice}" stroke="${C.ice}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M-3 22 L3 22 L0 28 Z" fill="${C.navy}"/>
+              <rect x="-3.5" y="-18" width="4" height="24" rx="2" fill="#FF8963"/>
+            </g>
+            <circle cx="151" cy="152" r="10" fill="${C.ice}"/>
+            <circle cx="150" cy="150" r="8.6" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 19, cat: 'skill', title: '19 · Speaking Studio Coach', badge: 'Speaking',
+      file: 'SpeakingSimulator.tsx',
+      desc: 'Holds a berry-accent studio mic & Part 2 Cue Card with live pulse arcs and compass pin. Matches SpeakingSimulator colors cleanly.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 19 Speaking Studio Coach">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="68" y="201" width="104" height="10.5" rx="5.25"/>
+          <g class="wave-1">
+            <path d="M180 112 A22 22 0 0 1 180 138" fill="none" stroke="${C.yellow}" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="wave-2">
+            <path d="M191 103 A34 34 0 0 1 191 147" fill="none" stroke="${C.yellow}" stroke-width="4.4" stroke-linecap="round"/>
+          </g>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C80 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="118" cy="148" rx="31" ry="40" fill="${C.white}"/>
+            <path d="M92 110 C104 119 133 119 145 110 L145 121 C133 130 104 130 92 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(119, 125)">${miniCompassBadge(10.5, 22)}</g>
+            <g transform="translate(118, 86) rotate(-2)">${headSvg({ px: 2.6, py: -1.0, px2: 2.4, py2: -1.0, mouthType: 'laugh', flopRot: -5, upRot: 5 })}</g>
+            <!-- Part 2 Cue Card (left paw) -->
+            <g transform="translate(82, 160) rotate(-10)">
+              <rect x="-22" y="-26" width="44" height="52" rx="8" fill="${C.goldDk}"/>
+              <rect x="-22" y="-29" width="44" height="51" rx="8" fill="${C.white}"/>
+              <rect x="-14" y="-20" width="28" height="7" rx="3.5" fill="${C.gold}"/>
+              <rect x="-14" y="-8" width="26" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <rect x="-14" y="1" width="20" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <rect x="-14" y="10" width="24" height="4.5" rx="2.2" fill="${C.ice}"/>
+            </g>
+            <circle cx="67" cy="160" r="8.8" fill="${C.white}"/>
+            <!-- Berry-Accent Studio Microphone (right paw) -->
+            <g transform="translate(159, 134) rotate(-20)">
+              <rect x="-6.5" y="14" width="13" height="32" rx="6" fill="${C.navy}"/>
+              <rect x="-13" y="-20" width="26" height="37" rx="13" fill="${C.speakingBerry}"/>
+              <rect x="-13" y="-20" width="26" height="19" rx="11" fill="${C.speakingLight}"/>
+              <rect x="-8" y="-11" width="16" height="3.5" rx="1.75" fill="${C.white}"/>
+              <rect x="-8" y="-4" width="16" height="3.5" rx="1.75" fill="${C.white}"/>
+            </g>
+            <circle cx="155" cy="154" r="9.2" fill="${C.ice}"/>
+            <circle cx="154" cy="152" r="8.6" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 20, cat: 'tool', title: '20 · Typing Speed Turbo', badge: 'Typing Test',
+      file: 'TypingTestModal.tsx',
+      desc: 'Speed-typing over a flat rounded keyboard with Bee Yellow WPM dashes & ticking mini teal stopwatch compass. Built for WPM results.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 20 Typing Speed Turbo">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="58" y="201" width="124" height="10.5" rx="5.25"/>
+          <g class="spark">
+            <rect x="28" y="96" width="24" height="6" rx="3" fill="${C.yellow}"/>
+            <rect x="36" y="114" width="18" height="5.5" rx="2.75" fill="${C.yellow}"/>
+          </g>
+          <g class="spark-2">
+            <rect x="186" y="88" width="18" height="5.5" rx="2.75" transform="rotate(-18 195 90)" fill="${C.yellow}"/>
+          </g>
+          <g class="type-bounce">
+            <g class="scarf-flutter">
+              <path d="M98 112 C76 111 58 106 42 110 L46 120 C62 117 82 120 103 122 Z" fill="${C.cobaltDk}"/>
+              <path d="M100 118 C77 122 57 122 40 129 L44 138 C64 132 85 130 106 126 Z" fill="${C.cobalt}"/>
+            </g>
+            <ellipse cx="118" cy="144" rx="30" ry="30" fill="${C.white}"/>
+            <path d="M94 110 C106 119 132 119 144 110 L144 121 C132 130 106 130 93 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(122, 86) rotate(8)">${headSvg({ px: 2.6, py: 2.2, px2: 2.4, py2: 2.0, mouthType: 'laugh', flopRot: -12, upRot: -8 })}</g>
+            <!-- Ticking Stopwatch Compass right corner -->
+            <g transform="translate(174, 134) rotate(12)">
+              <rect x="-5" y="-23" width="10" height="7" rx="3" fill="${C.gold}"/>
+              <circle cx="0" cy="-28" r="6.5" fill="none" stroke="${C.goldDk}" stroke-width="3.6"/>
+              ${miniCompassBadge(18, -32)}
+            </g>
+          </g>
+          <!-- Flat Rounded Keyboard Base -->
+          <g transform="translate(114, 178)">
+            <rect x="-56" y="-14" width="112" height="32" rx="9" fill="${C.tealDk}"/>
+            <rect x="-56" y="-19" width="112" height="30" rx="9" fill="${C.teal}"/>
+            <!-- Rounded Keys -->
+            <rect x="-46" y="-12" width="13" height="8" rx="3" fill="${C.white}"/>
+            <rect x="-29" y="-12" width="13" height="8" rx="3" fill="${C.white}"/>
+            <rect x="-12" y="-12" width="13" height="8" rx="3" fill="${C.white}"/>
+            <rect x="5" y="-12" width="13" height="8" rx="3" fill="${C.white}"/>
+            <rect x="22" y="-12" width="13" height="8" rx="3" fill="${C.white}"/>
+            <rect x="39" y="-12" width="8" height="8" rx="3" fill="${C.gold}"/>
+            <rect x="-40" y="0" width="14" height="7.5" rx="3" fill="${C.ice}"/>
+            <rect x="-22" y="0" width="44" height="7.5" rx="3.5" fill="${C.white}"/>
+            <rect x="26" y="0" width="18" height="7.5" rx="3" fill="${C.orange}"/>
+          </g>
+          <!-- Fast Typing Paws -->
+          <g class="type-bounce">
+            <rect x="76" y="152" width="22" height="17" rx="8.5" fill="${C.ice}"/>
+            <rect x="76" y="149" width="22" height="16" rx="8" fill="${C.white}"/>
+            <rect x="128" y="156" width="22" height="17" rx="8.5" fill="${C.ice}"/>
+            <rect x="128" y="153" width="22" height="16" rx="8" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 21, cat: 'tool', title: '21 · Band Score Calculator', badge: 'BandCalc',
+      file: 'BandCalculator.tsx',
+      desc: 'Balances a chunky semicircle Band-gauge dial with an orange needle swinging straight toward the high-score teal-gold arc.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 21 Band Score Calculator">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="66" y="201" width="108" height="10.5" rx="5.25"/>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C80 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="120" cy="146" rx="32" ry="42" fill="${C.white}"/>
+            <path d="M94 108 C106 117 134 117 146 108 L146 119 C134 128 106 128 94 118 Z" fill="${C.cobalt}"/>
+            <g transform="translate(120, 84) rotate(-2)">${headSvg({ px: 2.2, py: 2.0, px2: 2.0, py2: 1.8, mouthType: 'laugh', flopRot: -5, upRot: 5 })}</g>
+            <!-- Semicircle Band Gauge Card -->
+            <g transform="translate(120, 166)">
+              <rect x="-48" y="-30" width="96" height="58" rx="14" fill="${C.tealDk}"/>
+              <rect x="-48" y="-34" width="96" height="56" rx="14" fill="${C.white}"/>
+              <!-- 3-color Band Arc (Orange -> Gold -> Emerald) -->
+              <path d="M-32 8 A32 32 0 0 1 -10 -22" fill="none" stroke="${C.orange}" stroke-width="10" stroke-linecap="round"/>
+              <path d="M-5 -24 A32 32 0 0 1 16 -20" fill="none" stroke="${C.gold}" stroke-width="10" stroke-linecap="round"/>
+              <path d="M21 -15 A32 32 0 0 1 32 8" fill="none" stroke="${C.teal}" stroke-width="10" stroke-linecap="round"/>
+              <!-- Seeking Needle pointing straight into Band 8-9 teal-gold zone! -->
+              <g class="gauge-seek" transform="rotate(42 0 8)">
+                <path d="M0 -22 L5.5 8 L-5.5 8 Z" fill="${C.navy}" stroke="${C.navy}" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <circle cx="0" cy="8" r="8" fill="${C.gold}"/>
+              <circle cx="0" cy="8" r="3.6" fill="${C.white}"/>
+            </g>
+            <!-- Holding paws -->
+            <circle cx="71" cy="158" r="9.2" fill="${C.ice}"/>
+            <circle cx="70" cy="156" r="8.6" fill="${C.white}"/>
+            <circle cx="169" cy="158" r="9.2" fill="${C.ice}"/>
+            <circle cx="170" cy="156" r="8.6" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 22, cat: 'tool', title: '22 · SM-2 Vocab Card Keeper', badge: 'Vocab',
+      file: 'VocabNotebook.tsx',
+      desc: 'Fans two rounded white SM-2 flashcards stamped with a Sunshine Gold star & mini teal compass pin for starred words.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 22 SM-2 Vocab Card Keeper">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="68" y="201" width="104" height="10.5" rx="5.25"/>
+          <g class="spark">
+            <path d="M174 52 L177 60 L185 63 L177 66 L174 74 L171 66 L163 63 L171 60 Z" fill="${C.yellow}"/>
+          </g>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C80 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="120" cy="148" rx="31" ry="40" fill="${C.white}"/>
+            <path d="M94 110 C106 119 134 119 146 110 L146 121 C134 130 106 130 94 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(119, 125)">${miniCompassBadge(10.5, 48)}</g>
+            <g transform="translate(120, 86) rotate(2)">${headSvg({ px: 2.0, py: 1.6, px2: 1.8, py2: 1.4, mouthType: 'smile', flopRot: -3, upRot: 5 })}</g>
+            <!-- Back Flashcard (rotated left) -->
+            <g transform="translate(106, 162) rotate(-14)">
+              <rect x="-26" y="-22" width="52" height="44" rx="9" fill="${C.cobaltDk}"/>
+              <rect x="-26" y="-25" width="52" height="44" rx="9" fill="${C.ice}"/>
+              <rect x="-16" y="-12" width="32" height="5" rx="2.5" fill="${C.white}"/>
+              <rect x="-16" y="-2" width="24" height="5" rx="2.5" fill="${C.white}"/>
+            </g>
+            <!-- Front Starred SM-2 Flashcard (rotated right) -->
+            <g transform="translate(130, 162) rotate(8)">
+              <rect x="-28" y="-23" width="56" height="46" rx="10" fill="${C.tealDk}"/>
+              <rect x="-28" y="-26" width="56" height="46" rx="10" fill="${C.white}"/>
+              <path d="M-12 -14 L-9.5 -8 L-3 -7.5 L-8 -3 L-6.5 3.5 L-12 0 L-17.5 3.5 L-16 -3 L-21 -7.5 L-14.5 -8 Z" fill="${C.gold}"/>
+              <rect x="2" y="-11" width="19" height="5" rx="2.5" fill="${C.teal}"/>
+              <rect x="2" y="-2" width="14" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <rect x="-18" y="9" width="36" height="5" rx="2.5" fill="${C.ice}"/>
+            </g>
+            <circle cx="80" cy="166" r="9.2" fill="${C.ice}"/>
+            <circle cx="79" cy="164" r="8.6" fill="${C.white}"/>
+            <circle cx="160" cy="162" r="9.2" fill="${C.ice}"/>
+            <circle cx="161" cy="160" r="8.6" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 23, cat: 'tool', title: '23 · Study Notes Collector', badge: 'Study Notes',
+      file: 'NotesView.tsx',
+      desc: 'Hugs a chunky rounded notebook with a teal compass bookmark ribbon & gold pencil behind its floppy ear. Ideal empty-state helper.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 23 Study Notes Collector">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="68" y="201" width="104" height="10.5" rx="5.25"/>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <!-- Tiny Gold Pencil tucked behind right ear -->
+            <g transform="translate(152, 68) rotate(36)">
+              <rect x="-4.5" y="-20" width="9" height="34" rx="4" fill="${C.gold}"/>
+              <rect x="-4.5" y="-20" width="9" height="7" rx="3" fill="${C.pink}"/>
+              <path d="M-4.5 14 L4.5 14 L0 22 Z" fill="${C.ice}"/>
+            </g>
+            <ellipse cx="120" cy="148" rx="32" ry="40" fill="${C.white}"/>
+            <path d="M94 110 C106 119 134 119 146 110 L146 121 C134 130 106 130 94 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(120, 86) rotate(-3)">${headSvg({ px: 1.8, py: 1.4, px2: 1.6, py2: 1.4, mouthType: 'smile', flopRot: -2, upRot: 4 })}</g>
+            <!-- Chunky Clipboard / Study Notebook -->
+            <g transform="translate(120, 162)">
+              <rect x="-32" y="-28" width="64" height="58" rx="11" fill="${C.cobaltDk}"/>
+              <rect x="-32" y="-31" width="64" height="57" rx="11" fill="${C.teal}"/>
+              <rect x="-24" y="-23" width="48" height="42" rx="6" fill="${C.white}"/>
+              <!-- Clip Top -->
+              <rect x="-14" y="-35" width="28" height="11" rx="5" fill="${C.goldDk}"/>
+              <rect x="-14" y="-37" width="28" height="10" rx="5" fill="${C.gold}"/>
+              <!-- Note Lines -->
+              <rect x="-16" y="-12" width="32" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <rect x="-16" y="-3" width="24" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <rect x="-16" y="6" width="28" height="4.5" rx="2.2" fill="${C.ice}"/>
+              <!-- Orange Bookmark Ribbon hanging out -->
+              <path d="M12 -23 L22 -23 L22 25 L17 20 L12 25 Z" fill="${C.orange}"/>
+            </g>
+            <circle cx="86" cy="158" r="9.5" fill="${C.ice}"/>
+            <circle cx="85" cy="156" r="8.8" fill="${C.white}"/>
+            <circle cx="154" cy="158" r="9.5" fill="${C.ice}"/>
+            <circle cx="155" cy="156" r="8.8" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 24, cat: 'tool', title: '24 · Progress Analytics Explorer', badge: 'Progress',
+      file: 'ProgressView.tsx',
+      desc: 'Points proudly at a rising green-to-orange band-trend sparkline board with glowing gold node. Great for Progress empty states.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 24 Progress Analytics Explorer">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="52" y="201" width="136" height="10.5" rx="5.25"/>
+          <!-- Mini Analytics Board on Right -->
+          <g transform="translate(154, 148)">
+            <rect x="-38" y="-32" width="76" height="64" rx="12" fill="${C.tealDk}"/>
+            <rect x="-38" y="-36" width="76" height="64" rx="12" fill="${C.white}"/>
+            <rect x="-26" y="12" width="52" height="3.5" rx="1.75" fill="${C.ice}"/>
+            <rect x="-26" y="-2" width="52" height="3.5" rx="1.75" fill="${C.ice}"/>
+            <rect x="-26" y="-16" width="52" height="3.5" rx="1.75" fill="${C.ice}"/>
+            <!-- Rising Band Trend Curve -->
+            <path d="M-24 14 L-8 4 L6 8 L22 -18" fill="none" stroke="${C.orange}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="-24" cy="14" r="4.5" fill="${C.teal}"/>
+            <circle cx="-8" cy="4" r="4.5" fill="${C.cobalt}"/>
+            <circle cx="6" cy="8" r="4.5" fill="${C.cobalt}"/>
+            <circle class="spark" cx="22" cy="-18" r="6.2" fill="${C.gold}"/>
+            <circle cx="22" cy="-18" r="2.8" fill="${C.white}"/>
+          </g>
+          <g class="bob">
+            <rect x="64" y="182" width="26" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="92" y="182" width="26" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M72 114 C55 117 44 124 35 123 L39 132 C50 133 63 125 78 122 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="90" cy="152" rx="25" ry="34" fill="${C.white}"/>
+            <path d="M68 109 C80 118 105 118 116 109 L116 120 C105 129 79 129 67 119 Z" fill="${C.cobalt}"/>
+            <g transform="translate(91, 125)">${miniCompassBadge(9.5, 45)}</g>
+            <g transform="translate(90, 84) rotate(3)">${headSvg({ px: 2.8, py: 0.5, px2: 2.6, py2: 0.5, mouthType: 'laugh', flopRot: -4, upRot: 5 })}</g>
+            <!-- Hip paw -->
+            <circle cx="64" cy="152" r="8.8" fill="${C.ice}"/>
+            <circle cx="63" cy="150" r="8.2" fill="${C.white}"/>
+            <!-- Pointing paw toward rising trend gold node! -->
+            <path d="M108 134 C118 131 124 129 132 126" fill="none" stroke="${C.ice}" stroke-width="12" stroke-linecap="round"/>
+            <path d="M108 132 C118 129 124 127 132 124" fill="none" stroke="${C.white}" stroke-width="9.5" stroke-linecap="round"/>
+            <circle cx="134" cy="124" r="6.8" fill="${C.white}"/>
+          </g>
+        </svg>
+      `,
+    },
+    {
+      id: 25, cat: 'tool', title: '25 · Copy-Guard & Eraser Buddy', badge: 'Guard / Reset',
+      file: 'WritingWorkspace + HomeView',
+      desc: 'Cheeky friendly bunny wagging one paw "No copy peeking!" while clutching the teal compass shield & soft coral test eraser.',
+      svg: `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Option 25 Copy-Guard and Eraser Buddy">
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="${C.halo}"/>
+          <rect class="ground-pill" x="66" y="201" width="108" height="10.5" rx="5.25"/>
+          <g class="spark">
+            <rect x="166" y="88" width="13" height="5" rx="2.5" transform="rotate(-34 172 90)" fill="${C.yellow}"/>
+            <rect x="172" y="101" width="11" height="4.8" rx="2.4" transform="rotate(-8 177 103)" fill="${C.yellow}"/>
+          </g>
+          <g class="bob">
+            <rect x="85" y="182" width="28" height="14" rx="7" fill="${C.ice}"/>
+            <rect x="127" y="182" width="28" height="14" rx="7" fill="${C.white}"/>
+            <g class="scarf-flutter">
+              <path d="M98 112 C80 116 68 124 60 124 L64 133 C75 133 88 125 103 118 Z" fill="${C.cobaltDk}"/>
+            </g>
+            <ellipse cx="118" cy="148" rx="31" ry="40" fill="${C.white}"/>
+            <path d="M92 110 C104 119 133 119 145 110 L145 121 C133 130 104 130 92 120 Z" fill="${C.cobalt}"/>
+            <g transform="translate(118, 86) rotate(-3)">${headSvg({ px: 2.2, py: 0.4, px2: 2.0, py2: 0.4, browType: 'cheeky', mouthType: 'smirk', flopRot: -5, upRot: 5 })}</g>
+            <!-- Shielded Mini Compass + Soft Coral Eraser (clear of needle center!) -->
+            <g transform="translate(103, 159) rotate(-6)">
+              ${miniCompassBadge(28, -28)}
+            </g>
+            <g transform="translate(70, 165) rotate(-22)">
+              <rect x="-11" y="-16" width="22" height="32" rx="6" fill="${C.speakingLight}"/>
+              <rect x="-11" y="2" width="22" height="14" rx="5" fill="${C.cobalt}"/>
+              <rect x="-7" y="-12" width="5" height="10" rx="2.5" fill="#FF89B7"/>
+            </g>
+            <circle cx="77" cy="174" r="8.8" fill="${C.white}"/>
+            <!-- Cheeky wagging "No-no!" paw raised on right -->
+            <g class="wag">
+              <path d="M148 144 C156 136 160 125 160 116" fill="none" stroke="${C.ice}" stroke-width="13" stroke-linecap="round"/>
+              <path d="M148 142 C156 134 160 123 160 114" fill="none" stroke="${C.white}" stroke-width="10" stroke-linecap="round"/>
+              <rect x="155" y="98" width="9" height="19" rx="4.5" fill="${C.white}"/>
+              <circle cx="159.5" cy="116" r="8.2" fill="${C.white}"/>
+            </g>
+          </g>
+        </svg>
+      `,
+    },
+  ];
+
+  const grid = document.getElementById('grid');
+  let activeCat = 'all';
+
+  function render() {
+    grid.innerHTML = '';
+    items.filter(i => activeCat === 'all' || i.cat === activeCat).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="stage">
+          ${p.svg}
+          <div class="mini" title="32px live badge size">${p.svg}</div>
+        </div>
+        <div class="meta">
+          <strong>${p.title}</strong>
+          <span class="tag">${p.badge}</span>
+        </div>
+        <div class="file">${p.file}</div>
+        <p class="desc">${p.desc}</p>
+      `;
+      grid.appendChild(card);
+    });
+    applyHalo();
+  }
+
+  let crispHalo = false;
+  function applyHalo() {
+    const hex = crispHalo ? '#1CB0F6' : '#57C4FC';
+    document.querySelectorAll('.halo-circle').forEach(el => el.setAttribute('fill', hex));
+  }
+
+  document.querySelectorAll('.filter').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      activeCat = btn.dataset.cat;
+      render();
+    };
+  });
+  document.getElementById('btnHalo').onclick = (e) => {
+    crispHalo = !crispHalo;
+    applyHalo();
+    e.target.textContent = crispHalo ? 'Halo: Macaw #1CB0F6' : 'Halo: Sky #57C4FC';
+    e.target.classList.toggle('on', crispHalo);
+  };
+  document.getElementById('btnTheme').onclick = (e) => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    e.target.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    e.target.classList.toggle('on', isDark);
+  };
+  document.getElementById('btnAnim').onclick = (e) => {
+    document.body.classList.toggle('anim');
+    const on = document.body.classList.contains('anim');
+    e.target.textContent = on ? 'Motion: ON' : 'Motion: OFF';
+    e.target.classList.toggle('on', on);
+  };
+
+  render();
+</script>
+</body>
+</html>

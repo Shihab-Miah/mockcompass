@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Option 16 Listening Audio Bunny">
+  <style>
+  .ground-pill { fill: #E4DCD1; }
+  .bob { animation: bob 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 120px 135px; }
+  .groove { animation: groove 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: 120px 135px; }
+  .type-bounce { animation: typeFast 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; transform-origin: 120px 150px; }
+  .ear-lag { animation: earWave 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 82% 88%; }
+  .ear-up { animation: earUp 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 90ms; transform-box: fill-box; transform-origin: 42% 95%; }
+  .scarf-flutter { animation: scarf 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 95% 25%; }
+  .needle-tick { animation: tick 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .gauge-seek { animation: gauge 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 50% 85%; }
+  .wave-1 { animation: pulse 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .wave-2 { animation: pulse 1.2s ease-out infinite 260ms; transform-box: fill-box; transform-origin: center; }
+  .spark { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-box: fill-box; transform-origin: center; }
+  .spark-2 { animation: sparkPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 200ms; transform-box: fill-box; transform-origin: center; }
+  .eyes-blink { animation: blink 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .wag { animation: wag 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-box: fill-box; transform-origin: 20% 85%; }
+  .pen-move { animation: penDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+  @keyframes groove { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+  @keyframes typeFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @keyframes earWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes earUp { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes scarf { 0%, 100% { transform: rotate(0deg) skewY(0deg); } 50% { transform: rotate(4.5deg) skewY(-2.5deg); } }
+  @keyframes tick { 0%, 30%, 100% { transform: rotate(0deg); } 45% { transform: rotate(14deg); } 70% { transform: rotate(-9deg); } }
+  @keyframes gauge { 0%, 20%, 100% { transform: rotate(40deg); } 52% { transform: rotate(52deg); } 76% { transform: rotate(22deg); } }
+  @keyframes pulse { 0% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0.25; transform: scale(0.92); } }
+  @keyframes sparkPop { 0%, 100% { transform: scale(0.86); opacity: 0.72; } 50% { transform: scale(1.2); opacity: 1; } }
+  @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+  @keyframes wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+  @keyframes penDraw { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(3px, -3px) rotate(-5deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bob, .groove, .type-bounce, .ear-lag, .ear-up, .scarf-flutter, .needle-tick, .gauge-seek, .wave-1, .wave-2, .spark, .spark-2, .eyes-blink, .wag, .pen-move { animation: none; }
+  }
+</style>
+          <circle class="halo-circle" cx="120" cy="118" r="84" fill="#57C4FC"/>
+          <rect class="ground-pill" x="72" y="201" width="96" height="10.5" rx="5.25"/>
+          <g class="wave-1">
+            <path d="M51 98 A24 24 0 0 0 51 130" fill="none" stroke="#FEC506" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M189 98 A24 24 0 0 1 189 130" fill="none" stroke="#FEC506" stroke-width="5.2" stroke-linecap="round"/>
+          </g>
+          <g class="wave-2">
+            <path d="M40 90 A36 36 0 0 0 40 138" fill="none" stroke="#FEC506" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M200 90 A36 36 0 0 1 200 138" fill="none" stroke="#FEC506" stroke-width="4.6" stroke-linecap="round"/>
+          </g>
+          <g class="groove">
+            <rect x="86" y="182" width="28" height="14" rx="7" fill="#DCE7F9"/>
+            <rect x="126" y="182" width="28" height="14" rx="7" fill="#FFFFFF"/>
+            <g class="scarf-flutter">
+              <path d="M98 134 C78 138 66 146 58 145 L62 155 C73 155 86 147 103 141 Z" fill="#1857B6"/>
+            </g>
+            <ellipse cx="120" cy="160" rx="31" ry="30" fill="#FFFFFF"/>
+            <!-- Happy tapping paws -->
+            <circle cx="84" cy="154" r="10.5" fill="#DCE7F9"/>
+            <circle cx="83" cy="152" r="9.5" fill="#FFFFFF"/>
+            <circle cx="156" cy="148" r="10.5" fill="#DCE7F9"/>
+            <circle cx="157" cy="146" r="9.5" fill="#FFFFFF"/>
+            <!-- Cobalt scarf + mini compass brooch -->
+            <path d="M94 132 C107 141 134 141 146 132 L146 143 C134 152 106 152 93 142 Z" fill="#2067D9"/>
+            <g transform="translate(120, 147)">
+      <g>
+        <circle cx="0" cy="2" r="12" fill="#006C66"/>
+        <circle cx="0" cy="0" r="12" fill="#01A59A"/>
+        <circle cx="0" cy="0.5" r="9.120000000000001" fill="#FFFFFF"/>
+        <g class="needle-tick" transform="rotate(34)">
+          <path d="M0 -6.959999999999999 L3.4 0 L-3.4 0 Z" fill="#FE5722"/>
+          <path d="M0 6.720000000000001 L3 0 L-3 0 Z" fill="#DCE7F9"/>
+          <circle cx="0" cy="0" r="2.2" fill="#FE5722"/>
+        </g>
+      </g>
+    </g>
+            <!-- Head -->
+            <g transform="translate(120, 102) scale(1.06)">
+      <g class="ear-lag" transform="rotate(-4 -15 -20)">
+        <path d="M-9 -17 C-11 -31 -17 -46 -26 -50 C-35 -54 -44 -41 -44 -29 C-44 -21 -37 -18 -31 -24 C-27 -28 -25 -35 -24 -36 C-21 -31 -19 -24 -18 -16 Z" fill="#FFFFFF"/>
+        <path d="M-11 -18 C-13 -31 -19 -44 -25 -47 C-24 -40 -23 -36 -21 -28 L-18 -16 Z" fill="#DCE7F9"/>
+        <path d="M-12 -19 C-14 -30 -18 -40 -22 -42 C-24 -43 -25 -39 -23 -33 L-18 -18 Z" fill="#FF94A6"/>
+        <path d="M-24 -49 C-34 -53 -44 -41 -44 -29 C-44 -21 -36 -18 -31 -24 C-26 -29 -23 -40 -24 -49 Z" fill="#FFFFFF"/>
+      </g>
+      <g class="ear-up" transform="rotate(4 10 -20)">
+        <path d="M0 -18 C-5 -42 -13 -66 -2 -70 C9 -74 18 -51 16 -18 Z" fill="#FFFFFF"/>
+        <path d="M0 -19 C-5 -42 -12 -65 -3 -69 C0 -70 3 -65 1 -57 C1 -43 3 -29 5 -19 Z" fill="#DCE7F9"/>
+        <path d="M4 -21 C0 -41 -4 -57 2 -59 C8 -61 13 -45 12 -21 Z" fill="#FF94A6"/>
+      </g>
+      <path d="M-34 9 C-38 -1 -30 -9 -22 -11 C-20 -24 -9 -29 2 -29 C14 -29 24 -21 25 -8 C33 -6 37 3 34 13 C31 23 19 28 0 28 C-19 28 -30 22 -34 9 Z" fill="#FFFFFF"/>
+      <path d="M-27 19 C-19 26 -7 28 4 28 C20 28 32 21 34 11 C35 8 34 6 33 5 C31 15 20 22 4 22 C-11 22 -22 20 -27 19 Z" fill="#DCE7F9"/>
+      
+      <g>
+        <ellipse cx="-8.5" cy="-7" rx="11.5" ry="12.5" fill="#DCE7F9"/>
+        <ellipse cx="9.5" cy="-8" rx="10.2" ry="11.2" fill="#DCE7F9"/>
+        <ellipse cx="-8.5" cy="-7" rx="9" ry="9.8" fill="#FFFFFF"/>
+        <ellipse cx="9.5" cy="-8" rx="7.8" ry="8.8" fill="#FFFFFF"/>
+        <path d="M-14 -6.5 C-11 -11.5 -5.5 -11.5 -2.5 -6.5" fill="none" stroke="#1F2A48" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M4 -7.5 C7 -12 12.2 -12 15 -7.5" fill="none" stroke="#1F2A48" stroke-width="3.0" stroke-linecap="round"/>
+      </g>
+    
+      
+      <path d="M-6 1.2 C-6 -2.4 -2.2 -3.4 1.5 -3.4 C5.8 -3.4 9.2 -2 9.2 1.6 C9.2 5.4 3.8 7.5 0.8 7.5 C-2.6 7.5 -6 4.6 -6 1.2 Z" fill="#FF8FA1"/>
+      
+        <path d="M-12.5 9.5 C-2 12.2 4 12.2 14.5 9.2 C14.5 19.2 7.8 24.4 0.5 24.4 C-7.2 24.4 -12.5 18.8 -12.5 9.5 Z" fill="#B24C61"/>
+        <ellipse cx="-2.2" cy="20.6" rx="6.6" ry="3.6" fill="#FE8D9F"/>
+        <rect x="-5.4" y="9.4" width="6.2" height="8.5" rx="2.7" fill="#FFFFFF"/>
+        <rect x="1.3" y="9.4" width="6.2" height="8.5" rx="2.7" fill="#FFFFFF"/>
+      
+    </g>
+            <!-- Chunky Lagoon Teal Over-Ear Headphones (with mini compass earcups!) -->
+            <path d="M77 98 C77 56 163 56 163 98" fill="none" stroke="#006C66" stroke-width="11" stroke-linecap="round"/>
+            <path d="M77 96 C77 57 163 57 163 96" fill="none" stroke="#01A59A" stroke-width="7.5" stroke-linecap="round"/>
+            <g transform="translate(76, 108)">
+              <rect x="-12" y="-18" width="24" height="36" rx="11" fill="#006C66"/>
+              <rect x="-14" y="-19" width="22" height="34" rx="10" fill="#01A59A"/>
+              <circle cx="-3" cy="-2" r="7.5" fill="#FFFFFF"/>
+              <path d="M-3 -7.5 L-0.5 -2 L-5.5 -2 Z" fill="#FE5722"/>
+            </g>
+            <g transform="translate(164, 108)">
+              <rect x="-12" y="-18" width="24" height="36" rx="11" fill="#006C66"/>
+              <rect x="-8" y="-19" width="22" height="34" rx="10" fill="#01A59A"/>
+              <circle cx="3" cy="-2" r="7.5" fill="#FFFFFF"/>
+              <path d="M3 -7.5 L5.5 -2 L0.5 -2 Z" fill="#FE5722"/>
+            </g>
+          </g>
+        </svg>
