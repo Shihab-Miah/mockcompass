@@ -490,21 +490,36 @@ export function ReadingPlayer({
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Passage tabs">
           {parts.map((p) => {
             const active = p.partNumber === activePartNum;
-            return (
+            return active ? (
               <button
                 key={p.partNumber}
                 type="button"
-                aria-pressed={active}
+                aria-pressed={true}
                 onClick={() => goToPassage(p.partNumber)}
-                className="rounded-lg border px-2.5 py-1 text-xs font-bold transition"
+                className="rounded-lg border px-3 py-1 text-xs font-extrabold transition"
                 style={{
-                  borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
-                  backgroundColor: active ? 'var(--mc-reading-soft)' : 'transparent',
-                  color: active ? 'var(--mc-reading)' : 'var(--mc-muted)',
+                  borderColor: 'var(--mc-reading)',
+                  backgroundColor: 'var(--mc-reading-soft)',
+                  color: 'var(--mc-reading)',
                 }}
               >
-                <span className="sm:hidden">P{p.partNumber}</span>
-                <span className="hidden sm:inline">Passage {p.partNumber}</span> · {p.rangeLabel}
+                Passage {p.partNumber} · {p.rangeLabel}
+              </button>
+            ) : (
+              <button
+                key={p.partNumber}
+                type="button"
+                aria-pressed={false}
+                aria-label={`Jump to Passage ${p.partNumber}`}
+                onClick={() => goToPassage(p.partNumber)}
+                className="font-mono-num flex h-7 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-bold transition hover:opacity-90"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-bg)',
+                  color: 'var(--mc-muted)',
+                }}
+              >
+                P{p.partNumber}
               </button>
             );
           })}
@@ -648,7 +663,7 @@ export function ReadingPlayer({
             if (touchSelTimerRef.current) window.clearTimeout(touchSelTimerRef.current);
             touchSelTimerRef.current = window.setTimeout(handleSelectionEnd, 120);
           }}
-          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full md:pb-28`}
+          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full md:pb-20`}
           style={isMdUp ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 } : undefined}
         >
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
@@ -863,7 +878,7 @@ export function ReadingPlayer({
         <section
           ref={questionsRef}
           aria-label="Reading questions"
-          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0 md:pb-28`}
+          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0 md:pb-20`}
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
           <div className="space-y-4">
@@ -898,25 +913,25 @@ export function ReadingPlayer({
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         {/* Thin overall progress bar across all passages */}
-        <div className="h-1 w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
+        <div className="h-[2px] w-full" style={{ backgroundColor: 'var(--mc-surface-muted)' }} aria-hidden="true">
           <div
             className="h-full transition-all duration-300"
             style={{ width: `${overallPct}%`, backgroundColor: '#16a34a' }}
           />
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-3 py-3 sm:px-5 lg:flex-row lg:items-center lg:gap-4">
-          {/* Active passage label + counts */}
-          <div className="flex shrink-0 items-center justify-between gap-2 lg:min-w-[96px] lg:flex-col lg:items-start lg:gap-0.5">
-            <span className="text-sm font-extrabold" style={{ color: 'var(--mc-reading)' }}>
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-1.5 sm:px-4 sm:py-2 lg:flex-row lg:items-center lg:gap-3">
+          {/* Active passage label + counts (matches Listening compact sizing ~30% slimmer) */}
+          <div className="flex shrink-0 items-center justify-between gap-2 lg:min-w-[84px] lg:flex-col lg:items-start lg:gap-0">
+            <span className="text-xs font-extrabold leading-tight" style={{ color: 'var(--mc-reading)' }}>
               Passage {activePartNum}
             </span>
-            <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-[10px] font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
               {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
             </span>
           </div>
 
-          {/* Active passage's exact question boxes — balanced 2 rows whenever > 10 */}
+          {/* Active passage's exact question boxes — balanced 2 rows whenever > 10 (~30% shorter) */}
           <div
             className="mc-part-qgrid min-w-0 flex-1"
             style={{
@@ -954,12 +969,12 @@ export function ReadingPlayer({
                   onClick={() => handlePaletteSelect(activePartNum, q.number)}
                   aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}`}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className="font-mono-num relative flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-9"
+                  className="font-mono-num relative flex h-6 w-full min-w-0 items-center justify-center rounded-md border text-[11px] font-bold transition hover:opacity-90 sm:h-7"
                   style={{
                     backgroundColor: bg,
                     borderColor: border,
                     color,
-                    boxShadow: isCurrent ? '0 0 0 2px var(--mc-reading)' : undefined,
+                    boxShadow: isCurrent ? '0 0 0 1.5px var(--mc-reading)' : undefined,
                   }}
                 >
                   {q.number}
@@ -975,22 +990,22 @@ export function ReadingPlayer({
             })}
           </div>
 
-          {/* Action Controls */}
-          <div className="flex flex-wrap items-center justify-end gap-2 lg:shrink-0">
+          {/* Slim Action Controls */}
+          <div className="flex flex-wrap items-center justify-end gap-1.5 lg:shrink-0">
             <button
               type="button"
               onClick={() => {
                 setDrawerMode(submitted ? 'review' : 'answer-keys');
                 setReviewOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
               style={{
                 borderColor: 'var(--mc-reading)',
                 backgroundColor: 'var(--mc-reading-soft)',
                 color: 'var(--mc-reading)',
               }}
             >
-              <KeyRound className="h-3.5 w-3.5 shrink-0" />
+              <KeyRound className="h-3 w-3 shrink-0" />
               <span>Answer Keys</span>
             </button>
 
@@ -998,10 +1013,10 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(prevPartNum)}
-                className="inline-flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-bold transition hover:opacity-85"
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="h-3 w-3" />
                 <span>Passage {prevPartNum}</span>
               </button>
             )}
@@ -1010,12 +1025,12 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(nextPartNum)}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
                 style={{ backgroundColor: 'var(--mc-reading)' }}
               >
                 <span>Next · Passage {nextPartNum}</span>
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/20">
+                  <ArrowRight className="h-2.5 w-2.5" strokeWidth={2.5} />
                 </span>
               </button>
             ) : (
@@ -1030,28 +1045,28 @@ export function ReadingPlayer({
                       submitReading({ openReview: true });
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:opacity-90"
                   style={{ backgroundColor: 'var(--mc-reading)' }}
                 >
-                  <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
+                  <ClipboardCheck className="h-3 w-3 shrink-0" />
                   <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
                 </button>
                 {onGoToWriting && (
                   <button
                     type="button"
                     onClick={() => submitReading({ goWriting: true })}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
                     style={{ backgroundColor: 'var(--mc-writing)' }}
                   >
                     <span>Submit &amp; Go to Writing Section</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    <ArrowRight className="h-3 w-3 shrink-0" />
                   </button>
                 )}
                 {submitted && (
                   <button
                     type="button"
                     onClick={() => resetAll(false)}
-                    className="rounded-full border px-3 py-2 text-xs font-bold"
+                    className="rounded-full border px-2.5 py-1 text-[11px] font-bold"
                     style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                   >
                     Reset

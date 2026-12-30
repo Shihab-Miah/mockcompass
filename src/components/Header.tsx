@@ -92,47 +92,37 @@ export function Header({
     setScrolledCompact(false);
   }, [activeView]);
 
-  // Collapse header chrome on scroll down (logo stays visible!); reveal again on scroll up.
-  // Uses capturing listener so it catches both window scroll and Listening/Reading split-pane scroll!
+  // HOME ONLY: Smoothly hide nav & controls on scroll down (logo stays pinned!); reveal on scroll up.
+  // Never triggers inside Listening, Reading, Writing, Speaking, or other views.
   useEffect(() => {
-    const lastPos = new WeakMap<EventTarget, number>();
-    const onAnyScroll = (e: Event) => {
-      const target = e.target;
-      let curr = 0;
-      let key: EventTarget;
+    if (activeView !== 'home') {
+      setScrolledCompact(false);
+      return;
+    }
 
-      if (target === document || target === window || !target) {
-        curr = window.scrollY || document.documentElement.scrollTop || 0;
-        key = document;
-      } else if (target instanceof HTMLElement) {
-        const label = target.getAttribute('aria-label') ?? '';
-        const isMainScroller =
-          label === 'Listening questions' ||
-          label === 'Reading questions' ||
-          target.tagName === 'ARTICLE';
-        if (!isMainScroller || target.scrollHeight <= target.clientHeight + 80) return;
-        curr = target.scrollTop;
-        key = target;
-      } else {
-        return;
-      }
-
-      const prev = lastPos.get(key) ?? curr;
-      const delta = curr - prev;
-      lastPos.set(key, curr);
-
-      if (curr <= 24) {
-        setScrolledCompact(false);
-      } else if (delta > 8 && curr > 52) {
-        setScrolledCompact(true);
-      } else if (delta < -8) {
-        setScrolledCompact(false);
-      }
+    let lastY = window.scrollY || document.documentElement.scrollTop || 0;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const curr = window.scrollY || document.documentElement.scrollTop || 0;
+        const delta = curr - lastY;
+        lastY = curr;
+        if (curr <= 28) {
+          setScrolledCompact(false);
+        } else if (delta > 10 && curr > 72) {
+          setScrolledCompact(true);
+        } else if (delta < -10) {
+          setScrolledCompact(false);
+        }
+        ticking = false;
+      });
     };
 
-    document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true });
-    return () => document.removeEventListener('scroll', onAnyScroll, { capture: true });
-  }, []);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeView]);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -146,7 +136,8 @@ export function Header({
     }
   }, [settingsOpen]);
 
-  const compact = scrolledCompact && !settingsOpen;
+  const compact = activeView === 'home' && scrolledCompact && !settingsOpen;
+  const glideEase = 'duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
     <header
@@ -154,66 +145,67 @@ export function Header({
         if (scrolledCompact) setScrolledCompact(false);
       }}
       data-header-compact={compact ? 'true' : 'false'}
-      className={`sticky top-0 z-40 px-2.5 transition-all duration-200 sm:px-5 ${
-        compact ? 'border-b border-transparent bg-transparent pointer-events-none' : 'border-b backdrop-blur-md'
-      }`}
-      style={
-        compact
-          ? undefined
-          : {
-              backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
-              borderColor: 'var(--mc-border)',
-            }
-      }
+      className={`sticky top-0 z-40 h-14 px-2.5 sm:px-5 ${compact ? 'pointer-events-none' : ''}`}
     >
+      {/* Dedicated GPU-only sliding surface layer (never changes header height -> zero layout lag!) */}
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 transition-all duration-200 ${
-          compact ? 'h-10' : 'h-14'
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 border-b backdrop-blur-md transition-[transform,opacity] will-change-transform ${glideEase} ${
+          compact ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
         }`}
-      >
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
+          borderColor: 'var(--mc-border)',
+        }}
+      />
+
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-2">
+        {/* Brand Logo stays at exact same position & size; floats in a refined glass pill when compact */}
         <button
           type="button"
           onClick={() => {
             setScrolledCompact(false);
             onNavigate('home');
           }}
-          className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-xl px-1.5 py-1 text-left transition-all duration-200 hover:opacity-90 ${
-            compact ? 'border shadow-md backdrop-blur-md' : ''
+          className={`pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
+            compact ? 'border shadow-lg backdrop-blur-md' : 'border border-transparent'
           }`}
           style={
             compact
               ? {
-                  backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
-                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
+                  borderColor: 'color-mix(in srgb, var(--mc-brand) 28%, var(--mc-border))',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.12)',
                 }
               : undefined
           }
         >
           <span
-            className={`flex items-center justify-center rounded-lg text-white shadow-sm transition-all duration-200 ${
-              compact ? 'h-6 w-6' : 'h-8 w-8'
-            }`}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
             style={{ backgroundColor: 'var(--mc-brand)' }}
           >
-            <Compass className={compact ? 'h-3.5 w-3.5' : 'h-4.5 w-4.5'} strokeWidth={2.2} />
+            <Compass className="h-4.5 w-4.5" strokeWidth={2.2} />
           </span>
           <span className="hidden leading-tight md:block">
-            <span className={`font-display block font-bold tracking-tight ${compact ? 'text-xs' : 'text-base'}`}>
+            <span className="font-display block text-base font-bold tracking-tight">
               {BUILD_META.appName}
             </span>
-            {!compact && (
-              <span className="font-mono-num block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
-                IELTS · v{BUILD_META.version}
-              </span>
-            )}
+            <span
+              className={`font-mono-num block text-[10px] font-medium transition-opacity ${glideEase} ${
+                compact ? 'h-0 overflow-hidden opacity-0' : 'opacity-100'
+              }`}
+              style={{ color: 'var(--mc-muted)' }}
+            >
+              IELTS · v{BUILD_META.version}
+            </span>
           </span>
         </button>
 
-        {/* Desktop Minimal Pill Nav (5 Core Views · hides smoothly on scroll down) */}
+        {/* Desktop Minimal Pill Nav (GPU-composited slide/fade on Home scroll only) */}
         <nav
           aria-label="Primary"
-          className={`hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 transition-all duration-200 md:flex ${
-            compact ? 'pointer-events-none -translate-y-2 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
+          className={`hidden min-w-0 items-center gap-1 rounded-full border px-1.5 py-1 transition-[transform,opacity] will-change-transform md:flex ${glideEase} ${
+            compact ? 'pointer-events-none -translate-y-4 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
           }`}
           style={{
             backgroundColor: 'var(--mc-surface-muted)',
@@ -242,16 +234,16 @@ export function Header({
 
         {/* Mobile Compact Title Pill */}
         <span
-          className={`font-display truncate text-base font-bold transition-all duration-200 md:hidden ${
-            compact ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
+          className={`font-display truncate text-base font-bold transition-[transform,opacity] will-change-transform md:hidden ${glideEase} ${
+            compact ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
           {VIEW_TITLES[activeView] ?? BUILD_META.appName}
         </span>
 
         <div
-          className={`flex shrink-0 items-center gap-1.5 transition-all duration-200 ${
-            compact ? 'pointer-events-none -translate-y-2 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
+          className={`flex shrink-0 items-center gap-1.5 transition-[transform,opacity] will-change-transform ${glideEase} ${
+            compact ? 'pointer-events-none -translate-y-4 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
           }`}
         >
           <button

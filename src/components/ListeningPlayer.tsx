@@ -635,10 +635,35 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                   >
                     <Headphones className="h-3.5 w-3.5" />
                   </span>
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <h1 className="font-display text-base font-extrabold leading-none sm:text-lg" style={{ color: 'var(--mc-text)' }}>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <h1
+                      className="font-display rounded-lg border px-2.5 py-0.5 text-sm font-extrabold leading-tight sm:text-base"
+                      style={{
+                        borderColor: 'var(--mc-listening)',
+                        backgroundColor: 'var(--mc-listening-soft)',
+                        color: 'var(--mc-listening)',
+                      }}
+                    >
                       Part {activePartNum}
                     </h1>
+                    {parts
+                      .filter((p) => p.partNumber !== activePartNum)
+                      .map((p) => (
+                        <button
+                          key={p.partNumber}
+                          type="button"
+                          aria-label={`Jump to Part ${p.partNumber}`}
+                          onClick={() => goToPart(p.partNumber)}
+                          className="font-mono-num flex h-6 min-w-7 items-center justify-center rounded-md border px-1.5 text-[11px] font-bold transition hover:opacity-90"
+                          style={{
+                            borderColor: 'var(--mc-border)',
+                            backgroundColor: 'var(--mc-bg)',
+                            color: 'var(--mc-muted)',
+                          }}
+                        >
+                          P{p.partNumber}
+                        </button>
+                      ))}
                     <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
                       Listen and answer questions {firstQ} to {lastQ}
                     </p>
