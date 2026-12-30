@@ -669,10 +669,11 @@ export function SpeakingSimulator({
       const idx = sourceKey ? partSlots.findIndex((s) => s.key === sourceKey) : activeSlotIdx;
       const next = idx >= 0 ? partSlots[idx + 1] : undefined;
       if (next) {
-        setActiveQKey(next.key);
-        setLastCompletedMsg(null);
         if (!prefersManualRef.current) {
-          setGuidedStage('ready');
+          launchCountdownForSlot(next);
+        } else {
+          setActiveQKey(next.key);
+          setLastCompletedMsg(null);
         }
       }
       return;
@@ -796,8 +797,27 @@ export function SpeakingSimulator({
     setAutoNextSlotKey(null);
   }
 
+  /** Jump straight into the 3-2-1 waving-flags countdown for the next question (no extra Resume click!). */
+  function launchCountdownForSlot(next: SpeakingSlot) {
+    unlockTokenRef.current += 1;
+    clearHandoffTimer();
+    releaseWarmStream();
+    promptAudioRef.current?.pause();
+    setPlayingAudioUrl(null);
+    setAudioTime(0);
+    setAudioDur(0);
+    setAudioErr(null);
+    setLastCompletedMsg(null);
+    activeSlotUrlRef.current = next.audioUrl ?? '';
+    setActiveQKey(next.key);
+    whistlePlayedRef.current = false;
+    setGuidedCountdown(3);
+    setGuidedStage('countdown');
+  }
+
   function selectQuestionSlot(key: string) {
     if (key === activeSlot?.key && guidedStage !== 'manual') return;
+    const wasActive = recordingRef.current || guidedStageRef.current === 'paused-rec' || guidedStageRef.current === 'asking';
     cancelAutoNext();
     unlockTokenRef.current += 1;
     clearHandoffTimer();
@@ -810,6 +830,13 @@ export function SpeakingSimulator({
       stopRecording(guidedStageRef.current === 'manual');
     }
     releaseWarmStream();
+    if (wasActive && !prefersManualRef.current) {
+      const target = partSlots.find((s) => s.key === key);
+      if (target) {
+        launchCountdownForSlot(target);
+        return;
+      }
+    }
     setActiveQKey(key);
     if (guidedStageRef.current !== 'manual') {
       setGuidedStage('ready');
@@ -821,6 +848,11 @@ export function SpeakingSimulator({
     const idx = partSlots.findIndex((s) => s.key === activeSlot.key);
     const next = partSlots[idx + 1];
     if (!next) return;
+    cancelAutoNext();
+    if (!prefersManualRef.current && guidedStageRef.current !== 'manual') {
+      launchCountdownForSlot(next);
+      return;
+    }
     unlockTokenRef.current += 1;
     clearHandoffTimer();
     promptAudioRef.current?.pause();
@@ -830,9 +862,6 @@ export function SpeakingSimulator({
     setActiveQKey(next.key);
     if (autoPlay && next.audioUrl) {
       window.setTimeout(() => toggleExaminerAudio(next.audioUrl, next.key), 80);
-    } else if (guidedStageRef.current !== 'manual') {
-      releaseWarmStream();
-      setGuidedStage('ready');
     }
   }
 
@@ -1279,15 +1308,13 @@ export function SpeakingSimulator({
       setGuidedStage('manual');
       return;
     }
-    unlockTokenRef.current += 1;
-    clearHandoffTimer();
-    setActiveQKey(next.key);
-    if (autoPlayNext) {
-      whistlePlayedRef.current = false;
-      setGuidedCountdown(3);
-      setGuidedStage('countdown');
+    if (!prefersManualRef.current) {
+      launchCountdownForSlot(next);
     } else {
-      setGuidedStage(prefersManualRef.current ? 'manual' : 'ready');
+      unlockTokenRef.current += 1;
+      clearHandoffTimer();
+      setActiveQKey(next.key);
+      setGuidedStage('manual');
     }
   }
 
