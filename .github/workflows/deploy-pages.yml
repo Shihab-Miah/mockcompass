@@ -48,6 +48,7 @@ jobs:
           VITE_SPEAKING_DATA_BASE_URL: https://raw.githubusercontent.com/Shihab-Miah/mockcompass/data-speaking
           VITE_AUDIO_PART1_BASE_URL: https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-1
           VITE_AUDIO_PART2_BASE_URL: https://raw.githubusercontent.com/Shihab-Miah/mockcompass/audio-part-2
+          VITE_EVALUATE_API_URL: ${{ vars.VITE_EVALUATE_API_URL }}
         run: pnpm run build
 
       - name: Upload Pages artifact

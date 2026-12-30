@@ -18,6 +18,20 @@ import {
 
 const NIM_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const REQUEST_TIMEOUT_MS = 90_000;
+let nextKeyStartIdx = 0;
+
+/** Parses single key, comma-separated key list, or string array into deduplicated non-empty keys. */
+export function parseApiKeys(input: string | string[] | undefined): string[] {
+  const rawItems = Array.isArray(input) ? input : input ? [input] : [];
+  const out: string[] = [];
+  for (const item of rawItems) {
+    for (const part of String(item ?? '').split(/[\s,;]+/)) {
+      const k = part.trim();
+      if (k && !out.includes(k)) out.push(k);
+    }
+  }
+  return out;
+}
 
 function buildWritingSystemPrompt(taskType: 'task1' | 'task2'): string {
   const criterionLabel = taskType === 'task1' ? 'Task Achievement' : 'Task Response';
@@ -102,77 +116,100 @@ function buildSpeakingSystemPrompt(): string {
   ].join('\n');
 }
 
-async function callNimWithRetry(
-  apiKey: string,
+async function callNimWithKeyRotation(
+  apiKeys: string[],
   model: string,
   messages: unknown[],
   maxTokens: number
 ): Promise<{ ok: true; content: string; model: string; status: number } | { ok: false; status: number; error: string }> {
-  const attempts = [0, 1]; // 1 retry on transient 429 / 502 / 503
+  const start = nextKeyStartIdx % apiKeys.length;
+  nextKeyStartIdx = (start + 1) % apiKeys.length;
+
   let lastStatus = 500;
   let lastErr = 'Unknown upstream error';
 
-  for (const attempt of attempts) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    try {
-      const res = await fetch(NIM_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature: 0.25,
-          top_p: 0.9,
-          max_tokens: maxTokens,
-          stream: false,
-          chat_template_kwargs: { enable_thinking: false },
-        }),
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      lastStatus = res.status;
+  // Rotate across all configured API keys on auth/rate-limit/transient/network failures
+  for (let offset = 0; offset < apiKeys.length; offset++) {
+    const keyIdx = (start + offset) % apiKeys.length;
+    const apiKey = apiKeys[keyIdx];
+    const hasNextKey = offset < apiKeys.length - 1;
+    const attempts = hasNextKey ? [0] : [0, 1]; // Retry once on last key for transient blips
 
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => '');
-        lastErr = `NVIDIA NIM HTTP ${res.status}: ${errBody.slice(0, 240)}`;
-        if ((res.status === 429 || res.status === 502 || res.status === 503) && attempt === 0) {
-          await new Promise((r) => setTimeout(r, 1200));
+    for (const attempt of attempts) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      try {
+        const res = await fetch(NIM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: 0.25,
+            top_p: 0.9,
+            max_tokens: maxTokens,
+            stream: false,
+            chat_template_kwargs: { enable_thinking: false },
+          }),
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+        lastStatus = res.status;
+
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => '');
+          lastErr = `Upstream HTTP ${res.status}: ${errBody.slice(0, 220)}`;
+          const rotatable =
+            res.status === 401 ||
+            res.status === 403 ||
+            res.status === 429 ||
+            res.status === 500 ||
+            res.status === 502 ||
+            res.status === 503 ||
+            res.status === 504;
+          if (rotatable && hasNextKey) {
+            break; // Immediately rotate to next API key!
+          }
+          if ((res.status === 429 || res.status === 502 || res.status === 503) && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1200));
+            continue;
+          }
+          return { ok: false, status: res.status, error: lastErr };
+        }
+
+        const json = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string } }>;
+        };
+        const rawMsg = json.choices?.[0]?.message;
+        const rawContent = rawMsg?.content;
+        let content = Array.isArray(rawContent)
+          ? rawContent.map((p) => p.text ?? '').join('\n')
+          : typeof rawContent === 'string'
+            ? rawContent
+            : '';
+        if (!content.trim() && typeof rawMsg?.reasoning_content === 'string') {
+          content = rawMsg.reasoning_content;
+        }
+        if (!content.trim()) {
+          lastErr = 'Empty response content from upstream.';
+          if (hasNextKey) break;
+          if (attempt === 0) continue;
+          return { ok: false, status: 502, error: lastErr };
+        }
+        return { ok: true, content, model, status: res.status };
+      } catch (e) {
+        clearTimeout(timer);
+        lastErr = e instanceof Error ? e.message : 'Network error contacting evaluation upstream.';
+        if (hasNextKey) break;
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 900));
           continue;
         }
-        return { ok: false, status: res.status, error: lastErr };
+        return { ok: false, status: 504, error: lastErr };
       }
-
-      const json = (await res.json()) as {
-        choices?: Array<{ message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string } }>;
-      };
-      const rawMsg = json.choices?.[0]?.message;
-      const rawContent = rawMsg?.content;
-      let content = Array.isArray(rawContent)
-        ? rawContent.map((p) => p.text ?? '').join('\n')
-        : typeof rawContent === 'string'
-          ? rawContent
-          : '';
-      if (!content.trim() && typeof rawMsg?.reasoning_content === 'string') {
-        content = rawMsg.reasoning_content;
-      }
-      if (!content.trim()) {
-        lastErr = 'Empty response content from NVIDIA NIM.';
-        if (attempt === 0) continue;
-        return { ok: false, status: 502, error: lastErr };
-      }
-      return { ok: true, content, model, status: res.status };
-    } catch (e) {
-      clearTimeout(timer);
-      lastErr = e instanceof Error ? e.message : 'Network error contacting NVIDIA NIM.';
-      if (attempt === 0) {
-        await new Promise((r) => setTimeout(r, 900));
-        continue;
-      }
-      return { ok: false, status: 504, error: lastErr };
     }
   }
   return { ok: false, status: lastStatus, error: lastErr };
@@ -180,15 +217,15 @@ async function callNimWithRetry(
 
 export async function handleAiEvaluate(
   rawBody: unknown,
-  apiKey: string | undefined
+  apiKeyOrKeys: string | string[] | undefined
 ): Promise<{ status: number; body: Record<string, unknown> }> {
-  const key = (apiKey ?? '').trim();
-  if (!key) {
+  const keys = parseApiKeys(apiKeyOrKeys);
+  if (keys.length === 0) {
     return {
       status: 503,
       body: {
         error: 'AI_KEY_MISSING',
-        message: 'Add NVIDIA_API_KEY to .env.local (server-side only) and restart the server to enable live AI grading.',
+        message: 'Evaluation server keys are not configured yet (set NVIDIA_API_KEY_1 / NVIDIA_API_KEY_2 as server secrets).',
       },
     };
   }
@@ -232,22 +269,22 @@ export async function handleAiEvaluate(
 
     let usedFallback = false;
     let fallbackReason: string | undefined;
-    let nimRes = await callNimWithRetry(key, AI_PRIMARY_MODEL, messages, 2600);
+    let nimRes = await callNimWithKeyRotation(keys, AI_PRIMARY_MODEL, messages, 2600);
     // Automatic fallback to fast text model if VL fails on text-only or busy 503
     if (!nimRes.ok && !useImage) {
       fallbackReason = `Primary model HTTP ${nimRes.status}; switched to text fallback.`;
-      nimRes = await callNimWithRetry(key, AI_FALLBACK_TEXT_MODEL, messages, 2600);
+      nimRes = await callNimWithKeyRotation(keys, AI_FALLBACK_TEXT_MODEL, messages, 2600);
       usedFallback = true;
     } else if (!nimRes.ok && useImage && (nimRes.status === 400 || nimRes.status === 422 || nimRes.status === 503)) {
       fallbackReason =
         nimRes.status === 503
-          ? 'VL image screening returned HTTP 503; graded text-only without chart image.'
-          : `VL image request returned HTTP ${nimRes.status}; graded text-only without chart image.`;
+          ? 'Image check returned HTTP 503; graded text-only without chart image.'
+          : `Image request returned HTTP ${nimRes.status}; graded text-only without chart image.`;
       const textOnlyMessages = [
         { role: 'system', content: buildWritingSystemPrompt(wReq.taskType) },
         { role: 'user', content: `${userText}\n(Note: Visual attachment could not be processed; evaluate from essay text and prompt.)` },
       ];
-      nimRes = await callNimWithRetry(key, AI_FALLBACK_TEXT_MODEL, textOnlyMessages, 2600);
+      nimRes = await callNimWithKeyRotation(keys, AI_FALLBACK_TEXT_MODEL, textOnlyMessages, 2600);
       usedFallback = true;
     }
 
@@ -272,7 +309,7 @@ export async function handleAiEvaluate(
         status: 502,
         body: {
           error: 'MALFORMED_AI_JSON',
-          message: `AI returned unexpected format: ${err instanceof Error ? err.message : 'parse error'}`,
+          message: `Evaluation returned unexpected format: ${err instanceof Error ? err.message : 'parse error'}`,
         },
       };
     }
@@ -294,9 +331,9 @@ export async function handleAiEvaluate(
     { role: 'user', content: userText },
   ];
 
-  let nimRes = await callNimWithRetry(key, AI_PRIMARY_MODEL, messages, 2200);
+  let nimRes = await callNimWithKeyRotation(keys, AI_PRIMARY_MODEL, messages, 2200);
   if (!nimRes.ok) {
-    nimRes = await callNimWithRetry(key, AI_FALLBACK_TEXT_MODEL, messages, 2200);
+    nimRes = await callNimWithKeyRotation(keys, AI_FALLBACK_TEXT_MODEL, messages, 2200);
   }
   if (!nimRes.ok) {
     return { status: nimRes.status, body: { error: 'UPSTREAM_ERROR', message: nimRes.error } };
@@ -315,7 +352,7 @@ export async function handleAiEvaluate(
       status: 502,
       body: {
         error: 'MALFORMED_AI_JSON',
-        message: `AI returned unexpected format: ${err instanceof Error ? err.message : 'parse error'}`,
+        message: `Evaluation returned unexpected format: ${err instanceof Error ? err.message : 'parse error'}`,
       },
     };
   }

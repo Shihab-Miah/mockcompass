@@ -11,7 +11,7 @@ import {
   roundOfficialBandAverage,
   validateAiRequest,
 } from '../src/utils/aiParser.ts';
-import { handleAiEvaluate } from '../server/nimProxy.ts';
+import { handleAiEvaluate, parseApiKeys } from '../server/nimProxy.ts';
 import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
 
 test('clampHalfBand and roundOfficialBandAverage enforce official 0.5 IELTS increments', () => {
@@ -201,6 +201,66 @@ test('handleAiEvaluate records text-only fallback metadata when Task 1 VL return
     assert.ok(String(result.meta?.fallbackReason ?? '').includes('503'));
     assert.ok(calls.includes(AI_PRIMARY_MODEL));
     assert.ok(calls.includes(AI_FALLBACK_TEXT_MODEL));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('handleAiEvaluate rotates cleanly to second API key when first key returns HTTP 429', async () => {
+  assert.deepEqual(parseApiKeys(['k1', ' k2,k1 ', '', 'k3']), ['k1', 'k2', 'k3']);
+  assert.deepEqual(parseApiKeys('kA, kB; kA'), ['kA', 'kB']);
+
+  const usedAuth: string[] = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    const auth = (init?.headers as Record<string, string>)?.Authorization ?? '';
+    usedAuth.push(auth);
+    if (usedAuth.length === 1) {
+      return new Response('rate limited', { status: 429 });
+    }
+    return new Response(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                overall_band: 8.0,
+                criteria: {
+                  task_achievement_or_response: { band: 8.0, feedback: 'Thorough.', evidence: [] },
+                  coherence_and_cohesion: { band: 8.0, feedback: 'Clear.', evidence: [] },
+                  lexical_resource: { band: 8.0, feedback: 'Wide range.', evidence: [] },
+                  grammatical_range_and_accuracy: { band: 8.0, feedback: 'Accurate.', evidence: [] },
+                },
+                word_count_penalty_note: null,
+                top_strengths: ['Strong clarity'],
+                priority_improvements: ['Add one extra concrete example'],
+                line_by_line_corrections: [],
+                upgraded_paragraph_example: 'Clear example.',
+                suggested_vocab_to_star: [],
+              }),
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  };
+
+  try {
+    const out = await handleAiEvaluate(
+      {
+        skill: 'writing',
+        taskType: 'task2',
+        prompt: 'Should cities invest in public rail over highways?',
+        essay: 'Modern cities gain substantial long-term efficiency and cleaner air when investing in rail networks instead of expanding congested motorways.',
+        wordCount: 20,
+      },
+      ['dummy-key-1', 'dummy-key-2']
+    );
+    assert.equal(out.status, 200);
+    assert.equal(usedAuth.length, 2);
+    assert.notEqual(usedAuth[0], usedAuth[1]); // Rotated to the second key!
+    assert.equal(((out.body.result as { overall_band?: number }) ?? {}).overall_band, 8.0);
   } finally {
     globalThis.fetch = origFetch;
   }

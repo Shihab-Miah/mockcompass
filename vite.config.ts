@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, type Connect } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleAiEvaluate } from './server/nimProxy.ts';
+import { handleAiEvaluate, parseApiKeys } from './server/nimProxy.ts';
 
 function readJsonBody(req: IncomingMessage, maxBytes = 4_000_000): Promise<unknown> {
   return new Promise((resolve, reject) => {
@@ -29,7 +29,7 @@ function readJsonBody(req: IncomingMessage, maxBytes = 4_000_000): Promise<unkno
   });
 }
 
-function makeAiMiddleware(apiKeyProvider: () => string | undefined): Connect.NextHandleFunction {
+function makeAiMiddleware(apiKeysProvider: () => string[]): Connect.NextHandleFunction {
   return async (req: IncomingMessage, res: ServerResponse, next: Connect.NextFunction) => {
     const urlPath = (req.url ?? '').split('?')[0];
     if (urlPath !== '/api/ai/evaluate') {
@@ -58,7 +58,7 @@ function makeAiMiddleware(apiKeyProvider: () => string | undefined): Connect.Nex
       return;
     }
 
-    const { status, body: out } = await handleAiEvaluate(body, apiKeyProvider());
+    const { status, body: out } = await handleAiEvaluate(body, apiKeysProvider());
     res.statusCode = status;
     res.end(JSON.stringify(out));
   };
@@ -67,7 +67,13 @@ function makeAiMiddleware(apiKeyProvider: () => string | undefined): Connect.Nex
 export default defineConfig(({ mode }) => {
   // Server-only env read (prefix '' reads NVIDIA_API_KEY without exposing it to client VITE_* bundle!)
   const serverEnv = loadEnv(mode, process.cwd(), '');
-  const getKey = () => serverEnv.NVIDIA_API_KEY || process.env.NVIDIA_API_KEY;
+  const getKeys = () =>
+    parseApiKeys([
+      serverEnv.NVIDIA_API_KEY_1 || process.env.NVIDIA_API_KEY_1 || '',
+      serverEnv.NVIDIA_API_KEY_2 || process.env.NVIDIA_API_KEY_2 || '',
+      ...(serverEnv.NVIDIA_API_KEYS || process.env.NVIDIA_API_KEYS || '').split(/[\s,;]+/),
+      serverEnv.NVIDIA_API_KEY || process.env.NVIDIA_API_KEY || '',
+    ]);
 
   return {
     base: process.env.VITE_BASE_PATH || '/',
@@ -77,10 +83,10 @@ export default defineConfig(({ mode }) => {
       {
         name: 'mockcompass-ai-proxy',
         configureServer(server) {
-          server.middlewares.use(makeAiMiddleware(getKey));
+          server.middlewares.use(makeAiMiddleware(getKeys));
         },
         configurePreviewServer(server) {
-          server.middlewares.use(makeAiMiddleware(getKey));
+          server.middlewares.use(makeAiMiddleware(getKeys));
         },
       },
     ],
