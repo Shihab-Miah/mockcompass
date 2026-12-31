@@ -236,7 +236,7 @@ export function Header({
                 type="button"
                 onClick={() => onNavigate('home')}
                 aria-label="Back to Home"
-                className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-xl border px-2.5 text-xs font-extrabold transition hover:opacity-85 sm:gap-1.5 sm:px-3"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-xl border px-3 text-xs font-extrabold whitespace-nowrap transition hover:opacity-85"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-surface-muted)',
@@ -249,7 +249,7 @@ export function Header({
               {testContextLabel && (
                 <span
                   title={testContextLabel}
-                  className="inline-flex h-9 min-w-0 shrink items-center truncate whitespace-nowrap rounded-xl border px-2 text-[11px] font-extrabold sm:px-3 sm:text-xs"
+                  className="inline-flex h-9 min-w-[38px] shrink items-center justify-center truncate whitespace-nowrap rounded-xl border px-2.5 text-xs font-extrabold sm:px-3"
                   style={{
                     borderColor: testContextAccent ?? 'var(--mc-border)',
                     backgroundColor: testContextSoft ?? 'var(--mc-surface-muted)',

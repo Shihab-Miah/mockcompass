@@ -797,7 +797,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     </>
                   )}
 
-                  <div className="flex min-w-[140px] flex-1 flex-col gap-0.5">
+                  <div className="order-3 flex w-full flex-col gap-0.5 sm:order-none sm:w-auto sm:min-w-[140px] sm:flex-1">
                     <div className="flex items-center gap-2">
                       <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
                         {fmtSec(currentTime)}
@@ -829,7 +829,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                       aria-label="Playback speed"
                       value={speed}
                       onChange={(e) => setSpeed(Number(e.target.value))}
-                      className="rounded-md border px-1.5 py-0.5 text-[11px] font-bold"
+                      className="min-h-[34px] w-auto min-w-[54px] shrink-0 rounded-xl border px-2 py-1 text-xs font-bold"
                       style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
                     >
                       {[0.75, 1, 1.25, 1.5, 2].map((s) => (
@@ -840,12 +840,12 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                     </select>
                   )}
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setMuted((m) => !m)}
                       aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                      className="rounded-md border p-1"
+                      className="flex h-[34px] w-[34px] items-center justify-center rounded-xl border"
                       style={{ borderColor: 'var(--mc-border)' }}
                     >
                       {muted || volume === 0 ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}

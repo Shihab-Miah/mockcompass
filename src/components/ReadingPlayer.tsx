@@ -4,6 +4,8 @@ import {
   ArrowRight,
   BookmarkPlus,
   Check,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   Flag,
@@ -85,6 +87,7 @@ export function ReadingPlayer({
   const [highlightEnabled, setHighlightEnabled] = useState(true);
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
   const [mobileTab, setMobileTab] = useState<'passage' | 'split' | 'questions'>('split');
+  const [mobileGridOpen, setMobileGridOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<'review' | 'answer-keys'>('review');
   const [highlightedEvidenceGid, setHighlightedEvidenceGid] = useState<string | null>(null);
@@ -507,14 +510,14 @@ export function ReadingPlayer({
           : ''
       } ${isDragging || isMobileDragging ? 'select-none' : ''}`}
     >
-      {/* Ultra-clean Reading Toolbar */}
+      {/* Ultra-clean Reading Toolbar (single sleek row on mobile so Split View has maximum reading room!) */}
       <div
         role="toolbar"
         aria-label="Reading tools"
-        className="flex shrink-0 flex-col gap-2 border-b px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5"
+        className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b px-2.5 py-1.5 sm:gap-2 sm:px-5 sm:py-2"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
-        <div className="flex items-center gap-1.5" role="group" aria-label="Passage tabs">
+        <div className="flex items-center gap-1" role="group" aria-label="Passage tabs">
           {parts.map((p) => {
             const active = p.partNumber === activePartNum;
             return active ? (
@@ -523,15 +526,15 @@ export function ReadingPlayer({
                 type="button"
                 aria-pressed={true}
                 onClick={() => goToPassage(p.partNumber)}
-                className="inline-flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition"
+                className="inline-flex min-h-[34px] items-center justify-center rounded-xl border px-2.5 py-1 text-xs font-extrabold whitespace-nowrap transition sm:min-h-[36px] sm:px-3 sm:py-1.5"
                 style={{
                   borderColor: 'var(--mc-reading)',
                   backgroundColor: 'var(--mc-reading-soft)',
                   color: 'var(--mc-reading)',
                 }}
               >
-                <span>Passage {p.partNumber}</span>
-                <span className="hidden sm:inline">&nbsp;· {p.rangeLabel}</span>
+                <span className="sm:hidden">P{p.partNumber}</span>
+                <span className="hidden sm:inline">Passage {p.partNumber} · {p.rangeLabel}</span>
               </button>
             ) : (
               <button
@@ -540,7 +543,7 @@ export function ReadingPlayer({
                 aria-pressed={false}
                 aria-label={`Jump to Passage ${p.partNumber}`}
                 onClick={() => goToPassage(p.partNumber)}
-                className="font-mono-num inline-flex min-h-[36px] min-w-[40px] items-center justify-center rounded-xl border px-2.5 py-1.5 text-xs font-bold transition hover:opacity-90"
+                className="font-mono-num inline-flex min-h-[34px] min-w-[36px] items-center justify-center rounded-xl border px-2 py-1 text-xs font-bold transition hover:opacity-90 sm:min-h-[36px] sm:min-w-[40px] sm:px-2.5 sm:py-1.5"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-bg)',
@@ -553,9 +556,9 @@ export function ReadingPlayer({
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-2 sm:justify-end">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <span
-            className={`font-mono-num inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
+            className={`font-mono-num inline-flex min-h-[34px] items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-bold sm:min-h-[36px] sm:gap-1.5 sm:px-3 sm:py-1.5 ${lowTime ? 'mc-timer-urgent' : ''}`}
             style={{
               borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
               color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
@@ -564,43 +567,42 @@ export function ReadingPlayer({
             <Clock className="h-3.5 w-3.5 shrink-0" />
             {mm}:{ss}
           </span>
-          {lowTime && <Mascot pose="streak_sprint" size={30} motion="one-shot" />}
+          {lowTime && <Mascot pose="streak_sprint" size={28} motion="one-shot" />}
 
-          <div className="flex items-center gap-1.5">
-            <ClearAnswersMenu
-              skillLabel="Reading"
-              partLabel={`Passage ${activePartNum}`}
-              hasPartData={
-                activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number)) ||
-                currentPassageHighlightCount > 0
-              }
-              hasAllData={
-                totalAnsweredCount > 0 ||
-                flaggedList.length > 0 ||
-                Object.keys(highlights).length > 0 ||
-                submitted ||
-                secondsLeft < 60 * 60
-              }
-              onClearPart={clearCurrentPassage}
-              onClearAll={(rmHist) => resetAll(rmHist)}
-            />
+          <ClearAnswersMenu
+            skillLabel="Reading"
+            partLabel={`Passage ${activePartNum}`}
+            hasPartData={
+              activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number)) ||
+              currentPassageHighlightCount > 0
+            }
+            hasAllData={
+              totalAnsweredCount > 0 ||
+              flaggedList.length > 0 ||
+              Object.keys(highlights).length > 0 ||
+              submitted ||
+              secondsLeft < 60 * 60
+            }
+            onClearPart={clearCurrentPassage}
+            onClearAll={(rmHist) => resetAll(rmHist)}
+          />
 
-            <button
-              type="button"
-              aria-pressed={highlightEnabled}
-              onClick={() => setHighlightEnabled((v) => !v)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition"
-              style={{
-                borderColor: highlightEnabled ? '#0284c7' : 'var(--mc-border)',
-                backgroundColor: highlightEnabled ? 'var(--mc-hl-blue)' : 'transparent',
-                color: highlightEnabled ? '#0c4a6e' : 'var(--mc-muted)',
-              }}
-              title="Tap or select text to highlight in blue · Double-click any word to save to Vocab"
-            >
-              <Highlighter className="h-3.5 w-3.5 shrink-0" />
-              <span>Highlight</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            aria-pressed={highlightEnabled}
+            aria-label={highlightEnabled ? 'Disable blue highlight tool' : 'Enable blue highlight tool'}
+            onClick={() => setHighlightEnabled((v) => !v)}
+            className="inline-flex h-[34px] min-w-[34px] items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-bold transition sm:h-auto sm:min-h-[36px] sm:px-2.5 sm:py-1.5"
+            style={{
+              borderColor: highlightEnabled ? '#0284c7' : 'var(--mc-border)',
+              backgroundColor: highlightEnabled ? 'var(--mc-hl-blue)' : 'transparent',
+              color: highlightEnabled ? '#0c4a6e' : 'var(--mc-muted)',
+            }}
+            title="Tap or select text to highlight in blue · Double-click any word to save to Vocab"
+          >
+            <Highlighter className="h-3.5 w-3.5 shrink-0" />
+            <span className="hidden sm:inline">Highlight</span>
+          </button>
         </div>
       </div>
 
@@ -1032,18 +1034,37 @@ export function ReadingPlayer({
           />
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-1.5 sm:px-4 sm:py-2 lg:flex-row lg:items-center lg:gap-3">
-          {/* Active passage label + counts (matches Listening compact sizing ~30% slimmer) */}
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2 lg:flex-row lg:items-center lg:gap-3">
+          {/* Active passage label + counts + mobile Grid toggle in Split View */}
           <div className="flex shrink-0 items-center justify-between gap-2 lg:min-w-[84px] lg:flex-col lg:items-start lg:gap-0">
-            <span className="text-xs font-extrabold leading-tight" style={{ color: 'var(--mc-reading)' }}>
-              Passage {activePartNum}
-            </span>
-            <span className="font-mono-num text-[10px] font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
-              {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
-            </span>
+            <div className="flex items-center gap-2 lg:flex-col lg:items-start lg:gap-0">
+              <span className="text-xs font-extrabold leading-tight" style={{ color: 'var(--mc-reading)' }}>
+                Passage {activePartNum}
+              </span>
+              <span className="font-mono-num text-[10px] font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
+                {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
+              </span>
+            </div>
+            {mobileTab === 'split' && (
+              <button
+                type="button"
+                onClick={() => setMobileGridOpen((o) => !o)}
+                aria-expanded={mobileGridOpen}
+                className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold md:hidden"
+                style={{
+                  borderColor: mobileGridOpen ? 'var(--mc-reading)' : 'var(--mc-border)',
+                  backgroundColor: mobileGridOpen ? 'var(--mc-reading-soft)' : 'var(--mc-bg)',
+                  color: mobileGridOpen ? 'var(--mc-reading)' : 'var(--mc-text)',
+                }}
+              >
+                <span>{mobileGridOpen ? 'Hide grid' : 'Grid'}</span>
+                {mobileGridOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+              </button>
+            )}
           </div>
 
-          {/* Active passage's exact question boxes — balanced 2 rows whenever > 10 (~30% shorter) */}
+          {/* Active passage's exact question boxes — collapsible on mobile Split View for spacious reading! */}
+          {(isMdUp || mobileTab !== 'split' || mobileGridOpen) && (
           <div
             className="mc-part-qgrid min-w-0 flex-1"
             style={{
@@ -1101,6 +1122,7 @@ export function ReadingPlayer({
               );
             })}
           </div>
+          )}
 
           {/* Slim Action Controls */}
           <div className="flex flex-wrap items-center justify-stretch gap-1.5 sm:justify-end lg:shrink-0">

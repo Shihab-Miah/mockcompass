@@ -177,7 +177,8 @@ footer a { color: var(--brand); text-decoration: none; margin-right: 12px; font-
   .wrap { padding: 0 14px; }
   .card { padding: 16px; border-radius: 14px; }
   .hub-links { padding: 14px 16px; }
-  nav { gap: 6px 11px; font-size: 13px; }
+  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; font-size: 12.5px; }
+  nav a { justify-content: center; text-align: center; padding: 4px 6px; white-space: nowrap; }
   .lead { font-size: 15.5px; }
   th, td { padding: 8px 9px; font-size: 13px; }
   .grid, .grid-2 { grid-template-columns: minmax(0, 1fr); }

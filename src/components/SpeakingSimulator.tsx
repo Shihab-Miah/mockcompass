@@ -1870,8 +1870,8 @@ export function SpeakingSimulator({
         }}
       />
 
-      {/* Slim Ordered Part Switcher Toolbar (matches Listening & Reading chrome) */}
-      <div className="mc-card mb-3 flex flex-col gap-2 rounded-2xl p-3 sm:mb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-3.5 sm:py-2.5">
+      {/* Slim Ordered Part Switcher Toolbar (single sleek row on mobile & desktop!) */}
+      <div className="mc-card mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl p-2.5 sm:mb-4 sm:px-3.5 sm:py-2.5">
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Speaking parts">
           {parts.map((p) => {
             const active = p.partNumber === activePartNum;
