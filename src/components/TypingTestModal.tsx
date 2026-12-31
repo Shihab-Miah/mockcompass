@@ -324,7 +324,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
         role="dialog"
         aria-modal="true"
         aria-labelledby="mc-typing-title"
-        className="mc-sheet flex max-h-[92vh] w-full max-w-3xl flex-col overflow-y-auto rounded-2xl border p-4 shadow-2xl sm:p-6"
+        className="mc-sheet flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-y-auto rounded-2xl border p-4 shadow-2xl sm:p-6"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         {/* Clean Header */}
@@ -416,7 +416,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
             onClick={() => {
               if (!isCountingDown) inputRef.current?.focus();
             }}
-            className="relative mt-4 cursor-text overflow-hidden rounded-2xl border px-5 py-8 sm:px-8 sm:py-11"
+            className="relative mt-4 cursor-text overflow-hidden rounded-2xl border px-4 py-6 sm:px-8 sm:py-11"
             style={{
               backgroundColor: 'var(--mc-bg)',
               borderColor: 'var(--mc-border)',
@@ -443,7 +443,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 userSelect: 'none',
               }}
             >
-              <p className="font-mono select-none break-words text-xl leading-[2.35rem] tracking-[0.01em] sm:text-2xl sm:leading-[2.9rem]">
+              <p className="font-mono select-none break-words text-base leading-8 tracking-[0.01em] sm:text-2xl sm:leading-[2.9rem]">
                 {prompt.split('').map((ch, idx) => {
                   const isCurrent = !isCountingDown && idx === typed.length;
                   const isTyped = idx < typed.length;

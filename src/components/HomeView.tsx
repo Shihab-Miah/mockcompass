@@ -512,7 +512,7 @@ export function HomeView({
               aria-label="Target IELTS band goal"
               value={targetBand}
               onChange={(e) => onChangeTargetBand(Number(e.target.value))}
-              className="font-mono-num rounded-md border px-2 py-0.5 text-[11px] font-bold"
+              className="font-mono-num min-h-[34px] rounded-md border px-2.5 py-1 text-[11px] font-bold"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
             >
               {[6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => (
@@ -607,7 +607,7 @@ export function HomeView({
 
         {/* Clean Toolbar: Larger Wider Search Bar + All / Latest / Classic */}
         <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-          <div className="relative min-w-[230px] flex-1">
+          <div className="relative w-full min-w-0 flex-1 sm:min-w-[230px]">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
               style={{ color: 'var(--mc-muted)' }}
@@ -732,7 +732,7 @@ export function HomeView({
       {eraseToast && (
         <div
           role="status"
-          className="fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-2 text-xs font-bold shadow-xl md:bottom-5"
+          className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border px-4 py-2 text-center text-xs font-bold shadow-xl md:bottom-5"
           style={{
             backgroundColor: 'var(--mc-surface)',
             borderColor: 'var(--mc-brand)',
@@ -752,7 +752,7 @@ export function HomeView({
             setShowScrollHint(false);
             libraryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
-          className="fixed bottom-16 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold shadow-lg backdrop-blur-md transition hover:scale-105 md:bottom-5"
+          className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold shadow-lg backdrop-blur-md transition hover:scale-105 md:bottom-5"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--mc-surface) 74%, transparent)',
             borderColor: 'color-mix(in srgb, var(--mc-border) 85%, white)',
@@ -948,7 +948,7 @@ function TestBoxCard({
                 type="button"
                 aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${visited ? ' (visited)' : ''}`}
                 onClick={() => onLaunchSeriesPart(seriesNum, testNum, sk.id, 1)}
-                className="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
                 style={
                   visited
                     ? {

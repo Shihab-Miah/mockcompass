@@ -89,7 +89,7 @@ export function AccountMenu({
               role="dialog"
               aria-modal="true"
               aria-label="Sign in to MockCompass"
-              className="mc-sheet w-full max-w-sm rounded-2xl border p-5 shadow-2xl"
+              className="mc-sheet max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border p-5 shadow-2xl"
               style={{
                 backgroundColor: 'var(--mc-surface)',
                 borderColor: 'var(--mc-border)',
@@ -240,7 +240,7 @@ export function AccountMenu({
         <div
           role="dialog"
           aria-label="Account menu"
-          className="mc-sheet absolute right-0 mt-2 w-64 rounded-xl border p-3.5 shadow-xl"
+          className="mc-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-64 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border p-3.5 shadow-xl"
           style={{
             backgroundColor: 'var(--mc-surface)',
             borderColor: 'var(--mc-border)',

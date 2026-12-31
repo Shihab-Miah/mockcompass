@@ -756,7 +756,7 @@ export function App() {
 
   const isInActiveTest = SKILL_VIEWS.has(activeView) && skillPageMode === 'player';
 
-  const headerTestContext = useMemo<{ label: string; accent: string; soft: string } | null>(() => {
+  const headerTestContext = useMemo<{ label: string; shortLabel: string; accent: string; soft: string } | null>(() => {
     if (!isInActiveTest) return null;
     if (activeView === 'listening') {
       const list = useLiveGithub ? (liveListening ?? []) : ORIGINAL_FULL_TEST.listening;
@@ -766,6 +766,7 @@ export function App() {
         qNums.length > 0 ? ` · Q${Math.min(...qNums)}–${Math.max(...qNums)}` : '';
       return {
         label: `Part ${activePlayerPart}${range}`,
+        shortLabel: `Pt ${activePlayerPart}${range}`,
         accent: 'var(--mc-listening)',
         soft: 'var(--mc-listening-soft)',
       };
@@ -779,6 +780,7 @@ export function App() {
         : '';
       return {
         label: `Passage ${activePlayerPart}${range}`,
+        shortLabel: `P${activePlayerPart}${range}`,
         accent: 'var(--mc-reading)',
         soft: 'var(--mc-reading-soft)',
       };
@@ -787,6 +789,7 @@ export function App() {
       const taskNum = activePlayerPart === 2 ? 2 : 1;
       return {
         label: `Task ${taskNum}`,
+        shortLabel: `T${taskNum}`,
         accent: 'var(--mc-writing)',
         soft: 'var(--mc-writing-soft)',
       };
@@ -794,13 +797,14 @@ export function App() {
     const speakPart = activePlayerPart === 2 || activePlayerPart === 3 ? activePlayerPart : 1;
     return {
       label: `Part ${speakPart}`,
+      shortLabel: `Pt ${speakPart}`,
       accent: 'var(--mc-speaking)',
       soft: 'var(--mc-speaking-soft)',
     };
   }, [isInActiveTest, activeView, activePlayerPart, useLiveGithub, liveListening, liveReading]);
 
   return (
-    <div className="min-h-screen pb-14 md:pb-0">
+    <div className="min-h-dvh pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <Header
         activeView={activeView}
         onNavigate={navigate}
@@ -819,6 +823,7 @@ export function App() {
         devActive={devBoundsOn || devInspectorOn}
         isInTest={isInActiveTest}
         testContextLabel={headerTestContext?.label}
+        testContextShortLabel={headerTestContext?.shortLabel}
         testContextAccent={headerTestContext?.accent}
         testContextSoft={headerTestContext?.soft}
         authUser={authUser}

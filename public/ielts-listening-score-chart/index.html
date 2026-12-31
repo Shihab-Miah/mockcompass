@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>IELTS Listening Band Score Chart (0–40 Raw Score Table) | MockCompass</title>
   <meta name="description" content="Exact IELTS Listening raw score to band conversion table (out of 40) for both Academic and General Training exams, plus free practice tests and calculator." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -26,7 +26,8 @@
   <style>
 :root { color-scheme: light; --bg: #fff9f3; --surface: #ffffff; --text: #0f172a; --muted: #475569; --brand: #0284c7; --teal: #0d9488; --amber: #b45309; --green: #168053; --purple: #6d28d9; --border: #e2e8f0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; }
 header { background: rgba(255,255,255,0.94); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; flex-wrap: wrap; padding: 8px 0; }
@@ -44,7 +45,7 @@ h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
 h3 { margin: 12px 0 6px; font-size: 16px; }
 .lead { font-size: 17px; color: #334155; margin: 0 0 20px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
-.cta { display: inline-block; background: var(--brand); color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 12px; box-shadow: 0 5px 14px rgba(2,132,199,.18); }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; background: var(--brand); color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; padding: 10px 18px; border-radius: 12px; box-shadow: 0 5px 14px rgba(2,132,199,.18); }
 .cta.green { background: var(--green); }
 .cta.amber { background: var(--amber); }
 .cta.purple { background: var(--purple); }
@@ -62,11 +63,12 @@ h3 { margin: 12px 0 6px; font-size: 16px; }
 .list { list-style: none; padding: 0; margin: 10px 0 0; }
 .list li { padding: 10px 0; border-top: 1px solid #f1f5f9; font-size: 14.5px; }
 .list li:first-child { border-top: none; padding-top: 0; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; margin-top: 0; font-size: 14px; }
 th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
 th { background: #f8fafc; font-weight: 800; }
 tr:nth-child(even) td { background: #fcfcfd; }
-input[type="search"], input[type="number"], input[type="date"], select, textarea { width: 100%; max-width: 440px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); font-family: inherit; }
+input[type="search"], input[type="number"], input[type="date"], select, textarea { width: 100%; max-width: 440px; min-height: 42px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); font-family: inherit; }
 textarea { max-width: 100%; min-height: 110px; resize: vertical; line-height: 1.55; }
 button.cta { border: none; cursor: pointer; font-family: inherit; }
 .stat-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 12px; }
@@ -84,13 +86,23 @@ details p { margin: 8px 0 0; font-size: 14.5px; color: #334155; }
 p { margin: 0 0 11px; color: #334155; }
 p:last-child { margin-bottom: 0; }
 .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-footer { border-top: 1px solid var(--border); padding: 24px 0 42px; font-size: 13px; color: var(--muted); }
+footer { border-top: 1px solid var(--border); padding: 24px 0 max(42px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: var(--muted); }
 footer a { color: var(--brand); text-decoration: none; margin-right: 12px; font-weight: 600; display: inline-block; margin-bottom: 4px; }
 .hub-links { margin-top: 22px; padding: 18px 20px; background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; font-size: 13.5px; }
 .hub-links a { color: var(--brand); text-decoration: none; font-weight: 700; margin-right: 12px; display: inline-block; margin-bottom: 4px; }
 .check-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid #f1f5f9; }
 .check-row:first-child { border-top: none; }
 .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+@media (max-width: 520px) {
+  .wrap { padding: 0 14px; }
+  .card { padding: 16px; border-radius: 14px; }
+  .hub-links { padding: 14px 16px; }
+  nav { gap: 6px 11px; font-size: 13px; }
+  .lead { font-size: 15.5px; }
+  th, td { padding: 8px 9px; font-size: 13px; }
+  .grid, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .cta-row .cta { flex: 1 1 auto; }
+}
 </style>
 </head>
 <body>
@@ -113,7 +125,7 @@ footer a { color: var(--brand); text-decoration: none; margin-right: 12px; font-
     <h1>IELTS Listening Band Score Conversion Chart</h1>
     <p class="lead">Convert your 40-question Listening raw score directly into your estimated IELTS band score (0.0–9.0). Academic and General Training share the same Listening scoring scale.</p>
     
-      <section class="card"><h2>Raw Score to Band Table (Out of 40)</h2><table><thead><tr><th>Band Score</th><th>Correct Answers (out of 40)</th><th>Error Budget</th></tr></thead><tbody>
+      <section class="card"><h2>Raw Score to Band Table (Out of 40)</h2><div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Band Score</th><th>Correct Answers (out of 40)</th><th>Error Budget</th></tr></thead><tbody>
         <tr><td><strong>9.0</strong></td><td>39 – 40</td><td>0–1 mistakes</td></tr>
         <tr><td><strong>8.5</strong></td><td>37 – 38</td><td>2–3 mistakes</td></tr>
         <tr><td><strong>8.0</strong></td><td>35 – 36</td><td>4–5 mistakes</td></tr>
@@ -125,7 +137,7 @@ footer a { color: var(--brand); text-decoration: none; margin-right: 12px; font-
         <tr><td><strong>5.0</strong></td><td>16 – 17</td><td>23–24 mistakes</td></tr>
         <tr><td><strong>4.5</strong></td><td>13 – 15</td><td>25–27 mistakes</td></tr>
         <tr><td><strong>4.0</strong></td><td>10 – 12</td><td>28–30 mistakes</td></tr>
-      </tbody></table></section>
+      </tbody></table></div></section>
       <div class="cta-row"><a class="cta" href="/?view=listening">Take a Listening Test →</a><a class="cta ghost" href="/ielts-band-calculator/">Calculate Overall Band</a></div>
     <section class="card"><h2>Frequently Asked Questions</h2><details><summary>How many correct answers do I need for Band 7.0 in Listening?</summary><p>You typically need 30 to 31 correct answers out of 40 for Band 7.0 in IELTS Listening.</p></details><details><summary>How many for Band 8.0 in Listening?</summary><p>You typically need 35 to 36 correct answers out of 40 for Band 8.0 in IELTS Listening.</p></details></section>
     <div class="hub-links">

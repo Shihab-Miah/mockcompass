@@ -502,7 +502,9 @@ export function ReadingPlayer({
   return (
     <div
       className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${
-        mobileTab === 'split' ? 'h-[calc(100dvh-3.5rem-4rem)] overflow-hidden' : ''
+        mobileTab === 'split'
+          ? 'h-[calc(100dvh-3.5rem-3.75rem-env(safe-area-inset-bottom,0px))] overflow-hidden'
+          : ''
       } ${isDragging || isMobileDragging ? 'select-none' : ''}`}
     >
       {/* Ultra-clean Reading Toolbar */}
@@ -656,8 +658,8 @@ export function ReadingPlayer({
               role="tab"
               aria-selected={active}
               onClick={() => setMobileTab(t.id)}
-              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
-                t.id === 'split' ? 'shrink-0 px-2.5' : 'flex-1 truncate'
+              className={`inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
+                t.id === 'split' ? 'shrink-0 px-2.5' : 'min-w-0 flex-1 truncate'
               }`}
               style={{
                 borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
@@ -1299,7 +1301,7 @@ export function ReadingPlayer({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-1.5 text-xs font-bold shadow-lg md:bottom-6"
+          className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border px-4 py-1.5 text-center text-xs font-bold shadow-lg md:bottom-6"
           style={{
             backgroundColor: 'var(--mc-surface)',
             borderColor: 'var(--mc-reading)',

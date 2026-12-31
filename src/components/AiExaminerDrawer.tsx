@@ -74,7 +74,7 @@ export function AiExaminerDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={isWriting ? 'Writing Review' : 'Performance Review'}
-        className="mc-drawer flex h-full w-full max-w-xl flex-col border-l shadow-2xl"
+        className="mc-drawer flex h-dvh w-full max-w-xl flex-col border-l shadow-2xl"
         style={{
           backgroundColor: 'var(--mc-surface)',
           borderColor: 'var(--mc-border)',
@@ -83,7 +83,7 @@ export function AiExaminerDrawer({
       >
         {/* Drawer Header */}
         <div
-          className="flex items-center justify-between gap-2 border-b px-5 py-4"
+          className="flex items-center justify-between gap-2 border-b px-4 py-3 sm:px-5 sm:py-4"
           style={{
             backgroundColor: 'var(--mc-surface)',
             borderColor: 'var(--mc-border)',
@@ -117,7 +117,7 @@ export function AiExaminerDrawer({
 
         {/* Drawer Body */}
         <div
-          className="flex-1 space-y-5 overflow-y-auto p-5"
+          className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-5"
           style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
         >
           {loading && <ReviewWritingCompassLoader />}

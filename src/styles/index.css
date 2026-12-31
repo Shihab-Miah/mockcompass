@@ -165,6 +165,11 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: 4rem;
+  scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 html,
 body,
 #root {
@@ -179,7 +184,26 @@ body {
   color: var(--mc-text);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+}
+
+/* Apply draggable split basis ONLY on desktop lg+ so mobile flex-col stays auto-height */
+@media (min-width: 1024px) {
+  .mc-desktop-split {
+    flex-basis: var(--mc-split, 48%);
+  }
 }
 
 /* Subtle editorial paper vignette on light mode */

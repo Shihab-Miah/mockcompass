@@ -421,7 +421,7 @@ export function WritingWorkspace({
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:pb-20">
+    <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 sm:py-5 md:pb-20">
       {/* Top Studio Toolbar: Task Switcher (always visible bg on both) + Auto-started Timer + Clear */}
       <div className="mc-card mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
         {renderTaskSwitcher()}
@@ -515,9 +515,9 @@ export function WritingWorkspace({
       >
         {/* Left: Question Prompt + Expandable Responsive Chart/Image */}
         <div
-          className="mc-card mc-enter min-w-0 rounded-2xl p-5 lg:shrink-0"
+          className="mc-card mc-enter mc-desktop-split min-w-0 rounded-2xl p-3.5 sm:p-5 lg:shrink-0"
           style={{
-            flexBasis: `${splitPct}%`,
+            ['--mc-split' as string]: `${splitPct}%`,
             maxWidth: '100%',
           }}
         >

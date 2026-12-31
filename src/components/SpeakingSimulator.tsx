@@ -1824,7 +1824,7 @@ export function SpeakingSimulator({
         : 'Two-way discussion · expand with reasons and examples.';
 
   return (
-    <div className={`mx-auto max-w-[1440px] px-4 py-4 sm:px-6 md:pb-20 ${isDragging ? 'select-none' : ''}`}>
+    <div className={`mx-auto max-w-[1440px] px-3 py-3 sm:px-6 sm:py-4 md:pb-20 ${isDragging ? 'select-none' : ''}`}>
       <audio
         ref={promptAudioRef}
         onLoadedMetadata={(e) => {
@@ -1960,8 +1960,8 @@ export function SpeakingSimulator({
       >
         {/* LEFT COLUMN: Prompt / Unified Cue Card / Question List + Notes */}
         <div
-          className="mc-card mc-enter min-w-0 space-y-4 rounded-2xl p-5 lg:shrink-0"
-          style={{ flexBasis: `${splitPct}%`, maxWidth: '100%' }}
+          className="mc-card mc-enter mc-desktop-split min-w-0 space-y-4 rounded-2xl p-3.5 sm:p-5 lg:shrink-0"
+          style={{ ['--mc-split' as string]: `${splitPct}%`, maxWidth: '100%' }}
         >
           {customFollowUp ? (
             <div className="space-y-3">
@@ -3004,7 +3004,7 @@ export function SpeakingSimulator({
                 >
                   Playback · {fmtSec(durations[currentSlotKey] ?? recordSec)}
                 </span>
-                <audio controls onPlay={cancelAutoNext} src={activeRecordedUrl} className="h-8 min-w-[180px] flex-1" />
+                <audio controls onPlay={cancelAutoNext} src={activeRecordedUrl} className="h-8 w-full min-w-0 flex-1 sm:w-auto sm:min-w-[180px]" />
               </div>
             )}
           </div>

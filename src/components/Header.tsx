@@ -52,6 +52,7 @@ interface HeaderProps {
   devActive?: boolean;
   isInTest?: boolean;
   testContextLabel?: string;
+  testContextShortLabel?: string;
   testContextAccent?: string;
   testContextSoft?: string;
   authUser?: CloudUser | null;
@@ -101,6 +102,7 @@ export function Header({
   devActive = false,
   isInTest = false,
   testContextLabel,
+  testContextShortLabel,
   testContextAccent,
   testContextSoft,
   authUser = null,
@@ -195,7 +197,9 @@ export function Header({
               setScrolledCompact(false);
               onNavigate('home');
             }}
-            className={`pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
+            className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-full py-1 transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
+              isInTest ? 'pl-0.5 pr-0.5 sm:gap-2.5 sm:pl-1.5 sm:pr-3' : 'pl-1.5 pr-3 sm:gap-2.5'
+            } ${
               compact ? 'border shadow-lg backdrop-blur-md' : 'border border-transparent'
             }`}
             style={
@@ -231,7 +235,7 @@ export function Header({
                 type="button"
                 onClick={() => onNavigate('home')}
                 aria-label="Back to Home"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-85"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-extrabold transition hover:opacity-85 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-surface-muted)',
@@ -244,14 +248,15 @@ export function Header({
               {testContextLabel && (
                 <span
                   title={testContextLabel}
-                  className="inline-flex min-w-0 max-w-[155px] shrink items-center truncate rounded-full border px-2.5 py-1 text-[11px] font-extrabold sm:max-w-[260px] sm:text-xs"
+                  className="inline-flex min-w-0 shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-extrabold sm:px-2.5 sm:text-xs"
                   style={{
                     borderColor: testContextAccent ?? 'var(--mc-border)',
                     backgroundColor: testContextSoft ?? 'var(--mc-surface-muted)',
                     color: testContextAccent ?? 'var(--mc-text)',
                   }}
                 >
-                  {testContextLabel}
+                  <span className="sm:hidden">{testContextShortLabel ?? testContextLabel}</span>
+                  <span className="hidden sm:inline">{testContextLabel}</span>
                 </span>
               )}
             </>
@@ -359,7 +364,7 @@ export function Header({
               <div
                 role="dialog"
                 aria-label="Display preferences"
-                className="mc-sheet absolute right-0 mt-2 w-72 rounded-xl border p-3.5 shadow-xl"
+                className="mc-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border p-3.5 shadow-xl"
                 style={{
                   backgroundColor: 'var(--mc-surface)',
                   borderColor: 'var(--mc-border)',
@@ -601,7 +606,7 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t px-1 py-1 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around gap-0.5 border-t px-1 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden"
       style={{
         backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
         borderColor: 'var(--mc-border)',
@@ -616,7 +621,7 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
             type="button"
             onClick={() => onNavigate(item.id)}
             aria-current={active ? 'page' : undefined}
-            className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-bold"
+            className="flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-bold"
             style={{
               color: active ? item.accent ?? 'var(--mc-brand)' : 'var(--mc-muted)',
               backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',

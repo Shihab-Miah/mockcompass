@@ -60,7 +60,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
         </div>
       ) : reviewMode && currentCard ? (
         <div
-          className="mx-auto max-w-xl rounded-2xl border p-6 text-center shadow-sm"
+          className="mx-auto max-w-xl rounded-2xl border p-4 text-center shadow-sm sm:p-6"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
           <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
@@ -96,7 +96,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
                   <div><strong className="block" style={{ color: 'var(--mc-muted)' }}>UR</strong>{currentCard.ur ?? '—'}</div>
                 </div>
               )}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {[
                   { rating: 1 as const, label: 'Again', sub: '15m', color: '#dc2626' },
                   { rating: 2 as const, label: 'Hard', sub: '1d', color: '#d97706' },
@@ -110,7 +110,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
                       onRate(currentCard.id, btn.rating);
                       setFlipped(false);
                     }}
-                    className="rounded-lg border px-2 py-2 text-xs font-bold"
+                    className="min-h-[42px] rounded-lg border px-2 py-2 text-xs font-bold"
                     style={{ borderColor: btn.color, color: btn.color }}
                   >
                     {btn.label}
