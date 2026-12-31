@@ -219,8 +219,12 @@ function renderLayout({
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0284c7" />
   <meta property="og:title" content="${esc(title)}" />
@@ -1663,7 +1667,17 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
 const llmsTxt = `# MockCompass (mockcompass.app)
 
-> MockCompass is a free, ad-free Academic IELTS practice platform covering all 4 modules — Listening, Reading, Writing, and Speaking — with 84 full practice tests (Series 1–21), synced transcripts, split-pane Reading (desktop + mobile), Writing & Speaking band reviews, Band & CLB calculators, and optional Google cloud sync.
+> MockCompass is a free, ad-free Academic IELTS practice platform where students start all 84 complete mock tests instantly — zero banner ads, zero paywalls, no forced sign-up. It combines realistic computer-delivered exam tools, mobile Split View Reading, synced click-to-seek Listening transcripts, saved 4-criterion Writing & Speaking feedback, calculators, and optional Google cloud sync in one calm workspace.
+
+## Why Students Love MockCompass
+- **Instant Free Access to 84 Full Tests (Series 1–21):** 336 Listening parts, 252 Reading passages, 168 Writing tasks, and 252 Speaking parts — open any section immediately as a guest.
+- **Built for Both Desktop & Mobile:** Resizable Split View Reading (side-by-side on desktop, 3-tab Split View on phones!), crisp typography, and S–XL font sizing so you stop scrolling back and forth.
+- **Smarter Reading & Vocab Retention:** Blue/yellow/green highlights, built-in Bengali / Hindi / Urdu glossaries, one-tap word saving, and spaced-repetition SM-2 flashcards.
+- **True CD-IELTS Exam Mode:** Official Black-on-Yellow and Yellow-on-Black high-contrast themes, spellcheck OFF Writing editor with zoomable Task 1 charts, and a built-in **Typing Speed Lab** (WPM & accuracy).
+- **Synced Listening Studio:** Multi-accent audio, HD map diagrams, reading-break markers, and click-to-seek synced transcripts.
+- **Realistic Speaking Simulator:** Part 1 warm-ups, sealed Part 2 cue card reveal with British examiner briefing audio, 1-minute silent prep + 2:15 talk timer, Part 3 follow-ups, live speech-to-text captions, WPM/filler tracking, and private on-device audio recording (raw voice stays right in your browser).
+- **Saved Progress & Motivation:** Per-task saved Writing & Speaking reviews, daily fire streak calendar, target band goal tracker (6.0–9.0), study notes, and free Google Sign-In cloud sync across phone and laptop.
+- **Zero-Cost Utility Tools:** Official Band Score Calculator, IELTS-to-CLB (Canada PR), IELTS-to-CEFR (+ TOEFL/PTE/DET guide), 2-Year Score Expiry Calculator, and an auto-saved 30-Day Study Plan.
 
 ## Core Hubs & Tools
 - [Home & Interactive Practice App](${BASE_URL}/)
