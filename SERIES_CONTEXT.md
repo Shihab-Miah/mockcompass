@@ -1,6 +1,6 @@
 # MockCompass — Project & Architecture Context (`SERIES_CONTEXT.md`)
 
-**Updated**: 2026-12-31 (`MockCompass_V0.8.0_20261231_0345`)
+**Updated**: 2026-12-31 (`MockCompass_V0.9.0_20261231_1625`, HEAD `b682d71`+docs)
 **Primary Live URL**: `https://mockcompass.app/` (also `https://www.mockcompass.app/`, preview `https://mockcompass.pages.dev/`)
 **GitHub Pages Mirror**: `https://shihab-miah.github.io/mockcompass/`
 **GitHub Repo**: `https://github.com/Shihab-Miah/mockcompass` (`pnpm` ONLY — never npm; leave `tsconfig.tsbuildinfo` untouched)
@@ -19,11 +19,16 @@
 - **Google OAuth**: GCP project `mockcompass` (External, **In Production**, scopes `openid email profile`, home `https://mockcompass.app`, privacy/terms `https://mockcompass.app/privacy`, redirect `https://mockcompass.app/api/auth/google/callback`). Encrypted secrets live ONLY in Cloudflare Worker + gitignored `.env.local` & `~/.config/mockcompass/google-oauth-backup.json` (`chmod 600`).
 - **Assets & Media (R2-Swappable)**: Currently lazy-loaded from 6 GitHub orphan branches (`data-listening`, `data-reading`, `data-writing`, `data-speaking`, `audio-part-1`, `audio-part-2`) via `VITE_*` env vars. Zero bulk assets in `main`. `oss.jumpinto.com` / `www.jumpinto.com` unconditionally blocked in `src/config/buildMeta.ts`.
 
-## SEO & GEO (AI Search) Package (`v0.8.0`)
-- **Google Search Console**: Domain property `sc-domain:mockcompass.app` **auto-verified via Cloudflare DNS TXT**; `https://mockcompass.app/sitemap.xml` submitted (**Success · 8 discovered pages**).
-- **Static SEO/GEO Landing Pages** (all return `HTTP/2 200` with `FAQPage` + `BreadcrumbList` JSON-LD, lead-first direct answers, and CTAs into `/?view=...`):
-  - `/`, `/ielts-listening-practice/`, `/ielts-reading-practice/`, `/ielts-writing-practice/`, `/ielts-speaking-practice/`, `/ielts-band-calculator/`, `/about/`, `/privacy/`
-- **Brand, Discovery & AI Crawlers**: `public/og-image.png` (`1200x630`), `public/favicon.svg`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/site.webmanifest`, `public/robots.txt` (allows Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-Web), `public/llms.txt`, and `<noscript>` fallback + rich `@graph` JSON-LD in `index.html`.
+## SEO & GEO (AI Search) Package (`v0.9.0`)
+- **Clean Per-Page & Per-Test URL Routing (`src/utils/seoRoutes.ts`, `src/App.tsx`)**: `pushState`/`popstate` routing for `/listening/`, `/reading/`, `/writing/`, `/speaking/`, `/listening/series-X-test-Y/`, `/calculator/`, `/progress/`, `/notes/`, `/vocab/` plus dynamic `<title>`, `<meta description>`, and `<link rel="canonical">` (consolidating players onto static test hubs).
+- **126 Unique Static `HTTP 200` SEO/GEO Pages** (built via `scripts/generate_seo_pages.mjs` from metadata-only `src/data/seoTestCatalog.json` — 0 copyrighted passage bodies):
+  - Core 8 pages (including upgraded interactive `/ielts-band-calculator/`)
+  - `/ielts-tests/` (searchable 84-test directory) + **21 Series Hubs** (`/ielts-tests/series-1/`…`series-21/`) + **84 Unique Test Hubs** (`/ielts-tests/series-X/test-Y/`) with real titles, question-type chips, `LearningResource` + `FAQPage` + `BreadcrumbList` JSON-LD
+  - **12 High-Intent Pillar Guides & Interactive Tools**: `/ielts-mock-test-free/`, `/computer-delivered-ielts-practice/`, `/ielts-reading-true-false-not-given/`, `/ielts-reading-matching-headings/`, `/ielts-listening-score-chart/`, `/ielts-reading-score-chart/`, `/ielts-writing-task-1-academic-guide/`, `/ielts-writing-task-2-essay-types/`, `/ielts-speaking-part-2-cue-cards/` (searchable 84 real cue cards), `/ielts-speaking-score-band-descriptors/`, `/ielts-to-clb-calculator/` (live interactive converter), `/ielts-30-day-study-plan/` (saved checklist).
+- **Search Engine Indexing**:
+  - **Google Search Console (`sc-domain:mockcompass.app`)**: `https://mockcompass.app/sitemap.xml` refreshed (**`Success · 126 discovered pages`**). Maxed out daily manual `Request Indexing` quota (**11/11 priority hubs queued**: `/ielts-tests/`, `/ielts-mock-test-free/`, `/ielts-band-calculator/`, `/ielts-to-clb-calculator/`, `/ielts-speaking-part-2-cue-cards/`, `/computer-delivered-ielts-practice/`, `/ielts-30-day-study-plan/`, `/ielts-listening-score-chart/`, `/ielts-reading-score-chart/`, `/ielts-reading-true-false-not-given/`, `/ielts-writing-task-1-academic-guide/`).
+  - **IndexNow**: Key live at `https://mockcompass.app/7e3b91a4c2d84f6ea91d0c55b8e24713.txt`; **126/126 URLs submitted** (`HTTP 202` — Bing, Yahoo, DuckDuckGo, Yandex, Seznam, Naver).
+  - **Remaining Reminder (Owner on PC later)**: Create free non-Gmail Google Account for `hello@mockcompass.app` at `https://accounts.google.com/SignUpWithoutGmail`, upload `https://mockcompass.app/email-avatar-512.png`, and set profile picture visibility to **`Anyone`** so Gmail shows the bunny logo instead of `S` for all recipients.
 
 ## Key `v0.8.0` UX & Security Upgrades
 - **`DevLab` gated**: hidden from normal students unless `?dev=1`, `localhost`, or `localStorage['mc:dev-mode'] === '1'` (`?dev=0` disables).
