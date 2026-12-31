@@ -108,37 +108,37 @@ export function buildCanonicalPath(opts: {
 
 const VIEW_SEO_COPY: Record<AppView, { title: string; description: string; canonicalPath?: string }> = {
   home: {
-    title: 'MockCompass — Free Academic IELTS Mock Tests, Band Calculator & AI Examiner',
+    title: 'MockCompass — Free IELTS Mock Tests & AI Band Grader',
     description:
-      'Practice 84 free Academic IELTS mock tests (Series 1–21) across Listening, Reading, Writing, and Speaking with synced transcripts, split-pane Reading, AI review, and cloud sync.',
+      'Practice 84 free Academic IELTS mock tests online with zero ads, mobile Split View Reading, synced audio, instant AI band feedback, and saved progress.',
     canonicalPath: '/',
   },
   listening: {
-    title: 'Free IELTS Listening Practice Tests (Series 1–21) | MockCompass',
+    title: 'Free IELTS Listening Practice Tests | MockCompass',
     description:
       'Practice 84 Academic IELTS Listening tests with synced click-to-seek transcripts, audio controls, answer keys, and instant band conversion.',
     canonicalPath: '/ielts-listening-practice/',
   },
   reading: {
-    title: 'Free IELTS Reading Practice Tests (Series 1–21) | MockCompass',
+    title: 'Free IELTS Reading Practice Tests | MockCompass',
     description:
-      'Practice 84 Academic IELTS Reading tests in a resizable split-pane interface with highlighting, mobile Split View, vocab saving, and explanations.',
+      'Practice 84 Academic IELTS Reading tests in desktop & mobile Split View with highlighting, BN/HI/UR glossaries, vocab saving, and explanations.',
     canonicalPath: '/ielts-reading-practice/',
   },
   writing: {
-    title: 'Free IELTS Writing Task 1 & 2 Practice & Band Review | MockCompass',
+    title: 'Free IELTS Writing Task 1 & 2 Practice | MockCompass',
     description:
       'Write Academic IELTS Task 1 and Task 2 essays with official 20m/40m timers, resizable charts, saved reviews, and 4-criterion band estimates.',
     canonicalPath: '/ielts-writing-practice/',
   },
   speaking: {
-    title: 'Free IELTS Speaking Mock Test Simulator (Parts 1–3) | MockCompass',
+    title: 'Free IELTS Speaking Test Simulator | MockCompass',
     description:
-      'Simulate real IELTS Speaking tests with Part 1 warm-ups, sealed Part 2 cue cards (1-min prep + 2:15 talk), Part 3 follow-ups, and live transcript feedback.',
+      'Simulate real IELTS Speaking tests with Part 1 warm-ups, sealed Part 2 cue cards (1m prep + 2:15 talk), Part 3 follow-ups, and live transcript feedback.',
     canonicalPath: '/ielts-speaking-practice/',
   },
   calculator: {
-    title: 'IELTS Band Score Calculator (Official Rounding) | MockCompass',
+    title: 'IELTS Band Score Calculator | MockCompass',
     description:
       'Convert raw Listening and Reading scores (out of 40) and calculate your overall IELTS band score with official 0.25/0.75 rounding rules.',
     canonicalPath: '/ielts-band-calculator/',

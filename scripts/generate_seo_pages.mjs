@@ -77,12 +77,17 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+const TRAILING_STOP = /\s+(?:of|an|a|the|in|on|at|to|for|and|or|by|with|from|as|is|into|about)$/i;
 function truncWord(s, max) {
   const clean = String(s ?? '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
   const idx = cut.lastIndexOf(' ');
-  return (idx > Math.floor(max * 0.5) ? cut.slice(0, idx) : cut).replace(/[,:;—–-]+$/, '').trim();
+  let out = (idx > Math.floor(max * 0.5) ? cut.slice(0, idx) : cut).replace(/[,:;—–-]+$/, '').trim();
+  while (TRAILING_STOP.test(out) && out.length > 10) {
+    out = out.replace(TRAILING_STOP, '').replace(/[,:;—–-]+$/, '').trim();
+  }
+  return out;
 }
 
 function safeReadingTitle(raw, s, t, pNum) {
@@ -402,7 +407,7 @@ const searchableRows = catalog.map((r) => {
 writePage(
   'ielts-tests',
   renderLayout({
-    title: 'All 84 Free Academic IELTS Mock Tests (Series 1–21) | MockCompass',
+    title: 'All 84 Academic IELTS Mock Tests (Series 1–21) | MockCompass',
     description:
       'Browse 84 free Academic IELTS tests (Series 1–21) across Listening, Reading, Writing & Speaking. Search by passage title, Writing prompt, or cue card.',
     canonicalPath: '/ielts-tests/',
@@ -548,7 +553,7 @@ for (let idx = 0; idx < catalog.length; idx++) {
   writePage(
     `ielts-tests/series-${s}/test-${t}`,
     renderLayout({
-      title: `IELTS Series ${s} Test ${t}: ${rTitles[0] ? truncWord(rTitles[0], 38) : 'Full Mock Test'} | MockCompass`,
+      title: `IELTS S${s} T${t}: ${rTitles[0] ? truncWord(rTitles[0], 30) : 'Full Mock Test'} | MockCompass`,
       description: desc,
       canonicalPath: `/ielts-tests/series-${s}/test-${t}/`,
       badge: `Series ${s} · Test ${t} · All 4 Skills`,
@@ -688,10 +693,10 @@ for (let i = 0; i < allReadingPassages.length; i++) {
     guideLinks.push(`<a href="/ielts-reading-yes-no-not-given/" style="color:var(--green);font-weight:700;">YNNG, Matching Info &amp; Summary Guide →</a>`);
   if (pTypes.includes('select-section-given-list')) guideLinks.push(`<a href="/ielts-reading-matching-headings/" style="color:var(--green);font-weight:700;">Matching Headings Method →</a>`);
 
-  const shortTitle = truncWord(pTitle, 44);
+  const shortTitle = truncWord(pTitle, 32);
   const pageTitle = pTitle.startsWith('Academic Reading Passage ')
-    ? `IELTS Series ${s} Test ${t} Passage ${pNum} Practice | MockCompass`
-    : `${shortTitle} — IELTS Reading Practice | MockCompass`;
+    ? `IELTS S${s} T${t} Passage ${pNum} Practice | MockCompass`
+    : `${shortTitle} — IELTS Reading | MockCompass`;
   const pageDesc = truncWord(
     `Practice "${pTitle}" (Series ${s} Test ${t}, Passage ${pNum}, ${qCount} Qs${typeNames.length ? ': ' + typeNames.join(', ') : ''}) free in Split View on MockCompass.`,
     158
@@ -791,7 +796,7 @@ writePage(
   'ielts-mock-test-free',
   renderLayout({
     title: 'Free IELTS Mock Test Online (84 Academic Tests) | MockCompass',
-    description: 'Take a free IELTS test online with zero ads or forced signup. 84 full Academic mock exams with real timing, synced audio, Reading Split View, and instant scores.',
+    description: 'Take a free IELTS test online with zero ads or signup. 84 full Academic mock exams with real timing, synced audio, and Split View Reading.',
     canonicalPath: '/ielts-mock-test-free/',
     badge: 'Free Full Mock Exam · 84 Tests',
     h1: 'Free Full Academic IELTS Mock Test Online',
@@ -852,8 +857,8 @@ addUrl('/computer-delivered-ielts-practice/', 'weekly', '0.85');
 writePage(
   'ielts-reading-true-false-not-given',
   renderLayout({
-    title: 'IELTS Reading True / False / Not Given Strategy & Examples | MockCompass',
-    description: 'Stop losing marks on True/False/Not Given questions. Learn the exact 3-step method to separate False from Not Given with real Academic Reading tests to practice immediately.',
+    title: 'IELTS True / False / Not Given Strategy | MockCompass',
+    description: 'Stop losing marks on True/False/Not Given. Learn a 3-step method to separate False from Not Given and practice real Academic Reading tests.',
     canonicalPath: '/ielts-reading-true-false-not-given/',
     badge: 'Reading Strategy Guide',
     h1: 'IELTS Reading: True / False / Not Given Strategy',
@@ -878,7 +883,7 @@ addUrl('/ielts-reading-true-false-not-given/', 'monthly', '0.8');
 writePage(
   'ielts-reading-matching-headings',
   renderLayout({
-    title: 'IELTS Reading Matching Headings: Step-by-Step Method | MockCompass',
+    title: 'IELTS Reading Matching Headings Method | MockCompass',
     description: 'Master Academic IELTS Matching Headings faster without rereading paragraphs three times. Learn how to spot main ideas vs distractor details and practice free.',
     canonicalPath: '/ielts-reading-matching-headings/',
     badge: 'Reading Strategy Guide',
@@ -904,7 +909,7 @@ addUrl('/ielts-reading-matching-headings/', 'monthly', '0.8');
 writePage(
   'ielts-listening-score-chart',
   renderLayout({
-    title: 'IELTS Listening Band Score Chart (0–40 Raw Score Table) | MockCompass',
+    title: 'IELTS Listening Band Score Chart (0–40) | MockCompass',
     description: 'Exact IELTS Listening raw score to band conversion table (out of 40) for both Academic and General Training exams, plus free practice tests and calculator.',
     canonicalPath: '/ielts-listening-score-chart/',
     badge: 'Official Score Table',
@@ -938,7 +943,7 @@ addUrl('/ielts-listening-score-chart/', 'monthly', '0.85');
 writePage(
   'ielts-reading-score-chart',
   renderLayout({
-    title: 'IELTS Academic Reading Band Score Chart (0–40 Table) | MockCompass',
+    title: 'IELTS Reading Band Score Chart (0–40) | MockCompass',
     description: 'Check the Academic IELTS Reading raw score to band conversion table (out of 40), learn error budgets for Band 7.0–8.5, and launch free mock tests.',
     canonicalPath: '/ielts-reading-score-chart/',
     badge: 'Official Score Table',
@@ -972,8 +977,8 @@ addUrl('/ielts-reading-score-chart/', 'monthly', '0.85');
 writePage(
   'ielts-writing-task-1-academic-guide',
   renderLayout({
-    title: 'IELTS Writing Task 1 Academic Guide: Band 8 Overview Formula | MockCompass',
-    description: 'Master line graphs, bar charts, pie charts, tables, maps, and process diagrams in Academic IELTS Writing Task 1. Learn the 4-paragraph Band 8 structure and practice free.',
+    title: 'IELTS Writing Task 1 Guide (Band 8) | MockCompass',
+    description: 'Master line graphs, bar/pie charts, tables, maps, and processes in IELTS Writing Task 1 with our 4-paragraph Band 8 overview structure.',
     canonicalPath: '/ielts-writing-task-1-academic-guide/',
     badge: 'Writing Task 1 · 20 Minutes',
     h1: 'Academic IELTS Writing Task 1: The Band 8 Structure',
@@ -1035,7 +1040,7 @@ const cueCardItems = catalog
 writePage(
   'ielts-speaking-part-2-cue-cards',
   renderLayout({
-    title: '84 IELTS Speaking Part 2 Cue Cards with Timers (2026) | MockCompass',
+    title: '84 IELTS Speaking Part 2 Cue Cards | MockCompass',
     description: 'Search 84 real Academic IELTS Speaking Part 2 cue card topics and practice with our sealed cue card reveal, 1-minute silent prep timer, and 2:15 talk timer.',
     canonicalPath: '/ielts-speaking-part-2-cue-cards/',
     badge: 'Speaking Part 2 · 84 Cue Cards',
@@ -1068,8 +1073,8 @@ addUrl('/ielts-speaking-part-2-cue-cards/', 'weekly', '0.9');
 writePage(
   'ielts-speaking-score-band-descriptors',
   renderLayout({
-    title: 'IELTS Speaking Band Descriptors (4 Criteria Explained) | MockCompass',
-    description: 'Understand the 4 official IELTS Speaking grading criteria — Fluency & Coherence, Lexical Resource, Grammatical Range, and Pronunciation — with practical Band 7+ tips.',
+    title: 'IELTS Speaking Band Descriptors | MockCompass',
+    description: 'Understand the 4 official IELTS Speaking criteria — Fluency, Lexical Resource, Grammar, and Pronunciation — with practical Band 7+ tips.',
     canonicalPath: '/ielts-speaking-score-band-descriptors/',
     badge: 'Speaking Scoring Guide',
     h1: 'IELTS Speaking Band Descriptors Explained',
@@ -1094,8 +1099,8 @@ addUrl('/ielts-speaking-score-band-descriptors/', 'monthly', '0.8');
 writePage(
   'ielts-to-clb-calculator',
   renderLayout({
-    title: 'IELTS to CLB Calculator (Canada Express Entry 2026) | MockCompass',
-    description: 'Convert IELTS Listening, Reading, Writing, and Speaking scores into Canadian Language Benchmark (CLB 4–10) levels instantly using official IRCC conversion rules.',
+    title: 'IELTS to CLB Calculator (Canada PR) | MockCompass',
+    description: 'Convert IELTS Listening, Reading, Writing, and Speaking scores into Canadian CLB 4–10 levels instantly using official IRCC rules.',
     canonicalPath: '/ielts-to-clb-calculator/',
     badge: 'Interactive Tool · Canada PR',
     h1: 'IELTS to CLB Score Calculator (IRCC Rules)',
@@ -1166,8 +1171,8 @@ const planRows = [
 writePage(
   'ielts-30-day-study-plan',
   renderLayout({
-    title: 'Free 30-Day Academic IELTS Study Plan (Interactive Checklist) | MockCompass',
-    description: 'Follow this practical 4-week Academic IELTS study plan linking straight into timed MockCompass tests, strategy guides, and Band 8 checklists. Saved in your browser.',
+    title: 'Free 30-Day IELTS Study Plan (Checklist) | MockCompass',
+    description: 'Practical 4-week Academic IELTS study plan linking to timed MockCompass tests, strategy guides, and Band 8 checklists saved locally.',
     canonicalPath: '/ielts-30-day-study-plan/',
     badge: '4-Week Roadmap · Auto-Saved',
     h1: 'Free 30-Day Academic IELTS Study Plan',
@@ -1230,7 +1235,7 @@ const matchInfoTests = pickTests('reading', ['select-section'], 4);
 writePage(
   'ielts-online-tests-alternative',
   renderLayout({
-    title: 'Best Free Alternative to IELTS Online Tests & Jumpinto | MockCompass',
+    title: 'IELTS Online Tests & Jumpinto Alternative | MockCompass',
     description: 'Compare ad-free MockCompass vs ieltsonlinetests & Jumpinto: 84 Academic tests, mobile Split View, synced transcripts, and free Writing/Speaking feedback.',
     canonicalPath: '/ielts-online-tests-alternative/',
     badge: 'Ad-Free Alternative · Comparison',
@@ -1270,8 +1275,8 @@ addUrl('/ielts-online-tests-alternative/', 'weekly', '0.9');
 writePage(
   'ielts-writing-checker-free',
   renderLayout({
-    title: 'Free AI IELTS Writing Checker (Task 1 & Task 2 Feedback) | MockCompass',
-    description: 'Check your IELTS Writing Task 1 and Task 2 essays free online with criterion-by-criterion band estimates (TA/TR, CC, LR, GRA), timer, word counter, and saved review history.',
+    title: 'IELTS Writing Checker (Free T1 & T2) | MockCompass',
+    description: 'Check IELTS Writing Task 1 & 2 essays free online with criterion band estimates (TA/TR, CC, LR, GRA), timer, word counter, and history.',
     canonicalPath: '/ielts-writing-checker-free/',
     badge: 'Free Essay Evaluator · 4 Criteria',
     h1: 'Free IELTS Writing Checker for Task 1 & Task 2',
@@ -1302,7 +1307,7 @@ addUrl('/ielts-writing-checker-free/', 'weekly', '0.9');
 writePage(
   'ielts-speaking-simulator-free',
   renderLayout({
-    title: 'Free IELTS Speaking Simulator (Parts 1–3, Timer) | MockCompass',
+    title: 'IELTS Speaking Simulator (Parts 1–3) | MockCompass',
     description: 'Practice IELTS Speaking solo: Part 1 warm-ups, sealed Part 2 cue card, 1-min silent prep, 2:15 talk timer, live transcript, and AI rubric feedback.',
     canonicalPath: '/ielts-speaking-simulator-free/',
     badge: 'Speaking Simulator · Parts 1–3',
@@ -1330,8 +1335,8 @@ addUrl('/ielts-speaking-simulator-free/', 'weekly', '0.9');
 writePage(
   'ielts-typing-speed-test',
   renderLayout({
-    title: 'CD-IELTS Typing Speed Test (Free WPM & Accuracy Trainer) | MockCompass',
-    description: 'Practice typing for computer-delivered IELTS Writing with spellcheck turned OFF. Free browser WPM and accuracy test plus minimum speed advice for Task 1 and Task 2.',
+    title: 'CD-IELTS Typing Speed Test (Free WPM) | MockCompass',
+    description: 'Practice CD-IELTS typing with spellcheck OFF. Free WPM & accuracy test plus target typing speed guidance for Writing Task 1 & Task 2.',
     canonicalPath: '/ielts-typing-speed-test/',
     badge: 'Interactive Tool · CD-IELTS Prep',
     h1: 'Computer-Delivered IELTS Typing Speed Test',
@@ -1408,8 +1413,8 @@ addUrl('/ielts-typing-speed-test/', 'monthly', '0.85');
 writePage(
   'ielts-to-cefr-converter',
   renderLayout({
-    title: 'IELTS to CEFR Conversion Chart & Converter (B1/B2/C1/C2) | MockCompass',
-    description: 'Convert your IELTS band score to CEFR level (A2, B1, B2, C1, C2) instantly with approximate TOEFL iBT, PTE Academic, and Duolingo English Test reference ranges.',
+    title: 'IELTS to CEFR Converter (B1–C2) | MockCompass',
+    description: 'Convert your IELTS band score to CEFR (A2–C2) instantly with approximate TOEFL iBT, PTE Academic, and Duolingo English Test ranges.',
     canonicalPath: '/ielts-to-cefr-converter/',
     badge: 'Interactive Tool · Score Conversion',
     h1: 'IELTS to CEFR Converter (+ TOEFL, PTE & DET Guide)',
@@ -1457,8 +1462,8 @@ addUrl('/ielts-to-cefr-converter/', 'monthly', '0.85');
 writePage(
   'ielts-score-validity-calculator',
   renderLayout({
-    title: 'IELTS Score Validity Calculator (2-Year Expiry Date) | MockCompass',
-    description: 'Check exactly when your IELTS test result expires under the standard 2-year validity rule. Free instant date calculator for university admissions and visa applications.',
+    title: 'IELTS Score Validity Calculator (2 Years) | MockCompass',
+    description: 'Check when your IELTS test result expires under the 2-year validity rule with our free instant calculator for admissions and visas.',
     canonicalPath: '/ielts-score-validity-calculator/',
     badge: 'Interactive Tool · 2-Year Rule',
     h1: 'IELTS Score Validity & Expiry Date Calculator',
@@ -1502,7 +1507,7 @@ addUrl('/ielts-score-validity-calculator/', 'monthly', '0.8');
 writePage(
   'ielts-reading-yes-no-not-given',
   renderLayout({
-    title: 'IELTS Reading YNNG, Matching Info & Summary | MockCompass',
+    title: 'IELTS Reading YNNG & Summary Guide | MockCompass',
     description: 'Master Yes/No/Not Given (YNNG), Matching Information, and Summary Completion in Academic IELTS Reading with clear rules and real practice test launchers.',
     canonicalPath: '/ielts-reading-yes-no-not-given/',
     badge: 'Reading Question-Type Guide',
@@ -1531,8 +1536,8 @@ addUrl('/ielts-reading-yes-no-not-given/', 'monthly', '0.8');
 writePage(
   'ielts-listening-map-labelling',
   renderLayout({
-    title: 'IELTS Listening Map & Plan Labelling Practice Guide | MockCompass',
-    description: 'Stop getting lost on IELTS Listening map and diagram labelling questions. Learn essential direction phrases, distractor traps, and practice real audio maps free.',
+    title: 'IELTS Listening Map Labelling Guide | MockCompass',
+    description: 'Master IELTS Listening map and diagram labelling with essential direction phrases, distractor traps, and free synced audio maps.',
     canonicalPath: '/ielts-listening-map-labelling/',
     badge: 'Listening Strategy Guide',
     h1: 'IELTS Listening: Map, Plan & Diagram Labelling',
@@ -1582,8 +1587,8 @@ addUrl('/ielts-writing-task-1-charts/', 'monthly', '0.8');
 writePage(
   'ielts-one-skill-retake-guide',
   renderLayout({
-    title: 'IELTS One Skill Retake (OSR) Rules & Eligibility Guide | MockCompass',
-    description: 'How IELTS One Skill Retake works: 60-day window, computer-delivered eligibility, which scores update, and how to check university or visa acceptance before booking.',
+    title: 'IELTS One Skill Retake Rules & Guide | MockCompass',
+    description: 'How IELTS One Skill Retake works: 60-day window, computer-delivered rules, updated scores, and university/visa acceptance checks.',
     canonicalPath: '/ielts-one-skill-retake-guide/',
     badge: 'Exam Policy Guide · OSR',
     h1: 'IELTS One Skill Retake (OSR): Rules & Checklist',
@@ -1609,8 +1614,8 @@ addUrl('/ielts-one-skill-retake-guide/', 'monthly', '0.8');
 writePage(
   'ielts-sample-paper',
   renderLayout({
-    title: 'Free IELTS Sample Papers & Past-Paper Style Mock Tests | MockCompass',
-    description: 'Practice 84 Academic IELTS sample papers and past-paper style tests online — timed Listening, Reading, Writing, and Speaking with instant answer keys and zero downloads.',
+    title: 'Free IELTS Sample Papers & Mock Tests | MockCompass',
+    description: 'Practice 84 Academic IELTS sample papers online: timed Listening, Reading, Writing, and Speaking with answer keys and zero downloads.',
     canonicalPath: '/ielts-sample-paper/',
     badge: 'Sample Papers · 84 Full Sets',
     h1: 'Free Academic IELTS Sample Papers Online',
@@ -1633,8 +1638,8 @@ addUrl('/ielts-sample-paper/', 'weekly', '0.85');
 writePage(
   'ielts-practice-at-home',
   renderLayout({
-    title: 'How to Practice IELTS at Home Free (Self-Study Routine) | MockCompass',
-    description: 'Step-by-step guide to practicing IELTS at home without coaching: realistic timing, laptop vs phone advice, daily 2-hour routine, and breaking Band 6.0/6.5 plateaus.',
+    title: 'How to Practice IELTS at Home Free | MockCompass',
+    description: 'Guide to practicing IELTS at home without coaching: realistic timing, phone vs laptop tips, daily routine, and breaking Band 6.5 plateaus.',
     canonicalPath: '/ielts-practice-at-home/',
     badge: 'Self-Study Guide · Zero Coaching',
     h1: 'How to Practice IELTS at Home for Free',
@@ -1661,7 +1666,7 @@ addUrl('/ielts-practice-at-home/', 'monthly', '0.85');
 writePage(
   'ielts-books-interactive-guide',
   renderLayout({
-    title: 'IELTS Books & PDF Guide (Interactive Alternative) | MockCompass',
+    title: 'IELTS Books & PDF Guide (Interactive) | MockCompass',
     description: 'Searching for free IELTS book PDFs? See which official books help and why interactive, auto-scored online tests often beat static PDFs and MP3 files.',
     canonicalPath: '/ielts-books-interactive-guide/',
     badge: 'DMCA-Safe Guide · PDF vs Interactive',
@@ -1693,8 +1698,8 @@ addUrl('/ielts-books-interactive-guide/', 'weekly', '0.85');
 writePage(
   'ielts-speaking-partner-guide',
   renderLayout({
-    title: 'Free IELTS Speaking Partner & Solo Practice Guide | MockCompass',
-    description: 'No IELTS speaking partner? Learn the best free ways to find reliable practice partners plus a proven solo Speaking routine using timers, transcripts, and Part 2 cue cards.',
+    title: 'IELTS Speaking Partner & Solo Guide | MockCompass',
+    description: 'No IELTS speaking partner? Learn where to find reliable partners plus a proven solo Speaking routine with timers, transcripts & cue cards.',
     canonicalPath: '/ielts-speaking-partner-guide/',
     badge: 'Speaking Guide · Solo & Partner',
     h1: 'How to Find a Free IELTS Speaking Partner (or Practice Solo)',
@@ -1721,8 +1726,8 @@ addUrl('/ielts-speaking-partner-guide/', 'monthly', '0.8');
 writePage(
   'ielts-band-calculator',
   renderLayout({
-    title: 'IELTS Band Score Calculator (Official 0.5 Rounding) | MockCompass',
-    description: 'Calculate your overall Academic IELTS band score from raw Listening & Reading scores (out of 40) plus Writing & Speaking bands using official .25 / .75 rounding rules.',
+    title: 'IELTS Band Score Calculator | MockCompass',
+    description: 'Calculate your IELTS overall band from raw Listening & Reading scores (0–40) plus Writing & Speaking using official .25 / .75 rounding.',
     canonicalPath: '/ielts-band-calculator/',
     badge: 'Interactive Tool · Official Rounding',
     h1: 'Free IELTS Band Score Calculator & Conversion Table',

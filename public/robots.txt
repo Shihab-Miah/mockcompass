@@ -1,25 +1,54 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Allow major search & AI retrieval crawlers for discovery and citations
+# Explicit allow + /api/ block for search & AI citation crawlers (RFC 9309: groups do not inherit)
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
 
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
 Disallow: /api/
 
 Sitemap: https://mockcompass.app/sitemap.xml
