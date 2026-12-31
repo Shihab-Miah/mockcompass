@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Option 34 Welcome Mail Compass Bunny">
+<circle class="halo-circle" cx="120" cy="118" r="88" fill="#1CB0F6"/>
+<rect class="ground-pill" x="62" y="208" width="116" height="10" rx="5" fill="#E4DCD1"/>
+<g class="bob-peek">
+<g class="spark">
+<rect x="40" y="68" width="14" height="5.2" rx="2.6" transform="rotate(32 47 70.6)" fill="#FEC506"/>
+<rect x="184" y="64" width="14" height="5.2" rx="2.6" transform="rotate(-30 191 66.6)" fill="#FEC506"/>
+</g>
+<g class="spark-2">
+<rect x="174" y="42" width="11" height="4.8" rx="2.4" transform="rotate(-52 179.5 44.4)" fill="#FEC506"/>
+</g>
+<path d="M84 128 C70 132 58 139 50 138 L53 148 C65 148 78 140 90 135 Z" fill="#1857B6"/>
+<path d="M88 122 C108 133 134 133 152 122 L154 135 C134 146 108 146 86 135 Z" fill="#2067D9"/>
+<g transform="translate(120, 94) scale(1.18) rotate(-2)">
+<g class="ear-lag" transform="rotate(4 -15 -20)">
+<path d="M-9 -17 C-11 -31 -17 -46 -26 -50 C-35 -54 -44 -41 -44 -29 C-44 -21 -37 -18 -31 -24 C-27 -28 -25 -35 -24 -36 C-21 -31 -19 -24 -18 -16 Z" fill="#FFFFFF"/>
+<path d="M-11 -18 C-13 -31 -19 -44 -25 -47 C-24 -40 -23 -36 -21 -28 L-18 -16 Z" fill="#DCE7F9"/>
+<path d="M-12 -19 C-14 -30 -18 -40 -22 -42 C-24 -43 -25 -39 -23 -33 L-18 -18 Z" fill="#FF94A6"/>
+<path d="M-24 -49 C-34 -53 -44 -41 -44 -29 C-44 -21 -36 -18 -31 -24 C-26 -29 -23 -40 -24 -49 Z" fill="#FFFFFF"/>
+</g>
+<g class="ear-upright-lag" transform="rotate(3 10 -20)">
+<path d="M0 -18 C-5 -42 -13 -66 -2 -70 C9 -74 18 -51 16 -18 Z" fill="#FFFFFF"/>
+<path d="M0 -19 C-5 -42 -12 -65 -3 -69 C0 -70 3 -65 1 -57 C1 -43 3 -29 5 -19 Z" fill="#DCE7F9"/>
+<path d="M4 -21 C0 -41 -4 -57 2 -59 C8 -61 13 -45 12 -21 Z" fill="#FF94A6"/>
+</g>
+<path d="M-34 9 C-38 -1 -30 -9 -22 -11 C-20 -24 -9 -29 2 -29 C14 -29 24 -21 25 -8 C33 -6 37 3 34 13 C31 23 19 28 0 28 C-19 28 -30 22 -34 9 Z" fill="#FFFFFF"/>
+<path d="M-27 19 C-19 26 -7 28 4 28 C20 28 32 21 34 11 C35 8 34 6 33 5 C31 15 20 22 4 22 C-11 22 -22 20 -27 19 Z" fill="#DCE7F9"/>
+<g class="eyes-blink">
+<ellipse cx="-8.5" cy="-7" rx="12" ry="13.5" fill="#DCE7F9"/>
+<ellipse cx="9.5" cy="-8" rx="10.5" ry="12" fill="#DCE7F9"/>
+<ellipse cx="-8.5" cy="-7" rx="9.5" ry="10.9" fill="#FFFFFF"/>
+<ellipse cx="9.5" cy="-8" rx="8.1" ry="9.4" fill="#FFFFFF"/>
+<ellipse cx="-6.9" cy="-6.2" rx="4.3" ry="5.1" fill="#1F2A48"/>
+<ellipse cx="10.9" cy="-7.2" rx="3.7" ry="4.4" fill="#1F2A48"/>
+<circle cx="-5.4" cy="-8.1" r="1.55" fill="#FFFFFF"/>
+<circle cx="12.2" cy="-8.8" r="1.35" fill="#FFFFFF"/>
+</g>
+<path d="M-6 1.2 C-6 -2.4 -2.2 -3.4 1.5 -3.4 C5.8 -3.4 9.2 -2 9.2 1.6 C9.2 5.4 3.8 7.5 0.8 7.5 C-2.6 7.5 -6 4.6 -6 1.2 Z" fill="#FF8FA1"/>
+<path d="M-11.5 9.5 C-1 11.8 5 11.8 14 9.5 C14 18.2 7.8 23.2 1 23.2 C-6 23.2 -11.5 18 -11.5 9.5 Z" fill="#B24C61"/>
+<ellipse cx="-1.5" cy="19.8" rx="6" ry="3.2" fill="#FE8D9F"/>
+<rect x="-5.2" y="9.4" width="6" height="8" rx="2.6" fill="#FFFFFF"/>
+<rect x="1.4" y="9.4" width="6" height="8" rx="2.6" fill="#FFFFFF"/>
+</g>
+</g>
+<!-- Crisp Flat Welcome Envelope (Option 7 rounded planes, zero black strokes) -->
+<g transform="translate(120, 168)">
+<rect x="-54" y="-26" width="108" height="62" rx="12" fill="#006C66"/>
+<rect x="-54" y="-31" width="108" height="62" rx="12" fill="#FFF9F3"/>
+<path d="M-54 18 Q-54 31 -42 31 L42 31 Q54 31 54 18 L54 -14 L0 12 L-54 -14 Z" fill="#DCE7F9"/>
+<path d="M-49 -29 Q-42 -31 -34 -26 L0 -2 Q0 -2 34 -26 Q42 -31 49 -29 Q54 -25 50 -16 L6 10 Q0 14 -6 10 L-50 -16 Q-54 -25 -49 -29 Z" fill="#FFFFFF"/>
+<!-- Compass Wax Seal Badge -->
+<circle cx="0" cy="4" r="19" fill="#006C66"/>
+<circle cx="0" cy="1" r="19" fill="#01A59A"/>
+<circle cx="0" cy="1" r="14.5" fill="#FFFFFF"/>
+<g transform="translate(0, 1) rotate(32)">
+<path d="M0 -10.5 L4.2 0 L-4.2 0 Z" fill="#FE5722" stroke="#FE5722" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 10.5 L3.8 0 L-3.8 0 Z" fill="#DCE7F9" stroke="#DCE7F9" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2.8" fill="#FE5722"/>
+<circle cx="0" cy="0" r="1.2" fill="#FFFFFF"/>
+</g>
+</g>
+<!-- Rounded Bunny Paws Holding Envelope Edges -->
+<g class="bob-peek">
+<rect x="64" y="136" width="23" height="17" rx="8.5" fill="#DCE7F9"/>
+<rect x="64" y="133" width="23" height="15" rx="7.5" fill="#FFFFFF"/>
+<rect x="153" y="136" width="23" height="17" rx="8.5" fill="#DCE7F9"/>
+<rect x="153" y="133" width="23" height="15" rx="7.5" fill="#FFFFFF"/>
+</g>
+</svg>

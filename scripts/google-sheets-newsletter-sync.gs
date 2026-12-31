@@ -24,7 +24,7 @@
 
 var SHEET_ID = '1VUGtHuoJzX5iQnwiZttsZDz1kmfcjwyaUHhI2uowg-g';
 var API_BASE = 'https://mockcompass.app';
-var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-victory.png';
+var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-welcome.png';
 var GMAIL_DAILY_WELCOME_LIMIT = 100; // Option A cap (used only if ENABLE_GMAIL_WELCOME_FALLBACK = true)
 var ENABLE_GMAIL_WELCOME_FALLBACK = false; // OFF by default: unauthenticated personal Gmail triggers Spam. Primary sender = Resend (hello@mockcompass.app).
 
@@ -341,14 +341,14 @@ function sendWelcomeEmailGmail_(email, name) {
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F8FAFC;padding:28px 14px;"><tr><td align="center">' +
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;"><tr><td style="padding:28px 26px;">' +
     '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;"><tr>' +
-    '<td valign="middle" style="padding-right:10px;"><img src="' + mascotSrc + '" width="44" height="44" alt="MockCompass" style="display:block;width:44px;height:44px;border-radius:10px;background-color:#F0F9FF;padding:2px;border:0;" /></td>' +
+    '<td valign="middle" style="padding-right:10px;"><img src="' + mascotSrc + '" width="52" height="52" alt="MockCompass" style="display:block;width:52px;height:52px;border:0;" /></td>' +
     '<td valign="middle"><div style="font-size:15px;font-weight:800;color:#0F172A;line-height:1.2;">MockCompass</div><div style="font-size:11px;color:#64748B;">Academic IELTS Practice</div></td></tr></table>' +
     '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;letter-spacing:-0.4px;font-weight:800;color:#0F172A;">Hi ' + first + ', welcome to MockCompass.</h1>' +
     '<p style="margin:0 0 12px;font-size:14.5px;line-height:1.68;color:#334155;">I noticed you just signed in &mdash; glad to have you here. I built MockCompass so students have a calm, distraction-free place to practice Academic IELTS and actually keep track of every attempt.</p>' +
     '<p style="margin:0 0 18px;font-size:14.5px;line-height:1.68;color:#334155;">Everything you save &mdash; answers, writing reviews, vocabulary, and notes &mdash; now syncs automatically across your phone and laptop.</p>' +
     '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 22px;"><tr><td align="center" style="border-radius:10px;background-color:#0F172A;"><a href="https://mockcompass.app/" style="display:inline-block;padding:11px 22px;font-size:13px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:10px;">Open workspace &rarr;</a></td></tr></table>' +
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E2E8F0;"><tr>' +
-    '<td valign="middle" width="52" style="padding-right:10px;padding-top:16px;"><img src="' + mascotSrc + '" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;background-color:#E0F2FE;padding:2px;border:0;" /></td>' +
+    '<td valign="middle" width="52" style="padding-right:10px;padding-top:16px;"><img src="https://mockcompass.app/email-avatar-512.png" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;border:0;" /></td>' +
     '<td valign="middle" style="padding-top:16px;font-size:12.5px;line-height:1.5;color:#64748B;"><div style="font-weight:700;color:#0F172A;">Shihab</div><div>Founder, MockCompass &middot; Reply anytime, I read every note.</div></td>' +
     '</tr></table></td></tr></table></td></tr></table></body></html>';
 

@@ -16,7 +16,7 @@
 import type { D1Database, WorkerEnv } from './types.ts';
 
 export const RESEND_DAILY_LIMIT = 100;
-export const WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-victory.png';
+export const WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-welcome.png';
 
 function utcDayKey(): string {
   return new Date().toISOString().slice(0, 10);
@@ -58,7 +58,7 @@ export function buildWelcomeEmailHtml(name: string, email: string): string {
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;">
                 <tr>
                   <td valign="middle" style="padding-right:10px;">
-                    <img src="${WELCOME_MASCOT_URL}" width="44" height="44" alt="MockCompass" style="display:block;width:44px;height:44px;border-radius:10px;background-color:#F0F9FF;padding:2px;border:0;" />
+                    <img src="${WELCOME_MASCOT_URL}" width="52" height="52" alt="MockCompass" style="display:block;width:52px;height:52px;border:0;outline:none;" />
                   </td>
                   <td valign="middle">
                     <div style="font-size:15px;font-weight:800;color:#0F172A;letter-spacing:-0.2px;line-height:1.2;">MockCompass</div>
@@ -91,7 +91,7 @@ export function buildWelcomeEmailHtml(name: string, email: string): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E2E8F0;">
                 <tr>
                   <td valign="middle" width="52" style="padding-right:10px;padding-top:16px;">
-                    <img src="${WELCOME_MASCOT_URL}" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;background-color:#E0F2FE;padding:2px;border:0;" />
+                    <img src="https://mockcompass.app/email-avatar-512.png" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;border:0;" />
                   </td>
                   <td valign="middle" style="padding-top:16px;font-size:12.5px;line-height:1.5;color:#64748B;">
                     <div style="font-weight:700;color:#0F172A;">Shihab</div>
