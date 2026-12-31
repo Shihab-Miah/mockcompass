@@ -49,7 +49,8 @@
 - [84 IELTS Speaking Part 2 Cue Cards](https://mockcompass.app/ielts-speaking-part-2-cue-cards/)
 - [IELTS Speaking Band Descriptors](https://mockcompass.app/ielts-speaking-score-band-descriptors/)
 
-## Series Directories
+## Series & Passage Directories (392 Static Pages)
+- Includes **84 full Test overview pages** (`/ielts-tests/series-X/test-Y/`) and **252 dedicated Reading Passage overview pages** (`/ielts-tests/series-X/test-Y/reading-passage-Z/`) with exact titles, question-type chips, pacing guides, and direct Split View launchers.
 - [Academic IELTS Series 1 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-1/)
 - [Academic IELTS Series 2 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-2/)
 - [Academic IELTS Series 3 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-3/)

@@ -20,7 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'seoTestCatalog.json');
-const TODAY = '2026-12-31';
+const TODAY = '2027-01-01';
 const BASE_URL = 'https://mockcompass.app';
 const INDEXNOW_KEY = '7e3b91a4c2d84f6ea91d0c55b8e24713';
 
@@ -48,6 +48,26 @@ const TYPE_LABELS = {
   'select-summary-given-list': 'Summary (Word Bank)',
 };
 
+const TYPE_TIPS = {
+  'option-true-false': 'Watch qualifiers like "only", "all", or "never". Contradiction = FALSE; missing evidence = NOT GIVEN.',
+  'option-yes-no': 'Focus on the writer’s opinion or claim rather than neutral facts. Do not write TRUE when asked for YES.',
+  'select-section': 'Paragraphs appear out of order for Matching Information — scan synonyms across the whole passage.',
+  'select-section-given-list': 'Read each paragraph’s opening, pivot ("however/yet"), and closing line to capture the whole main idea.',
+  'select-summary-given-list': 'Check grammar fit (noun/verb/adjective) before picking from the word bank, then verify meaning.',
+  'input-summary': 'Answers usually follow passage order; obey the exact word limit and copy spellings straight from the text.',
+  'input-sentence': 'Underline the grammar clue around the blank so your copied words fit seamlessly into the sentence.',
+  'input-note': 'Scan subheadings and dates first — note completion usually clusters in one tight section of the passage.',
+  'input-table': 'Compare row and column headers carefully so numbers, names, and categories stay aligned.',
+  'input-flowchart': 'Follow sequence connectors (then, once, subsequently) to locate each stage in order.',
+  'input-diagram': 'Match structural labels and spatial clues (above, adjacent to, outer layer) inside the descriptive paragraph.',
+  'input-answer': 'Read the exact question word (who/when/where/how many) and trim extra filler words.',
+  'option-abc': 'Eliminate options that repeat a keyword from the passage with a reversed or exaggerated meaning.',
+  checkbox: 'Verify every chosen option independently — distractors often mention one detail accurately but alter the condition.',
+  'select-given-list': 'Circle every proper name or year in the passage first, then match paraphrased claims around each mention.',
+  'select-ending-given-list': 'Check grammar agreement between stem and ending first to cut the pool in half immediately.',
+  'select-flowchart-given-list': 'Use both stage order and grammatical form to narrow word-bank options quickly.',
+};
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -63,6 +83,14 @@ function truncWord(s, max) {
   const cut = clean.slice(0, max);
   const idx = cut.lastIndexOf(' ');
   return (idx > Math.floor(max * 0.5) ? cut.slice(0, idx) : cut).replace(/[,:;—–-]+$/, '').trim();
+}
+
+function safeReadingTitle(raw, s, t, pNum) {
+  const clean = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean || !/[A-Za-z0-9]{2,}/.test(clean)) {
+    return `Academic Reading Passage ${pNum} (Series ${s} Test ${t})`;
+  }
+  return clean;
 }
 
 function writePage(relPath, html) {
@@ -261,6 +289,12 @@ function renderLayout({
     <p class="lead">${esc(lead)}</p>
     ${bodyHtml.replace(/<table\b/g, '<div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable table"><table').replace(/<\/table>/g, '</table></div>')}
     ${faqHtml}
+    <div class="cta-row" style="margin:10px 0 0;">
+      <a class="cta" style="padding:7px 13px;min-height:36px;font-size:12.5px;" href="/ielts-band-calculator/">Band Calculator</a>
+      <a class="cta green" style="padding:7px 13px;min-height:36px;font-size:12.5px;" href="/ielts-typing-speed-test/">Typing Speed Test</a>
+      <a class="cta amber" style="padding:7px 13px;min-height:36px;font-size:12.5px;" href="/ielts-writing-checker-free/">Writing Checker</a>
+      <a class="cta purple" style="padding:7px 13px;min-height:36px;font-size:12.5px;" href="/ielts-to-clb-calculator/">CLB Converter</a>
+    </div>
     <div class="hub-links">
       <strong>Explore MockCompass:</strong><br />
       <a href="/ielts-tests/">All 84 Mock Tests (Series 1–21)</a>
@@ -365,7 +399,7 @@ writePage(
   renderLayout({
     title: 'All 84 Free Academic IELTS Mock Tests (Series 1–21) | MockCompass',
     description:
-      'Browse all 84 free Academic IELTS practice tests (Series 1–21, Tests 1–4) covering Listening, Reading, Writing, and Speaking. Search by passage title, Writing prompt, or Speaking cue card.',
+      'Browse 84 free Academic IELTS tests (Series 1–21) across Listening, Reading, Writing & Speaking. Search by passage title, Writing prompt, or cue card.',
     canonicalPath: '/ielts-tests/',
     badge: 'Complete Index · 84 Full Tests',
     h1: 'All 84 Academic IELTS Practice Tests (Series 1–21)',
@@ -428,7 +462,7 @@ for (let s = 1; s <= 21; s++) {
   const sTests = catalog.filter((r) => r.series === s);
   const cards = sTests
     .map((r) => {
-      const rTitles = (r.reading || []).map((p) => p.title).filter(Boolean);
+      const rTitles = (r.reading || []).map((p) => safeReadingTitle(p.title, s, r.test, p.part)).filter(Boolean);
       const lTitles = (r.listening || []).map((p) => p.title).filter(Boolean);
       const w1 = (r.writing || []).find((w) => w.task === 1)?.title || '';
       const w2 = (r.writing || []).find((w) => w.task === 2)?.title || '';
@@ -483,7 +517,7 @@ for (let s = 1; s <= 21; s++) {
 for (let idx = 0; idx < catalog.length; idx++) {
   const r = catalog[idx];
   const { series: s, test: t } = r;
-  const rTitles = (r.reading || []).map((p) => p.title).filter(Boolean);
+  const rTitles = (r.reading || []).map((p) => safeReadingTitle(p.title, s, t, p.part)).filter(Boolean);
   const w1 = (r.writing || []).find((w) => w.task === 1)?.title || 'Task 1 Visual Report';
   const w2 = (r.writing || []).find((w) => w.task === 2)?.title || 'Task 2 Academic Essay';
   const sp1 = (r.speaking || []).find((p) => p.part === 1)?.title || 'Introduction & Interview';
@@ -565,7 +599,7 @@ for (let idx = 0; idx < catalog.length; idx++) {
               ${(r.reading || [])
                 .map(
                   (p) =>
-                    `<li><strong>Passage ${p.part}:</strong> ${esc(p.title)} <small style="color:var(--muted);">(${p.questions} Qs)</small><br /><a href="/?view=reading&series=${s}&test=${t}&part=${p.part}" style="color:var(--green);font-size:12.5px;font-weight:700;text-decoration:none;">Practice Passage ${p.part} →</a></li>`
+                    `<li><strong>Passage ${p.part}:</strong> <a href="/ielts-tests/series-${s}/test-${t}/reading-passage-${p.part}/" style="color:var(--text);font-weight:700;text-decoration:none;">${esc(safeReadingTitle(p.title, s, t, p.part))}</a> <small style="color:var(--muted);">(${p.questions} Qs)</small><br /><a href="/?view=reading&series=${s}&test=${t}&part=${p.part}" style="color:var(--green);font-size:12.5px;font-weight:700;text-decoration:none;">Open Split View →</a> · <a href="/ielts-tests/series-${s}/test-${t}/reading-passage-${p.part}/" style="color:var(--brand);font-size:12.5px;font-weight:600;text-decoration:none;">Passage Guide</a></li>`
                 )
                 .join('')}
             </ul>
@@ -606,6 +640,141 @@ for (let idx = 0; idx < catalog.length; idx++) {
     })
   );
   addUrl(`/ielts-tests/series-${s}/test-${t}/`, 'monthly', '0.75');
+}
+
+// ---------------------------------------------------------------------------
+// 3B. 252 DEDICATED ACADEMIC READING PASSAGE HUB PAGES (METADATA-ONLY!)
+//     URL: /ielts-tests/series-X/test-Y/reading-passage-Z/
+//     Zero copyrighted passage bodies or answer keys.
+// ---------------------------------------------------------------------------
+const allReadingPassages = [];
+for (const r of catalog) {
+  for (const p of r.reading || []) {
+    if (!p || !p.title) continue;
+    allReadingPassages.push({
+      series: r.series,
+      test: r.test,
+      part: p.part,
+      title: safeReadingTitle(p.title, r.series, r.test, p.part),
+      questions: p.questions || 13,
+      types: p.types || [],
+    });
+  }
+}
+
+for (let i = 0; i < allReadingPassages.length; i++) {
+  const rp = allReadingPassages[i];
+  const { series: s, test: t, part: pNum, title: pTitle, questions: qCount, types: pTypes } = rp;
+  const typeNames = pTypes.map((tp) => TYPE_LABELS[tp] || tp);
+  const tipsHtml = pTypes.length
+    ? pTypes
+        .map(
+          (tp) =>
+            `<li><strong>${esc(TYPE_LABELS[tp] || tp)}:</strong> ${esc(
+              TYPE_TIPS[tp] || 'Read question instructions closely, track synonyms, and budget ~90 seconds per tough item.'
+            )}</li>`
+        )
+        .join('')
+    : `<li><strong>General Pacing:</strong> Skim paragraph openings first, flag tricky items, and finish within 20 minutes.</li>`;
+
+  const guideLinks = [];
+  if (pTypes.includes('option-true-false')) guideLinks.push(`<a href="/ielts-reading-true-false-not-given/" style="color:var(--green);font-weight:700;">True / False / Not Given Guide →</a>`);
+  if (pTypes.includes('option-yes-no') || pTypes.includes('select-section') || pTypes.includes('input-summary') || pTypes.includes('select-summary-given-list'))
+    guideLinks.push(`<a href="/ielts-reading-yes-no-not-given/" style="color:var(--green);font-weight:700;">YNNG, Matching Info &amp; Summary Guide →</a>`);
+  if (pTypes.includes('select-section-given-list')) guideLinks.push(`<a href="/ielts-reading-matching-headings/" style="color:var(--green);font-weight:700;">Matching Headings Method →</a>`);
+
+  const shortTitle = truncWord(pTitle, 44);
+  const pageTitle = pTitle.startsWith('Academic Reading Passage ')
+    ? `IELTS Series ${s} Test ${t} Passage ${pNum} Practice | MockCompass`
+    : `${shortTitle} — IELTS Reading Practice | MockCompass`;
+  const pageDesc = truncWord(
+    `Practice "${pTitle}" (Series ${s} Test ${t}, Passage ${pNum}, ${qCount} Qs${typeNames.length ? ': ' + typeNames.join(', ') : ''}) free in Split View on MockCompass.`,
+    158
+  );
+  const canonPath = `/ielts-tests/series-${s}/test-${t}/reading-passage-${pNum}/`;
+  const prevP = i > 0 ? allReadingPassages[i - 1] : null;
+  const nextP = i < allReadingPassages.length - 1 ? allReadingPassages[i + 1] : null;
+  const paceNote =
+    pNum === 1
+      ? 'Passage 1 is typically the most factual. Aim to finish in 16–18 minutes to save extra buffer for Passage 3.'
+      : pNum === 2
+        ? 'Passage 2 usually balances narrative and analysis. Keep a steady 19–20 minute pace and avoid rereading solved paragraphs.'
+        : 'Passage 3 is often the densest text with inference/opinion items. Reserve 21–23 minutes if possible and flag tough choices.';
+
+  writePage(
+    `ielts-tests/series-${s}/test-${t}/reading-passage-${pNum}`,
+    renderLayout({
+      title: pageTitle,
+      description: pageDesc,
+      canonicalPath: canonPath,
+      badge: `Reading Passage ${pNum} · Series ${s} Test ${t}`,
+      h1: pTitle,
+      lead: `Free interactive Academic IELTS Reading practice overview for Passage ${pNum} of Series ${s} Test ${t} (${qCount} questions). Launch straight into desktop or mobile Split View with highlighting, BN/HI/UR glossary lookups, and instant scoring — zero ads.`,
+      breadcrumbs: [
+        { name: 'MockCompass', path: '/' },
+        { name: 'All 84 Tests', path: '/ielts-tests/' },
+        { name: `Series ${s}`, path: `/ielts-tests/series-${s}/` },
+        { name: `Test ${t}`, path: `/ielts-tests/series-${s}/test-${t}/` },
+        { name: `Passage ${pNum}`, path: canonPath },
+      ],
+      extraJsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `${pTitle} (IELTS Reading Series ${s} Test ${t} Passage ${pNum})`,
+          description: pageDesc,
+          url: `${BASE_URL}${canonPath}`,
+          educationalUse: 'practice',
+          learningResourceType: 'Reading Practice Passage',
+          isAccessibleForFree: true,
+          inLanguage: 'en',
+          provider: { '@type': 'EducationalOrganization', name: 'MockCompass', url: `${BASE_URL}/` },
+        },
+      ],
+      faqs: [
+        {
+          q: `How many questions are in "${pTitle}" (Series ${s} Test ${t}, Passage ${pNum})?`,
+          a: `This passage contains ${qCount} Academic IELTS Reading questions${typeNames.length ? ` covering ${typeNames.join(', ')}` : ''}.`,
+        },
+        {
+          q: `How long should I spend on Passage ${pNum}?`,
+          a: paceNote,
+        },
+        {
+          q: `Can I practice "${pTitle}" on my phone without scrolling up and down?`,
+          a: `Yes. MockCompass includes a dedicated mobile 3-tab Split View (Passage | Split View | Questions) with a draggable divider so you read and answer together cleanly.`,
+        },
+      ],
+      bodyHtml: `
+        <div class="cta-row">
+          <a class="cta green" href="/?view=reading&series=${s}&test=${t}&part=${pNum}">📖 Launch Split View Passage ${pNum} →</a>
+          <a class="cta ghost" href="/ielts-tests/series-${s}/test-${t}/">Full Test ${t} Overview</a>
+          <a class="cta ghost" href="/ielts-reading-score-chart/">Reading Score Chart</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><strong>${qCount}</strong><span>Questions</span></div>
+          <div class="stat-box"><strong>Passage ${pNum}</strong><span>Of 3</span></div>
+          <div class="stat-box"><strong>~${pNum === 1 ? '17' : pNum === 2 ? '20' : '23'} min</strong><span>Target Pace</span></div>
+          <div class="stat-box"><strong>Free</strong><span>No Sign-Up</span></div>
+        </div>
+        <section class="card">
+          <h2>Question-Type Breakdown &amp; Strategy Tips</h2>
+          ${typeNames.length ? `<div class="chips" style="margin-bottom:12px;">${typeNames.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>` : ''}
+          <ul class="list">${tipsHtml}</ul>
+          ${guideLinks.length ? `<p style="margin-top:12px;font-size:13.5px;">${guideLinks.join(' · ')}</p>` : ''}
+        </section>
+        <section class="card">
+          <h2>Timing &amp; CD-IELTS Study Note</h2>
+          <p>${esc(paceNote)}</p>
+          <p style="font-size:13px;color:var(--muted);">Note: This overview intentionally omits copyrighted passage text and answer keys. Launch the interactive workspace above to practice under timed conditions with highlighting, saved vocab cards, and instant post-submit review.</p>
+        </section>
+        <div class="pager">
+          ${prevP ? `<a class="cta ghost" href="/ielts-tests/series-${prevP.series}/test-${prevP.test}/reading-passage-${prevP.part}/">← S${prevP.series} T${prevP.test} · P${prevP.part}</a>` : '<span></span>'}
+          ${nextP ? `<a class="cta ghost" href="/ielts-tests/series-${nextP.series}/test-${nextP.test}/reading-passage-${nextP.part}/">S${nextP.series} T${nextP.test} · P${nextP.part} →</a>` : '<span></span>'}
+        </div>`,
+    })
+  );
+  addUrl(canonPath, 'monthly', '0.7');
 }
 
 // ---------------------------------------------------------------------------
@@ -651,8 +820,8 @@ addUrl('/ielts-mock-test-free/', 'weekly', '0.9');
 writePage(
   'computer-delivered-ielts-practice',
   renderLayout({
-    title: 'Computer-Delivered IELTS Practice Online (CD-IELTS Simulator) | MockCompass',
-    description: 'Practice the exact computer-delivered IELTS experience: resizable split panes, highlighting, high-contrast Black-on-Yellow & Yellow-on-Black modes, word counter, and typing lab.',
+    title: 'Computer-Delivered IELTS Practice Online | MockCompass',
+    description: 'Practice CD-IELTS online: resizable split panes, highlighting, Black-on-Yellow & Yellow-on-Black themes, word counter, and free Typing Speed Lab.',
     canonicalPath: '/computer-delivered-ielts-practice/',
     badge: 'CD-IELTS Simulator',
     h1: 'Computer-Delivered IELTS Practice Online',
@@ -826,7 +995,7 @@ writePage(
   'ielts-writing-task-2-essay-types',
   renderLayout({
     title: 'IELTS Writing Task 2 Essay Types & Band 8 Structure | MockCompass',
-    description: 'Learn all 5 IELTS Writing Task 2 essay types (Opinion, Discussion, Advantages/Disadvantages, Problem/Solution, Double Question) with clear paragraph structures and free review.',
+    description: 'Master all 5 IELTS Writing Task 2 essay types (Opinion, Discussion, Adv/Disadv, Problem/Solution, Double Question) with clear structures and free review.',
     canonicalPath: '/ielts-writing-task-2-essay-types/',
     badge: 'Writing Task 2 · 40 Minutes',
     h1: 'IELTS Writing Task 2: All 5 Essay Types Explained',
@@ -1716,7 +1885,8 @@ const llmsTxt = `# MockCompass (mockcompass.app)
 - [84 IELTS Speaking Part 2 Cue Cards](${BASE_URL}/ielts-speaking-part-2-cue-cards/)
 - [IELTS Speaking Band Descriptors](${BASE_URL}/ielts-speaking-score-band-descriptors/)
 
-## Series Directories
+## Series & Passage Directories (${sitemapUrls.length} Static Pages)
+- Includes **84 full Test overview pages** (\`/ielts-tests/series-X/test-Y/\`) and **252 dedicated Reading Passage overview pages** (\`/ielts-tests/series-X/test-Y/reading-passage-Z/\`) with exact titles, question-type chips, pacing guides, and direct Split View launchers.
 ${Array.from({ length: 21 }, (_, i) => `- [Academic IELTS Series ${i + 1} (Tests 1–4)](${BASE_URL}/ielts-tests/series-${i + 1}/)`).join('\n')}
 
 ## Trust & Legal
