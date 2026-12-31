@@ -167,15 +167,25 @@
 
 html {
   scroll-padding-top: 4rem;
-  scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html,
 body,
 #root {
   min-height: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 0;
+}
+
+#root {
+  overflow-x: clip;
 }
 
 body {
@@ -185,7 +195,35 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  overscroll-behavior-x: none;
   overflow-wrap: break-word;
+  touch-action: manipulation;
+}
+
+/* Prevent mobile browsers (iOS Safari / WebView) from auto-zooming on input focus */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Keep fixed chrome free of accidental horizontal pans without blocking scrollable tables */
+header,
+nav[aria-label="Mobile quick navigation"],
+[role="toolbar"],
+footer[aria-label="Reading passage and question navigation"],
+section[aria-label="Listening part and question navigation"],
+[role="region"][aria-label="Writing review and task actions"],
+[role="region"][aria-label="Speaking review and part actions"] {
+  touch-action: pan-y manipulation;
+}
+
+.overflow-x-auto,
+.overflow-auto {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 h1,

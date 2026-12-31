@@ -67,7 +67,7 @@ export function AccountMenu({
           onClick={() => setSignInModalOpen(true)}
           aria-label="Sign in to sync progress"
           title="Sign in to save band scores, streaks & notes across devices"
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition hover:opacity-90"
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold transition hover:opacity-90"
           style={{
             borderColor: 'var(--mc-border)',
             backgroundColor: 'var(--mc-surface-muted)',

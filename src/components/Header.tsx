@@ -188,8 +188,8 @@ export function Header({
         }}
       />
 
-      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {/* Brand Logo stays at exact same position & size; floats in a refined glass pill when compact */}
           <button
             type="button"
@@ -197,8 +197,9 @@ export function Header({
               setScrolledCompact(false);
               onNavigate('home');
             }}
-            className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-full py-1 transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
-              isInTest ? 'pl-0.5 pr-0.5 sm:gap-2.5 sm:pl-1.5 sm:pr-3' : 'pl-1.5 pr-3 sm:gap-2.5'
+            aria-label="MockCompass Home"
+            className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-full transition-[background-color,box-shadow,border-color] ${glideEase} hover:opacity-95 ${
+              isInTest ? 'h-9 w-9 justify-center p-0 sm:h-auto sm:w-auto sm:justify-start sm:gap-2.5 sm:py-1 sm:pl-1.5 sm:pr-3' : 'py-1 pl-1 pr-2 sm:gap-2.5 sm:pl-1.5 sm:pr-3'
             } ${
               compact ? 'border shadow-lg backdrop-blur-md' : 'border border-transparent'
             }`}
@@ -212,7 +213,7 @@ export function Header({
                 : undefined
             }
           >
-            <Mascot pose="peek_buddy" size={34} halo="#1CB0F6" motion="hover" decorative />
+            <Mascot pose="peek_buddy" size={isInTest ? 30 : 34} halo="#1CB0F6" motion="hover" decorative />
             <span className="hidden leading-tight md:block">
               <span className="font-display block text-base font-bold tracking-tight">
                 {BUILD_META.appName}
@@ -228,27 +229,27 @@ export function Header({
             </span>
           </button>
 
-          {/* Jumpinto-style minimal "< Home" pill + active Part/Passage/Task context pill beside Logo inside active tests */}
+          {/* Jumpinto-style minimal "< Home" button + active Part/Passage/Task badge aligned cleanly to h-9 */}
           {isInTest && (
             <>
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
                 aria-label="Back to Home"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-extrabold transition hover:opacity-85 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-xl border px-2.5 text-xs font-extrabold transition hover:opacity-85 sm:gap-1.5 sm:px-3"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-surface-muted)',
                   color: 'var(--mc-text)',
                 }}
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
                 <span>Home</span>
               </button>
               {testContextLabel && (
                 <span
                   title={testContextLabel}
-                  className="inline-flex min-w-0 shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-extrabold sm:px-2.5 sm:text-xs"
+                  className="inline-flex h-9 min-w-0 shrink items-center truncate whitespace-nowrap rounded-xl border px-2 text-[11px] font-extrabold sm:px-3 sm:text-xs"
                   style={{
                     borderColor: testContextAccent ?? 'var(--mc-border)',
                     backgroundColor: testContextSoft ?? 'var(--mc-surface-muted)',
@@ -308,7 +309,7 @@ export function Header({
         )}
 
         <div
-          className={`flex shrink-0 items-center gap-1.5 transition-[transform,opacity] will-change-transform ${glideEase} ${
+          className={`flex shrink-0 items-center gap-1 transition-[transform,opacity] will-change-transform sm:gap-1.5 ${glideEase} ${
             compact ? 'pointer-events-none -translate-y-4 opacity-0' : 'pointer-events-auto translate-y-0 opacity-100'
           }`}
         >
@@ -317,7 +318,7 @@ export function Header({
             onClick={onOpenTypingTest}
             aria-label="Open typing speed test"
             title="Typing Speed Lab"
-            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-85 ${isInTest ? '' : 'mc-kbd-wiggle'}`}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition hover:opacity-85 ${isInTest ? '' : 'mc-kbd-wiggle'}`}
             style={{
               borderColor: 'var(--mc-border)',
               color: isInTest ? 'var(--mc-text)' : 'var(--mc-brand)',
@@ -333,7 +334,7 @@ export function Header({
               onClick={onOpenDevLab}
               aria-label="Open developer testing lab"
               title="Developer Testing Lab (Cheat codes, Layout Bounds & Network Inspector)"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-85"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition hover:opacity-85"
               style={{
                 borderColor: devActive ? '#0284c7' : 'var(--mc-border)',
                 color: devActive ? '#ffffff' : 'var(--mc-muted)',
@@ -350,7 +351,7 @@ export function Header({
               onClick={() => setSettingsOpen((prev) => !prev)}
               aria-expanded={settingsOpen}
               aria-label="Display, sound, and accessibility settings"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border transition"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition"
               style={{
                 borderColor: 'var(--mc-border)',
                 backgroundColor: settingsOpen ? 'var(--mc-surface-muted)' : 'transparent',
@@ -606,9 +607,9 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around gap-0.5 border-t px-1 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around gap-1 border-t px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden"
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 95%, transparent)',
+        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 96%, transparent)',
         borderColor: 'var(--mc-border)',
       }}
     >
@@ -621,14 +622,14 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
             type="button"
             onClick={() => onNavigate(item.id)}
             aria-current={active ? 'page' : undefined}
-            className="flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[10px] font-bold"
+            className="flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-extrabold transition"
             style={{
               color: active ? item.accent ?? 'var(--mc-brand)' : 'var(--mc-muted)',
               backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',
             }}
           >
-            <Icon className="h-4 w-4" />
-            <span>{item.label}</span>
+            <Icon className="h-4 w-4 shrink-0" />
+            <span className="truncate">{item.label}</span>
           </button>
         );
       })}

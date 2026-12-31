@@ -39,7 +39,7 @@ export function BandCalculator() {
         </div>
 
         <div
-          className="inline-flex rounded-xl border p-1"
+          className="grid w-full grid-cols-2 gap-1 rounded-xl border p-1 sm:inline-flex sm:w-auto sm:gap-0"
           style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
         >
           {(['academic', 'general'] as const).map((t) => (
@@ -47,7 +47,7 @@ export function BandCalculator() {
               key={t}
               type="button"
               onClick={() => setTrack(t)}
-              className="rounded-lg px-3.5 py-1.5 text-xs font-bold transition"
+              className="min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition sm:min-h-0"
               style={{
                 backgroundColor: track === t ? 'var(--mc-brand)' : 'transparent',
                 color: track === t ? '#fff' : 'var(--mc-muted)',
@@ -166,7 +166,7 @@ export function BandCalculator() {
                 key={b}
                 type="button"
                 onClick={() => setWritingBand(b)}
-                className="rounded-md border px-2 py-1 text-xs font-bold"
+                className="min-h-[36px] min-w-[38px] rounded-lg border px-2.5 py-1 text-xs font-bold"
                 style={{
                   borderColor: writingBand === b ? 'var(--mc-writing)' : 'var(--mc-border)',
                   backgroundColor: writingBand === b ? 'var(--mc-writing-soft)' : 'transparent',
@@ -192,7 +192,7 @@ export function BandCalculator() {
                 key={b}
                 type="button"
                 onClick={() => setSpeakingBand(b)}
-                className="rounded-md border px-2 py-1 text-xs font-bold"
+                className="min-h-[36px] min-w-[38px] rounded-lg border px-2.5 py-1 text-xs font-bold"
                 style={{
                   borderColor: speakingBand === b ? 'var(--mc-speaking)' : 'var(--mc-border)',
                   backgroundColor: speakingBand === b ? 'var(--mc-speaking-soft)' : 'transparent',

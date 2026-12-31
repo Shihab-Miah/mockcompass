@@ -503,7 +503,7 @@ export function ReadingPlayer({
     <div
       className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${
         mobileTab === 'split'
-          ? 'h-[calc(100dvh-3.5rem-3.75rem-env(safe-area-inset-bottom,0px))] overflow-hidden'
+          ? 'h-[calc(100dvh-3.5rem-4.25rem-env(safe-area-inset-bottom,0px))] overflow-hidden'
           : ''
       } ${isDragging || isMobileDragging ? 'select-none' : ''}`}
     >
@@ -511,10 +511,10 @@ export function ReadingPlayer({
       <div
         role="toolbar"
         aria-label="Reading tools"
-        className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-5"
+        className="flex shrink-0 flex-col gap-2 border-b px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5"
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Passage tabs">
+        <div className="flex items-center gap-1.5" role="group" aria-label="Passage tabs">
           {parts.map((p) => {
             const active = p.partNumber === activePartNum;
             return active ? (
@@ -523,14 +523,15 @@ export function ReadingPlayer({
                 type="button"
                 aria-pressed={true}
                 onClick={() => goToPassage(p.partNumber)}
-                className="rounded-lg border px-3 py-1 text-xs font-extrabold transition"
+                className="inline-flex min-h-[36px] items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition"
                 style={{
                   borderColor: 'var(--mc-reading)',
                   backgroundColor: 'var(--mc-reading-soft)',
                   color: 'var(--mc-reading)',
                 }}
               >
-                Passage {p.partNumber} · {p.rangeLabel}
+                <span>Passage {p.partNumber}</span>
+                <span className="hidden sm:inline">&nbsp;· {p.rangeLabel}</span>
               </button>
             ) : (
               <button
@@ -539,7 +540,7 @@ export function ReadingPlayer({
                 aria-pressed={false}
                 aria-label={`Jump to Passage ${p.partNumber}`}
                 onClick={() => goToPassage(p.partNumber)}
-                className="font-mono-num flex h-7 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-bold transition hover:opacity-90"
+                className="font-mono-num inline-flex min-h-[36px] min-w-[40px] items-center justify-center rounded-xl border px-2.5 py-1.5 text-xs font-bold transition hover:opacity-90"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-bg)',
@@ -552,52 +553,54 @@ export function ReadingPlayer({
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
           <span
-            className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
+            className={`font-mono-num inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${lowTime ? 'mc-timer-urgent' : ''}`}
             style={{
               borderColor: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-border)',
               color: lowTime ? '#b91c1c' : warnTime ? '#b45309' : 'var(--mc-text)',
             }}
           >
-            <Clock className="h-3.5 w-3.5" />
+            <Clock className="h-3.5 w-3.5 shrink-0" />
             {mm}:{ss}
           </span>
-          {lowTime && <Mascot pose="streak_sprint" size={32} motion="one-shot" />}
+          {lowTime && <Mascot pose="streak_sprint" size={30} motion="one-shot" />}
 
-          <ClearAnswersMenu
-            skillLabel="Reading"
-            partLabel={`Passage ${activePartNum}`}
-            hasPartData={
-              activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number)) ||
-              currentPassageHighlightCount > 0
-            }
-            hasAllData={
-              totalAnsweredCount > 0 ||
-              flaggedList.length > 0 ||
-              Object.keys(highlights).length > 0 ||
-              submitted ||
-              secondsLeft < 60 * 60
-            }
-            onClearPart={clearCurrentPassage}
-            onClearAll={(rmHist) => resetAll(rmHist)}
-          />
+          <div className="flex items-center gap-1.5">
+            <ClearAnswersMenu
+              skillLabel="Reading"
+              partLabel={`Passage ${activePartNum}`}
+              hasPartData={
+                activePartQs.some((q) => Boolean((answers[q.number] ?? '').trim()) || flagged.has(q.number)) ||
+                currentPassageHighlightCount > 0
+              }
+              hasAllData={
+                totalAnsweredCount > 0 ||
+                flaggedList.length > 0 ||
+                Object.keys(highlights).length > 0 ||
+                submitted ||
+                secondsLeft < 60 * 60
+              }
+              onClearPart={clearCurrentPassage}
+              onClearAll={(rmHist) => resetAll(rmHist)}
+            />
 
-          <button
-            type="button"
-            aria-pressed={highlightEnabled}
-            onClick={() => setHighlightEnabled((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition"
-            style={{
-              borderColor: highlightEnabled ? '#0284c7' : 'var(--mc-border)',
-              backgroundColor: highlightEnabled ? 'var(--mc-hl-blue)' : 'transparent',
-              color: highlightEnabled ? '#0c4a6e' : 'var(--mc-muted)',
-            }}
-            title="Tap or select text to highlight in blue · Double-click any word to save to Vocab"
-          >
-            <Highlighter className="h-3.5 w-3.5" />
-            <span>Highlight</span>
-          </button>
+            <button
+              type="button"
+              aria-pressed={highlightEnabled}
+              onClick={() => setHighlightEnabled((v) => !v)}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition"
+              style={{
+                borderColor: highlightEnabled ? '#0284c7' : 'var(--mc-border)',
+                backgroundColor: highlightEnabled ? 'var(--mc-hl-blue)' : 'transparent',
+                color: highlightEnabled ? '#0c4a6e' : 'var(--mc-muted)',
+              }}
+              title="Tap or select text to highlight in blue · Double-click any word to save to Vocab"
+            >
+              <Highlighter className="h-3.5 w-3.5 shrink-0" />
+              <span>Highlight</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -638,40 +641,43 @@ export function ReadingPlayer({
         </div>
       )}
 
-      {/* Mobile Passage / Split / Questions Toggle */}
+      {/* Mobile Passage / Split / Questions Segmented Toggle */}
       <div
-        className="flex shrink-0 gap-1.5 border-b px-3 py-2 md:hidden"
+        className="shrink-0 border-b px-3 py-2 md:hidden"
         style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
-        role="tablist"
-        aria-label="Mobile reading layout"
       >
-        {[
-          { id: 'passage' as const, label: `Passage ${part.partNumber}` },
-          { id: 'split' as const, label: 'Split View', icon: true },
-          { id: 'questions' as const, label: `Questions (${part.rangeLabel})` },
-        ].map((t) => {
-          const active = mobileTab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setMobileTab(t.id)}
-              className={`inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
-                t.id === 'split' ? 'shrink-0 px-2.5' : 'min-w-0 flex-1 truncate'
-              }`}
-              style={{
-                borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
-                backgroundColor: active ? 'var(--mc-reading-soft)' : 'transparent',
-                color: active ? 'var(--mc-reading)' : 'var(--mc-muted)',
-              }}
-            >
-              {t.icon && <Rows2 className="h-3.5 w-3.5 shrink-0" />}
-              <span className="truncate">{t.label}</span>
-            </button>
-          );
-        })}
+        <div
+          className="grid grid-cols-3 gap-1 rounded-xl border p-1"
+          style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
+          role="tablist"
+          aria-label="Mobile reading layout"
+        >
+          {[
+            { id: 'passage' as const, label: `Passage ${part.partNumber}` },
+            { id: 'split' as const, label: 'Split', icon: true },
+            { id: 'questions' as const, label: `Q${part.rangeLabel.replace(/^Q/i, '')}` },
+          ].map((t) => {
+            const active = mobileTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setMobileTab(t.id)}
+                className="inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-extrabold whitespace-nowrap transition"
+                style={{
+                  backgroundColor: active ? 'var(--mc-reading-soft)' : 'transparent',
+                  color: active ? 'var(--mc-reading)' : 'var(--mc-muted)',
+                  boxShadow: active ? 'inset 0 0 0 1px var(--mc-reading)' : undefined,
+                }}
+              >
+                {t.icon && <Rows2 className="h-3.5 w-3.5 shrink-0" />}
+                <span className="truncate">{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Resizable Split Pane (desktop: side-by-side, mobile split: top-and-bottom) */}
@@ -1075,7 +1081,7 @@ export function ReadingPlayer({
                   onClick={() => handlePaletteSelect(activePartNum, q.number)}
                   aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}`}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className="font-mono-num relative flex h-6 w-full min-w-0 items-center justify-center rounded-md border text-[11px] font-bold transition hover:opacity-90 sm:h-7"
+                  className="font-mono-num relative flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-7 sm:rounded-md sm:text-[11px]"
                   style={{
                     backgroundColor: bg,
                     borderColor: border,
@@ -1097,21 +1103,21 @@ export function ReadingPlayer({
           </div>
 
           {/* Slim Action Controls */}
-          <div className="flex flex-wrap items-center justify-end gap-1.5 lg:shrink-0">
+          <div className="flex flex-wrap items-center justify-stretch gap-1.5 sm:justify-end lg:shrink-0">
             <button
               type="button"
               onClick={() => {
                 setDrawerMode(submitted ? 'review' : 'answer-keys');
                 setReviewOpen(true);
               }}
-              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
               style={{
                 borderColor: 'var(--mc-reading)',
                 backgroundColor: 'var(--mc-reading-soft)',
                 color: 'var(--mc-reading)',
               }}
             >
-              <KeyRound className="h-3 w-3 shrink-0" />
+              <KeyRound className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
               <span>Answer Keys</span>
             </button>
 
@@ -1119,11 +1125,12 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(prevPartNum)}
-                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
               >
-                <ArrowLeft className="h-3 w-3" />
-                <span>Passage {prevPartNum}</span>
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
+                <span className="sm:hidden">P{prevPartNum}</span>
+                <span className="hidden sm:inline">Passage {prevPartNum}</span>
               </button>
             )}
 
@@ -1131,11 +1138,12 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(nextPartNum)}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
+                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
                 style={{ backgroundColor: 'var(--mc-reading)' }}
               >
-                <span>Next · Passage {nextPartNum}</span>
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/20">
+                <span className="sm:hidden">Next · P{nextPartNum}</span>
+                <span className="hidden sm:inline">Next · Passage {nextPartNum}</span>
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/20">
                   <ArrowRight className="h-2.5 w-2.5" strokeWidth={2.5} />
                 </span>
               </button>
@@ -1151,28 +1159,29 @@ export function ReadingPlayer({
                       submitReading({ openReview: true });
                     }
                   }}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:opacity-90"
+                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
                   style={{ backgroundColor: 'var(--mc-reading)' }}
                 >
-                  <ClipboardCheck className="h-3 w-3 shrink-0" />
-                  <span>{submitted ? 'Open Review Panel' : 'Submit & Review'}</span>
+                  <ClipboardCheck className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
+                  <span>{submitted ? 'Review' : 'Submit'}</span>
                 </button>
                 {onGoToWriting && (
                   <button
                     type="button"
                     onClick={() => submitReading({ goWriting: true })}
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
+                    className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
                     style={{ backgroundColor: 'var(--mc-writing)' }}
                   >
-                    <span>Submit &amp; Go to Writing Section</span>
-                    <ArrowRight className="h-3 w-3 shrink-0" />
+                    <span className="sm:hidden">Writing</span>
+                    <span className="hidden sm:inline">Submit &amp; Go to Writing Section</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
                   </button>
                 )}
                 {submitted && (
                   <button
                     type="button"
                     onClick={() => resetAll(false)}
-                    className="rounded-full border px-2.5 py-1 text-[11px] font-bold"
+                    className="min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-bold sm:min-h-0 sm:rounded-full sm:py-1 sm:text-[11px]"
                     style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                   >
                     Reset

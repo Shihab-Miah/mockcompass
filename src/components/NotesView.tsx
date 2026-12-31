@@ -183,7 +183,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                   value={activeNote.title}
                   onChange={(e) => updateNote(activeNote.id, { title: e.target.value })}
                   placeholder="Note title…"
-                  className="font-display min-w-[180px] flex-1 bg-transparent text-xl font-bold outline-none"
+                  className="font-display min-w-0 flex-1 bg-transparent text-xl font-bold outline-none"
                   style={{ color: 'var(--mc-text)' }}
                 />
                 <div className="flex items-center gap-1.5">
@@ -191,7 +191,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                     aria-label="Note skill tag"
                     value={activeNote.tag}
                     onChange={(e) => updateNote(activeNote.id, { tag: e.target.value as NoteTag })}
-                    className="rounded-lg border px-2 py-1 text-xs font-bold"
+                    className="min-h-[36px] rounded-xl border px-2.5 py-1 text-xs font-bold"
                     style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
                   >
                     {(Object.keys(TAG_META) as NoteTag[]).map((t) => (
@@ -203,7 +203,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                     aria-pressed={Boolean(activeNote.pinned)}
                     aria-label={activeNote.pinned ? 'Unpin note' : 'Pin note'}
                     onClick={() => updateNote(activeNote.id, { pinned: !activeNote.pinned })}
-                    className="rounded-lg border p-1.5"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
                     style={{
                       borderColor: activeNote.pinned ? 'var(--mc-brand)' : 'var(--mc-border)',
                       backgroundColor: activeNote.pinned ? 'var(--mc-brand-soft)' : 'transparent',
@@ -216,7 +216,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                     type="button"
                     aria-label="Delete note"
                     onClick={() => deleteNote(activeNote.id)}
-                    className="rounded-lg border p-1.5 text-rose-600"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-rose-600"
                     style={{ borderColor: 'var(--mc-border)' }}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

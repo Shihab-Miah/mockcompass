@@ -1871,8 +1871,8 @@ export function SpeakingSimulator({
       />
 
       {/* Slim Ordered Part Switcher Toolbar (matches Listening & Reading chrome) */}
-      <div className="mc-card mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3.5 py-2.5">
-        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Speaking parts">
+      <div className="mc-card mb-3 flex flex-col gap-2 rounded-2xl p-3 sm:mb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-3.5 sm:py-2.5">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Speaking parts">
           {parts.map((p) => {
             const active = p.partNumber === activePartNum;
             const partDone = Boolean(aiResults[p.partNumber]);
@@ -1886,7 +1886,7 @@ export function SpeakingSimulator({
                   setActivePartNum(p.partNumber);
                   setCustomFollowUp(null);
                 }}
-                className="font-display inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-sm font-extrabold transition sm:text-base"
+                className="font-display inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition sm:text-base"
                 style={{
                   borderColor: 'var(--mc-speaking)',
                   backgroundColor: 'var(--mc-speaking-soft)',
@@ -1907,7 +1907,7 @@ export function SpeakingSimulator({
                   setActivePartNum(p.partNumber);
                   setCustomFollowUp(null);
                 }}
-                className="font-mono-num inline-flex h-7 min-w-8 items-center justify-center gap-1 rounded-lg border px-2 text-xs font-bold transition hover:opacity-90"
+                className="font-mono-num inline-flex min-h-[36px] min-w-[40px] items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition hover:opacity-90"
                 style={{
                   borderColor: partDone ? 'var(--mc-reading)' : 'var(--mc-border)',
                   backgroundColor: partDone ? 'var(--mc-reading-soft)' : 'var(--mc-bg)',
@@ -1923,13 +1923,13 @@ export function SpeakingSimulator({
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           {activePartNum !== 2 && !customFollowUp && (
             <button
               type="button"
               onClick={() => setAudioSpeed((s) => (s === 1 ? 0.85 : 1))}
               aria-label="Toggle examiner voice speed"
-              className="font-mono-num rounded-lg border px-2 py-1 text-[11px] font-bold transition hover:opacity-85"
+              className="font-mono-num min-h-[36px] rounded-xl border px-3 py-1.5 text-xs font-bold transition hover:opacity-85"
               style={{
                 borderColor: audioSpeed !== 1 ? 'var(--mc-speaking)' : 'var(--mc-border)',
                 backgroundColor: audioSpeed !== 1 ? 'var(--mc-speaking-soft)' : 'var(--mc-bg)',
@@ -2694,10 +2694,10 @@ export function SpeakingSimulator({
                     <button
                       type="button"
                       onClick={() => void startRecording(false)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
+                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:text-sm"
                       style={{ backgroundColor: 'var(--mc-speaking)' }}
                     >
-                      <Mic className="h-4 w-4" />
+                      <Mic className="h-4 w-4 shrink-0" />
                       <span>{activeRecordedUrl || currentRecordedSec > 0 ? 'Record Again' : 'Start Recording'}</span>
                     </button>
                     {(activeRecordedUrl || currentRecordedSec > 0 || currentTranscript.trim().length > 0 || autoNextCountdown !== null) &&
@@ -2707,7 +2707,7 @@ export function SpeakingSimulator({
                         <button
                           type="button"
                           onClick={stopAndNextQuestion}
-                          className="relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
+                          className="relative inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:flex-none sm:text-sm"
                           style={{ backgroundColor: 'var(--mc-brand)' }}
                         >
                           {autoNextCountdown !== null && (
@@ -2720,7 +2720,7 @@ export function SpeakingSimulator({
                           <span className="relative z-10">
                             Next Question{autoNextCountdown !== null ? ` (${autoNextCountdown}s)` : ''}
                           </span>
-                          <ArrowRight className="relative z-10 h-3.5 w-3.5" />
+                          <ArrowRight className="relative z-10 h-3.5 w-3.5 shrink-0" />
                         </button>
                       )}
                   </>
@@ -2729,7 +2729,7 @@ export function SpeakingSimulator({
                     <button
                       type="button"
                       onClick={togglePauseRecording}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-90"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold whitespace-nowrap transition hover:opacity-90"
                       style={{
                         borderColor: 'var(--mc-border)',
                         backgroundColor: 'var(--mc-surface-muted)',
@@ -2742,20 +2742,20 @@ export function SpeakingSimulator({
                     <button
                       type="button"
                       onClick={() => stopRecording(true, true, true)}
-                      className={`font-mono-num inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-700 sm:text-sm ${isWrapupAlert && !(hasNextQuestion && !customFollowUp && activePartNum !== 2) ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
+                      className={`font-mono-num inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:bg-rose-700 sm:text-sm ${isWrapupAlert && !(hasNextQuestion && !customFollowUp && activePartNum !== 2) ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
                     >
-                      <Square className="h-3.5 w-3.5" />
+                      <Square className="h-3.5 w-3.5 shrink-0" />
                       <span>Stop ({fmtSec(recordSec)})</span>
                     </button>
                     {hasNextQuestion && !customFollowUp && activePartNum !== 2 && (
                       <button
                         type="button"
                         onClick={stopAndNextQuestion}
-                        className={`inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:text-sm ${isWrapupAlert ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
+                        className={`inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:text-sm ${isWrapupAlert ? 'mc-stop-wiggle ring-2 ring-red-400/80' : ''}`}
                         style={{ backgroundColor: isWrapupAlert ? '#dc2626' : 'var(--mc-brand)' }}
                       >
                         <span>Next Q</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                       </button>
                     )}
                   </>
@@ -3460,9 +3460,9 @@ export function SpeakingSimulator({
           borderColor: 'var(--mc-border)',
         }}
       >
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-xs font-bold sm:text-[11px]" style={{ color: 'var(--mc-muted)' }}>
               Part {activePartNum} of {parts.length} · {partWordCount} words
             </span>
             {finalizingCount > 0 && (
@@ -3481,15 +3481,15 @@ export function SpeakingSimulator({
             )}
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
             {activeResult ? (
               <button
                 type="button"
                 onClick={handleViewReview}
-                className="inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                 style={{ backgroundColor: 'var(--mc-brand)' }}
               >
-                <ClipboardCheck className="h-3.5 w-3.5" />
+                <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
                 <span>View Review (Band {activeResult.overall_band.toFixed(1)})</span>
               </button>
             ) : (
@@ -3497,7 +3497,7 @@ export function SpeakingSimulator({
                 type="button"
                 disabled={aiLoading}
                 onClick={() => void runSpeakingEvaluation()}
-                className="rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+                className="min-h-[42px] flex-1 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 disabled:opacity-60 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                 style={{ backgroundColor: 'var(--mc-speaking)' }}
               >
                 {activePartNum === 3 ? 'Submit' : 'Unlock Review'}
@@ -3511,7 +3511,7 @@ export function SpeakingSimulator({
                   setActivePartNum(nextPartNum);
                   setCustomFollowUp(null);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-extrabold transition hover:opacity-90"
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                 style={{
                   borderColor: activeResult ? 'var(--mc-speaking)' : 'var(--mc-border)',
                   backgroundColor: activeResult ? 'var(--mc-speaking-soft)' : 'var(--mc-surface-muted)',
@@ -3519,7 +3519,7 @@ export function SpeakingSimulator({
                 }}
               >
                 <span>Go to Part {nextPartNum}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
               </button>
             )}
           </div>

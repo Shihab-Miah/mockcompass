@@ -393,7 +393,8 @@ export function WritingWorkspace({
 
   const renderTaskSwitcher = () => (
     <div
-      className="flex flex-wrap items-center gap-2"
+      className="grid w-full grid-cols-2 gap-1.5 rounded-xl border p-1 sm:inline-flex sm:w-auto sm:gap-1"
+      style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
       role="tablist"
       aria-label="Writing tasks"
     >
@@ -406,11 +407,10 @@ export function WritingWorkspace({
             type="button"
             aria-selected={active}
             onClick={() => setActiveTaskNum(t.task)}
-            className="rounded-xl border px-4 py-2 text-xs font-extrabold transition hover:opacity-90 sm:text-sm"
+            className="min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:text-sm"
             style={{
-              borderColor: active ? 'var(--mc-writing)' : 'var(--mc-border)',
-              backgroundColor: active ? 'var(--mc-writing)' : 'var(--mc-surface-muted)',
-              color: active ? '#ffffff' : 'var(--mc-text)',
+              backgroundColor: active ? 'var(--mc-writing)' : 'transparent',
+              color: active ? '#ffffff' : 'var(--mc-muted)',
             }}
           >
             Task {t.task}
@@ -421,31 +421,32 @@ export function WritingWorkspace({
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 sm:py-5 md:pb-20">
-      {/* Top Studio Toolbar: Task Switcher (always visible bg on both) + Auto-started Timer + Clear */}
-      <div className="mc-card mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
+    <div className="mx-auto max-w-[1440px] px-3 py-3 sm:px-6 sm:py-5 md:pb-20">
+      {/* Top Studio Toolbar: Segmented Task 1/2 + Balanced Timer / Spellcheck / Reset / Clear */}
+      <div className="mc-card mb-3 flex flex-col gap-2.5 rounded-2xl p-3 sm:mb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-3.5">
         {renderTaskSwitcher()}
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <button
             type="button"
             aria-pressed={spellCheck}
             onClick={() => setSpellCheck((s) => !s)}
-            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition"
+            className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition"
             style={{
               borderColor: spellCheck ? 'var(--mc-brand)' : 'var(--mc-border)',
               backgroundColor: spellCheck ? 'var(--mc-brand-soft)' : 'var(--mc-bg)',
               color: spellCheck ? 'var(--mc-brand)' : 'var(--mc-text)',
             }}
           >
-            {spellCheck ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-            <span>Spellcheck {spellCheck ? 'ON' : 'OFF'}</span>
+            {spellCheck ? <Eye className="h-3.5 w-3.5 shrink-0" /> : <EyeOff className="h-3.5 w-3.5 shrink-0" />}
+            <span className="sm:hidden">Spell {spellCheck ? 'ON' : 'OFF'}</span>
+            <span className="hidden sm:inline">Spellcheck {spellCheck ? 'ON' : 'OFF'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setRunning((r) => !r)}
-            className={`font-mono-num inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold ${timerState === 'crimson' ? 'mc-timer-urgent' : ''}`}
+            className={`font-mono-num inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap sm:flex-none ${timerState === 'crimson' ? 'mc-timer-urgent' : ''}`}
             style={{
               borderColor:
                 timerState === 'crimson'
@@ -463,45 +464,47 @@ export function WritingWorkspace({
             }}
           >
             {timerState === 'crimson' ? (
-              <Mascot pose="streak_sprint" size={28} motion="one-shot" />
+              <Mascot pose="streak_sprint" size={24} motion="one-shot" />
             ) : (
-              <Clock className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5 shrink-0" />
             )}
-            {mm}:{ss} ({running ? 'Pause' : 'Resume'})
+            <span>{mm}:{ss} · {running ? 'Pause' : 'Resume'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              autoTriggeredRef.current = false;
-              setSecondsLeft(defaultSecondsForActive);
-              setCurrentSubmitted(false);
-              setRunning(true);
-            }}
-            aria-label="Reset writing timer"
-            title={`Reset Task ${activeTaskNum} timer (${activeTaskNum === 1 ? '20:00' : '40:00'})`}
-            className="rounded-lg border p-1.5"
-            style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                autoTriggeredRef.current = false;
+                setSecondsLeft(defaultSecondsForActive);
+                setCurrentSubmitted(false);
+                setRunning(true);
+              }}
+              aria-label="Reset writing timer"
+              title={`Reset Task ${activeTaskNum} timer (${activeTaskNum === 1 ? '20:00' : '40:00'})`}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+              style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
 
-          <ClearAnswersMenu
-            skillLabel="Writing"
-            partLabel={`Task ${activeTaskNum}`}
-            hasPartData={Boolean(currentText.trim()) || Boolean(aiResults[activeTaskNum])}
-            hasAllData={
-              Boolean(draft1.trim()) ||
-              Boolean(draft2.trim()) ||
-              submitted1 ||
-              submitted2 ||
-              Object.keys(aiResults).length > 0 ||
-              seconds1 < TASK_DEFAULT_SECONDS[1] ||
-              seconds2 < TASK_DEFAULT_SECONDS[2]
-            }
-            onClearPart={clearCurrentTask}
-            onClearAll={(rmHist) => clearAllWriting(rmHist)}
-          />
+            <ClearAnswersMenu
+              skillLabel="Writing"
+              partLabel={`Task ${activeTaskNum}`}
+              hasPartData={Boolean(currentText.trim()) || Boolean(aiResults[activeTaskNum])}
+              hasAllData={
+                Boolean(draft1.trim()) ||
+                Boolean(draft2.trim()) ||
+                submitted1 ||
+                submitted2 ||
+                Object.keys(aiResults).length > 0 ||
+                seconds1 < TASK_DEFAULT_SECONDS[1] ||
+                seconds2 < TASK_DEFAULT_SECONDS[2]
+              }
+              onClearPart={clearCurrentTask}
+              onClearAll={(rmHist) => clearAllWriting(rmHist)}
+            />
+          </div>
         </div>
       </div>
 
@@ -580,8 +583,11 @@ export function WritingWorkspace({
                 className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5"
                 style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
               >
-                <span className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                <span className="hidden text-[11px] font-semibold lg:inline" style={{ color: 'var(--mc-muted)' }}>
                   Tip: Drag the center border right to enlarge the chart cleanly.
+                </span>
+                <span className="text-[11px] font-semibold lg:hidden" style={{ color: 'var(--mc-muted)' }}>
+                  Chart zoom
                 </span>
                 <div className="flex items-center gap-1">
                   <button
@@ -707,7 +713,7 @@ export function WritingWorkspace({
         </div>
 
         {/* Right Column: Essay Editor (user can freely edit/paste their own writing) */}
-        <div className="mc-card mc-enter mc-stagger-1 flex min-w-0 flex-1 flex-col rounded-2xl p-5">
+        <div className="mc-card mc-enter mc-stagger-1 flex min-w-0 flex-1 flex-col rounded-2xl p-3.5 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <svg width="40" height="40" viewBox="0 0 40 40" className="-rotate-90" aria-hidden="true">
@@ -930,9 +936,9 @@ export function WritingWorkspace({
           borderColor: 'var(--mc-border)',
         }}
       >
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-xs font-bold sm:text-[11px]" style={{ color: 'var(--mc-muted)' }}>
               Task {activeTaskNum} of {tasks.length} · {words} words written
             </span>
 
@@ -972,16 +978,16 @@ export function WritingWorkspace({
             )}
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
             {isTaskLocked ? (
               <>
                 <button
                   type="button"
                   onClick={handleViewReview}
-                  className="inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                   style={{ backgroundColor: 'var(--mc-brand)' }}
                 >
-                  <ClipboardCheck className="h-3.5 w-3.5" />
+                  <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     {aiResult ? `View Review (Band ${aiResult.overall_band.toFixed(1)})` : 'View Review'}
                   </span>
@@ -990,15 +996,15 @@ export function WritingWorkspace({
                   <button
                     type="button"
                     onClick={() => setActiveTaskNum(2)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition hover:opacity-90"
+                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                     style={{
                       borderColor: 'var(--mc-writing)',
                       backgroundColor: 'var(--mc-writing-soft)',
                       color: 'var(--mc-writing)',
                     }}
                   >
-                    <span>Go to Next Task</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>Next Task</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
                 )}
               </>
@@ -1007,7 +1013,7 @@ export function WritingWorkspace({
                 <button
                   type="button"
                   onClick={() => handleSubmitAndRequestReview(false)}
-                  className="rounded-xl px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                  className="min-h-[42px] flex-1 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                   style={{ backgroundColor: 'var(--mc-writing)' }}
                 >
                   Unlock Review
@@ -1016,15 +1022,15 @@ export function WritingWorkspace({
                   <button
                     type="button"
                     onClick={() => setActiveTaskNum(2)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-1.5 text-xs font-extrabold transition hover:opacity-90"
+                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:flex-none sm:py-1.5"
                     style={{
                       borderColor: 'var(--mc-border)',
                       backgroundColor: 'var(--mc-surface-muted)',
                       color: 'var(--mc-text)',
                     }}
                   >
-                    <span>Go to Next Task</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>Next Task</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
                 )}
               </>
@@ -1032,7 +1038,7 @@ export function WritingWorkspace({
               <button
                 type="button"
                 onClick={() => handleSubmitAndRequestReview(false)}
-                className="rounded-xl px-5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                className="min-h-[42px] w-full rounded-xl px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90 sm:min-h-[36px] sm:w-auto sm:py-1.5"
                 style={{ backgroundColor: 'var(--mc-writing)' }}
               >
                 Submit

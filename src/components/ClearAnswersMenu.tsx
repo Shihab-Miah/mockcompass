@@ -69,7 +69,7 @@ export function ClearAnswersMenu({
         aria-haspopup="menu"
         onClick={() => setMenuOpen((o) => !o)}
         title={disabled ? 'Nothing saved to clear yet' : 'Clear this part or reset entire test'}
-        className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold transition hover:opacity-90"
+        className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition hover:opacity-90"
         style={{
           borderColor: menuOpen ? '#dc2626' : 'var(--mc-border)',
           backgroundColor: menuOpen ? 'rgba(220,38,38,0.08)' : 'transparent',

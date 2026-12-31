@@ -627,7 +627,7 @@ export function HomeView({
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex w-full gap-1.5 sm:w-auto">
             {([
               { id: 'all', label: 'All (21)' },
               { id: 'latest', label: 'Latest (17–21)' },
@@ -639,7 +639,7 @@ export function HomeView({
                   key={chip.id}
                   type="button"
                   onClick={() => setLibraryFilter(chip.id)}
-                  className="h-10 rounded-full border px-3.5 text-xs font-bold transition"
+                  className="inline-flex h-10 flex-1 items-center justify-center rounded-full border px-3 text-xs font-bold whitespace-nowrap transition sm:flex-none sm:px-3.5"
                   style={{
                     borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
                     backgroundColor: active ? 'var(--mc-brand)' : 'var(--mc-surface)',
@@ -948,7 +948,7 @@ function TestBoxCard({
                 type="button"
                 aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${visited ? ' (visited)' : ''}`}
                 onClick={() => onLaunchSeriesPart(seriesNum, testNum, sk.id, 1)}
-                className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-150 hover:opacity-90 sm:min-h-[38px] sm:rounded-lg sm:text-[11px]"
                 style={
                   visited
                     ? {

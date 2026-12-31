@@ -804,7 +804,7 @@ export function App() {
   }, [isInActiveTest, activeView, activePlayerPart, useLiveGithub, liveListening, liveReading]);
 
   return (
-    <div className="min-h-dvh pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+    <div className="min-h-dvh pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <Header
         activeView={activeView}
         onNavigate={navigate}

@@ -145,18 +145,18 @@ export function SkillLibraryView({
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition hover:opacity-85"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition hover:opacity-85"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
             >
-              <ArrowLeft className="h-3 w-3" />
-              Home
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+              <span>Home</span>
             </button>
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold"
               style={{ backgroundColor: cfg.soft, color: cfg.color }}
             >
-              <Icon className="h-3 w-3" />
-              {cfg.badge}
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span>{cfg.badge}</span>
             </span>
           </div>
 
@@ -206,7 +206,7 @@ export function SkillLibraryView({
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex w-full gap-1.5 sm:w-auto">
           {([
             { id: 'all', label: 'All (21)' },
             { id: 'latest', label: 'Latest (17–21)' },
@@ -218,7 +218,7 @@ export function SkillLibraryView({
                 key={chip.id}
                 type="button"
                 onClick={() => setLibraryFilter(chip.id)}
-                className="h-10 rounded-full border px-3.5 text-xs font-bold transition"
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-full border px-3 text-xs font-bold whitespace-nowrap transition sm:flex-none sm:px-3.5"
                 style={{
                   borderColor: active ? cfg.color : 'var(--mc-border)',
                   backgroundColor: active ? cfg.color : 'var(--mc-surface)',

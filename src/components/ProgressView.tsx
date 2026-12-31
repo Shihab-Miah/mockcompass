@@ -204,7 +204,7 @@ export function ProgressView({
                 type="button"
                 aria-pressed={skillFilter === sk}
                 onClick={() => setSkillFilter(sk)}
-                className="rounded-full border px-2.5 py-1 text-[11px] font-bold capitalize"
+                className="min-h-[36px] rounded-full border px-3 py-1 text-xs font-bold capitalize"
                 style={{
                   borderColor: skillFilter === sk ? 'var(--mc-brand)' : 'var(--mc-border)',
                   backgroundColor: skillFilter === sk ? 'var(--mc-brand)' : 'transparent',
@@ -222,9 +222,9 @@ export function ProgressView({
             <Mascot pose="progress" size={112} motion="idle" className="mb-2" />
             <p className="font-semibold">No attempts recorded yet.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
-              <button type="button" onClick={() => onNavigate('listening')} className="rounded-lg px-3 py-1.5 font-bold text-white" style={{ backgroundColor: 'var(--mc-listening)' }}>Try Listening</button>
-              <button type="button" onClick={() => onNavigate('reading')} className="rounded-lg px-3 py-1.5 font-bold text-white" style={{ backgroundColor: 'var(--mc-reading)' }}>Try Reading</button>
-              <button type="button" onClick={() => onNavigate('writing')} className="rounded-lg px-3 py-1.5 font-bold text-white" style={{ backgroundColor: 'var(--mc-writing)' }}>Try Writing AI</button>
+              <button type="button" onClick={() => onNavigate('listening')} className="min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-bold text-white" style={{ backgroundColor: 'var(--mc-listening)' }}>Try Listening</button>
+              <button type="button" onClick={() => onNavigate('reading')} className="min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-bold text-white" style={{ backgroundColor: 'var(--mc-reading)' }}>Try Reading</button>
+              <button type="button" onClick={() => onNavigate('writing')} className="min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-bold text-white" style={{ backgroundColor: 'var(--mc-writing)' }}>Try Writing AI</button>
             </div>
           </div>
         ) : (
