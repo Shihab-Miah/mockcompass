@@ -57,6 +57,14 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+function truncWord(s, max) {
+  const clean = String(s ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const idx = cut.lastIndexOf(' ');
+  return (idx > Math.floor(max * 0.5) ? cut.slice(0, idx) : cut).replace(/[,:;—–-]+$/, '').trim();
+}
+
 function writePage(relPath, html) {
   const full = path.join(PUBLIC_DIR, relPath, 'index.html');
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -451,8 +459,10 @@ for (let idx = 0; idx < catalog.length; idx++) {
     .map((tp) => `<span class="chip">${esc(TYPE_LABELS[tp] || tp)}</span>`)
     .join('');
 
-  const shortReadingLead = rTitles.length > 0 ? rTitles.join('; ') : '3 Academic Reading passages';
-  const desc = `Free Academic IELTS Series ${s} Test ${t} practice: Reading (${shortReadingLead.slice(0, 90)}), Listening (${lTotalQ} Qs), Writing (${w1.slice(0, 55)}), Speaking Part 2 (${sp2.slice(0, 50)}).`;
+  const desc = truncWord(
+    `Free Academic IELTS Series ${s} Test ${t}: Reading (${rTitles.slice(0, 2).join(', ') || '3 passages'}), Listening (${lTotalQ} Qs), Writing (${w1}), Speaking (${sp2}).`,
+    158
+  );
 
   const prevRec = idx > 0 ? catalog[idx - 1] : null;
   const nextRec = idx < catalog.length - 1 ? catalog[idx + 1] : null;
@@ -460,8 +470,8 @@ for (let idx = 0; idx < catalog.length; idx++) {
   writePage(
     `ielts-tests/series-${s}/test-${t}`,
     renderLayout({
-      title: `IELTS Series ${s} Test ${t}: ${rTitles[0] ? rTitles[0].slice(0, 42) + ' & Full Mock' : 'Full Practice Test'} | MockCompass`,
-      description: desc.slice(0, 158),
+      title: `IELTS Series ${s} Test ${t}: ${rTitles[0] ? truncWord(rTitles[0], 38) : 'Full Mock Test'} | MockCompass`,
+      description: desc,
       canonicalPath: `/ielts-tests/series-${s}/test-${t}/`,
       badge: `Series ${s} · Test ${t} · All 4 Skills`,
       h1: `Academic IELTS Series ${s} — Test ${t}`,
