@@ -61,28 +61,15 @@ import type {
 } from './types/ielts';
 import type { SuggestedVocabItem } from './utils/aiParser';
 import type { AttemptRecord } from './utils/historyStore';
+import { buildCanonicalPath, parseRouteFromLocation, syncDocumentSeo } from './utils/seoRoutes';
 
 const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaking']);
 
-const VALID_INITIAL_VIEWS = new Set<AppView>([
-  'home',
-  'listening',
-  'reading',
-  'writing',
-  'speaking',
-  'progress',
-  'notes',
-  'vocab',
-  'calculator',
-]);
-
-function readInitialView(): AppView {
-  if (typeof window === 'undefined') return 'home';
-  const qp = new URLSearchParams(window.location.search).get('view')?.toLowerCase() as AppView | undefined;
-  if (qp && VALID_INITIAL_VIEWS.has(qp)) return qp;
-  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]?.toLowerCase() as AppView | undefined;
-  if (seg && VALID_INITIAL_VIEWS.has(seg)) return seg;
-  return 'home';
+function readInitialRoute() {
+  if (typeof window === 'undefined') {
+    return { view: 'home' as AppView, skillPageMode: 'library' as const, fromQueryDeepLink: false };
+  }
+  return parseRouteFromLocation(window.location.pathname, window.location.search);
 }
 
 function readDevLabEnabled(): boolean {
@@ -114,9 +101,10 @@ function readDevLabEnabled(): boolean {
 }
 
 export function App() {
-  const [activeView, setActiveView] = useState<AppView>(readInitialView);
+  const initialRoute = useMemo(() => readInitialRoute(), []);
+  const [activeView, setActiveView] = useState<AppView>(initialRoute.view);
   const [devLabEnabled] = useState<boolean>(readDevLabEnabled);
-  const [skillPageMode, setSkillPageMode] = useState<'library' | 'player'>('library');
+  const [skillPageMode, setSkillPageMode] = useState<'library' | 'player'>(initialRoute.skillPageMode);
   const [colorScheme, setColorScheme] = usePersistentState<ColorSchemePref>('mockcompass:color-scheme-ui', 'light');
   const [paletteId, setPaletteId] = usePersistentState<PaletteId>('mockcompass:v2:palette', DEFAULT_PALETTE_ID);
   const [contrastMode, setContrastMode] = usePersistentState<ContrastMode>('mockcompass:v2:contrast-mode', 'off');
@@ -140,11 +128,35 @@ export function App() {
 
   // Lazy Series 1–21 live data state (persisted in localStorage v2)
   const [sourceMode, setSourceMode] = usePersistentState<DataSourceMode>('mockcompass:v2:source-mode', DEFAULT_DATA_SOURCE_MODE);
-  const [selectedSeries, setSelectedSeries] = usePersistentState<number>('mockcompass:v2:series', 1);
-  const [selectedTest, setSelectedTest] = usePersistentState<number>('mockcompass:v2:test', 1);
-  const [launchPart, setLaunchPart] = useState<number>(1);
-  const [activePlayerPart, setActivePlayerPart] = useState<number>(1);
+  const [selectedSeries, setSelectedSeries] = usePersistentState<number>('mockcompass:v2:series', initialRoute.series ?? 1);
+  const [selectedTest, setSelectedTest] = usePersistentState<number>('mockcompass:v2:test', initialRoute.test ?? 1);
+  const [launchPart, setLaunchPart] = useState<number>(initialRoute.part ?? 1);
+  const [activePlayerPart, setActivePlayerPart] = useState<number>(initialRoute.part ?? 1);
   const [reloadTick, setReloadTick] = useState(0);
+
+  // Sync deep-linked series/test/part from URL on initial mount & clean query-param URLs into canonical paths
+  useEffect(() => {
+    if (initialRoute.series !== undefined) setSelectedSeries(initialRoute.series);
+    if (initialRoute.test !== undefined) setSelectedTest(initialRoute.test);
+    if (initialRoute.part !== undefined) {
+      setLaunchPart(initialRoute.part);
+      setActivePlayerPart(initialRoute.part);
+    }
+    if (initialRoute.fromQueryDeepLink && typeof window !== 'undefined') {
+      const targetPath = buildCanonicalPath({
+        view: initialRoute.view,
+        skillPageMode: initialRoute.skillPageMode,
+        useLiveGithub: HAS_LIVE_DATA_BRANCHES,
+        series: initialRoute.series ?? selectedSeries,
+        test: initialRoute.test ?? selectedTest,
+        part: initialRoute.part,
+      });
+      if (`${window.location.pathname}${window.location.search}` !== targetPath) {
+        window.history.replaceState({ mcView: initialRoute.view }, '', targetPath);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [liveListening, setLiveListening] = useState<NormalizedListeningPart[] | null>(null);
   const [liveReading, setLiveReading] = useState<NormalizedReadingPart[] | null>(null);
@@ -398,15 +410,63 @@ export function App() {
     };
   }, [activeView, skillPageMode, useLiveGithub, selectedSeries, selectedTest, reloadTick]);
 
-  // Instant, zero-stall view navigation (replaces startViewTransition which stalled >4s on Android WebView).
+  // Instant, zero-stall view navigation with clean per-page / per-test browser URLs.
   // Clicking any skill pill/card opens that skill's dedicated Academic Series Library by default.
-  const navigate = useCallback((view: AppView, nextSkillMode: 'library' | 'player' = 'library') => {
-    if (SKILL_VIEWS.has(view)) {
-      setSkillPageMode(nextSkillMode);
-    }
-    setActiveView(view);
-    window.scrollTo({ top: 0 });
-  }, []);
+  const navigate = useCallback(
+    (
+      view: AppView,
+      nextSkillMode: 'library' | 'player' = 'library',
+      target?: { series?: number; test?: number; part?: number }
+    ) => {
+      if (SKILL_VIEWS.has(view)) {
+        setSkillPageMode(nextSkillMode);
+      }
+      setActiveView(view);
+      if (typeof window !== 'undefined') {
+        const nextPath = buildCanonicalPath({
+          view,
+          skillPageMode: SKILL_VIEWS.has(view) ? nextSkillMode : 'library',
+          useLiveGithub: sourceMode === 'github' && HAS_LIVE_DATA_BRANCHES,
+          series: target?.series ?? selectedSeries,
+          test: target?.test ?? selectedTest,
+          part: target?.part,
+        });
+        if (`${window.location.pathname}${window.location.search}` !== nextPath) {
+          window.history.pushState({ mcView: view, skillPageMode: nextSkillMode }, '', nextPath);
+        }
+      }
+      window.scrollTo({ top: 0 });
+    },
+    [sourceMode, selectedSeries, selectedTest]
+  );
+
+  // Restore exact view, series, test, and part when user presses browser Back/Forward
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseRouteFromLocation(window.location.pathname, window.location.search);
+      setActiveView(parsed.view);
+      setSkillPageMode(parsed.skillPageMode);
+      if (parsed.series !== undefined) setSelectedSeries(parsed.series);
+      if (parsed.test !== undefined) setSelectedTest(parsed.test);
+      if (parsed.part !== undefined) {
+        setLaunchPart(parsed.part);
+        setActivePlayerPart(parsed.part);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [setSelectedSeries, setSelectedTest]);
+
+  // Keep <title>, <meta description>, and <link rel="canonical"> accurate on every SPA view/test
+  useEffect(() => {
+    syncDocumentSeo({
+      view: activeView,
+      skillPageMode,
+      useLiveGithub: sourceMode === 'github' && HAS_LIVE_DATA_BRANCHES,
+      series: selectedSeries,
+      test: selectedTest,
+    });
+  }, [activeView, skillPageMode, sourceMode, selectedSeries, selectedTest]);
 
   // Sync <meta name="color-scheme">
   useEffect(() => {
@@ -483,7 +543,7 @@ export function App() {
       setLaunchPart(part);
       setActivePlayerPart(part);
       markPartVisited(series, test, skill, part);
-      navigate(skill, 'player');
+      navigate(skill, 'player', { series, test, part });
     },
     [navigate, setSelectedSeries, setSelectedTest, setSourceMode, markPartVisited]
   );
@@ -491,15 +551,20 @@ export function App() {
   const handleResumeSession = useCallback(() => {
     if (!lastSession) return;
     const match = /^ac-s(\d+)-t(\d+)$/.exec(lastSession.testId ?? '');
+    let s = selectedSeries;
+    let t = selectedTest;
     if (match && HAS_LIVE_DATA_BRANCHES) {
+      s = Number(match[1]);
+      t = Number(match[2]);
       setSourceMode('github');
-      setSelectedSeries(Number(match[1]));
-      setSelectedTest(Number(match[2]));
+      setSelectedSeries(s);
+      setSelectedTest(t);
     }
-    setLaunchPart(lastSession.part || 1);
-    setActivePlayerPart(lastSession.part || 1);
-    navigate(lastSession.skill, 'player');
-  }, [lastSession, navigate, setSelectedSeries, setSelectedTest, setSourceMode]);
+    const p = lastSession.part || 1;
+    setLaunchPart(p);
+    setActivePlayerPart(p);
+    navigate(lastSession.skill, 'player', { series: s, test: t, part: p });
+  }, [lastSession, navigate, selectedSeries, selectedTest, setSelectedSeries, setSelectedTest, setSourceMode]);
 
   const handleListeningVisit = useCallback(
     (p: number) => { if (useLiveGithub) markPartVisited(selectedSeries, selectedTest, 'listening', p); },

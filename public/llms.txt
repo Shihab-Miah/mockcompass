@@ -1,25 +1,56 @@
 # MockCompass (mockcompass.app)
 
-> MockCompass is a free, ad-free, distraction-free Academic IELTS practice platform built for students in Bangladesh, India, Pakistan, and worldwide. It covers all four modules — Listening, Reading, Writing, and Speaking — with Academic IELTS Books 1–21 (84 full practice tests), synced transcripts, official timers, automated Writing & Speaking band feedback, an IELTS band calculator, study notes, vocab flashcards, and optional Google cloud sync.
+> MockCompass is a free, ad-free Academic IELTS practice platform covering all 4 modules — Listening, Reading, Writing, and Speaking — with 84 full practice tests (Series 1–21), synced transcripts, split-pane Reading (desktop + mobile), Writing & Speaking band reviews, Band & CLB calculators, and optional Google cloud sync.
 
-## Key Features
-- **84 Full Academic IELTS Mock Tests (Books 1–21)**: Practice Listening (4 parts), Reading (3 passages), Writing (Task 1 & Task 2), and Speaking (Parts 1–3) in a calm, distraction-free computer-delivered IELTS interface.
-- **Synced Listening Transcripts**: Play audio alongside live highlighted transcripts, click any sentence to jump, pause/hide subtitles anytime, and review answers immediately.
-- **Split-Pane Reading Workspace**: Resizable passage and question panes with highlighting, double-click vocab saving, answer keys, and explanations.
-- **Writing Task 1 & Task 2 Workspace**: Official 20-minute and 40-minute timers, resizable chart viewer with zoom, anti-copy focus guard, and automated band evaluation across TA/TR, CC, LR, and GRA.
-- **Speaking Simulator (Parts 1–3)**: Live speech-to-text captions, universal Part 2 briefing audio with 1-minute silent preparation and 2:15 cue-card timer, Part 3 pacing (45–60s), per-part review, and full 3-part band estimate.
-- **Tools & Accessibility**: IELTS Band Score Calculator, Spaced-Repetition Vocab Notebook, Study Notes, Typing Speed Lab, monthly study streak calendar, Dark Mode, and official CD-IELTS high-contrast themes (Black on Yellow & Yellow on Black).
-- **Cloud Progress Sync**: Practice immediately as a guest or sign in with Google to save band scores, answers, essays, transcripts, streaks, notes, and vocab across phone and laptop.
+## Core Hubs & Tools
+- [Home & Interactive Practice App](https://mockcompass.app/)
+- [All 84 Academic IELTS Tests Directory](https://mockcompass.app/ielts-tests/): Searchable index of Series 1–21 (Tests 1–4 each) with passage titles, Writing prompts, and Speaking cue cards.
+- [Free Full Academic IELTS Mock Test](https://mockcompass.app/ielts-mock-test-free/)
+- [Computer-Delivered IELTS Practice Simulator](https://mockcompass.app/computer-delivered-ielts-practice/)
+- [IELTS Band Score Calculator](https://mockcompass.app/ielts-band-calculator/)
+- [IELTS to CLB Calculator (Canada PR)](https://mockcompass.app/ielts-to-clb-calculator/)
+- [Free 30-Day Academic IELTS Study Plan](https://mockcompass.app/ielts-30-day-study-plan/)
 
-## Core Pages
-- [Home & Full Mock Test App](https://mockcompass.app/): Interactive IELTS Academic practice hub.
-- [IELTS Listening Practice Guide](https://mockcompass.app/ielts-listening-practice/): Free Academic Listening tests with synced transcripts and answer keys.
-- [IELTS Reading Practice Guide](https://mockcompass.app/ielts-reading-practice/): Split-pane Academic Reading mock tests with True/False/Not Given, Headings, and explanations.
-- [IELTS Writing Practice & Band Review](https://mockcompass.app/ielts-writing-practice/): Task 1 & Task 2 practice with timers and 4-criterion band feedback.
-- [IELTS Speaking Mock Test Simulator](https://mockcompass.app/ielts-speaking-practice/): Parts 1, 2, and 3 simulator with cue-card prep timer and live transcript.
-- [IELTS Band Score Calculator](https://mockcompass.app/ielts-band-calculator/): Official Academic IELTS conversion and rounding chart (0.0–9.0).
-- [About MockCompass](https://mockcompass.app/about/): Mission, methodology, and independent practice disclaimer.
-- [Privacy Policy & Terms](https://mockcompass.app/privacy/): Zero-ads privacy policy, cookies, and Google OAuth data practices.
+## Skill Practice & Score Charts
+- [IELTS Listening Practice Tests](https://mockcompass.app/ielts-listening-practice/)
+- [IELTS Listening Band Score Chart (0–40)](https://mockcompass.app/ielts-listening-score-chart/)
+- [IELTS Reading Practice Tests](https://mockcompass.app/ielts-reading-practice/)
+- [IELTS Academic Reading Score Chart (0–40)](https://mockcompass.app/ielts-reading-score-chart/)
+- [IELTS Reading True / False / Not Given Guide](https://mockcompass.app/ielts-reading-true-false-not-given/)
+- [IELTS Reading Matching Headings Method](https://mockcompass.app/ielts-reading-matching-headings/)
+- [IELTS Writing Practice & Band Review](https://mockcompass.app/ielts-writing-practice/)
+- [IELTS Writing Task 1 Academic Guide](https://mockcompass.app/ielts-writing-task-1-academic-guide/)
+- [IELTS Writing Task 2 Essay Types](https://mockcompass.app/ielts-writing-task-2-essay-types/)
+- [IELTS Speaking Mock Test Simulator](https://mockcompass.app/ielts-speaking-practice/)
+- [84 IELTS Speaking Part 2 Cue Cards](https://mockcompass.app/ielts-speaking-part-2-cue-cards/)
+- [IELTS Speaking Band Descriptors](https://mockcompass.app/ielts-speaking-score-band-descriptors/)
 
-## Important Disclaimer
+## Series Directories
+- [Academic IELTS Series 1 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-1/)
+- [Academic IELTS Series 2 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-2/)
+- [Academic IELTS Series 3 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-3/)
+- [Academic IELTS Series 4 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-4/)
+- [Academic IELTS Series 5 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-5/)
+- [Academic IELTS Series 6 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-6/)
+- [Academic IELTS Series 7 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-7/)
+- [Academic IELTS Series 8 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-8/)
+- [Academic IELTS Series 9 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-9/)
+- [Academic IELTS Series 10 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-10/)
+- [Academic IELTS Series 11 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-11/)
+- [Academic IELTS Series 12 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-12/)
+- [Academic IELTS Series 13 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-13/)
+- [Academic IELTS Series 14 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-14/)
+- [Academic IELTS Series 15 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-15/)
+- [Academic IELTS Series 16 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-16/)
+- [Academic IELTS Series 17 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-17/)
+- [Academic IELTS Series 18 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-18/)
+- [Academic IELTS Series 19 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-19/)
+- [Academic IELTS Series 20 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-20/)
+- [Academic IELTS Series 21 (Tests 1–4)](https://mockcompass.app/ielts-tests/series-21/)
+
+## Trust & Legal
+- [About MockCompass](https://mockcompass.app/about/)
+- [Privacy Policy & Terms](https://mockcompass.app/privacy/)
+
+## Disclaimer
 MockCompass is an independent educational practice platform. It is not affiliated with, endorsed by, or approved by the British Council, IDP IELTS, or Cambridge University Press & Assessment.
