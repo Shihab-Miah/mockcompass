@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Home,
   Mic,
   RefreshCw,
   Star,
@@ -28,6 +29,7 @@ interface AiExaminerDrawerProps {
   onPracticeFollowUp?: (question: string) => void;
   onNextPart?: () => void;
   nextPartLabel?: string;
+  onGoHome?: () => void;
 }
 
 export function AiExaminerDrawer({
@@ -43,6 +45,7 @@ export function AiExaminerDrawer({
   onPracticeFollowUp,
   onNextPart,
   nextPartLabel,
+  onGoHome,
 }: AiExaminerDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -201,36 +204,54 @@ export function AiExaminerDrawer({
           )}
         </div>
 
-        {/* Sticky Next Part Footer inside Review Drawer */}
-        {!loading && onNextPart && (
+        {/* Sticky Next Part / Next Module / Home Footer inside Review Drawer */}
+        {!loading && (onNextPart || onGoHome) && (
           <div
-            className="flex shrink-0 items-center justify-between gap-2.5 border-t px-5 py-3"
+            className="flex shrink-0 flex-wrap items-center gap-2 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5"
             style={{
               backgroundColor: 'var(--mc-surface)',
               borderColor: 'var(--mc-border)',
             }}
           >
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-85"
-              style={{
-                borderColor: 'var(--mc-border)',
-                backgroundColor: 'var(--mc-bg)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={onNextPart}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
-              style={{ backgroundColor: isWriting ? 'var(--mc-writing)' : 'var(--mc-speaking)' }}
-            >
-              <span>{nextPartLabel ?? 'Go to Next Part'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            {onGoHome ? (
+              <button
+                type="button"
+                onClick={onGoHome}
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-85 sm:flex-none"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-bg)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <Home className="h-3.5 w-3.5" />
+                <span>Home</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onClose}
+                className="min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-85"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-bg)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                Close
+              </button>
+            )}
+            {onNextPart && (
+              <button
+                type="button"
+                onClick={onNextPart}
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+                style={{ backgroundColor: isWriting && !/speaking/i.test(nextPartLabel ?? '') ? 'var(--mc-writing)' : 'var(--mc-speaking)' }}
+              >
+                <span>{nextPartLabel ?? 'Go to Next Part'}</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            )}
           </div>
         )}
       </aside>

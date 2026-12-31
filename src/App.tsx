@@ -904,6 +904,11 @@ export function App() {
                     onClearHistory={() => handleClearTestAttempts('writing')}
                     onSessionUpdate={handleWritingUpdate}
                     onPartVisit={handleWritingVisit}
+                    onGoToSpeaking={() => {
+                      setLaunchPart(1);
+                      navigate('speaking', 'player');
+                    }}
+                    onGoHome={() => navigate('home')}
                   />
                 )
             : (
@@ -918,6 +923,11 @@ export function App() {
                   onRecordAttempt={handleRecordAttempt}
                   onClearHistory={() => handleClearTestAttempts('writing')}
                   onSessionUpdate={handleWritingUpdate}
+                  onGoToSpeaking={() => {
+                    setLaunchPart(1);
+                    navigate('speaking', 'player');
+                  }}
+                  onGoHome={() => navigate('home')}
                 />
               ))}
 

@@ -46,6 +46,8 @@ interface WritingWorkspaceProps {
   onClearHistory?: () => void;
   onSessionUpdate?: (task: number, words: number, minWords: number) => void;
   onPartVisit?: (part: number) => void;
+  onGoToSpeaking?: () => void;
+  onGoHome?: () => void;
 }
 
 const TASK_DEFAULT_SECONDS: Record<1 | 2, number> = {
@@ -68,6 +70,8 @@ export function WritingWorkspace({
   onClearHistory,
   onSessionUpdate,
   onPartVisit,
+  onGoToSpeaking,
+  onGoHome,
 }: WritingWorkspaceProps) {
   const [activeTaskNum, setActiveTaskNum] = useState<1 | 2>(initialTask ?? 1);
   const [draft1, setDraft1] = usePersistentState<string>(`mc:v2:${testId}:w1-draft`, '');
@@ -92,11 +96,14 @@ export function WritingWorkspace({
   const setSecondsLeft = activeTaskNum === 1 ? setSeconds1 : setSeconds2;
   const defaultSecondsForActive = TASK_DEFAULT_SECONDS[activeTaskNum];
 
-  // Review drawer state (tracked per task; no model names shown)
+  // Review drawer state (results persisted per test + synced to cloud D1 so users never lose reviews or re-spend quota)
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [aiLoadingTask, setAiLoadingTask] = useState<1 | 2 | null>(null);
   const [aiErrors, setAiErrors] = useState<Partial<Record<1 | 2, { code: string; message: string }>>>({});
-  const [aiResults, setAiResults] = useState<Partial<Record<1 | 2, WritingEvaluationResult>>>({});
+  const [aiResults, setAiResults] = usePersistentState<Partial<Record<1 | 2, WritingEvaluationResult>>>(
+    `mc:v2:${testId}:w-results`,
+    {}
+  );
 
   const chartSvgRef = useRef<SVGSVGElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -107,7 +114,6 @@ export function WritingWorkspace({
 
   useEffect(() => {
     setActiveTaskNum(initialTask ?? 1);
-    setAiResults({});
     setAiErrors({});
     setAiLoadingTask(null);
     setDrawerOpen(false);
@@ -1124,9 +1130,24 @@ export function WritingWorkspace({
                 setConfirmEraseAll(false);
                 setActiveTaskNum(2);
               }
+            : onGoToSpeaking
+              ? () => {
+                  setDrawerOpen(false);
+                  onGoToSpeaking();
+                }
+              : undefined
+        }
+        nextPartLabel={
+          activeTaskNum === 1 && nextTask ? 'Go to Task 2' : 'Go to Speaking'
+        }
+        onGoHome={
+          activeTaskNum === 2 && onGoHome
+            ? () => {
+                setDrawerOpen(false);
+                onGoHome();
+              }
             : undefined
         }
-        nextPartLabel="Go to Task 2"
       />
     </div>
   );

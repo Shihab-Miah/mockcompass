@@ -48,6 +48,7 @@ export function clearWritingCacheKeys(testId: string): void {
     `mc:v2:${testId}:w1-submitted`,
     `mc:v2:${testId}:w2-submitted`,
     `mc:v2:${testId}:w-submitted`,
+    `mc:v2:${testId}:w-results`,
     `mc:v2:${testId}:w-timer`,
   ]);
 }
