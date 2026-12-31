@@ -1595,7 +1595,8 @@ async function trySendWelcomeEmailResend(db, env, user) {
   if (!apiKey) {
     return { sent: false, reason: "resend_not_configured" };
   }
-  const fromAddr = env.RESEND_FROM_EMAIL?.trim() || "MockCompass <onboarding@resend.dev>";
+  const fromAddr = env.RESEND_FROM_EMAIL?.trim() || "Shihab from MockCompass <hello@mockcompass.app>";
+  const replyTo = env.RESEND_REPLY_TO?.trim() || "hello@mockcompass.app";
   const day = utcDayKey();
   const quotaRow = await db.prepare("SELECT count FROM email_quota WHERE provider = ?1 AND day_utc = ?2").bind("resend", day).first();
   if ((quotaRow?.count ?? 0) >= RESEND_DAILY_LIMIT) {
@@ -1616,9 +1617,14 @@ async function trySendWelcomeEmailResend(db, env, user) {
       body: JSON.stringify({
         from: fromAddr,
         to: [user.email],
+        reply_to: replyTo,
         subject: `Welcome to MockCompass, ${firstNameFrom(user.name, user.email)}`,
         html: buildWelcomeEmailHtml(user.name, user.email),
-        text: buildWelcomeEmailText(user.name, user.email)
+        text: buildWelcomeEmailText(user.name, user.email),
+        headers: {
+          "List-Unsubscribe": `<mailto:${replyTo}?subject=unsubscribe>`,
+          "X-Entity-Ref-ID": `mc-welcome-${user.id}`
+        }
       })
     });
     if (!res.ok) {

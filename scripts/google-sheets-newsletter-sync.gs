@@ -25,7 +25,8 @@
 var SHEET_ID = '1VUGtHuoJzX5iQnwiZttsZDz1kmfcjwyaUHhI2uowg-g';
 var API_BASE = 'https://mockcompass.app';
 var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-victory.png';
-var GMAIL_DAILY_WELCOME_LIMIT = 100; // Option A fallback cap (after Option B Resend's 100/day = 200/day total)
+var GMAIL_DAILY_WELCOME_LIMIT = 100; // Option A cap (used only if ENABLE_GMAIL_WELCOME_FALLBACK = true)
+var ENABLE_GMAIL_WELCOME_FALLBACK = false; // OFF by default: unauthenticated personal Gmail triggers Spam. Primary sender = Resend (hello@mockcompass.app).
 
 // Brand Palette (MockCompass Executive Theme)
 var MC_COLORS = {
@@ -210,8 +211,9 @@ function syncMockCompassEmails() {
       var alreadyWelcomedByResend = Boolean(u.welcomeSentAt);
       var alreadyWelcomed = alreadyWelcomedByResend || prev.campaignSent || Boolean(sentSet[key]);
 
-      // Option A fallback: send via Gmail MailApp if Resend didn't send yet & daily quota remains
-      if (!alreadyWelcomed && remainingGmail > 0 && email.indexOf('@') > 0) {
+      // Option A fallback: disabled by default because personal @gmail.com relay triggers Spam filters.
+      // Enable only after reading warning above. Primary authenticated sender runs in Cloudflare Worker (hello@mockcompass.app).
+      if (ENABLE_GMAIL_WELCOME_FALLBACK && !alreadyWelcomed && remainingGmail > 0 && email.indexOf('@') > 0) {
         try {
           sendWelcomeEmailGmail_(email, u.name || '');
           alreadyWelcomed = true;
@@ -276,7 +278,11 @@ function syncMockCompassEmails() {
     if (settings) {
       settings.getRange('F2').setValue(nowIso);
       settings.getRange('F3').setValue(users.length);
-      settings.getRange('F4').setValue('LIVE · HTTP 200 · Gmail ' + sentToday + '/' + GMAIL_DAILY_WELCOME_LIMIT);
+      settings.getRange('F4').setValue(
+        ENABLE_GMAIL_WELCOME_FALLBACK
+          ? 'LIVE · HTTP 200 · Gmail ' + sentToday + '/' + GMAIL_DAILY_WELCOME_LIMIT
+          : 'LIVE · HTTP 200 · Sync only (Resend primary)'
+      );
     }
   } finally {
     lock.releaseLock();

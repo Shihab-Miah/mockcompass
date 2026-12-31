@@ -127,7 +127,8 @@ export async function trySendWelcomeEmailResend(
   if (!apiKey) {
     return { sent: false, reason: 'resend_not_configured' };
   }
-  const fromAddr = env.RESEND_FROM_EMAIL?.trim() || 'MockCompass <onboarding@resend.dev>';
+  const fromAddr = env.RESEND_FROM_EMAIL?.trim() || 'Shihab from MockCompass <hello@mockcompass.app>';
+  const replyTo = env.RESEND_REPLY_TO?.trim() || 'hello@mockcompass.app';
   const day = utcDayKey();
 
   // Check Resend daily quota (cap = 100/day)
@@ -159,9 +160,14 @@ export async function trySendWelcomeEmailResend(
       body: JSON.stringify({
         from: fromAddr,
         to: [user.email],
+        reply_to: replyTo,
         subject: `Welcome to MockCompass, ${firstNameFrom(user.name, user.email)}`,
         html: buildWelcomeEmailHtml(user.name, user.email),
         text: buildWelcomeEmailText(user.name, user.email),
+        headers: {
+          'List-Unsubscribe': `<mailto:${replyTo}?subject=unsubscribe>`,
+          'X-Entity-Ref-ID': `mc-welcome-${user.id}`,
+        },
       }),
     });
 

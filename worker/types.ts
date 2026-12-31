@@ -31,6 +31,7 @@ export interface WorkerEnv {
   ADMIN_EXPORT_TOKEN?: string;
   RESEND_API_KEY?: string;
   RESEND_FROM_EMAIL?: string;
+  RESEND_REPLY_TO?: string;
 }
 
 export interface AuthUser {
