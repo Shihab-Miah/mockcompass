@@ -72,10 +72,13 @@ export function WritingWorkspace({
   const [activeTaskNum, setActiveTaskNum] = useState<1 | 2>(initialTask ?? 1);
   const [draft1, setDraft1] = usePersistentState<string>(`mc:v2:${testId}:w1-draft`, '');
   const [draft2, setDraft2] = usePersistentState<string>(`mc:v2:${testId}:w2-draft`, '');
-  const [submitted, setSubmitted] = usePersistentState<boolean>(`mc:v2:${testId}:w-submitted`, false);
+  const [submitted1, setSubmitted1] = usePersistentState<boolean>(`mc:v2:${testId}:w1-submitted`, false);
+  const [submitted2, setSubmitted2] = usePersistentState<boolean>(`mc:v2:${testId}:w2-submitted`, false);
   const [seconds1, setSeconds1] = usePersistentState<number>(`mc:v2:${testId}:w1-timer`, TASK_DEFAULT_SECONDS[1]);
   const [seconds2, setSeconds2] = usePersistentState<number>(`mc:v2:${testId}:w2-timer`, TASK_DEFAULT_SECONDS[2]);
-  const [running, setRunning] = useState(!submitted);
+  const currentSubmitted = activeTaskNum === 1 ? submitted1 : submitted2;
+  const setCurrentSubmitted = activeTaskNum === 1 ? setSubmitted1 : setSubmitted2;
+  const [running, setRunning] = useState(!currentSubmitted);
   const [spellCheck, setSpellCheck] = useState(false); // Starts OFF (CD-IELTS style); user can toggle ON anytime
   const [showSample, setShowSample] = useState(false);
   const [chartZoomOpen, setChartZoomOpen] = useState(false);
@@ -115,39 +118,38 @@ export function WritingWorkspace({
     autoTriggeredRef.current = false;
   }, [testId, initialTask]);
 
-  useEffect(() => {
-    if (!submitted) {
-      setEditPromptOpen(false);
-      setConfirmEraseAll(false);
-    }
-  }, [submitted, activeTaskNum]);
-
-  // Auto-start timer immediately whenever entering Writing (Task 1 or Task 2) if not yet submitted
-  useEffect(() => {
-    if (!submitted && secondsLeft > 0) {
-      setRunning(true);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [testId, submitted]);
-
-  useEffect(() => {
-    onPartVisit?.(activeTaskNum);
-  }, [activeTaskNum, onPartVisit]);
-
   const task = tasks.find((t) => t.task === activeTaskNum) ?? tasks[0];
   const nextTask = tasks.find((t) => t.task === 2);
   const currentText = activeTaskNum === 1 ? draft1 : draft2;
   const setCurrentText = activeTaskNum === 1 ? setDraft1 : setDraft2;
-  const words = countWords(currentText);
-  const paragraphs = currentText.trim() ? currentText.trim().split(/\n\s*\n/).filter(Boolean).length : 0;
-  const meetsMin = words >= task.minWords;
-  const isExamLocked = mode === 'exam' && !submitted;
-  const elapsedSec = Math.max(0, defaultSecondsForActive - secondsLeft);
-  const timerState = secondsLeft < 120 && !submitted ? 'crimson' : secondsLeft < 300 && !submitted ? 'amber' : 'calm';
-
   const aiResult = aiResults[activeTaskNum] ?? null;
   const aiError = aiErrors[activeTaskNum] ?? null;
   const aiLoading = aiLoadingTask === activeTaskNum;
+  // Lock & "View Review" state must NEVER leak onto an empty, unsubmitted task.
+  const isTaskLocked = currentSubmitted && (Boolean(currentText.trim()) || Boolean(aiResult));
+  const words = countWords(currentText);
+  const paragraphs = currentText.trim() ? currentText.trim().split(/\n\s*\n/).filter(Boolean).length : 0;
+  const meetsMin = words >= task.minWords;
+  const isExamLocked = mode === 'exam' && !isTaskLocked;
+  const elapsedSec = Math.max(0, defaultSecondsForActive - secondsLeft);
+  const timerState = secondsLeft < 120 && !isTaskLocked ? 'crimson' : secondsLeft < 300 && !isTaskLocked ? 'amber' : 'calm';
+
+  useEffect(() => {
+    setEditPromptOpen(false);
+    setConfirmEraseAll(false);
+  }, [activeTaskNum, isTaskLocked]);
+
+  // Auto-start timer immediately whenever entering an unsubmitted Writing task (Task 1 or Task 2)
+  useEffect(() => {
+    if (!isTaskLocked && secondsLeft > 0) {
+      setRunning(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [testId, activeTaskNum, isTaskLocked]);
+
+  useEffect(() => {
+    onPartVisit?.(activeTaskNum);
+  }, [activeTaskNum, onPartVisit]);
 
   useEffect(() => {
     if (isExamLocked) setShowSample(false);
@@ -248,7 +250,7 @@ export function WritingWorkspace({
 
   // Timer tick -> automatically submits & sends active task for review at 0:00
   useEffect(() => {
-    if (!running || submitted) return;
+    if (!running || isTaskLocked) return;
     const id = window.setInterval(() => {
       setSecondsLeft((s) => {
         if (s > 1) return s - 1;
@@ -256,24 +258,19 @@ export function WritingWorkspace({
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [running, submitted, setSecondsLeft]);
+  }, [running, isTaskLocked, setSecondsLeft]);
 
   useEffect(() => {
-    if (secondsLeft === 0 && !submitted && !autoTriggeredRef.current) {
+    if (secondsLeft === 0 && !currentSubmitted && !autoTriggeredRef.current) {
       autoTriggeredRef.current = true;
       setRunning(false);
-      setSubmitted(true);
+      setCurrentSubmitted(true);
       setShowSample(true);
       playSoftCue('timer-end', soundEnabled);
-      // Automatically send the response for review when timer finishes!
-      const targetNum: 1 | 2 = countWords(activeTaskNum === 1 ? draft1 : draft2) >= 10
-        ? activeTaskNum
-        : countWords(draft1) >= 10
-          ? 1
-          : activeTaskNum;
-      void runAiEvaluation(targetNum, { openDrawer: false });
+      // Automatically send the active task response for review when timer finishes
+      void runAiEvaluation(activeTaskNum, { openDrawer: false });
     }
-  }, [secondsLeft, submitted, soundEnabled, activeTaskNum, draft1, draft2, setSubmitted, runAiEvaluation]);
+  }, [secondsLeft, currentSubmitted, soundEnabled, activeTaskNum, setCurrentSubmitted, runAiEvaluation]);
 
   useEffect(() => {
     onSessionUpdate?.(activeTaskNum, words, task.minWords);
@@ -312,7 +309,7 @@ export function WritingWorkspace({
   }
 
   function handleSubmitAndRequestReview(openDrawerNow = false) {
-    setSubmitted(true);
+    setCurrentSubmitted(true);
     setRunning(false);
     setShowSample(true);
     playSoftCue('submit', soundEnabled);
@@ -327,7 +324,7 @@ export function WritingWorkspace({
   }
 
   function handleUnlockForEdit() {
-    setSubmitted(false);
+    setCurrentSubmitted(false);
     setEditPromptOpen(false);
     setConfirmEraseAll(false);
     setRunning(false);
@@ -337,8 +334,13 @@ export function WritingWorkspace({
   }
 
   function clearCurrentTask() {
-    if (activeTaskNum === 1) setDraft1('');
-    else setDraft2('');
+    if (activeTaskNum === 1) {
+      setDraft1('');
+      setSubmitted1(false);
+    } else {
+      setDraft2('');
+      setSubmitted2(false);
+    }
     setAiResults((prev) => {
       const next = { ...prev };
       delete next[activeTaskNum];
@@ -351,13 +353,13 @@ export function WritingWorkspace({
     });
     setAiLoadingTask((curr) => (curr === activeTaskNum ? null : curr));
     setDrawerOpen(false);
-    setSubmitted(false);
   }
 
   function clearAllWriting(removeHistory = false) {
     setDraft1('');
     setDraft2('');
-    setSubmitted(false);
+    setSubmitted1(false);
+    setSubmitted2(false);
     setRunning(true);
     setSeconds1(TASK_DEFAULT_SECONDS[1]);
     setSeconds2(TASK_DEFAULT_SECONDS[2]);
@@ -467,7 +469,7 @@ export function WritingWorkspace({
             onClick={() => {
               autoTriggeredRef.current = false;
               setSecondsLeft(defaultSecondsForActive);
-              setSubmitted(false);
+              setCurrentSubmitted(false);
               setRunning(true);
             }}
             aria-label="Reset writing timer"
@@ -485,7 +487,8 @@ export function WritingWorkspace({
             hasAllData={
               Boolean(draft1.trim()) ||
               Boolean(draft2.trim()) ||
-              submitted ||
+              submitted1 ||
+              submitted2 ||
               Object.keys(aiResults).length > 0 ||
               seconds1 < TASK_DEFAULT_SECONDS[1] ||
               seconds2 < TASK_DEFAULT_SECONDS[2]
@@ -724,7 +727,7 @@ export function WritingWorkspace({
                 </p>
               </div>
             </div>
-            {submitted && (
+            {isTaskLocked && (
               <button
                 type="button"
                 onClick={() => {
@@ -748,25 +751,25 @@ export function WritingWorkspace({
             <textarea
               ref={textareaRef}
               aria-label={`Essay editor for ${task.label}`}
-              readOnly={submitted}
+              readOnly={isTaskLocked}
               spellCheck={spellCheck}
               autoCorrect={spellCheck ? 'on' : 'off'}
               autoCapitalize="sentences"
               autoComplete={spellCheck ? 'on' : 'off'}
               value={currentText}
               onChange={(e) => {
-                if (!submitted) setCurrentText(e.target.value);
+                if (!isTaskLocked) setCurrentText(e.target.value);
               }}
               onClick={() => {
-                if (submitted) {
+                if (isTaskLocked) {
                   setEditPromptOpen(true);
                 }
               }}
               onDoubleClick={() => {
-                if (submitted) handleUnlockForEdit();
+                if (isTaskLocked) handleUnlockForEdit();
               }}
               onTouchEnd={() => {
-                if (!submitted) return;
+                if (!isTaskLocked) return;
                 const now = Date.now();
                 if (now - lastTapRef.current < 380) {
                   lastTapRef.current = 0;
@@ -777,7 +780,7 @@ export function WritingWorkspace({
                 }
               }}
               onKeyDown={(e) => {
-                if (!submitted) return;
+                if (!isTaskLocked) return;
                 if (e.key === 'Escape') {
                   setEditPromptOpen(false);
                   setConfirmEraseAll(false);
@@ -797,16 +800,16 @@ export function WritingWorkspace({
               }}
               placeholder="Begin writing your response here…"
               className={`min-h-[380px] w-full flex-1 resize-y rounded-xl border p-4 text-sm leading-relaxed transition ${
-                submitted ? 'cursor-pointer opacity-95' : ''
+                isTaskLocked ? 'cursor-pointer opacity-95' : ''
               }`}
               style={{
-                borderColor: submitted && editPromptOpen ? 'var(--mc-brand)' : 'var(--mc-border)',
+                borderColor: isTaskLocked && editPromptOpen ? 'var(--mc-brand)' : 'var(--mc-border)',
                 backgroundColor: 'var(--mc-bg)',
                 color: 'var(--mc-text)',
               }}
             />
 
-            {submitted && editPromptOpen && (
+            {isTaskLocked && editPromptOpen && (
               <div
                 role="dialog"
                 aria-label="Unlock essay to edit or erase"
@@ -964,7 +967,7 @@ export function WritingWorkspace({
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {submitted ? (
+            {isTaskLocked ? (
               <>
                 <button
                   type="button"
@@ -1113,6 +1116,17 @@ export function WritingWorkspace({
         onClose={() => setDrawerOpen(false)}
         onRetry={() => void runAiEvaluation(activeTaskNum, { openDrawer: true })}
         onStarVocab={onStarVocab}
+        onNextPart={
+          activeTaskNum === 1 && nextTask
+            ? () => {
+                setDrawerOpen(false);
+                setEditPromptOpen(false);
+                setConfirmEraseAll(false);
+                setActiveTaskNum(2);
+              }
+            : undefined
+        }
+        nextPartLabel="Go to Task 2"
       />
     </div>
   );

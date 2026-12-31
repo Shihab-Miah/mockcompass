@@ -7,9 +7,11 @@ import {
   ClipboardCheck,
   Clock,
   Flag,
+  GripHorizontal,
   GripVertical,
   Highlighter,
   KeyRound,
+  Rows2,
   Trash2,
   X,
 } from 'lucide-react';
@@ -77,10 +79,12 @@ export function ReadingPlayer({
   const [secondsLeft, setSecondsLeft] = usePersistentState<number>(`mc:v2:${testId}:r-timer`, 60 * 60);
 
   const [splitPct, setSplitPct] = useState(50);
+  const [mobileSplitPct, setMobileSplitPct] = usePersistentState<number>('mockcompass:v2:reading-mobile-split-pct', 46);
   const [isDragging, setIsDragging] = useState(false);
+  const [isMobileDragging, setIsMobileDragging] = useState(false);
   const [highlightEnabled, setHighlightEnabled] = useState(true);
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
-  const [mobileTab, setMobileTab] = useState<'passage' | 'questions'>('passage');
+  const [mobileTab, setMobileTab] = useState<'passage' | 'split' | 'questions'>('split');
   const [reviewOpen, setReviewOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<'review' | 'answer-keys'>('review');
   const [highlightedEvidenceGid, setHighlightedEvidenceGid] = useState<string | null>(null);
@@ -100,6 +104,7 @@ export function ReadingPlayer({
   const passageRef = useRef<HTMLElement>(null);
   const questionsRef = useRef<HTMLElement>(null);
   const draggingRef = useRef(false);
+  const mobileDraggingRef = useRef(false);
   const singleClickTimerRef = useRef<number | null>(null);
   const touchSelTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -222,16 +227,33 @@ export function ReadingPlayer({
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
   function onDrag(e: React.PointerEvent) {
-    if (!draggingRef.current || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    setSplitPct(Math.max(22, Math.min(78, pct)));
+    if (draggingRef.current && containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setSplitPct(Math.max(22, Math.min(78, pct)));
+    } else if (mobileDraggingRef.current && containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      const pct = ((e.clientY - rect.top) / rect.height) * 100;
+      setMobileSplitPct(Math.max(22, Math.min(76, pct)));
+    }
   }
   function stopDrag() {
-    if (!draggingRef.current) return;
-    draggingRef.current = false;
-    setIsDragging(false);
+    if (draggingRef.current) {
+      draggingRef.current = false;
+      setIsDragging(false);
+    }
+    if (mobileDraggingRef.current) {
+      mobileDraggingRef.current = false;
+      setIsMobileDragging(false);
+    }
+  }
+  function startMobileDrag(e: React.PointerEvent) {
+    e.preventDefault();
+    mobileDraggingRef.current = true;
+    setIsMobileDragging(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
 
   /** Mouse & touch text-selection capture scoped strictly to the passage container. */
@@ -351,7 +373,7 @@ export function ReadingPlayer({
     if (targetObj?.questions[0]) setActiveQ(targetObj.questions[0].number);
     setHighlightedEvidenceGid(null);
     setSelectionBar(null);
-    setMobileTab('passage');
+    if (mobileTab === 'questions') setMobileTab('passage');
     if (passageRef.current) passageRef.current.scrollTop = 0;
     if (questionsRef.current) questionsRef.current.scrollTop = 0;
   }
@@ -360,7 +382,7 @@ export function ReadingPlayer({
     setActivePartNum(partNum);
     setActiveQ(qNum);
     setHighlightedEvidenceGid(gid ?? null);
-    setMobileTab('passage');
+    if (mobileTab !== 'split') setMobileTab('passage');
     window.setTimeout(() => {
       if (gid && passageRef.current) {
         passageRef.current
@@ -373,7 +395,7 @@ export function ReadingPlayer({
   function handlePaletteSelect(partNum: number, qNum: number) {
     setActivePartNum(partNum);
     setActiveQ(qNum);
-    setMobileTab('questions');
+    if (mobileTab !== 'split') setMobileTab('questions');
     window.setTimeout(() => {
       document.getElementById(`mc-q-${qNum}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 60);
@@ -479,7 +501,9 @@ export function ReadingPlayer({
 
   return (
     <div
-      className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${isDragging ? 'select-none' : ''}`}
+      className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${
+        mobileTab === 'split' ? 'h-[calc(100dvh-3.5rem-4rem)] overflow-hidden' : ''
+      } ${isDragging || isMobileDragging ? 'select-none' : ''}`}
     >
       {/* Ultra-clean Reading Toolbar */}
       <div
@@ -612,29 +636,43 @@ export function ReadingPlayer({
         </div>
       )}
 
-      {/* Mobile Passage / Questions Toggle */}
-      <div className="flex shrink-0 gap-2 border-b px-3 py-2 md:hidden" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
+      {/* Mobile Passage / Split / Questions Toggle */}
+      <div
+        className="flex shrink-0 gap-1.5 border-b px-3 py-2 md:hidden"
+        style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
+        role="tablist"
+        aria-label="Mobile reading layout"
+      >
         {[
           { id: 'passage' as const, label: `Passage ${part.partNumber}` },
+          { id: 'split' as const, label: 'Split View', icon: true },
           { id: 'questions' as const, label: `Questions (${part.rangeLabel})` },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setMobileTab(t.id)}
-            className="flex-1 rounded-lg border py-1.5 text-xs font-bold"
-            style={{
-              borderColor: mobileTab === t.id ? 'var(--mc-reading)' : 'var(--mc-border)',
-              backgroundColor: mobileTab === t.id ? 'var(--mc-reading-soft)' : 'transparent',
-              color: mobileTab === t.id ? 'var(--mc-reading)' : 'var(--mc-muted)',
-            }}
-          >
-            {t.label}
-          </button>
-        ))}
+        ].map((t) => {
+          const active = mobileTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setMobileTab(t.id)}
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
+                t.id === 'split' ? 'shrink-0 px-2.5' : 'flex-1 truncate'
+              }`}
+              style={{
+                borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
+                backgroundColor: active ? 'var(--mc-reading-soft)' : 'transparent',
+                color: active ? 'var(--mc-reading)' : 'var(--mc-muted)',
+              }}
+            >
+              {t.icon && <Rows2 className="h-3.5 w-3.5 shrink-0" />}
+              <span className="truncate">{t.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Resizable Split Pane */}
+      {/* Resizable Split Pane (desktop: side-by-side, mobile split: top-and-bottom) */}
       <div
         ref={containerRef}
         className="relative flex min-h-0 flex-1 flex-col md:flex-row"
@@ -656,6 +694,19 @@ export function ReadingPlayer({
             {Math.round(splitPct)}% Reading · {Math.round(100 - splitPct)}% Questions
           </div>
         )}
+        {isMobileDragging && !isMdUp && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-[11px] font-extrabold shadow-lg"
+            style={{
+              backgroundColor: 'var(--mc-surface)',
+              borderColor: 'var(--mc-reading)',
+              color: 'var(--mc-reading)',
+            }}
+          >
+            {Math.round(mobileSplitPct)}% Passage · {Math.round(100 - mobileSplitPct)}% Questions
+          </div>
+        )}
 
         {/* Passage Pane */}
         <article
@@ -665,8 +716,18 @@ export function ReadingPlayer({
             if (touchSelTimerRef.current) window.clearTimeout(touchSelTimerRef.current);
             touchSelTimerRef.current = window.setTimeout(handleSelectionEnd, 120);
           }}
-          className={`${mobileTab === 'passage' ? 'block' : 'hidden'} min-h-0 min-w-0 overflow-y-auto px-5 py-6 sm:px-8 md:block md:h-full md:pb-20`}
-          style={isMdUp ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 } : undefined}
+          className={`${
+            mobileTab === 'passage' || mobileTab === 'split' ? 'block' : 'hidden'
+          } min-h-0 min-w-0 overflow-y-auto px-4 py-4 sm:px-8 md:block md:h-full md:py-6 md:pb-20 ${
+            mobileTab === 'split' ? 'shrink-0' : ''
+          }`}
+          style={
+            isMdUp
+              ? { flexBasis: `${splitPct}%`, flexGrow: 0, flexShrink: 0 }
+              : mobileTab === 'split'
+                ? { flexBasis: `${mobileSplitPct}%`, flexGrow: 0, flexShrink: 0 }
+                : undefined
+          }
         >
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
             {part.label} · {part.rangeLabel} · Tap to highlight blue · Double-click word to add to Vocab
@@ -876,11 +937,52 @@ export function ReadingPlayer({
           </span>
         </div>
 
+        {/* Mobile-Only Horizontal Resizable Drag Bar (shown only in Split View) */}
+        {mobileTab === 'split' && (
+          <div
+            role="separator"
+            aria-orientation="horizontal"
+            aria-label="Drag up or down to resize passage and questions height"
+            aria-valuenow={Math.round(mobileSplitPct)}
+            aria-valuemin={22}
+            aria-valuemax={76}
+            tabIndex={0}
+            data-dragging={isMobileDragging ? 'true' : 'false'}
+            onPointerDown={startMobileDrag}
+            onDoubleClick={() => setMobileSplitPct(46)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowUp') setMobileSplitPct((p) => Math.max(22, p - 4));
+              if (e.key === 'ArrowDown') setMobileSplitPct((p) => Math.min(76, p + 4));
+              if (e.key === 'Home') setMobileSplitPct(46);
+            }}
+            className="relative z-20 flex h-6 w-full shrink-0 cursor-row-resize touch-none items-center justify-center border-y md:hidden"
+            style={{
+              backgroundColor: isMobileDragging ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
+              borderColor: isMobileDragging ? 'var(--mc-reading)' : 'var(--mc-border)',
+            }}
+          >
+            <span
+              className="flex h-4 w-16 items-center justify-center rounded-full border shadow-sm"
+              style={{
+                backgroundColor: 'var(--mc-bg)',
+                borderColor: isMobileDragging ? 'var(--mc-reading)' : 'var(--mc-border)',
+                color: isMobileDragging ? 'var(--mc-reading)' : 'var(--mc-muted)',
+              }}
+            >
+              <GripHorizontal className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        )}
+
         {/* Questions Pane */}
         <section
           ref={questionsRef}
           aria-label="Reading questions"
-          className={`${mobileTab === 'questions' ? 'block' : 'hidden'} min-h-0 min-w-0 flex-1 overflow-y-auto border-t px-4 py-5 sm:px-6 md:block md:h-full md:border-t-0 md:pb-20`}
+          className={`${
+            mobileTab === 'questions' || mobileTab === 'split' ? 'block' : 'hidden'
+          } min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 md:block md:h-full md:border-t-0 md:py-5 md:pb-20 ${
+            mobileTab === 'split' ? '' : 'border-t'
+          }`}
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
           <div className="space-y-4">

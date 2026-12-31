@@ -26,6 +26,8 @@ interface AiExaminerDrawerProps {
   onRetry: () => void;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onPracticeFollowUp?: (question: string) => void;
+  onNextPart?: () => void;
+  nextPartLabel?: string;
 }
 
 export function AiExaminerDrawer({
@@ -39,6 +41,8 @@ export function AiExaminerDrawer({
   onRetry,
   onStarVocab,
   onPracticeFollowUp,
+  onNextPart,
+  nextPartLabel,
 }: AiExaminerDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -196,6 +200,39 @@ export function AiExaminerDrawer({
             />
           )}
         </div>
+
+        {/* Sticky Next Part Footer inside Review Drawer */}
+        {!loading && onNextPart && (
+          <div
+            className="flex shrink-0 items-center justify-between gap-2.5 border-t px-5 py-3"
+            style={{
+              backgroundColor: 'var(--mc-surface)',
+              borderColor: 'var(--mc-border)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-xl border px-3.5 py-2 text-xs font-bold transition hover:opacity-85"
+              style={{
+                borderColor: 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-text)',
+              }}
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              onClick={onNextPart}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
+              style={{ backgroundColor: isWriting ? 'var(--mc-writing)' : 'var(--mc-speaking)' }}
+            >
+              <span>{nextPartLabel ?? 'Go to Next Part'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
       </aside>
     </div>
   );
