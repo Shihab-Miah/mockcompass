@@ -1526,46 +1526,58 @@ function buildWelcomeEmailHtml(name, email) {
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Welcome to MockCompass</title>
 </head>
-<body style="margin:0;padding:0;background-color:#FFF9F3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1E293B;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFF9F3;padding:28px 14px;">
+<body style="margin:0;padding:0;background-color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F8FAFC;padding:28px 14px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E7E0D6;">
-          <!-- Clean Light Header with Official Mascot -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;">
           <tr>
-            <td align="center" style="padding:30px 24px 8px;background-color:#FFFFFF;">
-              <img src="${WELCOME_MASCOT_URL}" width="128" height="128" alt="MockCompass Bunny" style="display:block;width:128px;height:128px;border:0;outline:none;text-decoration:none;" />
-              <p style="margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:0.6px;color:#0D9488;">MockCompass</p>
-              <h1 style="margin:0;font-size:23px;line-height:1.3;font-weight:800;color:#0F172A;">Hi ${first}, glad you're here!</h1>
-            </td>
-          </tr>
-
-          <!-- Friendly Personal Note -->
-          <tr>
-            <td style="padding:12px 28px 24px;background-color:#FFFFFF;">
-              <p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#334155;">
-                Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically whenever you switch devices.
-              </p>
-              <p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#334155;">
-                Whenever you're ready, jump into a Reading passage (with mobile Split View), draft a Writing task, or try a timed Speaking session.
-              </p>
-
-              <!-- Single Clean CTA -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:6px 0 22px;">
+            <td style="padding:28px 26px;">
+              <!-- Minimal Brand Lockup -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;">
                 <tr>
-                  <td align="center">
-                    <a href="https://mockcompass.app/" style="display:inline-block;background-color:#0D9488;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 26px;border-radius:12px;">
-                      Open MockCompass
+                  <td valign="middle" style="padding-right:10px;">
+                    <img src="${WELCOME_MASCOT_URL}" width="44" height="44" alt="MockCompass" style="display:block;width:44px;height:44px;border-radius:10px;background-color:#F0F9FF;padding:2px;border:0;" />
+                  </td>
+                  <td valign="middle">
+                    <div style="font-size:15px;font-weight:800;color:#0F172A;letter-spacing:-0.2px;line-height:1.2;">MockCompass</div>
+                    <div style="font-size:11px;color:#64748B;line-height:1.3;">Academic IELTS Practice</div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Founder Note Body -->
+              <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;letter-spacing:-0.4px;font-weight:800;color:#0F172A;">Hi ${first}, welcome to MockCompass.</h1>
+              <p style="margin:0 0 12px;font-size:14.5px;line-height:1.68;color:#334155;">
+                I noticed you just signed in &mdash; glad to have you here. I built MockCompass so students have a calm, distraction-free place to practice Academic IELTS and actually keep track of every attempt.
+              </p>
+              <p style="margin:0 0 18px;font-size:14.5px;line-height:1.68;color:#334155;">
+                Everything you save &mdash; answers, writing reviews, vocabulary, and notes &mdash; now syncs automatically across your phone and laptop.
+              </p>
+
+              <!-- Sleek Minimal CTA -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 22px;">
+                <tr>
+                  <td align="center" style="border-radius:10px;background-color:#0F172A;">
+                    <a href="https://mockcompass.app/" style="display:inline-block;padding:11px 22px;font-size:13px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:10px;">
+                      Open workspace &rarr;
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <p style="margin:0;padding-top:16px;border-top:1px solid #F1ECE4;font-size:13px;line-height:1.6;color:#64748B;">
-                Spot a bug or want a feature added? Just reply to this email \u2014 I read every message.<br /><br />
-                Best,<br />
-                <strong style="color:#0F172A;">Shihab</strong> \xB7 MockCompass
-              </p>
+              <!-- Personal Founder Signature -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E2E8F0;">
+                <tr>
+                  <td valign="middle" width="52" style="padding-right:10px;padding-top:16px;">
+                    <img src="${WELCOME_MASCOT_URL}" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;background-color:#E0F2FE;padding:2px;border:0;" />
+                  </td>
+                  <td valign="middle" style="padding-top:16px;font-size:12.5px;line-height:1.5;color:#64748B;">
+                    <div style="font-weight:700;color:#0F172A;">Shihab</div>
+                    <div>Founder, MockCompass &middot; Reply anytime, I read every note.</div>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
@@ -1578,16 +1590,16 @@ function buildWelcomeEmailHtml(name, email) {
 function buildWelcomeEmailText(name, email) {
   const first = firstNameFrom(name, email);
   return [
-    `Hi ${first}, glad you're here!`,
+    `Hi ${first}, welcome to MockCompass.`,
     "",
-    "Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically across devices.",
+    "I noticed you just signed in \u2014 glad to have you here. I built MockCompass so students have a calm, distraction-free place to practice Academic IELTS and actually keep track of every attempt.",
     "",
-    "Open MockCompass: https://mockcompass.app/",
+    "Everything you save \u2014 answers, writing reviews, vocabulary, and notes \u2014 now syncs automatically across your phone and laptop.",
     "",
-    "Spot a bug or want a feature added? Just reply to this email \u2014 I read every message.",
+    "Open workspace: https://mockcompass.app/",
     "",
-    "Best,",
-    "Shihab \xB7 MockCompass"
+    "Shihab",
+    "Founder, MockCompass \xB7 Reply anytime, I read every note."
   ].join("\n");
 }
 async function trySendWelcomeEmailResend(db, env, user) {

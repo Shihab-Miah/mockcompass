@@ -337,27 +337,27 @@ function sendWelcomeEmailGmail_(email, name) {
 
   var html =
     '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>' +
-    '<body style="margin:0;padding:0;background-color:#FFF9F3;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#1E293B;">' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFF9F3;padding:28px 14px;"><tr><td align="center">' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E7E0D6;">' +
-    '<tr><td align="center" style="padding:30px 24px 8px;background-color:#FFFFFF;">' +
-    '<img src="' + mascotSrc + '" width="128" height="128" alt="MockCompass Bunny" style="display:block;width:128px;height:128px;border:0;outline:none;text-decoration:none;" />' +
-    '<p style="margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:0.6px;color:#0D9488;">MockCompass</p>' +
-    '<h1 style="margin:0;font-size:23px;line-height:1.3;font-weight:800;color:#0F172A;">Hi ' + first + ', glad you&#39;re here!</h1></td></tr>' +
-    '<tr><td style="padding:12px 28px 24px;background-color:#FFFFFF;">' +
-    '<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#334155;">Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically whenever you switch devices.</p>' +
-    '<p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#334155;">Whenever you&#39;re ready, jump into a Reading passage (with mobile Split View), draft a Writing task, or try a timed Speaking session.</p>' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:6px 0 22px;"><tr><td align="center">' +
-    '<a href="https://mockcompass.app/" style="display:inline-block;background-color:#0D9488;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 26px;border-radius:12px;">Open MockCompass</a></td></tr></table>' +
-    '<p style="margin:0;padding-top:16px;border-top:1px solid #F1ECE4;font-size:13px;line-height:1.6;color:#64748B;">Spot a bug or want a feature added? Just reply to this email — I read every message.<br /><br />Best,<br /><strong style="color:#0F172A;">Shihab</strong> &middot; MockCompass</p>' +
-    '</td></tr></table></td></tr></table></body></html>';
+    '<body style="margin:0;padding:0;background-color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F8FAFC;padding:28px 14px;"><tr><td align="center">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;"><tr><td style="padding:28px 26px;">' +
+    '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;"><tr>' +
+    '<td valign="middle" style="padding-right:10px;"><img src="' + mascotSrc + '" width="44" height="44" alt="MockCompass" style="display:block;width:44px;height:44px;border-radius:10px;background-color:#F0F9FF;padding:2px;border:0;" /></td>' +
+    '<td valign="middle"><div style="font-size:15px;font-weight:800;color:#0F172A;line-height:1.2;">MockCompass</div><div style="font-size:11px;color:#64748B;">Academic IELTS Practice</div></td></tr></table>' +
+    '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;letter-spacing:-0.4px;font-weight:800;color:#0F172A;">Hi ' + first + ', welcome to MockCompass.</h1>' +
+    '<p style="margin:0 0 12px;font-size:14.5px;line-height:1.68;color:#334155;">I noticed you just signed in &mdash; glad to have you here. I built MockCompass so students have a calm, distraction-free place to practice Academic IELTS and actually keep track of every attempt.</p>' +
+    '<p style="margin:0 0 18px;font-size:14.5px;line-height:1.68;color:#334155;">Everything you save &mdash; answers, writing reviews, vocabulary, and notes &mdash; now syncs automatically across your phone and laptop.</p>' +
+    '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 22px;"><tr><td align="center" style="border-radius:10px;background-color:#0F172A;"><a href="https://mockcompass.app/" style="display:inline-block;padding:11px 22px;font-size:13px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:10px;">Open workspace &rarr;</a></td></tr></table>' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E2E8F0;"><tr>' +
+    '<td valign="middle" width="52" style="padding-right:10px;padding-top:16px;"><img src="' + mascotSrc + '" width="42" height="42" alt="MockCompass Bunny" style="display:block;width:42px;height:42px;border-radius:999px;background-color:#E0F2FE;padding:2px;border:0;" /></td>' +
+    '<td valign="middle" style="padding-top:16px;font-size:12.5px;line-height:1.5;color:#64748B;"><div style="font-weight:700;color:#0F172A;">Shihab</div><div>Founder, MockCompass &middot; Reply anytime, I read every note.</div></td>' +
+    '</tr></table></td></tr></table></td></tr></table></body></html>';
 
   var plain =
-    'Hi ' + firstRaw + ', glad you\'re here!\n\n' +
-    'Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically across devices.\n\n' +
-    'Open MockCompass: https://mockcompass.app/\n\n' +
-    'Spot a bug or want a feature added? Just reply to this email — I read every message.\n\n' +
-    'Best,\nShihab · MockCompass';
+    'Hi ' + firstRaw + ', welcome to MockCompass.\n\n' +
+    'I noticed you just signed in — glad to have you here. I built MockCompass so students have a calm, distraction-free place to practice Academic IELTS and actually keep track of every attempt.\n\n' +
+    'Everything you save — answers, writing reviews, vocabulary, and notes — now syncs automatically across your phone and laptop.\n\n' +
+    'Open workspace: https://mockcompass.app/\n\n' +
+    'Shihab\nFounder, MockCompass · Reply anytime, I read every note.';
 
   var payload = {
     to: email,
