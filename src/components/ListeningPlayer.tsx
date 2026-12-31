@@ -957,9 +957,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
                 setMobileTab(t.id);
                 if (t.id === 'transcript') setShowTranscript(true);
               }}
-              className={`min-h-[40px] flex-1 rounded-lg py-2 text-xs font-extrabold transition disabled:opacity-50 ${
-                t.id === 'transcript' && !showTranscript && !isExamLocked && subtitleWiggleEnabled ? 'mc-subtitle-wiggle' : ''
-              }`}
+              className="min-h-[40px] flex-1 rounded-lg py-2 text-xs font-extrabold transition disabled:opacity-50"
               style={{
                 backgroundColor: mobileTab === t.id ? 'var(--mc-listening-soft)' : 'transparent',
                 color: mobileTab === t.id ? 'var(--mc-listening)' : 'var(--mc-muted)',
