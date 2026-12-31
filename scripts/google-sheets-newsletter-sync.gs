@@ -24,7 +24,7 @@
 
 var SHEET_ID = '1VUGtHuoJzX5iQnwiZttsZDz1kmfcjwyaUHhI2uowg-g';
 var API_BASE = 'https://mockcompass.app';
-var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-welcome-mascot.png';
+var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-mascot-victory.png';
 var GMAIL_DAILY_WELCOME_LIMIT = 100; // Option A fallback cap (after Option B Resend's 100/day = 200/day total)
 
 // Brand Palette (MockCompass Executive Theme)
@@ -315,49 +315,55 @@ function escapeHtml_(s) {
 }
 
 function sendWelcomeEmailGmail_(email, name) {
-  var first = escapeHtml_(firstNameFrom_(name, email));
+  var firstRaw = firstNameFrom_(name, email);
+  var first = escapeHtml_(firstRaw);
+
+  // Attach official Option 11 jumping bunny mascot as inline CID image so Gmail NEVER shows a broken circle
+  var inlineImages = {};
+  var mascotSrc = WELCOME_MASCOT_URL;
+  try {
+    var imgBlob = UrlFetchApp.fetch(WELCOME_MASCOT_URL, { muteHttpExceptions: true }).getBlob().setName('mascot.png');
+    if (imgBlob && imgBlob.getBytes().length > 1000) {
+      inlineImages.mascot = imgBlob;
+      mascotSrc = 'cid:mascot';
+    }
+  } catch (e) {}
+
   var html =
     '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>' +
-    '<body style="margin:0;padding:0;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F1F5F9;padding:28px 14px;"><tr><td align="center">' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E2E8F0;">' +
-    '<tr><td align="center" style="background-color:#0F172A;padding:28px 24px 20px;">' +
-    '<img src="' + WELCOME_MASCOT_URL + '" width="112" height="112" alt="MockCompass Bunny Mascot" style="display:block;width:112px;height:112px;border-radius:999px;background-color:#FFFFFF;padding:4px;border:3px solid #38BDF8;" />' +
-    '<p style="margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#99F6E4;">MOCKCOMPASS &middot; ACADEMIC IELTS</p>' +
-    '<h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#FFFFFF;">Welcome aboard, ' + first + '!</h1></td></tr>' +
-    '<tr><td style="padding:26px 28px 12px;">' +
-    '<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#334155;">Your free <strong>MockCompass</strong> account is ready — and your progress, saved essays, vocabulary cards, and band scores now sync automatically across every device.</p>' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:18px 0;">' +
-    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0D9488;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Reading with Split View</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Read passages and answer questions side-by-side (even on mobile!), highlight text, and double-click words to save to Vocab.</p></td></tr>' +
-    '<tr><td style="height:10px;"></td></tr>' +
-    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #D97706;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Writing Task 1 &amp; 2 Reviews</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Instant criterion-by-criterion band estimates with line-by-line upgrades. Signed-in accounts unlock <strong>25 free reviews/day</strong>.</p></td></tr>' +
-    '<tr><td style="height:10px;"></td></tr>' +
-    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0284C7;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Realistic Speaking Simulator</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Timed Part 1, sealed Part 2 cue card with 1-minute prep, and Part 3 follow-ups with live transcript feedback.</p></td></tr>' +
-    '</table>' +
-    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 10px;"><tr><td align="center">' +
-    '<a href="https://mockcompass.app/" style="display:inline-block;background-color:#0D9488;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:800;padding:13px 28px;border-radius:12px;">Start Practicing Now &rarr;</a></td></tr></table>' +
-    '<p style="margin:14px 0 4px;text-align:center;font-size:12px;color:#64748B;">' +
-    '<a href="https://mockcompass.app/ielts-reading-practice/" style="color:#0284C7;text-decoration:none;font-weight:600;">Reading</a> &middot; ' +
-    '<a href="https://mockcompass.app/ielts-writing-practice/" style="color:#D97706;text-decoration:none;font-weight:600;">Writing</a> &middot; ' +
-    '<a href="https://mockcompass.app/ielts-listening-practice/" style="color:#0D9488;text-decoration:none;font-weight:600;">Listening</a> &middot; ' +
-    '<a href="https://mockcompass.app/ielts-speaking-practice/" style="color:#7C3AED;text-decoration:none;font-weight:600;">Speaking</a></p></td></tr>' +
-    '<tr><td align="center" style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:16px 24px;">' +
-    '<p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">You received this welcome email because you signed in to <strong>mockcompass.app</strong>.<br />Wishing you a Band 8+ score — the MockCompass Team</p></td></tr>' +
-    '</table></td></tr></table></body></html>';
+    '<body style="margin:0;padding:0;background-color:#FFF9F3;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#1E293B;">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFF9F3;padding:28px 14px;"><tr><td align="center">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E7E0D6;">' +
+    '<tr><td align="center" style="padding:30px 24px 8px;background-color:#FFFFFF;">' +
+    '<img src="' + mascotSrc + '" width="128" height="128" alt="MockCompass Bunny" style="display:block;width:128px;height:128px;border:0;outline:none;text-decoration:none;" />' +
+    '<p style="margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:0.6px;color:#0D9488;">MockCompass</p>' +
+    '<h1 style="margin:0;font-size:23px;line-height:1.3;font-weight:800;color:#0F172A;">Hi ' + first + ', glad you&#39;re here!</h1></td></tr>' +
+    '<tr><td style="padding:12px 28px 24px;background-color:#FFFFFF;">' +
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#334155;">Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically whenever you switch devices.</p>' +
+    '<p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#334155;">Whenever you&#39;re ready, jump into a Reading passage (with mobile Split View), draft a Writing task, or try a timed Speaking session.</p>' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:6px 0 22px;"><tr><td align="center">' +
+    '<a href="https://mockcompass.app/" style="display:inline-block;background-color:#0D9488;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 26px;border-radius:12px;">Open MockCompass</a></td></tr></table>' +
+    '<p style="margin:0;padding-top:16px;border-top:1px solid #F1ECE4;font-size:13px;line-height:1.6;color:#64748B;">Spot a bug or want a feature added? Just reply to this email — I read every message.<br /><br />Best,<br /><strong style="color:#0F172A;">Shihab</strong> &middot; MockCompass</p>' +
+    '</td></tr></table></td></tr></table></body></html>';
 
   var plain =
-    'Welcome to MockCompass, ' + firstNameFrom_(name, email) + '!\n\n' +
-    'Your free MockCompass account is ready, and your progress now syncs across every device.\n' +
-    'Start practicing: https://mockcompass.app/\n\n' +
-    'Wishing you a Band 8+ score — the MockCompass Team';
+    'Hi ' + firstRaw + ', glad you\'re here!\n\n' +
+    'Thanks for signing in to MockCompass. Your answers, writing drafts, vocabulary notebook, and practice history now save automatically across devices.\n\n' +
+    'Open MockCompass: https://mockcompass.app/\n\n' +
+    'Spot a bug or want a feature added? Just reply to this email — I read every message.\n\n' +
+    'Best,\nShihab · MockCompass';
 
-  MailApp.sendEmail({
+  var payload = {
     to: email,
-    name: 'MockCompass',
-    subject: 'Welcome to MockCompass — Your IELTS Practice Hub is Ready',
+    name: 'Shihab from MockCompass',
+    subject: 'Welcome to MockCompass, ' + firstRaw,
     htmlBody: html,
     body: plain,
-  });
+  };
+  if (inlineImages.mascot) {
+    payload.inlineImages = inlineImages;
+  }
+  MailApp.sendEmail(payload);
 }
 
 /** Tab 5: Editable lists, excluded test/admin emails, and live sync metadata. */
