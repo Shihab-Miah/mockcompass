@@ -9,6 +9,7 @@
  *  - Strict origin verification on state-changing routes (POST /api/auth/logout).
  */
 import { ensureSchema } from './db.ts';
+import { trySendWelcomeEmailResend } from './email.ts';
 import type { AuthUser, D1Database, WorkerEnv } from './types.ts';
 
 export const SESSION_COOKIE_NAME = 'mc_session';
@@ -335,6 +336,13 @@ export async function handleAuthRoute(request: Request, env: WorkerEnv): Promise
         )
         .bind(userId, cleanEmail, cleanName, cleanAvatar, info.sub, now, now)
         .run();
+      // Option B (primary): send instant welcome email via Resend (100/day cap).
+      // If unconfigured / full / fails, `welcome_sent_at` stays NULL so Option A (Apps Script) catches it within 1-2m.
+      await trySendWelcomeEmailResend(env.DB, env, {
+        id: userId,
+        email: cleanEmail,
+        name: cleanName,
+      });
     }
 
     // Create opaque session cookie; store SHA-256 hash ONLY in D1

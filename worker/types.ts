@@ -29,6 +29,8 @@ export interface WorkerEnv {
   APP_ORIGIN?: string;
   ADMIN_EMAILS?: string;
   ADMIN_EXPORT_TOKEN?: string;
+  RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
 }
 
 export interface AuthUser {

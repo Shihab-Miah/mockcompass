@@ -15,7 +15,8 @@ const SCHEMA_STATEMENTS = [
     avatar_url TEXT NOT NULL DEFAULT '',
     google_sub TEXT NOT NULL UNIQUE,
     created_at INTEGER NOT NULL,
-    last_login_at INTEGER NOT NULL
+    last_login_at INTEGER NOT NULL,
+    welcome_sent_at INTEGER
   )`,
   `CREATE TABLE IF NOT EXISTS sessions (
     id_hash TEXT PRIMARY KEY,
@@ -93,11 +94,23 @@ const SCHEMA_STATEMENTS = [
     count INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (ip_hash, day_utc)
   )`,
+  `CREATE TABLE IF NOT EXISTS email_quota (
+    provider TEXT NOT NULL,
+    day_utc TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (provider, day_utc)
+  )`,
 ];
 
-/** Idempotent per-isolate initialization matching worker/migrations/0001_init.sql. */
+/** Idempotent per-isolate initialization matching worker/migrations/0001_init.sql + 0002_welcome_email.sql. */
 export async function ensureSchema(db: D1Database): Promise<void> {
   if (schemaInitialized) return;
   await db.batch(SCHEMA_STATEMENTS.map((sql) => db.prepare(sql)));
+  // Backfill `welcome_sent_at` on pre-0002 databases safely (ignores duplicate-column error)
+  try {
+    await db.prepare('ALTER TABLE users ADD COLUMN welcome_sent_at INTEGER').run();
+  } catch {
+    // Column already exists
+  }
   schemaInitialized = true;
 }

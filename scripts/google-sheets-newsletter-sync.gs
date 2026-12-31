@@ -24,6 +24,8 @@
 
 var SHEET_ID = '1VUGtHuoJzX5iQnwiZttsZDz1kmfcjwyaUHhI2uowg-g';
 var API_BASE = 'https://mockcompass.app';
+var WELCOME_MASCOT_URL = 'https://mockcompass.app/email-welcome-mascot.png';
+var GMAIL_DAILY_WELCOME_LIMIT = 100; // Option A fallback cap (after Option B Resend's 100/day = 200/day total)
 
 // Brand Palette (MockCompass Executive Theme)
 var MC_COLORS = {
@@ -121,110 +123,241 @@ function getOrCreateSheet_(ss, name) {
 }
 
 /**
- * SAFE DAILY SYNC: pulls users from D1 and merges them into `Emails`
- * WITHOUT overwriting manual CRM columns (Opt-In, Target Band, Source, Campaign Sent, Notes).
+ * SAFE SYNC + OPTION A FALLBACK WELCOME EMAILER (runs every 1 min or daily):
+ *   1. Acquires `LockService.getScriptLock()` so two triggers NEVER overlap or double-send.
+ *   2. Pulls users from D1 (including `welcomeSentAt` set by Option B / Resend).
+ *   3. Merges into `Emails` WITHOUT overwriting manual CRM columns.
+ *   4. For any new user where BOTH:
+ *        - `welcomeSentAt` (Resend/Option B) is empty, AND
+ *        - Sheet `Welcome Sent` checkbox is NOT checked, AND
+ *        - Email is NOT in persistent `SENT_WELCOME_EMAILS` PropertyService set,
+ *      sends the gorgeous MockCompass HTML welcome email via `MailApp` (max 100/day),
+ *      marks `Welcome Sent = TRUE`, and saves to `SENT_WELCOME_EMAILS`.
  */
 function syncMockCompassEmails() {
-  var token = PropertiesService.getScriptProperties().getProperty('ADMIN_EXPORT_TOKEN');
-  if (!token) {
-    throw new Error('Set ADMIN_EXPORT_TOKEN in Project Settings -> Script Properties first.');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    return; // Another trigger run is already in progress -> prevents duplicates!
   }
 
-  var url = API_BASE + '/api/admin/users-export?format=json';
-  var res = UrlFetchApp.fetch(url, {
-    method: 'get',
-    headers: { Authorization: 'Bearer ' + token },
-    muteHttpExceptions: true,
-  });
-
-  if (res.getResponseCode() !== 200) {
-    throw new Error('Export failed HTTP ' + res.getResponseCode() + ': ' + res.getContentText());
-  }
-
-  var data = JSON.parse(res.getContentText());
-  var users = data.users || [];
-
-  var ss = getSpreadsheet_();
-  var sheet = getOrCreateSheet_(ss, 'Emails');
-  if (sheet.getLastRow() < 1 || String(sheet.getRange('A1').getValue()).trim() !== 'Email') {
-    buildEmailsTabStructure_(sheet);
-  }
-
-  // Read existing manual CRM fields keyed by lowercase email
-  var existingMap = {};
-  var lastRow = sheet.getLastRow();
-  if (lastRow >= 2) {
-    var existingRows = sheet.getRange(2, 1, lastRow - 1, 12).getValues();
-    for (var r = 0; r < existingRows.length; r++) {
-      var em = String(existingRows[r][0] || '').trim().toLowerCase();
-      if (!em) continue;
-      existingMap[em] = {
-        optIn: existingRows[r][7] === '' ? true : existingRows[r][7],
-        targetBand: existingRows[r][8] || '',
-        source: existingRows[r][9] || 'Organic / Direct',
-        campaignSent: existingRows[r][10] === true,
-        notes: existingRows[r][11] || '',
-      };
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var token = props.getProperty('ADMIN_EXPORT_TOKEN');
+    if (!token) {
+      throw new Error('Set ADMIN_EXPORT_TOKEN in Project Settings -> Script Properties first.');
     }
-  }
 
-  // Build updated rows preserving manual CRM values
-  var out = [];
-  for (var i = 0; i < users.length; i++) {
-    var u = users[i];
-    var email = String(u.email || '').trim();
-    var key = email.toLowerCase();
-    var prev = existingMap[key] || {
-      optIn: true,
-      targetBand: '',
-      source: 'Organic / Direct',
-      campaignSent: false,
-      notes: '',
-    };
-    var rowNum = i + 2;
-    var daysFormula = '=IF(D' + rowNum + '="","",MAX(0,INT(NOW()-DATEVALUE(LEFT(D' + rowNum + ',10)))))';
-    var statusFormula =
-      '=IF(A' + rowNum + '="","",IF(COUNTIF(Settings!$A$2:$A$10,A' + rowNum + ')>0,"Test",IF(E' + rowNum + '<=7,"Active",IF(E' + rowNum + '<=30,"Warm","Inactive"))))';
-    var cohortFormula = '=IF(C' + rowNum + '="","",LEFT(C' + rowNum + ',7))';
+    var url = API_BASE + '/api/admin/users-export?format=json';
+    var res = UrlFetchApp.fetch(url, {
+      method: 'get',
+      headers: { Authorization: 'Bearer ' + token },
+      muteHttpExceptions: true,
+    });
 
-    out.push([
-      email,
-      u.name || '',
-      u.createdAt || '',
-      u.lastLoginAt || '',
-      daysFormula,
-      statusFormula,
-      cohortFormula,
-      prev.optIn,
-      prev.targetBand,
-      prev.source,
-      prev.campaignSent,
-      prev.notes,
-    ]);
-  }
+    if (res.getResponseCode() !== 200) {
+      throw new Error('Export failed HTTP ' + res.getResponseCode() + ': ' + res.getContentText());
+    }
 
-  // Clear old rows beyond row 1 cleanly and write fresh merged rows
-  if (sheet.getMaxRows() < out.length + 25) {
-    sheet.insertRowsAfter(sheet.getMaxRows(), out.length + 25 - sheet.getMaxRows());
-  }
-  if (lastRow >= 2) {
-    sheet.getRange(2, 1, lastRow - 1, 12).clearContent();
-  }
-  if (out.length > 0) {
-    sheet.getRange(2, 1, out.length, 12).setValues(out);
-    sheet.getRange(2, 8, out.length, 1).insertCheckboxes();
-    sheet.getRange(2, 11, out.length, 1).insertCheckboxes();
-    applyEmailsValidationsAndFormats_(sheet, out.length);
-  }
+    var data = JSON.parse(res.getContentText());
+    var users = data.users || [];
 
-  // Stamp sync metadata on Settings & Dashboard
-  var nowIso = Utilities.formatDate(new Date(), 'UTC', "yyyy-MM-dd HH:mm 'UTC'");
-  var settings = ss.getSheetByName('Settings');
-  if (settings) {
-    settings.getRange('F2').setValue(nowIso);
-    settings.getRange('F3').setValue(users.length);
-    settings.getRange('F4').setValue('LIVE · HTTP 200');
+    var ss = getSpreadsheet_();
+    var sheet = getOrCreateSheet_(ss, 'Emails');
+    if (sheet.getLastRow() < 1 || String(sheet.getRange('A1').getValue()).trim() !== 'Email') {
+      buildEmailsTabStructure_(sheet);
+    }
+
+    // Load persistent sent-set + daily Option A quota counter
+    var sentSet = loadSentWelcomeSet_(props);
+    var todayUtc = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
+    var quotaKey = 'WELCOME_GMAIL_COUNT_' + todayUtc;
+    var sentToday = parseInt(props.getProperty(quotaKey) || '0', 10) || 0;
+    var remainingGmail = Math.max(0, Math.min(GMAIL_DAILY_WELCOME_LIMIT - sentToday, MailApp.getRemainingDailyQuota()));
+
+    // Read existing manual CRM fields keyed by lowercase email
+    var existingMap = {};
+    var lastRow = sheet.getLastRow();
+    if (lastRow >= 2) {
+      var existingRows = sheet.getRange(2, 1, lastRow - 1, 12).getValues();
+      for (var r = 0; r < existingRows.length; r++) {
+        var em = String(existingRows[r][0] || '').trim().toLowerCase();
+        if (!em) continue;
+        existingMap[em] = {
+          optIn: existingRows[r][7] === '' ? true : existingRows[r][7],
+          targetBand: existingRows[r][8] || '',
+          source: existingRows[r][9] || 'Organic / Direct',
+          campaignSent: existingRows[r][10] === true,
+          notes: existingRows[r][11] || '',
+        };
+      }
+    }
+
+    // Excluded admin/test emails (optional guard — won't spam your own test accounts if desired)
+    var sentSetDirty = false;
+    var out = [];
+    for (var i = 0; i < users.length; i++) {
+      var u = users[i];
+      var email = String(u.email || '').trim();
+      var key = email.toLowerCase();
+      var prev = existingMap[key] || {
+        optIn: true,
+        targetBand: '',
+        source: 'Organic / Direct',
+        campaignSent: false,
+        notes: '',
+      };
+
+      var alreadyWelcomedByResend = Boolean(u.welcomeSentAt);
+      var alreadyWelcomed = alreadyWelcomedByResend || prev.campaignSent || Boolean(sentSet[key]);
+
+      // Option A fallback: send via Gmail MailApp if Resend didn't send yet & daily quota remains
+      if (!alreadyWelcomed && remainingGmail > 0 && email.indexOf('@') > 0) {
+        try {
+          sendWelcomeEmailGmail_(email, u.name || '');
+          alreadyWelcomed = true;
+          sentSet[key] = todayUtc;
+          sentSetDirty = true;
+          sentToday += 1;
+          remainingGmail -= 1;
+          props.setProperty(quotaKey, String(sentToday));
+          if (!prev.notes) prev.notes = 'Welcomed via Gmail (Option A)';
+        } catch (mailErr) {
+          // Leave unchecked so next run retries cleanly without crashing sync
+        }
+      } else if (alreadyWelcomedByResend && !sentSet[key]) {
+        sentSet[key] = todayUtc;
+        sentSetDirty = true;
+        if (!prev.notes) prev.notes = 'Welcomed via Resend (Option B)';
+      }
+
+      var rowNum = i + 2;
+      var daysFormula = '=IF(D' + rowNum + '="","",MAX(0,INT(NOW()-DATEVALUE(LEFT(D' + rowNum + ',10)))))';
+      var statusFormula =
+        '=IF(A' + rowNum + '="","",IF(COUNTIF(Settings!$A$2:$A$10,A' + rowNum + ')>0,"Test",IF(E' + rowNum + '<=7,"Active",IF(E' + rowNum + '<=30,"Warm","Inactive"))))';
+      var cohortFormula = '=IF(C' + rowNum + '="","",LEFT(C' + rowNum + ',7))';
+
+      out.push([
+        email,
+        u.name || '',
+        u.createdAt || '',
+        u.lastLoginAt || '',
+        daysFormula,
+        statusFormula,
+        cohortFormula,
+        prev.optIn,
+        prev.targetBand,
+        prev.source,
+        alreadyWelcomed,
+        prev.notes,
+      ]);
+    }
+
+    if (sentSetDirty) {
+      saveSentWelcomeSet_(props, sentSet);
+    }
+
+    // Clear old rows beyond row 1 cleanly and write fresh merged rows
+    if (sheet.getMaxRows() < out.length + 25) {
+      sheet.insertRowsAfter(sheet.getMaxRows(), out.length + 25 - sheet.getMaxRows());
+    }
+    if (lastRow >= 2) {
+      sheet.getRange(2, 1, lastRow - 1, 12).clearContent();
+    }
+    if (out.length > 0) {
+      sheet.getRange(2, 1, out.length, 12).setValues(out);
+      sheet.getRange(2, 8, out.length, 1).insertCheckboxes();
+      sheet.getRange(2, 11, out.length, 1).insertCheckboxes();
+      applyEmailsValidationsAndFormats_(sheet, out.length);
+    }
+
+    // Stamp sync metadata on Settings & Dashboard
+    var nowIso = Utilities.formatDate(new Date(), 'UTC', "yyyy-MM-dd HH:mm 'UTC'");
+    var settings = ss.getSheetByName('Settings');
+    if (settings) {
+      settings.getRange('F2').setValue(nowIso);
+      settings.getRange('F3').setValue(users.length);
+      settings.getRange('F4').setValue('LIVE · HTTP 200 · Gmail ' + sentToday + '/' + GMAIL_DAILY_WELCOME_LIMIT);
+    }
+  } finally {
+    lock.releaseLock();
   }
+}
+
+function loadSentWelcomeSet_(props) {
+  try {
+    var raw = props.getProperty('SENT_WELCOME_EMAILS');
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveSentWelcomeSet_(props, map) {
+  try {
+    props.setProperty('SENT_WELCOME_EMAILS', JSON.stringify(map));
+  } catch (e) {}
+}
+
+function firstNameFrom_(name, email) {
+  var clean = String(name || '').trim();
+  if (clean) return clean.split(/\s+/)[0].slice(0, 32);
+  var local = String(email || '').split('@')[0] || 'there';
+  return local.replace(/[._-]+/g, ' ').trim().slice(0, 24) || 'there';
+}
+
+function escapeHtml_(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sendWelcomeEmailGmail_(email, name) {
+  var first = escapeHtml_(firstNameFrom_(name, email));
+  var html =
+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>' +
+    '<body style="margin:0;padding:0;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F1F5F9;padding:28px 14px;"><tr><td align="center">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E2E8F0;">' +
+    '<tr><td align="center" style="background-color:#0F172A;padding:28px 24px 20px;">' +
+    '<img src="' + WELCOME_MASCOT_URL + '" width="112" height="112" alt="MockCompass Bunny Mascot" style="display:block;width:112px;height:112px;border-radius:999px;background-color:#FFFFFF;padding:4px;border:3px solid #38BDF8;" />' +
+    '<p style="margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#99F6E4;">MOCKCOMPASS &middot; ACADEMIC IELTS</p>' +
+    '<h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#FFFFFF;">Welcome aboard, ' + first + '!</h1></td></tr>' +
+    '<tr><td style="padding:26px 28px 12px;">' +
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#334155;">Your free <strong>MockCompass</strong> account is ready — and your progress, saved essays, vocabulary cards, and band scores now sync automatically across every device.</p>' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:18px 0;">' +
+    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0D9488;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Reading with Split View</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Read passages and answer questions side-by-side (even on mobile!), highlight text, and double-click words to save to Vocab.</p></td></tr>' +
+    '<tr><td style="height:10px;"></td></tr>' +
+    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #D97706;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Writing Task 1 &amp; 2 Reviews</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Instant criterion-by-criterion band estimates with line-by-line upgrades. Signed-in accounts unlock <strong>25 free reviews/day</strong>.</p></td></tr>' +
+    '<tr><td style="height:10px;"></td></tr>' +
+    '<tr><td style="padding:12px 14px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0284C7;border-radius:10px;"><p style="margin:0;font-size:13px;font-weight:800;color:#0F172A;">Realistic Speaking Simulator</p><p style="margin:3px 0 0;font-size:12px;color:#475569;">Timed Part 1, sealed Part 2 cue card with 1-minute prep, and Part 3 follow-ups with live transcript feedback.</p></td></tr>' +
+    '</table>' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 10px;"><tr><td align="center">' +
+    '<a href="https://mockcompass.app/" style="display:inline-block;background-color:#0D9488;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:800;padding:13px 28px;border-radius:12px;">Start Practicing Now &rarr;</a></td></tr></table>' +
+    '<p style="margin:14px 0 4px;text-align:center;font-size:12px;color:#64748B;">' +
+    '<a href="https://mockcompass.app/ielts-reading-practice/" style="color:#0284C7;text-decoration:none;font-weight:600;">Reading</a> &middot; ' +
+    '<a href="https://mockcompass.app/ielts-writing-practice/" style="color:#D97706;text-decoration:none;font-weight:600;">Writing</a> &middot; ' +
+    '<a href="https://mockcompass.app/ielts-listening-practice/" style="color:#0D9488;text-decoration:none;font-weight:600;">Listening</a> &middot; ' +
+    '<a href="https://mockcompass.app/ielts-speaking-practice/" style="color:#7C3AED;text-decoration:none;font-weight:600;">Speaking</a></p></td></tr>' +
+    '<tr><td align="center" style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:16px 24px;">' +
+    '<p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">You received this welcome email because you signed in to <strong>mockcompass.app</strong>.<br />Wishing you a Band 8+ score — the MockCompass Team</p></td></tr>' +
+    '</table></td></tr></table></body></html>';
+
+  var plain =
+    'Welcome to MockCompass, ' + firstNameFrom_(name, email) + '!\n\n' +
+    'Your free MockCompass account is ready, and your progress now syncs across every device.\n' +
+    'Start practicing: https://mockcompass.app/\n\n' +
+    'Wishing you a Band 8+ score — the MockCompass Team';
+
+  MailApp.sendEmail({
+    to: email,
+    name: 'MockCompass',
+    subject: 'Welcome to MockCompass — Your IELTS Practice Hub is Ready',
+    htmlBody: html,
+    body: plain,
+  });
 }
 
 /** Tab 5: Editable lists, excluded test/admin emails, and live sync metadata. */

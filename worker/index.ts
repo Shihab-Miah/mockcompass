@@ -83,8 +83,8 @@ async function handleAdminUsersExport(request: Request, env: WorkerEnv): Promise
 
   await ensureSchema(env.DB);
   const rows = await env.DB
-    .prepare('SELECT email, name, created_at, last_login_at FROM users ORDER BY created_at DESC LIMIT 10000')
-    .all<{ email: string; name: string; created_at: number; last_login_at: number }>();
+    .prepare('SELECT email, name, created_at, last_login_at, welcome_sent_at FROM users ORDER BY created_at DESC LIMIT 10000')
+    .all<{ email: string; name: string; created_at: number; last_login_at: number; welcome_sent_at: number | null }>();
   const list = rows.results ?? [];
 
   if (url.searchParams.get('format') === 'json') {
@@ -99,6 +99,7 @@ async function handleAdminUsersExport(request: Request, env: WorkerEnv): Promise
           name: u.name,
           createdAt: new Date(u.created_at).toISOString(),
           lastLoginAt: new Date(u.last_login_at).toISOString(),
+          welcomeSentAt: u.welcome_sent_at ? new Date(u.welcome_sent_at).toISOString() : null,
         })),
       },
       request
