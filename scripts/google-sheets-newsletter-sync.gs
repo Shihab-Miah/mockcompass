@@ -49,31 +49,9 @@ var MC_COLORS = {
   text: '#0F172A',
 };
 
-/** Adds an app-like custom menu when opened on desktop Google Sheets. */
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('🧭 MockCompass')
-    .addItem('🔄 Sync Users Now', 'syncMockCompassEmails')
-    .addItem('✨ Rebuild Beautiful Dashboard', 'setupMockCompassDashboard')
-    .addSeparator()
-    .addItem('📅 Reset Weekly Growth Row', 'appendCurrentWeekKpiRow')
-    .addToUi();
-}
-
-function getSpreadsheet_() {
-  try {
-    var active = SpreadsheetApp.getActiveSpreadsheet();
-    if (active) return active;
-  } catch (e) {}
-  return SpreadsheetApp.openById(SHEET_ID);
-}
-
-function getOrCreateSheet_(ss, name) {
-  return ss.getSheetByName(name) || ss.insertSheet(name);
-}
-
 /**
- * ONE-SHOT BUILDER: creates & styles all 5 tabs, KPI cards, interactive controls,
+ * ONE-SHOT BUILDER (default function — select & click Run once):
+ * Creates & styles all 5 tabs, KPI cards, interactive controls,
  * conditional formatting badges, charts, and runs an initial user sync.
  */
 function setupMockCompassDashboard() {
@@ -113,6 +91,33 @@ function setupMockCompassDashboard() {
   }
 
   ss.setActiveSheet(dashSheet);
+}
+
+/** Adds an app-like custom menu when opened from a container-bound Sheet (safe no-op in standalone projects). */
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('🧭 MockCompass')
+      .addItem('🔄 Sync Users Now', 'syncMockCompassEmails')
+      .addItem('✨ Rebuild Beautiful Dashboard', 'setupMockCompassDashboard')
+      .addSeparator()
+      .addItem('📅 Reset Weekly Growth Row', 'appendCurrentWeekKpiRow')
+      .addToUi();
+  } catch (e) {
+    // Standalone Apps Script projects have no host spreadsheet UI; run setupMockCompassDashboard() directly.
+  }
+}
+
+function getSpreadsheet_() {
+  try {
+    var active = SpreadsheetApp.getActiveSpreadsheet();
+    if (active) return active;
+  } catch (e) {}
+  return SpreadsheetApp.openById(SHEET_ID);
+}
+
+function getOrCreateSheet_(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
 }
 
 /**
