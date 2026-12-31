@@ -114,7 +114,15 @@ table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14p
 th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
 th { background: #f8fafc; font-weight: 800; }
 tr:nth-child(even) td { background: #fcfcfd; }
-input[type="search"], input[type="number"], select { width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); }
+input[type="search"], input[type="number"], input[type="date"], select, textarea { width: 100%; max-width: 440px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); font-family: inherit; }
+textarea { max-width: 100%; min-height: 110px; resize: vertical; line-height: 1.55; }
+button.cta { border: none; cursor: pointer; font-family: inherit; }
+.stat-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 12px; }
+.stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.stat-box strong { display: block; font-size: 20px; color: var(--text); line-height: 1.2; }
+.stat-box span { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.type-prompt { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.65; color: #1e293b; margin: 10px 0 12px; user-select: none; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 15px; font-size: 13.5px; color: #78350f; margin-top: 12px; }
 .calc-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 12px; }
 .calc-out { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #e0f2fe; border: 1px solid #7dd3fc; font-weight: 800; font-size: 18px; color: #0c4a6e; }
 details { border-top: 1px solid var(--border); padding: 11px 0; }
@@ -241,16 +249,31 @@ function renderLayout({
       <strong>Explore MockCompass:</strong><br />
       <a href="/ielts-tests/">All 84 Mock Tests (Series 1–21)</a>
       <a href="/ielts-mock-test-free/">Free Full Mock Test</a>
-      <a href="/computer-delivered-ielts-practice/">CD-IELTS Practice</a>
+      <a href="/ielts-online-tests-alternative/">IOT &amp; Jumpinto Alternative</a>
+      <a href="/ielts-sample-paper/">Sample &amp; Past Papers</a>
+      <a href="/ielts-books-interactive-guide/">Books &amp; PDF Alternative</a>
+      <a href="/ielts-practice-at-home/">Practice at Home</a>
+      <a href="/computer-delivered-ielts-practice/">CD-IELTS Simulator</a>
+      <a href="/ielts-typing-speed-test/">Typing Speed Test</a>
       <a href="/ielts-reading-true-false-not-given/">T/F/NG Guide</a>
+      <a href="/ielts-reading-yes-no-not-given/">YNNG &amp; Summary Guide</a>
       <a href="/ielts-reading-matching-headings/">Matching Headings</a>
+      <a href="/ielts-listening-map-labelling/">Listening Map Labelling</a>
       <a href="/ielts-listening-score-chart/">Listening Score Chart</a>
       <a href="/ielts-reading-score-chart/">Reading Score Chart</a>
+      <a href="/ielts-writing-checker-free/">Free Writing Checker</a>
       <a href="/ielts-writing-task-1-academic-guide/">Writing Task 1 Guide</a>
+      <a href="/ielts-writing-task-1-charts/">Task 1 Chart Types</a>
       <a href="/ielts-writing-task-2-essay-types/">Writing Task 2 Guide</a>
+      <a href="/ielts-speaking-simulator-free/">Speaking Simulator</a>
+      <a href="/ielts-speaking-partner-guide/">Speaking Partner Guide</a>
       <a href="/ielts-speaking-part-2-cue-cards/">Speaking Cue Cards (84)</a>
       <a href="/ielts-speaking-score-band-descriptors/">Speaking Descriptors</a>
-      <a href="/ielts-to-clb-calculator/">IELTS to CLB Calculator</a>
+      <a href="/ielts-band-calculator/">Band Calculator</a>
+      <a href="/ielts-to-clb-calculator/">IELTS to CLB</a>
+      <a href="/ielts-to-cefr-converter/">IELTS to CEFR</a>
+      <a href="/ielts-score-validity-calculator/">2-Year Expiry Calculator</a>
+      <a href="/ielts-one-skill-retake-guide/">One Skill Retake Guide</a>
       <a href="/ielts-30-day-study-plan/">30-Day Study Plan</a>
     </div>
   </main>
@@ -573,29 +596,37 @@ for (let idx = 0; idx < catalog.length; idx++) {
 // 4. 12 HIGH-INTENT PILLAR GUIDES & INTERACTIVE UTILITIES
 // ---------------------------------------------------------------------------
 
-// 4.1 Free Full Mock Test Hub
+// 4.1 Free Full Mock Test Hub (also absorbs natural head terms: free ielts test, ielts online, real mock, real exam test)
 writePage(
   'ielts-mock-test-free',
   renderLayout({
-    title: 'Free Full Academic IELTS Mock Test Online (Instant Scores) | MockCompass',
-    description: 'Take a complete free Academic IELTS mock test online with zero ads — Listening audio with transcripts, split-pane Reading, Writing band feedback, and Speaking simulator.',
+    title: 'Free IELTS Mock Test Online (84 Academic Tests) | MockCompass',
+    description: 'Take a free IELTS test online with zero ads or forced signup. 84 full Academic mock exams with real timing, synced audio, Reading Split View, and instant scores.',
     canonicalPath: '/ielts-mock-test-free/',
     badge: 'Free Full Mock Exam · 84 Tests',
     h1: 'Free Full Academic IELTS Mock Test Online',
-    lead: 'Simulate all four IELTS Academic papers in one calm, ad-free browser workspace. Choose from 84 full tests across Series 1–21, get instant Listening/Reading scoring, and receive 4-criterion Writing and Speaking reviews.',
+    lead: 'Looking for a free IELTS test online that feels like a real mock exam without banner ads or paywalls? Practice all four Academic modules across 84 timed tests (Series 1–21) with instant Listening and Reading scoring, saved Writing reviews, and a live Speaking simulator.',
     breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Free Full Mock Test', path: '/ielts-mock-test-free/' }],
     faqs: [
-      { q: 'Are full IELTS mock tests on MockCompass really free?', a: 'Yes. All 84 tests across Listening, Reading, Writing, and Speaking are free with zero banner ads.' },
-      { q: 'How long is a complete Academic IELTS mock test?', a: 'Approximately 2 hours 45 minutes: Listening (30 min), Reading (60 min), Writing (60 min), and Speaking (11–14 min).' },
+      { q: 'Are full IELTS mock tests on MockCompass really free without signing up?', a: 'Yes. You can launch any of the 84 Academic mock tests as a guest with zero ads and zero credit card required. Optional Google Sign-In simply backs up your band history, essays, notes, and vocabulary cards across devices.' },
+      { q: 'How long is a complete Academic IELTS real exam simulation?', a: 'Plan for roughly 2 hours 45 minutes: Listening (~30 min), Reading (60 min), Writing (60 min), and Speaking (11–14 min). You can also take one passage or part at a time.' },
+      { q: 'Are free online IELTS tests harder than the real exam?', a: 'Some third-party mock sites publish uncalibrated questions that feel noticeably harder than official papers. MockCompass structures timing, question types, and band conversion tables around standard Academic IELTS benchmarks — while staying honest that any practice score is an estimate, not an official examiner result.' },
+      { q: 'Does a free online IELTS mock test give an official certificate?', a: 'No. Only the British Council, IDP IELTS, and Cambridge University Press & Assessment issue official IELTS Test Report Forms (TRFs). MockCompass gives practice band estimates to help you prepare.' },
+      { q: 'Is MockCompass suitable for General Training IELTS?', a: 'MockCompass currently focuses exclusively on Academic IELTS across all 84 tests. Listening and Speaking share the same format with General Training, and the Band/CLB calculators support target planning, but Reading passages and Writing Task 1 are Academic.' },
     ],
     bodyHtml: `
-      <div class="cta-row"><a class="cta" href="/ielts-tests/">Choose From 84 Mock Tests →</a><a class="cta ghost" href="/ielts-band-calculator/">Open Band Calculator</a></div>
+      <div class="cta-row">
+        <a class="cta" href="/ielts-tests/">Choose From 84 Mock Tests →</a>
+        <a class="cta ghost" href="/ielts-online-tests-alternative/">Compare vs IOT &amp; Jumpinto</a>
+        <a class="cta ghost" href="/ielts-band-calculator/">Open Band Calculator</a>
+      </div>
       <section class="card"><h2>Official Exam Timing Breakdown</h2><table><thead><tr><th>Section</th><th>Time</th><th>Questions / Tasks</th><th>MockCompass Feature</th></tr></thead><tbody>
         <tr><td>Listening</td><td>~30 min</td><td>4 parts · 40 Qs</td><td>Synced click-to-seek transcript</td></tr>
         <tr><td>Reading</td><td>60 min</td><td>3 passages · 40 Qs</td><td>Desktop &amp; mobile Split View + highlights</td></tr>
         <tr><td>Writing</td><td>60 min</td><td>Task 1 (150w) &amp; Task 2 (250w)</td><td>Per-task timer + saved 4-criterion review</td></tr>
         <tr><td>Speaking</td><td>11–14 min</td><td>Parts 1, 2 &amp; 3</td><td>Sealed cue card + 1m prep + 2:15 timer</td></tr>
-      </tbody></table></section>`,
+      </tbody></table></section>
+      <section class="card"><h2>Popular Next Steps</h2><p><a href="/ielts-sample-paper/" style="color:var(--brand);font-weight:700;">Browse IELTS sample &amp; past-paper style tests →</a> · <a href="/ielts-books-interactive-guide/" style="color:var(--brand);font-weight:700;">Why interactive practice beats static PDF books →</a> · <a href="/ielts-practice-at-home/" style="color:var(--brand);font-weight:700;">How to practice IELTS at home free →</a></p></section>`,
   })
 );
 addUrl('/ielts-mock-test-free/', 'weekly', '0.9');
@@ -986,7 +1017,516 @@ writePage(
 addUrl('/ielts-30-day-study-plan/', 'monthly', '0.85');
 
 // ---------------------------------------------------------------------------
-// 5. UPGRADE /ielts-band-calculator/ WITH LIVE INLINE CALCULATOR
+// 4B. PRIORITY 1–14 HIGH-ROI SEO / GEO PAGES (NATURAL HUMAN QUERIES)
+// ---------------------------------------------------------------------------
+
+// Dynamic catalog lookups so every question-type test link is 100% real
+function pickTests(skill, typeSet, limit = 5) {
+  const out = [];
+  for (const r of catalog) {
+    const match = (r[skill] || []).find((p) => (p.types || []).some((t) => typeSet.includes(t)));
+    if (match) out.push({ series: r.series, test: r.test, part: match.part, title: match.title });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+const mapTests = pickTests('listening', ['select-given-diagram', 'input-diagram'], 6);
+const ynngTests = pickTests('reading', ['option-yes-no'], 5);
+const summaryTests = pickTests('reading', ['input-summary', 'select-summary-given-list'], 4);
+const matchInfoTests = pickTests('reading', ['select-section'], 4);
+
+// P1: /ielts-online-tests-alternative/
+writePage(
+  'ielts-online-tests-alternative',
+  renderLayout({
+    title: 'Best Free Alternative to IELTS Online Tests & Jumpinto | MockCompass',
+    description: 'Compare ad-free MockCompass vs ieltsonlinetests & Jumpinto: 84 Academic tests, mobile Split View, synced transcripts, and free Writing/Speaking feedback.',
+    canonicalPath: '/ielts-online-tests-alternative/',
+    badge: 'Ad-Free Alternative · Comparison',
+    h1: 'A Calm, Ad-Free Alternative to IELTS Online Tests & Jumpinto',
+    lead: 'Tired of crowded banner ads, laggy reading panes, paywalled essay feedback, or losing your progress? MockCompass gives you 84 Academic IELTS practice tests in one clean, distraction-free browser workspace — free with zero ads.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'IOT & Jumpinto Alternative', path: '/ielts-online-tests-alternative/' }],
+    faqs: [
+      { q: 'What is the best free website like IELTS Online Tests without ads?', a: 'MockCompass (mockcompass.app) is an independent, completely ad-free alternative offering 84 Academic IELTS tests, desktop and mobile Split View Reading, synced Listening transcripts, free Writing and Speaking rubric feedback, and optional Google cloud sync.' },
+      { q: 'Do I have to sign up to start a mock test on MockCompass?', a: 'No. Every Listening, Reading, Writing, and Speaking test opens immediately as a guest. Sign in with Google only if you want your band history, saved reviews, notes, and vocabulary cards synced across devices.' },
+      { q: 'Are mock test scores on third-party sites identical to the real IELTS exam?', a: 'No third-party site can guarantee exact examiner scores, and r/IELTS users frequently warn that uncalibrated mock tests can feel harder or stricter than official exams. Use mock tests to train timing, question strategy, and error patterns alongside official British Council or IDP sample materials.' },
+    ],
+    bodyHtml: `
+      <div class="cta-row"><a class="cta" href="/ielts-tests/">Try All 84 Tests Free →</a><a class="cta ghost" href="/?view=reading">Preview Reading Split View</a></div>
+      <section class="card">
+        <h2>Why Students Switch to MockCompass</h2>
+        <table>
+          <thead><tr><th>Feature</th><th>Typical Ad-Supported Mock Sites</th><th>MockCompass</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Banner Ads &amp; Popups</strong></td><td>Frequent banners &amp; interstitials</td><td>Zero ads</td></tr>
+            <tr><td><strong>Mobile Reading UX</strong></td><td>Constant scrolling between passage &amp; Qs</td><td>Dedicated Split View + 3-tab mobile bar</td></tr>
+            <tr><td><strong>Listening Transcripts</strong></td><td>Static text or separate download</td><td>Synced click-to-seek transcript</td></tr>
+            <tr><td><strong>Writing &amp; Speaking Review</strong></td><td>Often locked behind paid credits</td><td>4-criterion feedback + saved history</td></tr>
+            <tr><td><strong>Accessibility Modes</strong></td><td>Standard light theme only</td><td>Light, Dark, Black-on-Yellow &amp; Yellow-on-Black</td></tr>
+            <tr><td><strong>Guest Access</strong></td><td>Often forced registration wall</td><td>Instant guest practice + optional cloud sync</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Honest Limitations to Know</h2>
+        <p>MockCompass is built for <strong>Academic IELTS</strong> only right now (not General Training Reading or Task 1 letters). It is an independent practice tool — not affiliated with British Council, IDP, or Cambridge — and AI Writing/Speaking bands are coaching estimates, not official examiner marks.</p>
+      </section>`,
+  })
+);
+addUrl('/ielts-online-tests-alternative/', 'weekly', '0.9');
+
+// P2: /ielts-writing-checker-free/
+writePage(
+  'ielts-writing-checker-free',
+  renderLayout({
+    title: 'Free AI IELTS Writing Checker (Task 1 & Task 2 Feedback) | MockCompass',
+    description: 'Check your IELTS Writing Task 1 and Task 2 essays free online with criterion-by-criterion band estimates (TA/TR, CC, LR, GRA), timer, word counter, and saved review history.',
+    canonicalPath: '/ielts-writing-checker-free/',
+    badge: 'Free Essay Evaluator · 4 Criteria',
+    h1: 'Free IELTS Writing Checker for Task 1 & Task 2',
+    lead: 'Need to check an IELTS essay free before exam day? Write inside a realistic CD-IELTS workspace (spellcheck OFF by default, official 20/40-minute timers, live word counter) and get structured 4-criterion feedback saved right in your history.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Writing Practice', path: '/ielts-writing-practice/' }, { name: 'Free Writing Checker', path: '/ielts-writing-checker-free/' }],
+    faqs: [
+      { q: 'Is AI grading accurate for IELTS Writing Task 1 and Task 2?', a: 'AI feedback is reliable for spotting weak overviews, missing prompt parts, repetitive vocabulary, coherence gaps, and grammar errors — though it cannot replace a certified human examiner. Always treat AI bands as coaching estimates (±0.5 band) and cross-check against official band descriptors.' },
+      { q: 'Does MockCompass save my previous essay reviews?', a: 'Yes. Reviews save locally as a guest and sync to the cloud when signed in with Google so you can reopen past feedback without spending another review.' },
+      { q: 'How are Task 1 and Task 2 combined into one Writing band?', a: 'Task 1 contributes one-third (33%) and Task 2 contributes two-thirds (67%) of your overall Writing score, so never skip finishing Task 2.' },
+    ],
+    bodyHtml: `
+      <div class="cta-row"><a class="cta amber" href="/?view=writing&series=1&test=1&task=2">Check a Task 2 Essay Free →</a><a class="cta ghost" href="/?view=writing&series=1&test=1&task=1">Check a Task 1 Report</a></div>
+      <section class="card">
+        <h2>The 4 Official Criteria Your Essay Is Checked Against</h2>
+        <div class="grid-2">
+          <div class="tile" style="cursor:default;"><strong>1. Task Achievement / Response (25%)</strong><span>Did you include an Overview in Task 1, answer every part of Task 2, and keep a clear stance?</span></div>
+          <div class="tile" style="cursor:default;"><strong>2. Coherence &amp; Cohesion (25%)</strong><span>Logical paragraph progression, topic sentences, and natural linking words without overuse.</span></div>
+          <div class="tile" style="cursor:default;"><strong>3. Lexical Resource (25%)</strong><span>Accurate collocations, paraphrasing, and precise word choice rather than memorized idioms.</span></div>
+          <div class="tile" style="cursor:default;"><strong>4. Grammatical Range &amp; Accuracy (25%)</strong><span>Mix of complex/conditional sentences with low error density and clean punctuation.</span></div>
+        </div>
+      </section>
+      <section class="card"><h2>Helpful Writing Guides</h2><p><a href="/ielts-writing-task-1-charts/" style="color:var(--amber);font-weight:700;">All 6 Task 1 visual chart types →</a> · <a href="/ielts-writing-task-1-academic-guide/" style="color:var(--amber);font-weight:700;">Band 8 Task 1 Overview blueprint →</a> · <a href="/ielts-writing-task-2-essay-types/" style="color:var(--amber);font-weight:700;">All 5 Task 2 essay structures →</a></p></section>`,
+  })
+);
+addUrl('/ielts-writing-checker-free/', 'weekly', '0.9');
+
+// P3: /ielts-speaking-simulator-free/
+writePage(
+  'ielts-speaking-simulator-free',
+  renderLayout({
+    title: 'Free IELTS Speaking Simulator (Parts 1–3, Timer) | MockCompass',
+    description: 'Practice IELTS Speaking solo: Part 1 warm-ups, sealed Part 2 cue card, 1-min silent prep, 2:15 talk timer, live transcript, and AI rubric feedback.',
+    canonicalPath: '/ielts-speaking-simulator-free/',
+    badge: 'Speaking Simulator · Parts 1–3',
+    h1: 'Free IELTS Speaking Mock Test Simulator',
+    lead: 'Simulate real IELTS Speaking test timing right in your browser — with zero awkward pauses or paid tutors required. Answer Part 1 warm-ups, unlock a sealed Part 2 cue card after examiner briefing audio, and tackle timed Part 3 follow-ups with live captions.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Speaking Practice', path: '/ielts-speaking-practice/' }, { name: 'Speaking Simulator', path: '/ielts-speaking-simulator-free/' }],
+    faqs: [
+      { q: 'How does the MockCompass Part 2 cue card simulator work?', a: 'When you press Resume in Part 2, examiner briefing audio explains your preparation task, then the cue card reveals smoothly and starts a silent 1-minute note-making timer followed automatically by a 2:15 speaking timer (warning gently after 2:00).' },
+      { q: 'Do my voice recordings get uploaded to a server?', a: 'Raw microphone audio stays local in your browser for playback. Only your transcript text and timing stats are sent when you explicitly request feedback.' },
+      { q: 'Can AI evaluate pronunciation perfectly?', a: 'No transcript-based tool hears every phonetic nuance like a certified human examiner. MockCompass estimates Fluency, Vocabulary, Grammar, and pacing/filler cues from your speech transcript while staying honest about pronunciation limits.' },
+    ],
+    bodyHtml: `
+      <div class="cta-row"><a class="cta purple" href="/?view=speaking&series=1&test=1">Launch Full Speaking Simulator →</a><a class="cta ghost" href="/ielts-speaking-part-2-cue-cards/">Browse All 84 Cue Cards</a></div>
+      <section class="card"><h2>Real 3-Part Exam Flow</h2><table><thead><tr><th>Part</th><th>Timing</th><th>What MockCompass Simulates</th></tr></thead><tbody>
+        <tr><td><strong>Part 1</strong></td><td>4–5 min (15–25s/Q)</td><td>Examiner prompt + auto-record + live transcript + auto-advance</td></tr>
+        <tr><td><strong>Part 2</strong></td><td>1m prep + 2:15 talk</td><td>Sealed cue card → briefing audio → silent 60s notes → talk timer (warns at 2:00)</td></tr>
+        <tr><td><strong>Part 3</strong></td><td>4–5 min (45–60s/Q)</td><td>Abstract follow-up questions + per-part or combined 3-part band review</td></tr>
+      </tbody></table></section>
+      <section class="card"><h2>No Speaking Partner?</h2><p>Read our practical guide on <a href="/ielts-speaking-partner-guide/" style="color:var(--purple);font-weight:700;">practicing IELTS Speaking alone vs with a partner →</a> and review the <a href="/ielts-speaking-score-band-descriptors/" style="color:var(--purple);font-weight:700;">4 Speaking band descriptors →</a>.</p></section>`,
+  })
+);
+addUrl('/ielts-speaking-simulator-free/', 'weekly', '0.9');
+
+// P4: /ielts-typing-speed-test/ (REAL WORKING INLINE WPM TRAINER!)
+writePage(
+  'ielts-typing-speed-test',
+  renderLayout({
+    title: 'CD-IELTS Typing Speed Test (Free WPM & Accuracy Trainer) | MockCompass',
+    description: 'Practice typing for computer-delivered IELTS Writing with spellcheck turned OFF. Free browser WPM and accuracy test plus minimum speed advice for Task 1 and Task 2.',
+    canonicalPath: '/ielts-typing-speed-test/',
+    badge: 'Interactive Tool · CD-IELTS Prep',
+    h1: 'Computer-Delivered IELTS Typing Speed Test',
+    lead: 'Running out of time in CD-IELTS Writing often comes down to typing speed, not English level. Test your WPM and accuracy below with spellcheck disabled — just like the real computer-based exam.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'CD-IELTS Practice', path: '/computer-delivered-ielts-practice/' }, { name: 'Typing Speed Test', path: '/ielts-typing-speed-test/' }],
+    faqs: [
+      { q: 'What is the minimum typing speed for computer-delivered IELTS?', a: 'There is no official minimum, but 35–45 WPM with 95%+ accuracy lets you type 420+ words across Task 1 and Task 2 in roughly 12 minutes — leaving nearly 48 minutes to plan, think, and proofread.' },
+      { q: 'Does computer-delivered IELTS turn off autocorrect and spellcheck?', a: 'Yes. The real CD-IELTS editor disables spellcheck and autocorrect, which is why practicing with spellcheck off catches hidden spelling habits before test day.' },
+    ],
+    bodyHtml: `
+      <section class="card">
+        <h2>Live Typing Drill (Spellcheck OFF)</h2>
+        <div class="type-prompt" id="tp-target">Loading prompt…</div>
+        <textarea id="tp-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Start typing the paragraph above to begin the timer…"></textarea>
+        <div class="stat-row">
+          <div class="stat-box"><strong id="tp-wpm">0</strong><span>WPM</span></div>
+          <div class="stat-box"><strong id="tp-acc">100%</strong><span>Accuracy</span></div>
+          <div class="stat-box"><strong id="tp-time">0s</strong><span>Elapsed</span></div>
+          <div class="stat-box"><strong id="tp-best">—</strong><span>Best WPM</span></div>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="cta" id="tp-next">New Prompt</button>
+          <button type="button" class="cta ghost" id="tp-reset">Reset</button>
+          <a class="cta amber" href="/?view=writing">Open Full Writing Editor →</a>
+        </div>
+      </section>
+      <section class="card"><h2>Target Typing Benchmarks</h2><table><thead><tr><th>Speed</th><th>Time for 450 Words</th><th>Exam Impact</th></tr></thead><tbody>
+        <tr><td><strong>20–25 WPM</strong></td><td>~18–22 min</td><td>Tight time pressure — drill 10 min/day before exam</td></tr>
+        <tr><td><strong>35–45 WPM</strong></td><td>~10–13 min</td><td>Comfortable — plenty of room to plan &amp; edit</td></tr>
+        <tr><td><strong>55+ WPM</strong></td><td>~8 min</td><td>Fast — watch typos carefully with spellcheck off</td></tr>
+      </tbody></table></section>
+      <script>
+        (function(){
+          var prompts=[
+            "Overall, the proportion of renewable energy generated from wind and solar power rose sharply over the fifteen-year period, whereas reliance on coal declined steadily after 2014.",
+            "Although studying abroad involves substantial tuition expenses and cultural adjustment, many graduates believe the international perspective and career flexibility outweigh the initial challenges.",
+            "Between 2005 and 2020, urban public transport usage climbed from thirty-two percent to nearly half of all weekday commutes, while private car journeys fell modestly across the city centre.",
+            "Governments should invest more consistently in preventive healthcare and public green spaces, as healthier communities reduce long-term pressure on hospitals and improve overall productivity."
+          ];
+          var idx=0, start=0, timer=null, done=false;
+          var bestKey='mc:seo-best-wpm';
+          var target=document.getElementById('tp-target'), inp=document.getElementById('tp-input');
+          var wpmEl=document.getElementById('tp-wpm'), accEl=document.getElementById('tp-acc'), timeEl=document.getElementById('tp-time'), bestEl=document.getElementById('tp-best');
+          try{var b=+localStorage.getItem(bestKey)||0;if(b>0)bestEl.textContent=b;}catch(e){}
+          function load(i){
+            idx=i%prompts.length; target.textContent=prompts[idx]; inp.value=''; inp.disabled=false;
+            start=0; done=false; if(timer){clearInterval(timer);timer=null;}
+            wpmEl.textContent='0'; accEl.textContent='100%'; timeEl.textContent='0s';
+          }
+          function stats(){
+            var txt=inp.value, ref=prompts[idx];
+            if(!start) return;
+            var sec=Math.max(1,(Date.now()-start)/1000);
+            var ok=0; for(var i=0;i<txt.length;i++){if(txt[i]===ref[i]) ok++;}
+            var acc=txt.length?Math.round((ok/txt.length)*100):100;
+            var wpm=Math.round((ok/5)/(sec/60));
+            wpmEl.textContent=wpm; accEl.textContent=acc+'%'; timeEl.textContent=Math.floor(sec)+'s';
+            if(txt.length>=ref.length && !done){
+              done=true; if(timer){clearInterval(timer);timer=null;}
+              try{var prev=+localStorage.getItem(bestKey)||0;if(wpm>prev){localStorage.setItem(bestKey,String(wpm));bestEl.textContent=wpm;}}catch(e){}
+            }
+          }
+          inp.addEventListener('input',function(){if(!start && inp.value.length>0){start=Date.now();timer=setInterval(stats,300);}stats();});
+          document.getElementById('tp-next').addEventListener('click',function(){load(idx+1);inp.focus();});
+          document.getElementById('tp-reset').addEventListener('click',function(){load(idx);inp.focus();});
+          load(0);
+        })();
+      </script>`,
+  })
+);
+addUrl('/ielts-typing-speed-test/', 'monthly', '0.85');
+
+// P5: /ielts-to-cefr-converter/
+writePage(
+  'ielts-to-cefr-converter',
+  renderLayout({
+    title: 'IELTS to CEFR Conversion Chart & Converter (B1/B2/C1/C2) | MockCompass',
+    description: 'Convert your IELTS band score to CEFR level (A2, B1, B2, C1, C2) instantly with approximate TOEFL iBT, PTE Academic, and Duolingo English Test reference ranges.',
+    canonicalPath: '/ielts-to-cefr-converter/',
+    badge: 'Interactive Tool · Score Conversion',
+    h1: 'IELTS to CEFR Converter (+ TOEFL, PTE & DET Guide)',
+    lead: 'Check which CEFR proficiency level matches your IELTS band score instantly — and view approximate reference ranges for TOEFL iBT, PTE Academic, and Duolingo English Test.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Band Calculator', path: '/ielts-band-calculator/' }, { name: 'IELTS to CEFR', path: '/ielts-to-cefr-converter/' }],
+    faqs: [
+      { q: 'What CEFR level is IELTS Band 6.5?', a: 'IELTS Band 6.5 sits at the upper B2 (Upper Intermediate) level on the official IELTS–CEFR mapping.' },
+      { q: 'What IELTS score is C1 Advanced?', a: 'IELTS Bands 7.0, 7.5, and 8.0 map to CEFR Level C1 (Advanced). Band 8.5 and 9.0 map to C2.' },
+      { q: 'Are TOEFL, PTE, and Duolingo comparisons exact?', a: 'No. Only the IELTS-to-CEFR mapping is published directly by IELTS partners. TOEFL iBT, PTE, and Duolingo ranges are approximate cross-test benchmarks — always verify the exact minimum score on your university or visa website.' },
+    ],
+    bodyHtml: `
+      <section class="card">
+        <h2>Instant IELTS → CEFR Lookup</h2>
+        <label for="cefr-band" style="display:block;font-weight:700;margin-bottom:6px;">Select Your IELTS Band</label>
+        <select id="cefr-band"></select>
+        <div class="calc-out" id="cefr-out">Band 7.0 → CEFR C1 (Effective Operational Proficiency)</div>
+      </section>
+      <section class="card"><h2>Reference Comparison Table</h2><table><thead><tr><th>IELTS Band</th><th>CEFR Level</th><th>TOEFL iBT (approx.)</th><th>PTE Academic (approx.)</th><th>Duolingo (approx.)</th></tr></thead><tbody>
+        <tr><td><strong>9.0</strong></td><td>C2</td><td>118–120</td><td>86–90</td><td>155–160</td></tr>
+        <tr><td><strong>8.5</strong></td><td>C2</td><td>115–117</td><td>83–85</td><td>145–155</td></tr>
+        <tr><td><strong>8.0</strong></td><td>C1</td><td>110–114</td><td>79–82</td><td>135–145</td></tr>
+        <tr><td><strong>7.5</strong></td><td>C1</td><td>102–109</td><td>73–78</td><td>125–135</td></tr>
+        <tr><td><strong>7.0</strong></td><td>C1</td><td>94–101</td><td>65–72</td><td>120–125</td></tr>
+        <tr><td><strong>6.5</strong></td><td>B2</td><td>79–93</td><td>58–64</td><td>110–115</td></tr>
+        <tr><td><strong>6.0</strong></td><td>B2</td><td>60–78</td><td>50–57</td><td>100–105</td></tr>
+        <tr><td><strong>5.5</strong></td><td>B2 / B1</td><td>46–59</td><td>42–49</td><td>85–95</td></tr>
+        <tr><td><strong>5.0</strong></td><td>B1</td><td>35–45</td><td>36–41</td><td>75–85</td></tr>
+      </tbody></table>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">Note: Non-IELTS columns are approximate reference ranges only. Always check your target institution’s official accepted score table.</p></section>
+      <div class="cta-row"><a class="cta" href="/ielts-band-calculator/">Open Band Calculator</a><a class="cta ghost" href="/ielts-to-clb-calculator/">IELTS to CLB Converter</a></div>
+      <script>
+        (function(){
+          var map=[[9,'C2','Mastery (Proficient)'],[8.5,'C2','Mastery (Proficient)'],[8,'C1','Effective Operational Proficiency'],[7.5,'C1','Effective Operational Proficiency'],[7,'C1','Effective Operational Proficiency'],[6.5,'B2','Vantage (Upper Intermediate)'],[6,'B2','Vantage (Upper Intermediate)'],[5.5,'B2','Borderline B1/B2'],[5,'B1','Threshold (Intermediate)'],[4.5,'B1','Threshold (Intermediate)'],[4,'B1/A2','Basic–Intermediate']];
+          var sel=document.getElementById('cefr-band'), out=document.getElementById('cefr-out');
+          map.forEach(function(r){var o=document.createElement('option');o.value=r[0];o.textContent='Band '+r[0].toFixed(1);if(r[0]===7)o.selected=true;sel.appendChild(o);});
+          function upd(){var v=+sel.value;var r=map.find(function(x){return x[0]===v;})||map[4];out.textContent='Band '+r[0].toFixed(1)+' → CEFR '+r[1]+' ('+r[2]+')';}
+          sel.addEventListener('change',upd); upd();
+        })();
+      </script>`,
+  })
+);
+addUrl('/ielts-to-cefr-converter/', 'monthly', '0.85');
+
+// P6: /ielts-score-validity-calculator/
+writePage(
+  'ielts-score-validity-calculator',
+  renderLayout({
+    title: 'IELTS Score Validity Calculator (2-Year Expiry Date) | MockCompass',
+    description: 'Check exactly when your IELTS test result expires under the standard 2-year validity rule. Free instant date calculator for university admissions and visa applications.',
+    canonicalPath: '/ielts-score-validity-calculator/',
+    badge: 'Interactive Tool · 2-Year Rule',
+    h1: 'IELTS Score Validity & Expiry Date Calculator',
+    lead: 'Most universities and immigration agencies accept IELTS results for exactly 2 years from your official test date. Pick your test date below to see your expiry date and days remaining.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Band Calculator', path: '/ielts-band-calculator/' }, { name: 'Validity Calculator', path: '/ielts-score-validity-calculator/' }],
+    faqs: [
+      { q: 'How long is an IELTS test score valid?', a: 'Official IELTS Test Report Forms (TRFs) are generally recommended as valid for 2 years from the test date, because English proficiency can change over time.' },
+      { q: 'Do all organizations strictly enforce the 2-year expiry?', a: 'Most universities and immigration bodies (such as IRCC, UKVI, and Australia Home Affairs) enforce the 2-year rule strictly — though some employers or institutions grant exceptions if you show continuous English study or work.' },
+    ],
+    bodyHtml: `
+      <section class="card">
+        <h2>Calculate Your Expiry Date</h2>
+        <label for="val-date" style="display:block;font-weight:700;margin-bottom:6px;">Your Official IELTS Test Date</label>
+        <input id="val-date" type="date" />
+        <div class="calc-out" id="val-out">Pick a test date to calculate expiry.</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">Tip: Many admissions offices check validity on the application submission date or visa lodging date, not just when you start classes.</p>
+      </section>
+      <div class="cta-row"><a class="cta" href="/ielts-one-skill-retake-guide/">Need to Retake One Skill?</a><a class="cta ghost" href="/ielts-30-day-study-plan/">30-Day Prep Plan</a></div>
+      <script>
+        (function(){
+          var inp=document.getElementById('val-date'), out=document.getElementById('val-out');
+          var d=new Date(); d.setFullYear(d.getFullYear()-1);
+          inp.value=d.toISOString().slice(0,10);
+          function upd(){
+            if(!inp.value){out.textContent='Pick a test date to calculate expiry.';return;}
+            var parts=inp.value.split('-').map(Number);
+            var exp=new Date(Date.UTC(parts[0]+2,parts[1]-1,parts[2]));
+            var now=new Date(); var today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+            var days=Math.round((exp-today)/86400000);
+            var fmt=exp.toISOString().slice(0,10);
+            out.textContent=days>=0?'Valid until '+fmt+' ('+days+' day'+(days===1?'':'s')+' left)':'Expired on '+fmt+' ('+Math.abs(days)+' day'+(Math.abs(days)===1?'':'s')+' ago)';
+          }
+          inp.addEventListener('change',upd); upd();
+        })();
+      </script>`,
+  })
+);
+addUrl('/ielts-score-validity-calculator/', 'monthly', '0.8');
+
+// P7: /ielts-reading-yes-no-not-given/
+writePage(
+  'ielts-reading-yes-no-not-given',
+  renderLayout({
+    title: 'IELTS Reading YNNG, Matching Info & Summary | MockCompass',
+    description: 'Master Yes/No/Not Given (YNNG), Matching Information, and Summary Completion in Academic IELTS Reading with clear rules and real practice test launchers.',
+    canonicalPath: '/ielts-reading-yes-no-not-given/',
+    badge: 'Reading Question-Type Guide',
+    h1: 'Yes / No / Not Given, Matching Information & Summary Completion',
+    lead: 'Complete your Academic Reading toolkit beyond True/False/Not Given: learn how YNNG tests writer opinion, how Matching Information breaks text order, and how to solve Summary Completion word limits cleanly.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Reading Practice', path: '/ielts-reading-practice/' }, { name: 'YNNG & Other Types', path: '/ielts-reading-yes-no-not-given/' }],
+    faqs: [
+      { q: 'What is the difference between T/F/NG and Y/N/NG?', a: 'True/False/Not Given checks objective facts stated in the passage. Yes/No/Not Given checks the writer’s opinions, claims, or beliefs — never write "TRUE" when the sheet asks for "YES".' },
+      { q: 'Are Matching Information answers in passage order?', a: 'No. Unlike TFNG and Summary Completion, Matching Information ("which paragraph contains...") jumps across paragraphs, so scan nouns and synonyms across the whole text.' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>Quick Comparison Table</h2><table><thead><tr><th>Question Type</th><th>In Order?</th><th>#1 Trap to Avoid</th></tr></thead><tbody>
+        <tr><td><strong>Yes / No / Not Given</strong></td><td>Usually yes</td><td>Confusing writer’s view with a neutral fact</td></tr>
+        <tr><td><strong>Matching Information</strong></td><td>No</td><td>Picking a paragraph just because one keyword repeats</td></tr>
+        <tr><td><strong>Summary Completion</strong></td><td>Usually yes</td><td>Exceeding the word limit or breaking grammar agreement</td></tr>
+      </tbody></table></section>
+      <div class="grid-2">
+        <section class="card"><h2>Practice YNNG (Real Tests)</h2><ul class="list">${ynngTests.map((x) => `<li><a href="/?view=reading&series=${x.series}&test=${x.test}&part=${x.part}" style="color:var(--green);font-weight:700;text-decoration:none;">Series ${x.series} Test ${x.test} · P${x.part}</a> — ${esc(x.title)}</li>`).join('')}</ul></section>
+        <section class="card"><h2>Practice Summary &amp; Matching Info</h2><ul class="list">${[...summaryTests.slice(0, 2), ...matchInfoTests.slice(0, 2)].map((x) => `<li><a href="/?view=reading&series=${x.series}&test=${x.test}&part=${x.part}" style="color:var(--green);font-weight:700;text-decoration:none;">Series ${x.series} Test ${x.test} · P${x.part}</a> — ${esc(x.title)}</li>`).join('')}</ul></section>
+      </div>`,
+  })
+);
+addUrl('/ielts-reading-yes-no-not-given/', 'monthly', '0.8');
+
+// P8: /ielts-listening-map-labelling/
+writePage(
+  'ielts-listening-map-labelling',
+  renderLayout({
+    title: 'IELTS Listening Map & Plan Labelling Practice Guide | MockCompass',
+    description: 'Stop getting lost on IELTS Listening map and diagram labelling questions. Learn essential direction phrases, distractor traps, and practice real audio maps free.',
+    canonicalPath: '/ielts-listening-map-labelling/',
+    badge: 'Listening Strategy Guide',
+    h1: 'IELTS Listening: Map, Plan & Diagram Labelling',
+    lead: 'Map labelling usually appears in Part 2 and rewards calm orientation. Spend your 30-second reading pause locating the entrance, compass points, and road names before the speaker moves.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Listening Practice', path: '/ielts-listening-practice/' }, { name: 'Map Labelling', path: '/ielts-listening-map-labelling/' }],
+    faqs: [
+      { q: 'What is the most common mistake in Listening map labelling?', a: 'Losing track of the starting point or ignoring left/right orientation relative to the direction the speaker is walking — not just top/bottom of the screen.' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>Essential Direction &amp; Location Phrases</h2><div class="chips">
+        <span class="chip">opposite / facing</span><span class="chip">adjacent to / beside</span><span class="chip">just past the junction</span><span class="chip">far corner / north-west</span><span class="chip">running parallel to</span><span class="chip">fork in the road</span><span class="chip">dead end / cul-de-sac</span><span class="chip">overlooking the river</span><span class="chip">take the first turning</span><span class="chip">roundabout</span>
+      </div></section>
+      <section class="card"><h2>Real Listening Map / Diagram Tests to Practice</h2><ul class="list">${mapTests.map((x) => `<li><a href="/?view=listening&series=${x.series}&test=${x.test}&part=${x.part}" style="color:var(--brand);font-weight:700;text-decoration:none;">Series ${x.series} Test ${x.test} · Part ${x.part}</a> — ${esc(x.title)}</li>`).join('')}</ul></section>`,
+  })
+);
+addUrl('/ielts-listening-map-labelling/', 'monthly', '0.8');
+
+// P9: /ielts-writing-task-1-charts/
+writePage(
+  'ielts-writing-task-1-charts',
+  renderLayout({
+    title: 'IELTS Writing Task 1 Chart Types Cheat Sheet | MockCompass',
+    description: 'Complete cheat sheet for every Academic IELTS Writing Task 1 visual: line graphs, bar charts, pie charts, tables, maps, process diagrams, and mixed charts.',
+    canonicalPath: '/ielts-writing-task-1-charts/',
+    badge: 'Writing Task 1 · All 6 Types',
+    h1: 'All 6 Academic IELTS Writing Task 1 Visual Types',
+    lead: 'Every Task 1 prompt fits one of six visual families. Match the right tense, grouping logic, and Overview sentence in under 60 seconds.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Writing Practice', path: '/ielts-writing-practice/' }, { name: 'All Chart Types', path: '/ielts-writing-task-1-charts/' }],
+    faqs: [
+      { q: 'Which tense should I use for process diagrams and maps?', a: 'Natural or man-made processes with no dates use Present Simple passive (e.g., "is crushed, are transported"). Maps showing past to present use Past Simple and Present Perfect; future plans use "will be / is projected to be".' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>Quick Strategy Matrix</h2><table><thead><tr><th>Visual Type</th><th>Primary Verb / Tense Focus</th><th>Best Overview Angle</th></tr></thead><tbody>
+        <tr><td><strong>Line Graph</strong></td><td>Trend verbs (<em>surged, levelled off, dipped</em>)</td><td>Overall rise/fall &amp; clear leader across time</td></tr>
+        <tr><td><strong>Bar Chart</strong></td><td>Comparison + trend (if dated)</td><td>Highest vs lowest categories &amp; biggest gap</td></tr>
+        <tr><td><strong>Pie Chart</strong></td><td>Proportions (<em>accounted for, constituted</em>)</td><td>Dominant share vs smallest slice</td></tr>
+        <tr><td><strong>Table</strong></td><td>Grouping extreme rows/columns</td><td>Top/bottom performers — never list every cell</td></tr>
+        <tr><td><strong>Map</strong></td><td>Spatial &amp; passive (<em>was demolished, converted into</em>)</td><td>Degree of urbanization / main structural shifts</td></tr>
+        <tr><td><strong>Process Diagram</strong></td><td>Sequencing + passive (<em>subsequently, once dried</em>)</td><td>Total stages, start point &amp; final output</td></tr>
+      </tbody></table></section>
+      <div class="cta-row"><a class="cta amber" href="/?view=writing&series=1&test=1&task=1">Practice Task 1 Now →</a><a class="cta ghost" href="/ielts-writing-task-1-academic-guide/">4-Paragraph Overview Formula</a></div>`,
+  })
+);
+addUrl('/ielts-writing-task-1-charts/', 'monthly', '0.8');
+
+// P10: /ielts-one-skill-retake-guide/
+writePage(
+  'ielts-one-skill-retake-guide',
+  renderLayout({
+    title: 'IELTS One Skill Retake (OSR) Rules & Eligibility Guide | MockCompass',
+    description: 'How IELTS One Skill Retake works: 60-day window, computer-delivered eligibility, which scores update, and how to check university or visa acceptance before booking.',
+    canonicalPath: '/ielts-one-skill-retake-guide/',
+    badge: 'Exam Policy Guide · OSR',
+    h1: 'IELTS One Skill Retake (OSR): Rules & Checklist',
+    lead: 'Missed your target band in just one paper (like Writing 6.5 instead of 7.0)? Understand how One Skill Retake works before spending money on a full retake.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'One Skill Retake Guide', path: '/ielts-one-skill-retake-guide/' }],
+    faqs: [
+      { q: 'Who is eligible for IELTS One Skill Retake?', a: 'Availability varies by country and test centre. In general, you must have taken a full computer-delivered IELTS test at an eligible centre and book the single-skill retake within 60 days of the original test date.' },
+      { q: 'Do all universities and immigration authorities accept OSR?', a: 'Not all do. Acceptance varies by country, visa subclass, and university faculty — always confirm directly on the official receiving institution website before booking OSR.' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>Before You Book: 4-Point Checklist</h2><ul class="list">
+        <li><strong>1. Full CD-IELTS First:</strong> Paper-based test results generally cannot use One Skill Retake.</li>
+        <li><strong>2. Within 60 Days:</strong> Book and sit your retake within 60 days of your original full test date (only one skill per full test).</li>
+        <li><strong>3. Fresh Test Report Form:</strong> You receive a new TRF showing your updated single skill, the 3 original skills, and the recalculated overall band.</li>
+        <li><strong>4. Confirm Acceptance First:</strong> Always double-check whether your exact university or visa office accepts OSR before paying.</li>
+      </ul></section>
+      <div class="cta-row"><a class="cta" href="/ielts-score-validity-calculator/">Check Score Expiry Date</a><a class="cta amber" href="/ielts-writing-checker-free/">Drill Your Weakest Skill</a></div>`,
+  })
+);
+addUrl('/ielts-one-skill-retake-guide/', 'monthly', '0.8');
+
+// P11: /ielts-sample-paper/
+writePage(
+  'ielts-sample-paper',
+  renderLayout({
+    title: 'Free IELTS Sample Papers & Past-Paper Style Mock Tests | MockCompass',
+    description: 'Practice 84 Academic IELTS sample papers and past-paper style tests online — timed Listening, Reading, Writing, and Speaking with instant answer keys and zero downloads.',
+    canonicalPath: '/ielts-sample-paper/',
+    badge: 'Sample Papers · 84 Full Sets',
+    h1: 'Free Academic IELTS Sample Papers Online',
+    lead: 'Instead of juggling static sample paper PDFs and separate MP3 files, launch any of 84 full Academic test sets (Series 1–21) directly in your browser with official timers, synced audio, and instant scoring.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Sample Papers', path: '/ielts-sample-paper/' }],
+    faqs: [
+      { q: 'Are these official released past papers?', a: 'MockCompass is an independent practice platform providing Academic IELTS practice sets modeled on official format and timing across Series 1–21. For official co-owner samples, also check ielts.org, British Council, and IDP IELTS.' },
+      { q: 'Can I practice just one section from a sample paper?', a: 'Yes. Every test page lets you open Listening, Reading, Writing, or Speaking separately — or jump directly to Passage 1, 2, or 3.' },
+    ],
+    bodyHtml: `
+      <div class="cta-row"><a class="cta" href="/ielts-tests/">Browse All 84 Test Sets →</a><a class="cta ghost" href="/ielts-tests/series-21/">Jump to Series 21</a><a class="cta ghost" href="/ielts-tests/series-1/">Start at Series 1</a></div>
+      <section class="card"><h2>Featured Recent Series</h2><div class="grid">
+        ${[21, 20, 19, 18, 17, 16].map((s) => `<a class="tile" href="/ielts-tests/series-${s}/"><strong>Series ${s} (Tests 1–4)</strong><span>4 Listening · 4 Reading · 4 Writing · 4 Speaking</span></a>`).join('')}
+      </div></section>`,
+  })
+);
+addUrl('/ielts-sample-paper/', 'weekly', '0.85');
+
+// P12: /ielts-practice-at-home/
+writePage(
+  'ielts-practice-at-home',
+  renderLayout({
+    title: 'How to Practice IELTS at Home Free (Self-Study Routine) | MockCompass',
+    description: 'Step-by-step guide to practicing IELTS at home without coaching: realistic timing, laptop vs phone advice, daily 2-hour routine, and breaking Band 6.0/6.5 plateaus.',
+    canonicalPath: '/ielts-practice-at-home/',
+    badge: 'Self-Study Guide · Zero Coaching',
+    h1: 'How to Practice IELTS at Home for Free',
+    lead: 'You do not need expensive coaching to raise your Academic IELTS band. You need strict exam timing, honest error tracking, and consistent daily practice across all four papers.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Practice at Home', path: '/ielts-practice-at-home/' }],
+    faqs: [
+      { q: 'Can I get Band 7.5 or 8.0 studying at home without coaching?', a: 'Yes — if you already have strong baseline English and follow disciplined timed mocks, active mistake analysis, and realistic feedback loops for Writing and Speaking.' },
+      { q: 'Should I practice IELTS on my phone or a laptop?', a: 'Mobile Split View on MockCompass is great for daily reading drills, vocab reviews, and commuting. However, before a computer-delivered exam, always run your final full mocks on a laptop or desktop with a physical keyboard and headphones.' },
+      { q: 'My exam is in 1 week — what should I do at home?', a: 'Stop memorizing random word lists. Run 2–3 full timed mocks, review every wrong Reading/Listening trap, drill Task 1 Overview + Task 2 thesis clarity, and time 5–6 Speaking Part 2 cue cards out loud.' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>Simple Daily 2-Hour Home Routine</h2><ul class="list">
+        <li><strong>0:00–0:35 — Listening or Reading Drill:</strong> Run 1 timed passage or full Listening test. Log <em>why</em> every wrong answer tricked you (spelling, qualifier, paraphrase, or time pressure).</li>
+        <li><strong>0:35–1:25 — Writing Focus:</strong> Alternate 1 Task 1 report (20 min) and 1 Task 2 essay (40 min) with spellcheck OFF. Save the feedback and rewrite weak sentences.</li>
+        <li><strong>1:25–1:45 — Speaking Out Loud:</strong> Do 1 Part 1 set or 1 sealed Part 2 cue card (1m prep + 2:15 talk). Check filler words and pace.</li>
+        <li><strong>1:45–2:00 — Vocabulary Review:</strong> Review saved flashcards from passages you actually read today instead of generic 3,000-word PDFs.</li>
+      </ul></section>
+      <div class="cta-row"><a class="cta" href="/ielts-30-day-study-plan/">Open Interactive 30-Day Plan →</a><a class="cta ghost" href="/ielts-typing-speed-test/">Check Typing Speed</a></div>`,
+  })
+);
+addUrl('/ielts-practice-at-home/', 'monthly', '0.85');
+
+// P13: /ielts-books-interactive-guide/ (DMCA-SAFE PDF-SEARCHER CONVERSION HUB!)
+writePage(
+  'ielts-books-interactive-guide',
+  renderLayout({
+    title: 'IELTS Books & PDF Guide (Interactive Alternative) | MockCompass',
+    description: 'Searching for free IELTS book PDFs? See which official books help and why interactive, auto-scored online tests often beat static PDFs and MP3 files.',
+    canonicalPath: '/ielts-books-interactive-guide/',
+    badge: 'DMCA-Safe Guide · PDF vs Interactive',
+    h1: 'IELTS Books & PDFs vs. Interactive Online Practice',
+    lead: 'Most students search for “IELTS book PDF” because they want structured, zero-cost practice they can carry anywhere. MockCompass never hosts pirated books — instead, here is how to choose legal materials and why interactive browser practice saves hours every week.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Books & PDF Guide', path: '/ielts-books-interactive-guide/' }],
+    faqs: [
+      { q: 'Does MockCompass provide free downloadable Cambridge IELTS book PDFs?', a: 'No. We respect copyright and do not host or link pirated PDFs. Use official purchased copies, your local library, or free official samples from ielts.org, British Council, and IDP — plus MockCompass for interactive timed browser practice.' },
+      { q: 'Why do many students prefer interactive mock tests over PDFs?', a: 'With a PDF you constantly scroll between passage and questions, manage a separate stopwatch and MP3 player, flip to the back to grade yourself, and get zero Writing or Speaking feedback. Interactive practice handles all of that automatically.' },
+    ],
+    bodyHtml: `
+      <section class="card">
+        <h2>Static PDF vs. MockCompass Interactive Workspace</h2>
+        <table><thead><tr><th>Task</th><th>Static PDF + MP3</th><th>MockCompass</th></tr></thead><tbody>
+          <tr><td><strong>Reading Layout</strong></td><td>Zoom &amp; scroll up/down repeatedly</td><td>Resizable Split View (desktop &amp; mobile)</td></tr>
+          <tr><td><strong>Audio &amp; Review</strong></td><td>Scrub blindly in a separate MP3 app</td><td>Built-in player + synced click-to-seek transcript</td></tr>
+          <tr><td><strong>Scoring &amp; Band</strong></td><td>Check back page &amp; count manually</td><td>Instant auto-scoring + official band chart</td></tr>
+          <tr><td><strong>Writing &amp; Speaking</strong></td><td>Blank paper, zero feedback</td><td>Spellcheck-off timer, cue card reveal &amp; rubric review</td></tr>
+          <tr><td><strong>Progress History</strong></td><td>Scattered notes &amp; forgotten scores</td><td>Saved history, notes, vocab &amp; streak calendar</td></tr>
+        </tbody></table>
+      </section>
+      <div class="warn-box"><strong>Copyright &amp; Safety Note:</strong> Avoid random Telegram or Google Drive “PDF + crack” downloads — they frequently contain outdated keys, missing pages, or unsafe files. Official free samples are always safe at ielts.org, British Council, and IDP IELTS.</div>
+      <div class="cta-row"><a class="cta" href="/ielts-tests/">Try Interactive Practice Free (84 Tests) →</a></div>`,
+  })
+);
+addUrl('/ielts-books-interactive-guide/', 'weekly', '0.85');
+
+// P14: /ielts-speaking-partner-guide/
+writePage(
+  'ielts-speaking-partner-guide',
+  renderLayout({
+    title: 'Free IELTS Speaking Partner & Solo Practice Guide | MockCompass',
+    description: 'No IELTS speaking partner? Learn the best free ways to find reliable practice partners plus a proven solo Speaking routine using timers, transcripts, and Part 2 cue cards.',
+    canonicalPath: '/ielts-speaking-partner-guide/',
+    badge: 'Speaking Guide · Solo & Partner',
+    h1: 'How to Find a Free IELTS Speaking Partner (or Practice Solo)',
+    lead: 'Waiting for a partner who cancels at the last minute stalls your prep. Combine free language-exchange options with a daily 15-minute solo simulator loop so you speak out loud every single day.',
+    breadcrumbs: [{ name: 'MockCompass', path: '/' }, { name: 'Speaking Practice', path: '/ielts-speaking-practice/' }, { name: 'Speaking Partner Guide', path: '/ielts-speaking-partner-guide/' }],
+    faqs: [
+      { q: 'Can I prepare for IELTS Speaking without a partner?', a: 'Yes. Using timed prompts, recording your voice, checking your transcript for filler words and grammar repetition, and practicing 2-minute Part 2 monologues builds strong fluency solo.' },
+      { q: 'Where do students find free Speaking practice partners?', a: 'Common free options include r/IELTS study partner threads, university English clubs, Discord IELTS servers, and language-exchange apps like Tandem or HelloTalk. Always keep personal contact info private when practicing with strangers online.' },
+    ],
+    bodyHtml: `
+      <section class="card"><h2>The 15-Minute Daily Solo Speaking Loop</h2><ul class="list">
+        <li><strong>Minutes 0–3 (Part 1):</strong> Answer 3–4 short personal questions naturally (15–25s each — don’t give 1-word answers or 2-minute speeches).</li>
+        <li><strong>Minutes 3–7 (Part 2):</strong> Take 1 silent minute to jot 4–5 keywords, then speak for a full 2 minutes without restarting.</li>
+        <li><strong>Minutes 7–11 (Part 3):</strong> Push into abstract ideas (45–60s/Q) using <em>Reason → Example → Broader impact</em>.</li>
+        <li><strong>Minutes 11–15 (Review):</strong> Read your live transcript. Spot repeated words, long hesitations, and verb-tense slips, then retry your weakest answer once.</li>
+      </ul></section>
+      <div class="cta-row"><a class="cta purple" href="/ielts-speaking-simulator-free/">Start Solo Speaking Simulator →</a><a class="cta ghost" href="/ielts-speaking-part-2-cue-cards/">Pick From 84 Cue Cards</a></div>`,
+  })
+);
+addUrl('/ielts-speaking-partner-guide/', 'monthly', '0.8');
+
+// ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 writePage(
   'ielts-band-calculator',
@@ -1043,6 +1583,35 @@ writePage(
 // ---------------------------------------------------------------------------
 // 6. CROSS-LINK EXISTING CORE SKILL PAGES TO /ielts-tests/ & GUIDES
 // ---------------------------------------------------------------------------
+const SKILL_CROSS_LINK_BOX = `    <section id="mc-seo-hub-box" class="card" style="background:#f8fafc;">
+      <h2>Browse All 84 Tests, Tools &amp; Strategy Guides</h2>
+      <p style="font-size:14px;">
+        <a href="/ielts-tests/" style="color:#0284c7;font-weight:700;">All 84 Mock Tests (Series 1–21)</a> ·
+        <a href="/ielts-mock-test-free/" style="color:#0284c7;font-weight:700;">Free Full Mock Test</a> ·
+        <a href="/ielts-online-tests-alternative/" style="color:#0284c7;font-weight:700;">IOT &amp; Jumpinto Alternative</a> ·
+        <a href="/ielts-sample-paper/" style="color:#0284c7;font-weight:700;">Sample Papers</a> ·
+        <a href="/ielts-books-interactive-guide/" style="color:#0284c7;font-weight:700;">Books vs Interactive</a> ·
+        <a href="/ielts-practice-at-home/" style="color:#0284c7;font-weight:700;">Practice at Home</a> ·
+        <a href="/computer-delivered-ielts-practice/" style="color:#0284c7;font-weight:700;">CD-IELTS Simulator</a> ·
+        <a href="/ielts-typing-speed-test/" style="color:#0284c7;font-weight:700;">Typing Speed Test</a> ·
+        <a href="/ielts-reading-true-false-not-given/" style="color:#0284c7;font-weight:700;">T/F/NG Guide</a> ·
+        <a href="/ielts-reading-yes-no-not-given/" style="color:#0284c7;font-weight:700;">YNNG &amp; Summary</a> ·
+        <a href="/ielts-listening-map-labelling/" style="color:#0284c7;font-weight:700;">Map Labelling</a> ·
+        <a href="/ielts-listening-score-chart/" style="color:#0284c7;font-weight:700;">Listening Chart</a> ·
+        <a href="/ielts-reading-score-chart/" style="color:#0284c7;font-weight:700;">Reading Chart</a> ·
+        <a href="/ielts-writing-checker-free/" style="color:#0284c7;font-weight:700;">Free Writing Checker</a> ·
+        <a href="/ielts-writing-task-1-charts/" style="color:#0284c7;font-weight:700;">Task 1 Chart Types</a> ·
+        <a href="/ielts-speaking-simulator-free/" style="color:#0284c7;font-weight:700;">Speaking Simulator</a> ·
+        <a href="/ielts-speaking-partner-guide/" style="color:#0284c7;font-weight:700;">Speaking Partner Guide</a> ·
+        <a href="/ielts-speaking-part-2-cue-cards/" style="color:#0284c7;font-weight:700;">84 Cue Cards</a> ·
+        <a href="/ielts-to-clb-calculator/" style="color:#0284c7;font-weight:700;">IELTS to CLB</a> ·
+        <a href="/ielts-to-cefr-converter/" style="color:#0284c7;font-weight:700;">IELTS to CEFR</a> ·
+        <a href="/ielts-score-validity-calculator/" style="color:#0284c7;font-weight:700;">2-Year Expiry</a> ·
+        <a href="/ielts-one-skill-retake-guide/" style="color:#0284c7;font-weight:700;">One Skill Retake</a> ·
+        <a href="/ielts-30-day-study-plan/" style="color:#0284c7;font-weight:700;">30-Day Study Plan</a>
+      </p>
+    </section>`;
+
 for (const slug of [
   'ielts-listening-practice',
   'ielts-reading-practice',
@@ -1052,24 +1621,13 @@ for (const slug of [
   const file = path.join(PUBLIC_DIR, slug, 'index.html');
   if (!fs.existsSync(file)) continue;
   let html = fs.readFileSync(file, 'utf8');
-  if (!html.includes('/ielts-tests/')) {
-    const inject = `    <section class="card" style="background:#f8fafc;">
-      <h2>Browse All 84 Tests &amp; Strategy Guides</h2>
-      <p style="font-size:14px;">
-        <a href="/ielts-tests/" style="color:#0284c7;font-weight:700;">All 84 Mock Tests (Series 1–21)</a> ·
-        <a href="/ielts-mock-test-free/" style="color:#0284c7;font-weight:700;">Free Full Mock Test</a> ·
-        <a href="/computer-delivered-ielts-practice/" style="color:#0284c7;font-weight:700;">CD-IELTS Simulator</a> ·
-        <a href="/ielts-reading-true-false-not-given/" style="color:#0284c7;font-weight:700;">T/F/NG Guide</a> ·
-        <a href="/ielts-listening-score-chart/" style="color:#0284c7;font-weight:700;">Listening Chart</a> ·
-        <a href="/ielts-reading-score-chart/" style="color:#0284c7;font-weight:700;">Reading Chart</a> ·
-        <a href="/ielts-speaking-part-2-cue-cards/" style="color:#0284c7;font-weight:700;">84 Cue Cards</a> ·
-        <a href="/ielts-to-clb-calculator/" style="color:#0284c7;font-weight:700;">IELTS to CLB</a> ·
-        <a href="/ielts-30-day-study-plan/" style="color:#0284c7;font-weight:700;">30-Day Study Plan</a>
-      </p>
-    </section>\n  </main>`;
-    html = html.replace('  </main>', inject);
-    fs.writeFileSync(file, html, 'utf8');
+  const existingRe = /    <section(?: id="mc-seo-hub-box")? class="card" style="background:#f8fafc;">[\s\S]*?<\/section>/;
+  if (existingRe.test(html)) {
+    html = html.replace(existingRe, SKILL_CROSS_LINK_BOX);
+  } else {
+    html = html.replace('  </main>', `${SKILL_CROSS_LINK_BOX}\n  </main>`);
   }
+  fs.writeFileSync(file, html, 'utf8');
 }
 
 // ---------------------------------------------------------------------------
@@ -1099,22 +1657,36 @@ const llmsTxt = `# MockCompass (mockcompass.app)
 - [Home & Interactive Practice App](${BASE_URL}/)
 - [All 84 Academic IELTS Tests Directory](${BASE_URL}/ielts-tests/): Searchable index of Series 1–21 (Tests 1–4 each) with passage titles, Writing prompts, and Speaking cue cards.
 - [Free Full Academic IELTS Mock Test](${BASE_URL}/ielts-mock-test-free/)
+- [Ad-Free Alternative to IELTS Online Tests & Jumpinto](${BASE_URL}/ielts-online-tests-alternative/)
+- [Free Academic IELTS Sample Papers](${BASE_URL}/ielts-sample-paper/)
+- [IELTS Books & PDF Guide (Interactive Alternative)](${BASE_URL}/ielts-books-interactive-guide/)
+- [How to Practice IELTS at Home Free](${BASE_URL}/ielts-practice-at-home/)
 - [Computer-Delivered IELTS Practice Simulator](${BASE_URL}/computer-delivered-ielts-practice/)
+- [CD-IELTS Typing Speed Test (WPM & Accuracy)](${BASE_URL}/ielts-typing-speed-test/)
 - [IELTS Band Score Calculator](${BASE_URL}/ielts-band-calculator/)
 - [IELTS to CLB Calculator (Canada PR)](${BASE_URL}/ielts-to-clb-calculator/)
+- [IELTS to CEFR Converter (+ TOEFL, PTE & DET)](${BASE_URL}/ielts-to-cefr-converter/)
+- [IELTS Score Validity Calculator (2-Year Expiry)](${BASE_URL}/ielts-score-validity-calculator/)
+- [IELTS One Skill Retake Rules & Checklist](${BASE_URL}/ielts-one-skill-retake-guide/)
 - [Free 30-Day Academic IELTS Study Plan](${BASE_URL}/ielts-30-day-study-plan/)
 
 ## Skill Practice & Score Charts
 - [IELTS Listening Practice Tests](${BASE_URL}/ielts-listening-practice/)
+- [IELTS Listening Map & Plan Labelling Guide](${BASE_URL}/ielts-listening-map-labelling/)
 - [IELTS Listening Band Score Chart (0–40)](${BASE_URL}/ielts-listening-score-chart/)
 - [IELTS Reading Practice Tests](${BASE_URL}/ielts-reading-practice/)
 - [IELTS Academic Reading Score Chart (0–40)](${BASE_URL}/ielts-reading-score-chart/)
 - [IELTS Reading True / False / Not Given Guide](${BASE_URL}/ielts-reading-true-false-not-given/)
+- [IELTS Reading Yes / No / Not Given, Matching Info & Summary](${BASE_URL}/ielts-reading-yes-no-not-given/)
 - [IELTS Reading Matching Headings Method](${BASE_URL}/ielts-reading-matching-headings/)
 - [IELTS Writing Practice & Band Review](${BASE_URL}/ielts-writing-practice/)
+- [Free AI IELTS Writing Checker (Task 1 & 2)](${BASE_URL}/ielts-writing-checker-free/)
 - [IELTS Writing Task 1 Academic Guide](${BASE_URL}/ielts-writing-task-1-academic-guide/)
+- [IELTS Writing Task 1 Visual Chart Types](${BASE_URL}/ielts-writing-task-1-charts/)
 - [IELTS Writing Task 2 Essay Types](${BASE_URL}/ielts-writing-task-2-essay-types/)
 - [IELTS Speaking Mock Test Simulator](${BASE_URL}/ielts-speaking-practice/)
+- [Free IELTS Speaking Simulator (Parts 1–3)](${BASE_URL}/ielts-speaking-simulator-free/)
+- [Free IELTS Speaking Partner & Solo Guide](${BASE_URL}/ielts-speaking-partner-guide/)
 - [84 IELTS Speaking Part 2 Cue Cards](${BASE_URL}/ielts-speaking-part-2-cue-cards/)
 - [IELTS Speaking Band Descriptors](${BASE_URL}/ielts-speaking-score-band-descriptors/)
 

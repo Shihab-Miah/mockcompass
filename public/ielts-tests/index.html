@@ -66,7 +66,15 @@ table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14p
 th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
 th { background: #f8fafc; font-weight: 800; }
 tr:nth-child(even) td { background: #fcfcfd; }
-input[type="search"], input[type="number"], select { width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); }
+input[type="search"], input[type="number"], input[type="date"], select, textarea { width: 100%; max-width: 440px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--text); font-family: inherit; }
+textarea { max-width: 100%; min-height: 110px; resize: vertical; line-height: 1.55; }
+button.cta { border: none; cursor: pointer; font-family: inherit; }
+.stat-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 12px; }
+.stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.stat-box strong { display: block; font-size: 20px; color: var(--text); line-height: 1.2; }
+.stat-box span { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.type-prompt { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.65; color: #1e293b; margin: 10px 0 12px; user-select: none; }
+.warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 15px; font-size: 13.5px; color: #78350f; margin-top: 12px; }
 .calc-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 12px; }
 .calc-out { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #e0f2fe; border: 1px solid #7dd3fc; font-weight: 800; font-size: 18px; color: #0c4a6e; }
 details { border-top: 1px solid var(--border); padding: 11px 0; }
@@ -141,16 +149,31 @@ footer a { color: var(--brand); text-decoration: none; margin-right: 12px; font-
       <strong>Explore MockCompass:</strong><br />
       <a href="/ielts-tests/">All 84 Mock Tests (Series 1–21)</a>
       <a href="/ielts-mock-test-free/">Free Full Mock Test</a>
-      <a href="/computer-delivered-ielts-practice/">CD-IELTS Practice</a>
+      <a href="/ielts-online-tests-alternative/">IOT &amp; Jumpinto Alternative</a>
+      <a href="/ielts-sample-paper/">Sample &amp; Past Papers</a>
+      <a href="/ielts-books-interactive-guide/">Books &amp; PDF Alternative</a>
+      <a href="/ielts-practice-at-home/">Practice at Home</a>
+      <a href="/computer-delivered-ielts-practice/">CD-IELTS Simulator</a>
+      <a href="/ielts-typing-speed-test/">Typing Speed Test</a>
       <a href="/ielts-reading-true-false-not-given/">T/F/NG Guide</a>
+      <a href="/ielts-reading-yes-no-not-given/">YNNG &amp; Summary Guide</a>
       <a href="/ielts-reading-matching-headings/">Matching Headings</a>
+      <a href="/ielts-listening-map-labelling/">Listening Map Labelling</a>
       <a href="/ielts-listening-score-chart/">Listening Score Chart</a>
       <a href="/ielts-reading-score-chart/">Reading Score Chart</a>
+      <a href="/ielts-writing-checker-free/">Free Writing Checker</a>
       <a href="/ielts-writing-task-1-academic-guide/">Writing Task 1 Guide</a>
+      <a href="/ielts-writing-task-1-charts/">Task 1 Chart Types</a>
       <a href="/ielts-writing-task-2-essay-types/">Writing Task 2 Guide</a>
+      <a href="/ielts-speaking-simulator-free/">Speaking Simulator</a>
+      <a href="/ielts-speaking-partner-guide/">Speaking Partner Guide</a>
       <a href="/ielts-speaking-part-2-cue-cards/">Speaking Cue Cards (84)</a>
       <a href="/ielts-speaking-score-band-descriptors/">Speaking Descriptors</a>
-      <a href="/ielts-to-clb-calculator/">IELTS to CLB Calculator</a>
+      <a href="/ielts-band-calculator/">Band Calculator</a>
+      <a href="/ielts-to-clb-calculator/">IELTS to CLB</a>
+      <a href="/ielts-to-cefr-converter/">IELTS to CEFR</a>
+      <a href="/ielts-score-validity-calculator/">2-Year Expiry Calculator</a>
+      <a href="/ielts-one-skill-retake-guide/">One Skill Retake Guide</a>
       <a href="/ielts-30-day-study-plan/">30-Day Study Plan</a>
     </div>
   </main>

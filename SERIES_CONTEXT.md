@@ -1,6 +1,6 @@
 # MockCompass — Project & Architecture Context (`SERIES_CONTEXT.md`)
 
-**Updated**: 2026-12-31 (`MockCompass_V0.9.0_20261231_1625`, HEAD `b682d71`+docs)
+**Updated**: 2026-12-31 (`MockCompass_V0.9.1_20261231_1701`, SEO Priority 1–14)
 **Primary Live URL**: `https://mockcompass.app/` (also `https://www.mockcompass.app/`, preview `https://mockcompass.pages.dev/`)
 **GitHub Pages Mirror**: `https://shihab-miah.github.io/mockcompass/`
 **GitHub Repo**: `https://github.com/Shihab-Miah/mockcompass` (`pnpm` ONLY — never npm; leave `tsconfig.tsbuildinfo` untouched)
@@ -19,15 +19,17 @@
 - **Google OAuth**: GCP project `mockcompass` (External, **In Production**, scopes `openid email profile`, home `https://mockcompass.app`, privacy/terms `https://mockcompass.app/privacy`, redirect `https://mockcompass.app/api/auth/google/callback`). Encrypted secrets live ONLY in Cloudflare Worker + gitignored `.env.local` & `~/.config/mockcompass/google-oauth-backup.json` (`chmod 600`).
 - **Assets & Media (R2-Swappable)**: Currently lazy-loaded from 6 GitHub orphan branches (`data-listening`, `data-reading`, `data-writing`, `data-speaking`, `audio-part-1`, `audio-part-2`) via `VITE_*` env vars. Zero bulk assets in `main`. `oss.jumpinto.com` / `www.jumpinto.com` unconditionally blocked in `src/config/buildMeta.ts`.
 
-## SEO & GEO (AI Search) Package (`v0.9.0`)
+## SEO & GEO (AI Search) Package (`v0.9.1`)
 - **Clean Per-Page & Per-Test URL Routing (`src/utils/seoRoutes.ts`, `src/App.tsx`)**: `pushState`/`popstate` routing for `/listening/`, `/reading/`, `/writing/`, `/speaking/`, `/listening/series-X-test-Y/`, `/calculator/`, `/progress/`, `/notes/`, `/vocab/` plus dynamic `<title>`, `<meta description>`, and `<link rel="canonical">` (consolidating players onto static test hubs).
-- **126 Unique Static `HTTP 200` SEO/GEO Pages** (built via `scripts/generate_seo_pages.mjs` from metadata-only `src/data/seoTestCatalog.json` — 0 copyrighted passage bodies):
+- **140 Unique Static `HTTP 200` SEO/GEO Pages** (built via `scripts/generate_seo_pages.mjs` from metadata-only `src/data/seoTestCatalog.json` — 0 copyrighted passage bodies, English-only / no localized landing pages):
   - Core 8 pages (including upgraded interactive `/ielts-band-calculator/`)
   - `/ielts-tests/` (searchable 84-test directory) + **21 Series Hubs** (`/ielts-tests/series-1/`…`series-21/`) + **84 Unique Test Hubs** (`/ielts-tests/series-X/test-Y/`) with real titles, question-type chips, `LearningResource` + `FAQPage` + `BreadcrumbList` JSON-LD
-  - **12 High-Intent Pillar Guides & Interactive Tools**: `/ielts-mock-test-free/`, `/computer-delivered-ielts-practice/`, `/ielts-reading-true-false-not-given/`, `/ielts-reading-matching-headings/`, `/ielts-listening-score-chart/`, `/ielts-reading-score-chart/`, `/ielts-writing-task-1-academic-guide/`, `/ielts-writing-task-2-essay-types/`, `/ielts-speaking-part-2-cue-cards/` (searchable 84 real cue cards), `/ielts-speaking-score-band-descriptors/`, `/ielts-to-clb-calculator/` (live interactive converter), `/ielts-30-day-study-plan/` (saved checklist).
+  - **26 High-Intent Pillar Guides & Interactive Tools** (`12` v0.9.0 + `14` v0.9.1):
+    - Existing 12: `/ielts-mock-test-free/` (upgraded with natural queries & `r/IELTS`/PAA FAQs), `/computer-delivered-ielts-practice/`, `/ielts-reading-true-false-not-given/`, `/ielts-reading-matching-headings/`, `/ielts-listening-score-chart/`, `/ielts-reading-score-chart/`, `/ielts-writing-task-1-academic-guide/`, `/ielts-writing-task-2-essay-types/`, `/ielts-speaking-part-2-cue-cards/` (searchable 84 real cue cards), `/ielts-speaking-score-band-descriptors/`, `/ielts-to-clb-calculator/` (live interactive converter), `/ielts-30-day-study-plan/` (saved checklist).
+    - New Priority 1–14: `/ielts-online-tests-alternative/`, `/ielts-writing-checker-free/`, `/ielts-speaking-simulator-free/`, `/ielts-typing-speed-test/` (live spellcheck-OFF WPM trainer), `/ielts-to-cefr-converter/` (live CEFR/TOEFL/PTE/DET guide), `/ielts-score-validity-calculator/` (live 2-year expiry calculator), `/ielts-reading-yes-no-not-given/`, `/ielts-listening-map-labelling/`, `/ielts-writing-task-1-charts/`, `/ielts-one-skill-retake-guide/`, `/ielts-sample-paper/`, `/ielts-practice-at-home/`, `/ielts-books-interactive-guide/` (DMCA-safe PDF vs interactive pivot), `/ielts-speaking-partner-guide/`.
 - **Search Engine Indexing**:
-  - **Google Search Console (`sc-domain:mockcompass.app`)**: `https://mockcompass.app/sitemap.xml` refreshed (**`Success · 126 discovered pages`**). Maxed out daily manual `Request Indexing` quota (**11/11 priority hubs queued**: `/ielts-tests/`, `/ielts-mock-test-free/`, `/ielts-band-calculator/`, `/ielts-to-clb-calculator/`, `/ielts-speaking-part-2-cue-cards/`, `/computer-delivered-ielts-practice/`, `/ielts-30-day-study-plan/`, `/ielts-listening-score-chart/`, `/ielts-reading-score-chart/`, `/ielts-reading-true-false-not-given/`, `/ielts-writing-task-1-academic-guide/`).
-  - **IndexNow**: Key live at `https://mockcompass.app/7e3b91a4c2d84f6ea91d0c55b8e24713.txt`; **126/126 URLs submitted** (`HTTP 202` — Bing, Yahoo, DuckDuckGo, Yandex, Seznam, Naver).
+  - **Google Search Console (`sc-domain:mockcompass.app`)**: `https://mockcompass.app/sitemap.xml` submitted (**`126`→`140` URLs**; Google re-fetches automatically). Manual `Request Indexing` quota maxed at 11 hubs on Dec 31 — continue with `/ielts-writing-task-2-essay-types/` and new hubs (`/ielts-online-tests-alternative/`, `/ielts-writing-checker-free/`, `/ielts-typing-speed-test/`, `/ielts-books-interactive-guide/`) when quota resets.
+  - **IndexNow**: Key live at `https://mockcompass.app/7e3b91a4c2d84f6ea91d0c55b8e24713.txt`; **140/140 URLs submitted** after deploy (Bing, Yahoo, DuckDuckGo, Yandex, Seznam, Naver).
   - **Remaining Reminder (Owner on PC later)**: Create free non-Gmail Google Account for `hello@mockcompass.app` at `https://accounts.google.com/SignUpWithoutGmail`, upload `https://mockcompass.app/email-avatar-512.png`, and set profile picture visibility to **`Anyone`** so Gmail shows the bunny logo instead of `S` for all recipients.
 
 ## Key `v0.8.0` UX & Security Upgrades
