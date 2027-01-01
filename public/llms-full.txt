@@ -1,0 +1,769 @@
+# MockCompass — Full Academic IELTS Test Index (llms-full.txt)
+
+> Free, ad-free Academic IELTS practice platform (https://mockcompass.app/) with 84 complete mock tests across Series 1–21 (336 Listening parts, 252 Reading passages, 168 Writing tasks, 252 Speaking parts). Independent educational tool; not affiliated with British Council, IDP IELTS, or Cambridge.
+
+## Platform Highlights
+- Zero ads, zero paywalls, instant guest access with optional Google Sign-In cloud sync.
+- Desktop & mobile resizable Split View Reading, blue/yellow/green highlights, BN/HI/UR glossaries, SM-2 vocab flashcards.
+- Synced click-to-seek Listening transcripts, HD map diagrams, reading-break markers.
+- CD-IELTS spellcheck-OFF Writing workspace, zoomable Task 1 charts, Typing Speed Lab, saved 4-criterion band estimates.
+- Speaking Studio: Part 1 warm-ups, sealed Part 2 cue card reveal + British examiner briefing audio + 1m silent prep + 2:15 talk timer, Part 3 follow-ups, live captions, private local audio recording.
+- Tools: Band Calculator, IELTS-to-CLB, IELTS-to-CEFR, 2-Year Validity Calculator, 30-Day Study Plan.
+- Contact: hello@mockcompass.app | Builder: Shihab Miah | Repo: https://github.com/Shihab-Miah/mockcompass
+
+## Complete Test Directory (84 Tests)
+### Series 1 Test 1 — https://mockcompass.app/ielts-tests/series-1/test-1/
+  - Reading P1: [A spark, a flint: How fire leapt to life](https://mockcompass.app/ielts-tests/series-1/test-1/reading-passage-1/) (15 Qs)
+  - Reading P2: [Zoo conservation programmes](https://mockcompass.app/ielts-tests/series-1/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Architecture - Reaching for the Sky](https://mockcompass.app/ielts-tests/series-1/test-1/reading-passage-3/) (12 Qs)
+  - Listening: P1: Report of a Stolen Briefcase | P2: Australian News on 25 November | P3: Conversation between a New Student and a Female Lecturer | P4: Introduction to the Bachelor of Social Science Degree
+  - Writing T1: Results of Adult Education Survey: Reasons for Studying and Cost-sharing Views
+  - Writing T2: The Need for Music: Traditional vs. International
+  - Speaking P2 Cue Card: A club or association you have joined
+
+### Series 1 Test 2 — https://mockcompass.app/ielts-tests/series-1/test-2/
+  - Reading P1: [Right and left-handedness in humans](https://mockcompass.app/ielts-tests/series-1/test-2/reading-passage-1/) (12 Qs)
+  - Reading P2: [Migratory Beekeeping](https://mockcompass.app/ielts-tests/series-1/test-2/reading-passage-2/) (15 Qs)
+  - Reading P3: [Tourism](https://mockcompass.app/ielts-tests/series-1/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Counsellor's Interview with Overseas Students | P2: Buying a Bicycle: Tips and Choices | P3: The History and Growth of Bananas in Australia | P4: Healthy Eating on a Student Budget
+  - Writing T1: Australian Bureau of Meteorology: Weather Data to Forecast Process
+  - Writing T2: Should Wealthy Nations Share Wealth with Poorer Ones or Is It Poorer Nations' Responsibility?
+  - Speaking P2 Cue Card: A time when you asked for an extension
+
+### Series 1 Test 3 — https://mockcompass.app/ielts-tests/series-1/test-3/
+  - Reading P1: [SPOKEN CORPUS COMES TO LIFE](https://mockcompass.app/ielts-tests/series-1/test-3/reading-passage-1/) (12 Qs)
+  - Reading P2: [Moles happy as homes go underground](https://mockcompass.app/ielts-tests/series-1/test-3/reading-passage-2/) (14 Qs)
+  - Reading P3: [A Workaholic Economy](https://mockcompass.app/ielts-tests/series-1/test-3/reading-passage-3/) (12 Qs)
+  - Listening: P1: Obtaining a Campus Parking Sticker | P2: Maritime Museum Tour Introduction | P3: Revenue Management in Airlines, Hotels and Hire Cars | P4: Space Management in Supermarkets
+  - Writing T1: Fast Food Spending and Consumption Trends in Britain
+  - Writing T2: Factors in News Decisions, Habituation to Bad News and the Value of Good News
+  - Speaking P2 Cue Card: A memorable public holiday experience
+
+### Series 1 Test 4 — https://mockcompass.app/ielts-tests/series-1/test-4/
+  - Reading P1: [GLASS](https://mockcompass.app/ielts-tests/series-1/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Why some women cross the finish line ahead of men](https://mockcompass.app/ielts-tests/series-1/test-4/reading-passage-2/) (14 Qs)
+  - Reading P3: [Population viability analysis](https://mockcompass.app/ielts-tests/series-1/test-4/reading-passage-3/) (12 Qs)
+  - Listening: P1: Registering at University | P2: Student Banking Basics | P3: The Aluminium Coke Can: A Presentation Idea | P4: An Introduction to Sports Studies at the University
+  - Writing T1: The Development of Chorleywood Village
+  - Writing T2: Adapting to Change: Multicareers and Lifelong Learning
+  - Speaking P2 Cue Card: An unforgettable experience during a short trip
+
+### Series 2 Test 1 — https://mockcompass.app/ielts-tests/series-2/test-1/
+  - Reading P1: [AIRPORTS ON WATER](https://mockcompass.app/ielts-tests/series-2/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Changing our Understanding of Health](https://mockcompass.app/ielts-tests/series-2/test-1/reading-passage-2/) (14 Qs)
+  - Reading P3: [CHILDREN'S THINKING](https://mockcompass.app/ielts-tests/series-2/test-1/reading-passage-3/) (13 Qs)
+  - Listening: P1: Joining a Video Library | P2: An Expedition across Morocco's Attora Mountains | P3: University Life: Starting a New Term | P4: Physical Education Training Courses and Careers
+  - Writing T1: Consumer Durables Owned in Britain (1972 - 1983)
+  - Writing T2: Emphasizing Fatherhood and Motherhood in Child-rearing
+  - Speaking P2 Cue Card: An important email you received
+
+### Series 2 Test 2 — https://mockcompass.app/ielts-tests/series-2/test-2/
+  - Reading P1: [IMPLEMENTING THE CYCLE OF SUCCESS: A CASE STUDY](https://mockcompass.app/ielts-tests/series-2/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Academic Reading Passage 2 (Series 2 Test 2)](https://mockcompass.app/ielts-tests/series-2/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [What is a Port City?](https://mockcompass.app/ielts-tests/series-2/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Insurance for Home Contents | P2: Orientation at Smith House College | P3: Planning an Essay on Children Learning through Media | P4: An Introduction to British Agriculture
+  - Writing T1: Leisure Time of Men and Women by Employment Status
+  - Writing T2: Should a Large Proportion of Health Budget Be Shifted to Education and Prevention?
+  - Speaking P2 Cue Card: A concert you attended that impressed you a lot
+
+### Series 2 Test 3 — https://mockcompass.app/ielts-tests/series-2/test-3/
+  - Reading P1: [ABSENTEEISM IN NURSING: A LONGITUDINAL STUDY](https://mockcompass.app/ielts-tests/series-2/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Academic Reading Passage 2 (Series 2 Test 3)](https://mockcompass.app/ielts-tests/series-2/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [THE KEYLESS SOCIETY](https://mockcompass.app/ielts-tests/series-2/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Market Research for a New Television Channel | P2: Social Facilities on Campus and in Town | P3: Dissertation Q&A Session | P4: Australia's Water Management
+  - Writing T1: UK Residents' Overseas Visits (1994 - 1998): Purposes and Destinations
+  - Writing T2: Is Capital Punishment Essential to Control Violence?
+  - Speaking P2 Cue Card: An environmental-friendly activity you took part in
+
+### Series 2 Test 4 — https://mockcompass.app/ielts-tests/series-2/test-4/
+  - Reading P1: [Green Wave Washes Over Mainstream Shopping](https://mockcompass.app/ielts-tests/series-2/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Academic Reading Passage 2 (Series 2 Test 4)](https://mockcompass.app/ielts-tests/series-2/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [In search of the holy grail](https://mockcompass.app/ielts-tests/series-2/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Reporting Problems in an Apartment | P2: Welcome to Rainforest Lodge | P3: Counselling Session for College Students | P4: Research on Car Safety
+  - Writing T1: Imprisonment Figures in Five Countries (1930 - 1980)
+  - Writing T2: The Impact of Working Married Women on Youth Problems
+  - Speaking P2 Cue Card: An important book for you
+
+### Series 3 Test 1 — https://mockcompass.app/ielts-tests/series-3/test-1/
+  - Reading P1: [THE ROCKET - FROM EAST TO WEST](https://mockcompass.app/ielts-tests/series-3/test-1/reading-passage-1/) (14 Qs)
+  - Reading P2: [The Risks of Cigarette Smoke](https://mockcompass.app/ielts-tests/series-3/test-1/reading-passage-2/) (14 Qs)
+  - Reading P3: [THE SCIENTIFIC METHOD](https://mockcompass.app/ielts-tests/series-3/test-1/reading-passage-3/) (12 Qs)
+  - Listening: P1: Enquiry about renting a house | P2: Mrs Sutton's Request for Help with the Healthcare System | P3: Jonathan Briggs' Teaching Experience and Motivations | P4: Back Pain: Causes, Aggravations and Remedies
+  - Writing T1: Japanese Tourists Abroad (1985 - 1995) and Australia's Market Share
+  - Writing T2: The Role of Popular Sporting Events in Easing Tensions and Releasing Patriotism
+  - Speaking P2 Cue Card: A teacher who has influenced you in your education
+
+### Series 3 Test 2 — https://mockcompass.app/ielts-tests/series-3/test-2/
+  - Reading P1: [A Remarkable Beetle](https://mockcompass.app/ielts-tests/series-3/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Academic Reading Passage 2 (Series 3 Test 2)](https://mockcompass.app/ielts-tests/series-3/test-2/reading-passage-2/) (15 Qs)
+  - Reading P3: [THE CONCEPT OF ROLE THEORY](https://mockcompass.app/ielts-tests/series-3/test-2/reading-passage-3/) (12 Qs)
+  - Listening: P1: Orientation at the Language School | P2: The University Helpline | P3: Matching the Person to the Job | P4: A Hat-making Project for School Students
+  - Writing T1: Spending on Six Consumer Goods in Four European Countries
+  - Writing T2: Should Traditional Skills and Ways of Life Be Preserved Amid Technological Development?
+  - Speaking P2 Cue Card: A film or a tv programme which has made a strong impression on you
+
+### Series 3 Test 3 — https://mockcompass.app/ielts-tests/series-3/test-3/
+  - Reading P1: [THE DEPARTMENT OF ETHNOGRAPHY](https://mockcompass.app/ielts-tests/series-3/test-3/reading-passage-1/) (12 Qs)
+  - Reading P2: [Secrets of the Forest](https://mockcompass.app/ielts-tests/series-3/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [HIGHS & LOWS](https://mockcompass.app/ielts-tests/series-3/test-3/reading-passage-3/) (15 Qs)
+  - Listening: P1: Planning the Office Christmas Party | P2: The College Sports Centre | P3: Filling in a Competition Entry Form | P4: Ostrich Farming
+  - Writing T1: Education and Science Participation in Developing and Industrialised Countries (1980 - 1990)
+  - Writing T2: Children's Paid Work: Wrong or Valuable?
+  - Speaking P2 Cue Card: A memorable event in your life
+
+### Series 3 Test 4 — https://mockcompass.app/ielts-tests/series-3/test-4/
+  - Reading P1: [Academic Reading Passage 1 (Series 3 Test 4)](https://mockcompass.app/ielts-tests/series-3/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [VOTES FOR WOMEN](https://mockcompass.app/ielts-tests/series-3/test-4/reading-passage-2/) (14 Qs)
+  - Reading P3: [Measuring Organisational Performance](https://mockcompass.app/ielts-tests/series-3/test-4/reading-passage-3/) (13 Qs)
+  - Listening: P1: The Birth of Susan's Baby | P2: Household Gadgets at the Good Home Exhibition | P3: Feedback on a Dissertation Draft | P4: Environmental Noise at a Planned Housing Estate
+  - Writing T1: Unemployment Rates in the US and Japan (1993 - 1999)
+  - Writing T2: Should Richer Nations Take More Responsibility for Poorer Nations' Development?
+  - Speaking P2 Cue Card: Something you own which is very important to you
+
+### Series 4 Test 1 — https://mockcompass.app/ielts-tests/series-4/test-1/
+  - Reading P1: [Academic Reading Passage 1 (Series 4 Test 1)](https://mockcompass.app/ielts-tests/series-4/test-1/reading-passage-1/) (14 Qs)
+  - Reading P2: [What Do Whales Feel?](https://mockcompass.app/ielts-tests/series-4/test-1/reading-passage-2/) (12 Qs)
+  - Reading P3: [Visual Symbols and the Blind](https://mockcompass.app/ielts-tests/series-4/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: School Trips Information | P2: Riverside Industrial Village: History and Site Overview | P3: Assignment Problems and Reading Materials | P4: The Impact of Trees on the Urban Landscape
+  - Writing T1: Proportion of Australian Families in Poverty by Category in 1999
+  - Writing T2: Advantages and Disadvantages of Three Media for Information Communication
+  - Speaking P2 Cue Card: An interesting historic place
+
+### Series 4 Test 2 — https://mockcompass.app/ielts-tests/series-4/test-2/
+  - Reading P1: [Lost for Words](https://mockcompass.app/ielts-tests/series-4/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Alternative Medicine in Australia](https://mockcompass.app/ielts-tests/series-4/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Play is a Serious Business](https://mockcompass.app/ielts-tests/series-4/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: A Conversation between Sally and Peter about Their Day's Plans in a City | P2: Counseling Services for University Students | P3: Discussion on Assignment for Social Science Data Collection Methods | P4: Corporate Crime: Ignored, Costly, and Consequential
+  - Writing T1: Electricity Demand in England (Winter vs Summer) and Home Usage
+  - Writing T2: The Elusive Definition and Key Factors of Happiness
+  - Speaking P2 Cue Card: An interest or hobby that you enjoy
+
+### Series 4 Test 3 — https://mockcompass.app/ielts-tests/series-4/test-3/
+  - Reading P1: [Micro-Enterprise Credit for Street Youth](https://mockcompass.app/ielts-tests/series-4/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Volcanoes - Earth-Shattering News](https://mockcompass.app/ielts-tests/series-4/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Obtaining Linguistic Data](https://mockcompass.app/ielts-tests/series-4/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Arranging Homestay Accommodation for Sara | P2: Summer Festival Highlights: Theatrical and Outdoor Shows | P3: Discussion on Refresher Courses for a Student Returning to University Study | P4: Students' Suggestions for the Design of the New Union Building
+  - Writing T1: Post-school Qualifications in Australia in 1999 by Gender
+  - Writing T2: Freedom for Creative Artists vs. Government Restrictions
+  - Speaking P2 Cue Card: A river, lake or sea which you like
+
+### Series 4 Test 4 — https://mockcompass.app/ielts-tests/series-4/test-4/
+  - Reading P1: [How Much Higher? How Much Faster?](https://mockcompass.app/ielts-tests/series-4/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Nature and Aims of Archaeology](https://mockcompass.app/ielts-tests/series-4/test-4/reading-passage-2/) (14 Qs)
+  - Reading P3: [The Problem of Scarce Resources](https://mockcompass.app/ielts-tests/series-4/test-4/reading-passage-3/) (13 Qs)
+  - Listening: P1: Planning John's Farewell Party | P2: Travelite Walking Holidays | P3: Selecting Science Experiments for Eight-year-olds | P4: Sharks in Australia: Characteristics and Beach-netting Measures
+  - Writing T1: UK Travel: Inbound, Outbound and Popular Destinations
+  - Writing T2: Causes and Solutions of Students' Behaviour Problems in Schools
+  - Speaking P2 Cue Card: A useful website you have visited
+
+### Series 5 Test 1 — https://mockcompass.app/ielts-tests/series-5/test-1/
+  - Reading P1: [Johnson's Dictionary](https://mockcompass.app/ielts-tests/series-5/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Nature or Nurture?](https://mockcompass.app/ielts-tests/series-5/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Truth about the Environment](https://mockcompass.app/ielts-tests/series-5/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Booking a Whale Watch Holiday with Dreamtime Travel | P2: A Review of Baby Cots and Tips for Choosing Them | P3: Andrew's Discussion with Monica about Management Diploma Courses | P4: Gender Differences in Personal Finance Saving Attitudes and Consequences
+  - Writing T1: Proportion of Population Aged 65+ in Three Countries (1940 - 2040)
+  - Writing T2: Equal Male and Female Enrollment in University Subjects?
+  - Speaking P2 Cue Card: A well-known person you like or admire
+
+### Series 5 Test 2 — https://mockcompass.app/ielts-tests/series-5/test-2/
+  - Reading P1: [BAKELITE](https://mockcompass.app/ielts-tests/series-5/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [What's so funny?](https://mockcompass.app/ielts-tests/series-5/test-2/reading-passage-2/) (14 Qs)
+  - Reading P3: [The Birth of Scientific English](https://mockcompass.app/ielts-tests/series-5/test-2/reading-passage-3/) (13 Qs)
+  - Listening: P1: Information about Joining North College Library | P2: Pedal Power: Bicycle Charity's Work and Appeal for Support | P3: A Feedback Session on a Student Video Project | P4: An Introduction to Antarctica: Facts, Life, and Research Opportunities
+  - Writing T1: Reasons for Study and Employer Support by Age Group
+  - Writing T2: Advantages and Disadvantages of a Gap Year for Young People
+  - Speaking P2 Cue Card: A song or a piece of music you like
+
+### Series 5 Test 3 — https://mockcompass.app/ielts-tests/series-5/test-3/
+  - Reading P1: [Early Childhood Education](https://mockcompass.app/ielts-tests/series-5/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Disappearing Delta](https://mockcompass.app/ielts-tests/series-5/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Return of Artificial Intelligence](https://mockcompass.app/ielts-tests/series-5/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Buying a New Car and Trade-in Details | P2: Rexford University Overview and Key Information for Prospective Students | P3: Annie and Ben's Discussion on Course Feedback Form | P4: Recycling of Household Waste in the UK: Challenges and Progress
+  - Writing T1: Site Comparison for New Supermarket in Garlsdon
+  - Writing T2: Competition or Cooperation for Children?
+  - Speaking P2 Cue Card: One of your friends
+
+### Series 5 Test 4 — https://mockcompass.app/ielts-tests/series-5/test-4/
+  - Reading P1: [The Impact of Wilderness Tourism](https://mockcompass.app/ielts-tests/series-5/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Flawed Beauty: the problem with toughened glass](https://mockcompass.app/ielts-tests/series-5/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [The effects of light on plant and animal species](https://mockcompass.app/ielts-tests/series-5/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Arranging a Host Family for a Student | P2: An Update on the Soccer Club for the Coming Season | P3: Box Telecom's Challenges and Possible Ways Forward | P4: Cardiff University Library: Resources, Services, and Training Offerings
+  - Writing T1: Underground Railway Systems in Six Cities: Key Metrics Comparison
+  - Writing T2: Nature vs Nurture: Which Has a Greater Influence?
+  - Speaking P2 Cue Card: A festival that is important in your country
+
+### Series 6 Test 1 — https://mockcompass.app/ielts-tests/series-6/test-1/
+  - Reading P1: [AUSTRALIA'S SPORTING SUCCESS](https://mockcompass.app/ielts-tests/series-6/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [DELIVERING THE GOODS](https://mockcompass.app/ielts-tests/series-6/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Climate Change and the Inuit](https://mockcompass.app/ielts-tests/series-6/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Man Inquires about Kingswell Sports Club Membership and Facilities | P2: Rivenden City Theatre's Reopening and Updates | P3: Brian's Inquiries about the Management Course and College Facilities | P4: A Glance at the History and Early 20th Century Life in London's East End
+  - Writing T1: Water Use Worldwide and Consumption in Two Countries
+  - Writing T2: High Sales of Consumer Goods: Advertising Power or Real Social Needs?
+  - Speaking P2 Cue Card: Someone in your family who you like
+
+### Series 6 Test 2 — https://mockcompass.app/ielts-tests/series-6/test-2/
+  - Reading P1: [Advantages of public transport](https://mockcompass.app/ielts-tests/series-6/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [GREYING POPULATION STAYS IN THE PINK](https://mockcompass.app/ielts-tests/series-6/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Numeration](https://mockcompass.app/ielts-tests/series-6/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Synmouth Museum's Children's Art and Craft Workshops | P2: Train Services and Local Attractions in Trebirch | P3: Progress and New Targets in Sandy's Dissertation Work | P4: The Evolution of Moving Pictures from Horse Racing Photos to Talkies
+  - Writing T1: Changes in Modes of Travel in England (1985 - 2000)
+  - Writing T2: Should Sports Professionals Earn More Than Others?
+  - Speaking P2 Cue Card: Something healthy you enjoy doing
+
+### Series 6 Test 3 — https://mockcompass.app/ielts-tests/series-6/test-3/
+  - Reading P1: [The Evolution and Influence of Cinema](https://mockcompass.app/ielts-tests/series-6/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Motivating Employees under Adverse Conditions](https://mockcompass.app/ielts-tests/series-6/test-3/reading-passage-2/) (14 Qs)
+  - Reading P3: [The Search for the Anti-aging Pill](https://mockcompass.app/ielts-tests/series-6/test-3/reading-passage-3/) (13 Qs)
+  - Listening: P1: Pieter's Application for a Current Account at the Bank | P2: A Tour of Rosewood: Home of Sebastian George | P3: Marketing Assignment Discussion: Entertainment Industry Research | P4: The Neolithic Period in Ireland: Farming and Innovations
+  - Writing T1: Silkworm Life Cycle and Silk Cloth Production Stages
+  - Writing T2: Follow Local Customs or Welcome Cultural Differences?
+  - Speaking P2 Cue Card: A game or sport you enjoy playing
+
+### Series 6 Test 4 — https://mockcompass.app/ielts-tests/series-6/test-4/
+  - Reading P1: [Doctoring sales](https://mockcompass.app/ielts-tests/series-6/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Do literate women make better mothers?](https://mockcompass.app/ielts-tests/series-6/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Academic Reading Passage 3 (Series 6 Test 4)](https://mockcompass.app/ielts-tests/series-6/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Inquiries about the Computing Conference | P2: International Travel Exhibition Staff Orientation | P3: Student's Inquiries about the School of Education Libraries | P4: Asiatic Lions in the Gir Sanctuary
+  - Writing T1: U.S. Marriage, Divorce Rates and Marital Status Shifts (1970 - 2000)
+  - Writing T2: To Embrace Change or Avoid It?
+  - Speaking P2 Cue Card: An important choice you had to make in your life
+
+### Series 7 Test 1 — https://mockcompass.app/ielts-tests/series-7/test-1/
+  - Reading P1: [Let's Go Bats](https://mockcompass.app/ielts-tests/series-7/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [MAKING EVERY DROP COUNT](https://mockcompass.app/ielts-tests/series-7/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [EDUCATING PSYCHE](https://mockcompass.app/ielts-tests/series-7/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Getting from Toronto Airport to Milton | P2: PS Camping: Company Overview and Holiday Offerings | P3: Managing Individual Differences in the Workplace | P4: Preparing for the Archaeological Fieldwork in Namibia
+  - Writing T1: Consumer Spending on Different Items in Five Countries in 2002
+  - Writing T2: Nature vs Nurture in Talent Development
+  - Speaking P2 Cue Card: A party that you enjoyed
+
+### Series 7 Test 2 — https://mockcompass.app/ielts-tests/series-7/test-2/
+  - Reading P1: [Why pagodas don't fall down](https://mockcompass.app/ielts-tests/series-7/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [The True Cost of Food](https://mockcompass.app/ielts-tests/series-7/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Makete Integrated Rural Transport Project](https://mockcompass.app/ielts-tests/series-7/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Insurance Enquiry for a Car | P2: Transport and Attractions in the City | P3: The Antarctic Centre and the Antarctic Treaty | P4: Handedness in Different Sports
+  - Writing T1: Consumption of Fish and Meat in a European Country (1979 - 2004)
+  - Writing T2: Fixed Punishments vs. Considering Circumstances for Crimes
+  - Speaking P2 Cue Card: An idea you had for improving something at work or college
+
+### Series 7 Test 3 — https://mockcompass.app/ielts-tests/series-7/test-3/
+  - Reading P1: [Ant Intelligence](https://mockcompass.app/ielts-tests/series-7/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Population movements and genetics](https://mockcompass.app/ielts-tests/series-7/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [European Forests: Challenges, Functions, and Policy Responses](https://mockcompass.app/ielts-tests/series-7/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Anita's Search for a Part-time Student Job | P2: Sponsored Trekking for Sierra Education Charity | P3: Robotic Floats in Ocean Research | P4: The Luxury End of the Hotel Business
+  - Writing T1: Average House Price Changes in Five Cities (1990 - 2002 vs 1989)
+  - Writing T2: Factors of Job Satisfaction and Its Realistic Expectation
+  - Speaking P2 Cue Card: A competition that you took part in
+
+### Series 7 Test 4 — https://mockcompass.app/ielts-tests/series-7/test-4/
+  - Reading P1: [Pulling strings to build pyramids](https://mockcompass.app/ielts-tests/series-7/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Endless Harvest](https://mockcompass.app/ielts-tests/series-7/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [EFFECTS OF NOISE](https://mockcompass.app/ielts-tests/series-7/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Keiko's Homestay Arrangement | P2: A Tour of the Bicentennial Park | P3: Preparing for the Presentation on the Islands' Education System | P4: Monosodium Glutamate: A Flavour Enhancer Explored
+  - Writing T1: Electricity Production by Fuel Source in Australia and France (1980 & 2000)
+  - Writing T2: The Main Function of a University: Workplace Skills or Knowledge for Its Own Sake?
+  - Speaking P2 Cue Card: A piece of electronic equipment that you find useful
+
+### Series 8 Test 1 — https://mockcompass.app/ielts-tests/series-8/test-1/
+  - Reading P1: [A Chronicle of Timekeeping](https://mockcompass.app/ielts-tests/series-8/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [AIR TRAFFIC CONTROL IN THE USA](https://mockcompass.app/ielts-tests/series-8/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [TELEPATHY](https://mockcompass.app/ielts-tests/series-8/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Planning a Trip to a Summer Festival | P2: The Dinosaur Museum for School Visits | P3: Feedback on the Geography Society Field Trip Proposal | P4: An Introduction to Geography
+  - Writing T1: Global and Regional Causes of Agricultural Land Degradation
+  - Writing T2: Parents or School: Who Should Teach Children to Be Good Social Members?
+  - Speaking P2 Cue Card: A time when you were asked to give your opinion in a questionnaire or survey
+
+### Series 8 Test 2 — https://mockcompass.app/ielts-tests/series-8/test-2/
+  - Reading P1: [Sheet glass manufacture: the float process](https://mockcompass.app/ielts-tests/series-8/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [THE LITTLE ICE AGE](https://mockcompass.app/ielts-tests/series-8/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [The meaning and power of smell](https://mockcompass.app/ielts-tests/series-8/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Making an Insurance Claim for Damaged Shipment | P2: Green Vale Agricultural Park Overview | P3: Research on Preventing the Introduction of Asian Honey Bees to Australia | P4: Research on Public Perception of General Practitioners
+  - Writing T1: UK School's Annual Spending Changes (1981 - 2001)
+  - Writing T2: The Impact of Technology on Human Relationships: Positive or Negative?
+  - Speaking P2 Cue Card: A restaurant that you enjoyed going to
+
+### Series 8 Test 3 — https://mockcompass.app/ielts-tests/series-8/test-3/
+  - Reading P1: [Striking Back at Lightning With Lasers](https://mockcompass.app/ielts-tests/series-8/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Nature of Genius](https://mockcompass.app/ielts-tests/series-8/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [HOW DOES THE BIOLOGICAL CLOCK TICK?](https://mockcompass.app/ielts-tests/series-8/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Looking for a Rental House in the Town | P2: The National Arts Centre: A Hub of Arts and Entertainment | P3: Paul's South American Experience and University Module Choices | P4: Challenges in Replicating Business Successes
+  - Writing T1: Processes of Cement Production and Concrete Making
+  - Writing T2: Petrol Price Hike: Best Solution for Traffic and Pollution?
+  - Speaking P2 Cue Card: A meeting you remember going to at work, college or school
+
+### Series 8 Test 4 — https://mockcompass.app/ielts-tests/series-8/test-4/
+  - Reading P1: [LAND OF THE RISING SUM](https://mockcompass.app/ielts-tests/series-8/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Biological control of pests](https://mockcompass.app/ielts-tests/series-8/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Collecting Ant Specimens](https://mockcompass.app/ielts-tests/series-8/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Inquiry about the West Bay Hotel's Temporary Staff Advertisement | P2: Improvement Plan for Red Hill Suburb | P3: College Life and Studies Discussion | P4: Australian Aboriginal Rock Art: Styles, Content, and the Rainbow Serpent
+  - Writing T1: Goods Transport Quantities in UK by Mode (1974 - 2002)
+  - Writing T2: Causes and Solutions for Increasing Weight and Decreasing Health in Some Countries
+  - Speaking P2 Cue Card: A friend of your family you remember from your childhood
+
+### Series 9 Test 1 — https://mockcompass.app/ielts-tests/series-9/test-1/
+  - Reading P1: [William Henry Perkin](https://mockcompass.app/ielts-tests/series-9/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [IS THERE ANYBODY OUT THERE?](https://mockcompass.app/ielts-tests/series-9/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [The history of the tortoise](https://mockcompass.app/ielts-tests/series-9/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Inquiry about the Restaurant Job | P2: Sports World's New Branch in Bradcaster | P3: Discussion on the Value of English for Academic Purposes Course | P4: Reasons for Mass Strandings of Whales and Dolphins
+  - Writing T1: Island Before and After Tourist Facilities Construction
+  - Writing T2: Learning Foreign Languages at Primary vs Secondary School: Advantages vs Disadvantages
+  - Speaking P2 Cue Card: An open-air or street market which you enjoyed visiting
+
+### Series 9 Test 2 — https://mockcompass.app/ielts-tests/series-9/test-2/
+  - Reading P1: [Classroom Noise and Auditory Function Deficits in Children](https://mockcompass.app/ielts-tests/series-9/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Venus in transit](https://mockcompass.app/ielts-tests/series-9/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [A neuroscientist reveals how to think differently](https://mockcompass.app/ielts-tests/series-9/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Arranging University Hall Accommodation | P2: Introduction to the Wildlife Club and Nearby Areas | P3: Improving the Self-access Centre for English Language Students | P4: Company Culture Types and Their Characteristics
+  - Writing T1: UK Telephone Call Minutes by Category (1995 - 2002)
+  - Writing T2: Compulsory Unpaid Community Service in High School Programmes
+  - Speaking P2 Cue Card: Something you did that was new or exciting
+
+### Series 9 Test 3 — https://mockcompass.app/ielts-tests/series-9/test-3/
+  - Reading P1: [Attitudes to language](https://mockcompass.app/ielts-tests/series-9/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Tidal Power](https://mockcompass.app/ielts-tests/series-9/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Information theory - the big idea](https://mockcompass.app/ielts-tests/series-9/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Inquiry about Apartments in Arilas and Holiday Insurance | P2: Winridge Forest Railway Park: From Start to Success and Future Plans | P3: Caroline's Dissertation Planning and Study Skills Discussion | P4: An Underground Eco-house Design and Its Features
+  - Writing T1: Ages of Yemen and Italy's Populations in 2000 and Projections for 2050
+  - Writing T2: Ways to Improve Public Health: Sports Facilities or Other Measures?
+  - Speaking P2 Cue Card: A journey [e.g. by car, plane, boat] that you remember well
+
+### Series 9 Test 4 — https://mockcompass.app/ielts-tests/series-9/test-4/
+  - Reading P1: [The life and work of Marie Curie](https://mockcompass.app/ielts-tests/series-9/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Young children's sense of identity](https://mockcompass.app/ielts-tests/series-9/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Development of Museums](https://mockcompass.app/ielts-tests/series-9/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Healthcare Options and Talks in the Area | P2: Holiday Flat Information and Troubleshooting | P3: Kira's University Study Experience and Insights | P4: Wildlife in City Gardens: Project Findings and Insights
+  - Writing T1: U.S. Energy Consumption by Fuel Type (1980 - 2030)
+  - Writing T2: The Significance of Dying Languages and the Ease of Fewer Languages
+  - Speaking P2 Cue Card: A person who has done a lot of work to help people
+
+### Series 10 Test 1 — https://mockcompass.app/ielts-tests/series-10/test-1/
+  - Reading P1: [Stepwells](https://mockcompass.app/ielts-tests/series-10/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [EUROPEAN TRANSPORT SYSTEMS 1990-2010](https://mockcompass.app/ielts-tests/series-10/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [The psychology of innovation](https://mockcompass.app/ielts-tests/series-10/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Self-drive tours in USA | P2: Joining the leisure club | P3: Global Design Competition | P4: The Spirit Bear
+  - Writing T1: Energy Use and Greenhouse Gas Emissions in Australian Households
+  - Writing T2: Punishment for Children's Moral Learning
+  - Speaking P2 Cue Card: Someone you know who does something well
+
+### Series 10 Test 2 — https://mockcompass.app/ielts-tests/series-10/test-2/
+  - Reading P1: [Tea and the Industrial Revolution](https://mockcompass.app/ielts-tests/series-10/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Gifted children and learning](https://mockcompass.app/ielts-tests/series-10/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Museums of fine art and their public](https://mockcompass.app/ielts-tests/series-10/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Transport Survey | P2: New city developments | P3: Thor Heyerdahl | P4: The future of Management
+  - Writing T1: Sales of Fairtrade-labelled Coffee and Bananas in Five European Countries (1999 - 2004)
+  - Writing T2: University Students' Subject Choice: Personal Interest vs. Future Usefulness
+  - Speaking P2 Cue Card: A shop near where you live that you sometimes use
+
+### Series 10 Test 3 — https://mockcompass.app/ielts-tests/series-10/test-3/
+  - Reading P1: [The Context, Meaning and Scope of Tourism](https://mockcompass.app/ielts-tests/series-10/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Autumn leaves](https://mockcompass.app/ielts-tests/series-10/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Beyond the blue horizon](https://mockcompass.app/ielts-tests/series-10/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Early Learning Childcare Centre | P2: Dolphin Conservation Trust | P3: Theatre Studies Course | P4: Self Regulatory Focus Theory
+  - Writing T1: UK Graduate and Postgraduate Non-full-time Work Paths in 2008
+  - Writing T2: Is the Global Similarity due to Uniform Products a Positive or Negative Development?
+  - Speaking P2 Cue Card: A child that you know
+
+### Series 10 Test 4 — https://mockcompass.app/ielts-tests/series-10/test-4/
+  - Reading P1: [The megafires of California](https://mockcompass.app/ielts-tests/series-10/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Second nature](https://mockcompass.app/ielts-tests/series-10/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [When evolution runs backwards](https://mockcompass.app/ielts-tests/series-10/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Thorndyke's builders | P2: Manham Port | P3: Laura's work placement | P4: Nanotechnology
+  - Writing T1: The Life Cycle of Salmon
+  - Writing T2: Museum Admission: Charge or Free?
+  - Speaking P2 Cue Card: Something you don't have now but would really like to own in the future
+
+### Series 11 Test 1 — https://mockcompass.app/ielts-tests/series-11/test-1/
+  - Reading P1: [Crop-growing skyscrapers](https://mockcompass.app/ielts-tests/series-11/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [THE FALKIRK WHEEL](https://mockcompass.app/ielts-tests/series-11/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Reducing the Effects of Climate Change](https://mockcompass.app/ielts-tests/series-11/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Hiring a public room | P2: Fiddy Working Heritage Farm | P3: Study on gender in Physics | P4: Ocean Biodiversity
+  - Writing T1: Global Water Usage Distribution by Region and Purpose
+  - Writing T2: Should Governments Spend More on Railways than Roads?
+  - Speaking P2 Cue Card: A house/apartment that someone you know lives in
+
+### Series 11 Test 2 — https://mockcompass.app/ielts-tests/series-11/test-2/
+  - Reading P1: [Raising the Mary Rose](https://mockcompass.app/ielts-tests/series-11/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [What destroyed the civilisation of Easter Island?](https://mockcompass.app/ielts-tests/series-11/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Neuroaesthetics](https://mockcompass.app/ielts-tests/series-11/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Enquiry about joining Youth council | P2: New staff at theatre | P3: Rocky Bay field trip | P4: Designing Taylor Concert Hall
+  - Writing T1: Proportions of British Students' Language Proficiency in 2000 and 2010
+  - Writing T2: Are Laws Needed to Boost Home Waste Recycling?
+  - Speaking P2 Cue Card: A writer you would like to meet
+
+### Series 11 Test 3 — https://mockcompass.app/ielts-tests/series-11/test-3/
+  - Reading P1: [THE STORY OF SILK](https://mockcompass.app/ielts-tests/series-11/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Great Migrations](https://mockcompass.app/ielts-tests/series-11/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Preface to 'How the other half thinks: Adventures in mathematical reasoning'](https://mockcompass.app/ielts-tests/series-11/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Free activities in Burnham area | P2: Changes in Barford over the last 50 years | P3: Subject of drawing | P4: Ethnography in business
+  - Writing T1: Average CO₂ Emissions per Person in Four Countries (1967 - 2007)
+  - Writing T2: Reasons for Learning a Foreign Language: Travel/Work or More?
+  - Speaking P2 Cue Card: A day when you thought the weather was perfect
+
+### Series 11 Test 4 — https://mockcompass.app/ielts-tests/series-11/test-4/
+  - Reading P1: [Research using twins](https://mockcompass.app/ielts-tests/series-11/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [An Introduction to Film Sound](https://mockcompass.app/ielts-tests/series-11/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: ['This Marvellous Invention'](https://mockcompass.app/ielts-tests/series-11/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Stretton Festival | P2: Basement of Museum | P3: Joanna's psychology study | P4: Use of soil to reduce carbon dioxide in atmosphere
+  - Writing T1: Visitor Numbers and Satisfaction at Ashdown Museum Before and After Refurbishment
+  - Writing T2: Economic Progress vs. Other Types of Progress for a Country
+  - Speaking P2 Cue Card: A tv documentary you watched that was particularly interesting
+
+### Series 12 Test 1 — https://mockcompass.app/ielts-tests/series-12/test-1/
+  - Reading P1: [Cork](https://mockcompass.app/ielts-tests/series-12/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [COLLECTING AS A HOBBY](https://mockcompass.app/ielts-tests/series-12/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [What's the purpose of gaining knowledge?](https://mockcompass.app/ielts-tests/series-12/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Family Excursions | P2: Talk to new kitchen assistants | P3: Paper on Public libraries | P4: Four business values
+  - Writing T1: Physical Activity Proportions of Australian Men and Women by Age in 2010
+  - Writing T2: To Share or Not to Share Information in Research, Business and Academia
+  - Speaking P2 Cue Card: An occasion when you had to wait a long time for someone or something to arrive
+
+### Series 12 Test 2 — https://mockcompass.app/ielts-tests/series-12/test-2/
+  - Reading P1: [The risks agriculture faces in developing countries](https://mockcompass.app/ielts-tests/series-12/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Lost City](https://mockcompass.app/ielts-tests/series-12/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Benefits of Being Bilingual](https://mockcompass.app/ielts-tests/series-12/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Events during Kenton Festival | P2: Theatre trip to Munich | P3: Scandinavian Studies | P4: Conflict at work
+  - Writing T1: Islip Town Centre: Current State and Development Plans
+  - Writing T2: Young Adults vs. Older People: Advantages Outweigh Disadvantages?
+  - Speaking P2 Cue Card: A film/movie actor from your country who is very popular
+
+### Series 12 Test 3 — https://mockcompass.app/ielts-tests/series-12/test-3/
+  - Reading P1: [Flying tortoises](https://mockcompass.app/ielts-tests/series-12/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Intersection of Health Sciences and Geography](https://mockcompass.app/ielts-tests/series-12/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Music and the emotions](https://mockcompass.app/ielts-tests/series-12/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Public library | P2: BC travel fitness holidays | P3: The Horton Castle site | P4: Effects of environmental change on birds
+  - Writing T1: Fast Food Restaurant Visits in the USA (2003 - 2013)
+  - Writing T2: Spending on New High-speed Railways vs. Existing Public Transport
+  - Speaking P2 Cue Card: An interesting discussion you had about how you spend your money
+
+### Series 12 Test 4 — https://mockcompass.app/ielts-tests/series-12/test-4/
+  - Reading P1: [The History of Glass](https://mockcompass.app/ielts-tests/series-12/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Bring back the big cats](https://mockcompass.app/ielts-tests/series-12/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [UK companies need more effective boards of directors](https://mockcompass.app/ielts-tests/series-12/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: City Tour Leader | P2: Visiting Sheepmarket area | P3: Film adaptations on Shakespeare's plays | P4: Noise in cities
+  - Writing T1: Geothermal Energy for Electricity Production
+  - Writing T2: Should Children Make Their Own Choices on Everyday Matters?
+  - Speaking P2 Cue Card: A time when you visited a friend or family member at their workplace
+
+### Series 13 Test 1 — https://mockcompass.app/ielts-tests/series-13/test-1/
+  - Reading P1: [Case Study: Tourism New Zealand website](https://mockcompass.app/ielts-tests/series-13/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Why being bored is stimulating - and useful, too](https://mockcompass.app/ielts-tests/series-13/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Artificial artists](https://mockcompass.app/ielts-tests/series-13/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Cookery Classes | P2: Traffic changes in Granford | P3: Jack seed germination | P4: Effect of urban environments on animals
+  - Writing T1: Changes in City Hospital's Road Access (2007 - 2010)
+  - Writing T2: Problems of Living in a Foreign-language Country
+  - Speaking P2 Cue Card: Someone you know who has started a business
+
+### Series 13 Test 2 — https://mockcompass.app/ielts-tests/series-13/test-2/
+  - Reading P1: [Bringing cinnamon to Europe](https://mockcompass.app/ielts-tests/series-13/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Oxytocin](https://mockcompass.app/ielts-tests/series-13/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [MAKING THE MOST OF TRENDS](https://mockcompass.app/ielts-tests/series-13/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: South City Cycling Club | P2: Company Volunteering Projects | P3: Presentation on Nanotechnology | P4: Episodic Memory
+  - Writing T1: Percentage of Owned and Rented Households in England and Wales (1918 - 2011)
+  - Writing T2: Do We Have Too Many Choices Nowadays?
+  - Speaking P2 Cue Card: A time when you started using a new technological device
+
+### Series 13 Test 3 — https://mockcompass.app/ielts-tests/series-13/test-3/
+  - Reading P1: [The coconut palm](https://mockcompass.app/ielts-tests/series-13/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [How baby talk gives infant brains a boost](https://mockcompass.app/ielts-tests/series-13/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Whatever happened to the Harappan Civilisation?](https://mockcompass.app/ielts-tests/series-13/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Moving to Branford City | P2: Physical activities | P3: Using natural dyes to colour fabrics | P4: The Sleepy Lizard
+  - Writing T1: Top Ten Countries' Electricity Production and Consumption in 2014
+  - Writing T2: History vs. Science and Technology in School Subjects
+  - Speaking P2 Cue Card: An interesting discussion you had as part of your work or studies
+
+### Series 13 Test 4 — https://mockcompass.app/ielts-tests/series-13/test-4/
+  - Reading P1: [Cutty Sark: the fastest sailing ship of all time](https://mockcompass.app/ielts-tests/series-13/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [SAVING THE SOIL](https://mockcompass.app/ielts-tests/series-13/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Book Review](https://mockcompass.app/ielts-tests/series-13/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Alex's Training | P2: The Snow Centre | P3: Food packaging labels | P4: The history of coffee
+  - Writing T1: University Sports Centre: Current and Redeveloped Layouts
+  - Writing T2: Reasons and Solutions for Global Hunger Despite Agricultural Advances
+  - Speaking P2 Cue Card: A website you use that helps you a lot in your work or studies
+
+### Series 14 Test 1 — https://mockcompass.app/ielts-tests/series-14/test-1/
+  - Reading P1: [THE IMPORTANCE OF CHILDREN'S PLAY](https://mockcompass.app/ielts-tests/series-14/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [The growth of bike-sharing schemes around the world](https://mockcompass.app/ielts-tests/series-14/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Motivational factors and the hospitality industry](https://mockcompass.app/ielts-tests/series-14/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Crime Report Form | P2: Induction talk for new apprentices | P3: Cities built by the sea | P4: Marine Renewable Energy (Ocean Energy)
+  - Writing T1: Average Percentages of Unhealthy Nutrients in Typical Meals
+  - Writing T2: Accept or Improve Bad Situations: A Discussion
+  - Speaking P2 Cue Card: A book that you enjoyed reading because you had to think a lot
+
+### Series 14 Test 2 — https://mockcompass.app/ielts-tests/series-14/test-2/
+  - Reading P1: [Alexander Henderson (1831-1913)](https://mockcompass.app/ielts-tests/series-14/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Back to the future of skyscraper design](https://mockcompass.app/ielts-tests/series-14/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Why companies should welcome disorder](https://mockcompass.app/ielts-tests/series-14/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Total Health Clinic | P2: Visit to Branley Castle | P3: Woolly Mammoths | P4: History of weather forecasting
+  - Writing T1: Exports Value and Percentage Change in 2015 - 2016
+  - Writing T2: The Main Environmental Problem: Loss of Species or Others?
+  - Speaking P2 Cue Card: Something you liked very much which you bought for your home
+
+### Series 14 Test 3 — https://mockcompass.app/ielts-tests/series-14/test-3/
+  - Reading P1: [The concept of intelligence](https://mockcompass.app/ielts-tests/series-14/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Saving bugs to find new drugs](https://mockcompass.app/ielts-tests/series-14/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [The power of play](https://mockcompass.app/ielts-tests/series-14/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Flanders conference hotel | P2: An Introduction to Volunteering and Its Impact | P3: School Marching Band | P4: Concerts in University Arts Festival
+  - Writing T1: Process of Electricity Generation in a Hydroelectric Power Station
+  - Writing T2: Is Music a Good Way to Unite People of Different Cultures and Ages?
+  - Speaking P2 Cue Card: A very difficult task that you succeeded in doing as part of your work or studies
+
+### Series 14 Test 4 — https://mockcompass.app/ielts-tests/series-14/test-4/
+  - Reading P1: [The secret of staying young](https://mockcompass.app/ielts-tests/series-14/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Why zoos are good](https://mockcompass.app/ielts-tests/series-14/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Marine Debris Impact Study](https://mockcompass.app/ielts-tests/series-14/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Enquiry about booking hotel room | P2: An Overview of Activities and Entertainment at the Hotel | P3: A Discussion about a Literature for Children Course and Related Books | P4: Hunt for sunken settlements
+  - Writing T1: Changes in Grange Park from 1920 to Present
+  - Writing T2: Reasons and Disadvantages of Being Self-employed
+  - Speaking P2 Cue Card: A website you have bought something from
+
+### Series 15 Test 1 — https://mockcompass.app/ielts-tests/series-15/test-1/
+  - Reading P1: [Nutmeg - a valuable spice](https://mockcompass.app/ielts-tests/series-15/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Driverless cars](https://mockcompass.app/ielts-tests/series-15/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [What is exploration?](https://mockcompass.app/ielts-tests/series-15/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Bankside Recruitment Agency | P2: Matthews Island | P3: Personality traits | P4: The Eucalyptus tree in Australia
+  - Writing T1: Coffee and Tea Buying and Drinking Habits in Five Australian Cities
+  - Writing T2: Reasons and Evaluation of Home-ownership Preference in Some Countries
+  - Speaking P2 Cue Card: A hotel that you know
+
+### Series 15 Test 2 — https://mockcompass.app/ielts-tests/series-15/test-2/
+  - Reading P1: [Could urban engineers learn from dance?](https://mockcompass.app/ielts-tests/series-15/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Should we try to bring extinct species back to life?](https://mockcompass.app/ielts-tests/series-15/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Having a laugh](https://mockcompass.app/ielts-tests/series-15/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Festival information | P2: Minster Park | P3: Cathy & Graham novels | P4: Agricultural programme in Mozambique
+  - Writing T1: Tourist Numbers on a Caribbean Island (2010 - 2017)
+  - Writing T2: Will Printed Newspapers and Books Disappear Due to Free Online Reading?
+  - Speaking P2 Cue Card: A website that you bought something from
+
+### Series 15 Test 3 — https://mockcompass.app/ielts-tests/series-15/test-3/
+  - Reading P1: [Henry Moore (1898-1986)](https://mockcompass.app/ielts-tests/series-15/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Desolenator: producing clean water](https://mockcompass.app/ielts-tests/series-15/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Why fairy tales are really scary tales](https://mockcompass.app/ielts-tests/series-15/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Employment Agency | P2: Street Play Scheme | P3: Hazel newspaper articles | P4: Early history of keeping clean
+  - Writing T1: Instant Noodles Manufacturing Process
+  - Writing T2: Advertising: Persuasive or Ignored?
+  - Speaking P2 Cue Card: A famous business person that you know about
+
+### Series 15 Test 4 — https://mockcompass.app/ielts-tests/series-15/test-4/
+  - Reading P1: [The return of the huarango](https://mockcompass.app/ielts-tests/series-15/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Silbo Gomero - the whistle 'language' of the Canary Islands](https://mockcompass.app/ielts-tests/series-15/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Environmental practices of big businesses](https://mockcompass.app/ielts-tests/series-15/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Customer Satisfaction Survey | P2: Croft Valley Park | P3: Presentation about Refrigeration | P4: How industrial revolution affected life in Britain
+  - Writing T1: Career Paths and Salaries of Anthropology Graduates from a Specific University
+  - Writing T2: Advantages and Disadvantages of Telling Children They Can Achieve Anything with Hard Work
+  - Speaking P2 Cue Card: An interesting tv programme you watched about a science topic
+
+### Series 16 Test 1 — https://mockcompass.app/ielts-tests/series-16/test-1/
+  - Reading P1: [Why we need to protect polar bears](https://mockcompass.app/ielts-tests/series-16/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [The Step Pyramid of Djoser](https://mockcompass.app/ielts-tests/series-16/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [The future of work](https://mockcompass.app/ielts-tests/series-16/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Children's Engineering Workshops | P2: Stevenson's Metal Goods Company and Work Experience Program | P3: Discussing an Art Project on Birds | P4: The Significance and Influence of Stoicism Throughout History
+  - Writing T1: Changes in Appliance Ownership and Housework Time (1920 - 2019)
+  - Writing T2: Reasons and Research Methods for People's Interest in the History of Their Living Places
+  - Speaking P2 Cue Card: A tourist attraction you enjoyed visiting
+
+### Series 16 Test 2 — https://mockcompass.app/ielts-tests/series-16/test-2/
+  - Reading P1: [The White Horse of Uffington](https://mockcompass.app/ielts-tests/series-16/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [I contain multitudes](https://mockcompass.app/ielts-tests/series-16/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [How to make wise decisions](https://mockcompass.app/ielts-tests/series-16/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Picture Conversion Service | P2: Updates on School Developments and Facilities | P3: Planning a Psychology Assignment on Sleep and Dreams | P4: Health Benefits of Dance
+  - Writing T1: Sugar Manufacturing Process from Sugar Cane
+  - Writing T2: Businesses' Emphasis on New Products: Reasons and Impact
+  - Speaking P2 Cue Card: A review you read about a product or service
+
+### Series 16 Test 3 — https://mockcompass.app/ielts-tests/series-16/test-3/
+  - Reading P1: [Roman shipbuilding and navigation](https://mockcompass.app/ielts-tests/series-16/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Climate change reveals ancient artefacts in Norway's glaciers](https://mockcompass.app/ielts-tests/series-16/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Plant 'thermometer' triggers springtime growth by measuring night-time heat](https://mockcompass.app/ielts-tests/series-16/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Junior Cycle Camp | P2: Food and Agriculture Sector Job Opportunities | P3: Planning a Presentation on Diet, Obesity, and Related Solutions | P4: The Revival and Significance of Hand Knitting
+  - Writing T1: Southwest Airport: Current Layout and Redevelopment Plan
+  - Writing T2: Should Sugary Products Be Made More Expensive to Reduce Sugar Consumption?
+  - Speaking P2 Cue Card: A luxury item you would like to own in the future
+
+### Series 16 Test 4 — https://mockcompass.app/ielts-tests/series-16/test-4/
+  - Reading P1: [Roman tunnels](https://mockcompass.app/ielts-tests/series-16/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Changes in reading habits](https://mockcompass.app/ielts-tests/series-16/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Attitudes towards Artificial Intelligence](https://mockcompass.app/ielts-tests/series-16/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Renting a Cottage: Details and Arrangements | P2: Town Infrastructure Updates and Proposals | P3: Analyzing and Discussing Bike-sharing Schemes | P4: The Dodo: From History to Extinction
+  - Writing T1: The Process of Recycling Plastic Bottles
+  - Writing T2: Driverless Vehicles: Advantages vs Disadvantages
+  - Speaking P2 Cue Card: Some technology that you decided to stop using
+
+### Series 17 Test 1 — https://mockcompass.app/ielts-tests/series-17/test-1/
+  - Reading P1: [The development of the London underground railway](https://mockcompass.app/ielts-tests/series-17/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Stadiums: past, present and future](https://mockcompass.app/ielts-tests/series-17/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [To catch a king](https://mockcompass.app/ielts-tests/series-17/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Buckworth Conservation Group | P2: Boat trip round Tasmania | P3: Work experience for veterinary science students | P4: Labyrinths
+  - Writing T1: Norbiton Industrial Area: Current and Planned Development
+  - Writing T2: Advantages vs Disadvantages of Taking Risks in Professional and Personal Lives
+  - Speaking P2 Cue Card: The neighbourhood you lived in when you were a child
+
+### Series 17 Test 2 — https://mockcompass.app/ielts-tests/series-17/test-2/
+  - Reading P1: [The Dead Sea Scrolls](https://mockcompass.app/ielts-tests/series-17/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [A second attempt at domesticating the tomato](https://mockcompass.app/ielts-tests/series-17/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Insight or evolution?](https://mockcompass.app/ielts-tests/series-17/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Opportunities for voluntary work in Southoe village | P2: Oniton Hall | P3: Romeo and Juliet | P4: Impact of digital technology on Icelandic language
+  - Writing T1: Police Budget in One Area of Britain (2017 - 2018)
+  - Writing T2: Children's Daily Smartphone Use: Reasons and Impact
+  - Speaking P2 Cue Card: A big city you would like to visit
+
+### Series 17 Test 3 — https://mockcompass.app/ielts-tests/series-17/test-3/
+  - Reading P1: [The thylacine](https://mockcompass.app/ielts-tests/series-17/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Palm oil](https://mockcompass.app/ielts-tests/series-17/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Building the Skyline: The Birth and Growth of Manhattan's Skyscrapers](https://mockcompass.app/ielts-tests/series-17/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Advice on Surfing Holidays | P2: Childcare Services | P3: Holly's Work Placement Tutorial | P4: Bird Migration Theory
+  - Writing T1: Family Weekly Income Spending in 1968 and 2018
+  - Writing T2: Should Professionals Work in the Training Country or Abroad?
+  - Speaking P2 Cue Card: A monument that you like
+
+### Series 17 Test 4 — https://mockcompass.app/ielts-tests/series-17/test-4/
+  - Reading P1: [Bats to the rescue](https://mockcompass.app/ielts-tests/series-17/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Does education fuel economic growth?](https://mockcompass.app/ielts-tests/series-17/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Timur Gareyev - blindfold chess champion](https://mockcompass.app/ielts-tests/series-17/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Easy Life Cleaning Services | P2: Hotel Management | P3: Sporting Activities at School | P4: Maple Syrup
+  - Writing T1: Shops Closing and Opening in a Country (2011 - 2018)
+  - Writing T2: Health Problems: Alternative Medicines vs Usual Doctors
+  - Speaking P2 Cue Card: An occasion when you had to do something in a hurry
+
+### Series 18 Test 1 — https://mockcompass.app/ielts-tests/series-18/test-1/
+  - Reading P1: [Urban farming](https://mockcompass.app/ielts-tests/series-18/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Forest management in Pennsylvania, USA](https://mockcompass.app/ielts-tests/series-18/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Conquering Earth's space junk problem](https://mockcompass.app/ielts-tests/series-18/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Transport Survey | P2: Becoming a volunteer for ACE | P3: Talk on jobs in fashion design | P4: Elephant Translocation
+  - Writing T1: Urban Population Percentage Trends in Four Asian Countries (1970 - 2040)
+  - Writing T2: The Role of Science in Improving People's Lives
+  - Speaking P2 Cue Card: Some food or drink that you learned to prepare
+
+### Series 18 Test 2 — https://mockcompass.app/ielts-tests/series-18/test-2/
+  - Reading P1: [Stonehenge](https://mockcompass.app/ielts-tests/series-18/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Living with artificial intelligence](https://mockcompass.app/ielts-tests/series-18/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [An ideal city](https://mockcompass.app/ielts-tests/series-18/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Working at Milo's Restaurants | P2: Housing Development | P3: Laki Eruption | P4: Pockets
+  - Writing T1: U.S. Household Numbers by Income Brackets: 2007 - 2015 Trends
+  - Writing T2: Balancing Specialization and Diversification in University Education
+  - Speaking P2 Cue Card: A tourist attraction in your country that you would recommend
+
+### Series 18 Test 3 — https://mockcompass.app/ielts-tests/series-18/test-3/
+  - Reading P1: [Materials to take us beyond concrete](https://mockcompass.app/ielts-tests/series-18/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The steam car](https://mockcompass.app/ielts-tests/series-18/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [The case for mixed-ability classes](https://mockcompass.app/ielts-tests/series-18/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Wayside Camera Club | P2: Picking Mushrooms | P3: Luddites | P4: Space Traffic Management
+  - Writing T1: Transformation of Central Library Layout over 20 Years
+  - Writing T2: The Inevitability and Advantages of Urbanization
+  - Speaking P2 Cue Card: A time when you enjoyed visiting a member of your family in their home
+
+### Series 18 Test 4 — https://mockcompass.app/ielts-tests/series-18/test-4/
+  - Reading P1: [Green roofs](https://mockcompass.app/ielts-tests/series-18/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [The growth mindset](https://mockcompass.app/ielts-tests/series-18/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [Alfred Wegener: science, exploration and the theory of continental drift](https://mockcompass.app/ielts-tests/series-18/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Job Details from Employment Agency | P2: The Museum Building | P3: Children Doing Origami | P4: Victor Hugo
+  - Writing T1: Average Monthly Price Changes of Three Metals in 2014
+  - Writing T2: The Impact of an Ageing Population: Balancing Benefits and Challenges
+  - Speaking P2 Cue Card: A time when you met someone who you became good friends with
+
+### Series 19 Test 1 — https://mockcompass.app/ielts-tests/series-19/test-1/
+  - Reading P1: [How tennis rackets have changed](https://mockcompass.app/ielts-tests/series-19/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [The pirates of the ancient Mediterranean](https://mockcompass.app/ielts-tests/series-19/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [The persistence and peril of misinformation](https://mockcompass.app/ielts-tests/series-19/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: School Visit to Hinchingbrooke Country Park | P2: Stanthorpe and Malatte Twinning Association | P3: Colin and Marie's Discussion on Food Trends, Projects and Innovations | P4: The Céide Fields: A Neolithic Site in Ireland
+  - Writing T1: Activity Participation Trends at a Melbourne Social Centre (2000 - 2020)
+  - Writing T2: The Balance Between Competition and Cooperation
+  - Speaking P2 Cue Card: A law that was introduced in your country and that you thought was a very good idea
+
+### Series 19 Test 2 — https://mockcompass.app/ielts-tests/series-19/test-2/
+  - Reading P1: [The Industrial Revolution in Britain](https://mockcompass.app/ielts-tests/series-19/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Athletes and stress](https://mockcompass.app/ielts-tests/series-19/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [An inquiry into the existence of the gifted child](https://mockcompass.app/ielts-tests/series-19/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Inside Coleman's Guitar Experience | P2: Working as a Lifeboat Volunteer | P3: Recycling Footwear: Challenges and Opportunities | P4: Tardigrades: The Microscopic Survivors
+  - Writing T1: Changes of Porth Harbour from 2000 to Present
+  - Writing T2: The Case for a Shorter Working Week
+  - Speaking P2 Cue Card: A person from your country who has won a prize, award or medal
+
+### Series 19 Test 3 — https://mockcompass.app/ielts-tests/series-19/test-3/
+  - Reading P1: [Archaeologists discover evidence of prehistoric island settlers](https://mockcompass.app/ielts-tests/series-19/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The global importance of wetlands](https://mockcompass.app/ielts-tests/series-19/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Is the era of artificial speech translation upon us?](https://mockcompass.app/ielts-tests/series-19/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Shopping for a Meal in Kite Place | P2: Children's Book Festival Highlights and Reading Tips | P3: Designing a Mouse Diet Experiment in the Context of Science Teaching | P4: Microplastics' Impact on Soil
+  - Writing T1: Biofuel Production: How Ethanol Is Made
+  - Writing T2: The Importance of Young People's Saving for the Future
+  - Speaking P2 Cue Card: A car journey you made that took longer than expected
+
+### Series 19 Test 4 — https://mockcompass.app/ielts-tests/series-19/test-4/
+  - Reading P1: [The impact of climate change on butterflies in Britain](https://mockcompass.app/ielts-tests/series-19/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Deep-sea mining](https://mockcompass.app/ielts-tests/series-19/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Unselfish Gene](https://mockcompass.app/ielts-tests/series-19/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Charlotte's First Day at the Supermarket | P2: Running Tips and Inspiring Stories from Compton Park Runners Club | P3: Jane and Kieran's Conversation about Books and Bookshop | P4: Reforestation: Challenges, Best Practices, and Community Involvement
+  - Writing T1: Dance Classes in an Australian Town: Location and Age-related Preferences
+  - Writing T2: The Positive Impact of Global Food Availability in Local Supermarkets
+  - Speaking P2 Cue Card: A place you visited that has beautiful views
+
+### Series 20 Test 1 — https://mockcompass.app/ielts-tests/series-20/test-1/
+  - Reading P1: [The kākāpō](https://mockcompass.app/ielts-tests/series-20/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Return of the elm: reintroducing the beloved tree to Britain](https://mockcompass.app/ielts-tests/series-20/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [How stress affects our judgement](https://mockcompass.app/ielts-tests/series-20/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Restaurant Recommendations for a Celebration | P2: Introduction to Pottery at Edelman Pottery | P3: Sociology Students' Research on Loneliness | P4: The Role of Rivers in Global Cities
+  - Writing T1: Population Changes in New York City and Its Five Districts (1800 - 2000)
+  - Writing T2: Should Clean Water Be Free for Every Home?
+  - Speaking P2 Cue Card: A play or a film you have seen that you would like to see again with friends
+
+### Series 20 Test 2 — https://mockcompass.app/ielts-tests/series-20/test-2/
+  - Reading P1: [Manatees](https://mockcompass.app/ielts-tests/series-20/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Procrastination](https://mockcompass.app/ielts-tests/series-20/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Invasion of the Robot Umpires](https://mockcompass.app/ielts-tests/series-20/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Conversation about Caring for Elderly Mother and Council Support | P2: Elmleigh Town Council Volunteer Scheme Introduction | P3: Rosie and Colin's Discussion on Human Geography Assignment | P4: Food Fashions and Marketing Campaigns
+  - Writing T1: Changes at Beechwood Farm: 1950 vs. Today
+  - Writing T2: The Value of Long and Short School Holidays
+  - Speaking P2 Cue Card: A time when you changed a plan you had made
+
+### Series 20 Test 3 — https://mockcompass.app/ielts-tests/series-20/test-3/
+  - Reading P1: [Frozen Food](https://mockcompass.app/ielts-tests/series-20/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [Can the planet's coral reefs be saved?](https://mockcompass.app/ielts-tests/series-20/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Robots and us](https://mockcompass.app/ielts-tests/series-20/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Furniture Rental Company Consultation | P2: Archaeological Excavation of an Ancient Village | P3: Theater Studies Students' Discussion on Theater Programs | P4: Inclusive Design: Concepts, Examples and Consequences
+  - Writing T1: Little Chalfont Library: A Snapshot of Membership, Loans, and Trends
+  - Writing T2: Environmental Benefits vs. Disadvantages of Reducing Flying
+  - Speaking P2 Cue Card: A piece of work you did for your job or your studies that you felt very satisfied with
+
+### Series 20 Test 4 — https://mockcompass.app/ielts-tests/series-20/test-4/
+  - Reading P1: [Georgia O'Keeffe](https://mockcompass.app/ielts-tests/series-20/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [Adapting to the effects of climate change](https://mockcompass.app/ielts-tests/series-20/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [A new role for livestock guard dogs](https://mockcompass.app/ielts-tests/series-20/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Advice on City Activities for Family Visitors | P2: UK Football Stadium Tour and Football History Introduction | P3: Discussion on Teaching Handwriting to Children | P4: The Impact of Birds of Prey on a Zambian Farming Community
+  - Writing T1: How Bamboo Fabric Is Made
+  - Writing T2: The Impact of Global Fashion Trends
+  - Speaking P2 Cue Card: A time when you had a long discussion about a news story
+
+### Series 21 Test 1 — https://mockcompass.app/ielts-tests/series-21/test-1/
+  - Reading P1: [The Davies Sisters](https://mockcompass.app/ielts-tests/series-21/test-1/reading-passage-1/) (13 Qs)
+  - Reading P2: [Why we need silence](https://mockcompass.app/ielts-tests/series-21/test-1/reading-passage-2/) (13 Qs)
+  - Reading P3: [Book review: The World of Sugar by Ulbe Bosma](https://mockcompass.app/ielts-tests/series-21/test-1/reading-passage-3/) (14 Qs)
+  - Listening: P1: Sailing Club Course Enquiry | P2: Becoming a Film Makeup Artist | P3: Marine Biodiversity and Conservation | P4: Sources of Rubber
+  - Writing T1: Number of Jobs in Four US Economic Sectors (1960-2020)
+  - Writing T2: Building Tall Apartment Blocks to Provide Enough Homes in Large Cities
+  - Speaking P2 Cue Card: A time when you used information for tourists
+
+### Series 21 Test 2 — https://mockcompass.app/ielts-tests/series-21/test-2/
+  - Reading P1: [Do animals dream?](https://mockcompass.app/ielts-tests/series-21/test-2/reading-passage-1/) (13 Qs)
+  - Reading P2: [Mapungubwe](https://mockcompass.app/ielts-tests/series-21/test-2/reading-passage-2/) (13 Qs)
+  - Reading P3: [Artificial Intelligence](https://mockcompass.app/ielts-tests/series-21/test-2/reading-passage-3/) (14 Qs)
+  - Listening: P1: Steynford College One-Day Classes | P2: Regional Walks and Melby Mine | P3: Food Science Course Feedback | P4: Cruise Ship Industry Issues
+  - Writing T1: Redesign of a College Café Layout
+  - Writing T2: The Importance of Theatres and Cinemas in the Digital Age
+  - Speaking P2 Cue Card: A time when you read or heard something that you thought was not true
+
+### Series 21 Test 3 — https://mockcompass.app/ielts-tests/series-21/test-3/
+  - Reading P1: [Saving the saiga](https://mockcompass.app/ielts-tests/series-21/test-3/reading-passage-1/) (13 Qs)
+  - Reading P2: [The problems of getting around the city of Dar es Salaam](https://mockcompass.app/ielts-tests/series-21/test-3/reading-passage-2/) (13 Qs)
+  - Reading P3: [Rethinking the Past](https://mockcompass.app/ielts-tests/series-21/test-3/reading-passage-3/) (14 Qs)
+  - Listening: P1: Shetland Ferry Travel Advice | P2: Starting a Street Food Business | P3: Sustainable Fashion Research | P4: Invasive Species of Plants and Animals
+  - Writing T1: Formation of a Rain-Shadow Desert
+  - Writing T2: Advantages and Disadvantages of Requiring Study or Work Placement Abroad for All Undergraduate Courses
+  - Speaking P2 Cue Card: An interesting garden or park you have seen
+
+### Series 21 Test 4 — https://mockcompass.app/ielts-tests/series-21/test-4/
+  - Reading P1: [The problems and benefits created by the spread of the water hyacinth in Kenya](https://mockcompass.app/ielts-tests/series-21/test-4/reading-passage-1/) (13 Qs)
+  - Reading P2: [How could multilingualism benefit India's poorest schoolchildren?](https://mockcompass.app/ielts-tests/series-21/test-4/reading-passage-2/) (13 Qs)
+  - Reading P3: [The Globemakers: The Curious Story of an Ancient Craft](https://mockcompass.app/ielts-tests/series-21/test-4/reading-passage-3/) (14 Qs)
+  - Listening: P1: Broadbeach Shopping Survey | P2: Annual Business Exhibition | P3: Houses of the Future Presentation | P4: Music in Surgical Recovery
+  - Writing T1: University Library User Survey Results: Chart and Table Summary
+  - Writing T2: Formal Learning and Play in Primary Education
+  - Speaking P2 Cue Card: A person you know who is very competitive

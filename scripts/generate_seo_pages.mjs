@@ -77,17 +77,58 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-const TRAILING_STOP = /\s+(?:of|an|a|the|in|on|at|to|for|and|or|by|with|from|as|is|into|about)$/i;
+const TRAILING_STOP = /\s+(?:of|an|a|the|in|on|at|to|for|and|or|by|with|from|as|is|into|about|vs\.?|per|who|how|when|where|why)$/i;
 function truncWord(s, max) {
   const clean = String(s ?? '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
   const idx = cut.lastIndexOf(' ');
-  let out = (idx > Math.floor(max * 0.5) ? cut.slice(0, idx) : cut).replace(/[,:;—–-]+$/, '').trim();
+  let out = (idx > Math.floor(max * 0.45) ? cut.slice(0, idx) : cut).replace(/[,:;—–\-/]+$/, '').trim();
   while (TRAILING_STOP.test(out) && out.length > 10) {
-    out = out.replace(TRAILING_STOP, '').replace(/[,:;—–-]+$/, '').trim();
+    out = out.replace(TRAILING_STOP, '').replace(/[,:;—–\-/]+$/, '').trim();
   }
   return out;
+}
+
+function smartPassageTitle(pTitle, max) {
+  const clean = String(pTitle ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  // Preserve distinctive subject after a colon when the lead-in is generic (e.g., "Preface to '...'")
+  const colonIdx = clean.indexOf(':');
+  if (colonIdx > 8 && colonIdx < clean.length - 12) {
+    const head = clean.slice(0, colonIdx).trim();
+    if (head.length <= max && head.length >= 16) return head;
+  }
+  return truncWord(clean, max);
+}
+
+function buildTestDesc(s, t, rTitles, lTotalQ, w1, sp2) {
+  const cleanFirst = rTitles[0] && !rTitles[0].startsWith('Academic Reading Passage ') ? truncWord(rTitles[0], 42) : '';
+  const base = cleanFirst
+    ? `Free IELTS Series ${s} Test ${t}: "${cleanFirst}" + 2 passages, ${lTotalQ} Listening Qs, Writing & Speaking.`
+    : `Free Academic IELTS Series ${s} Test ${t} with 3 Reading passages, ${lTotalQ} Listening Qs, Writing Tasks 1–2 & Speaking cue card.`;
+  if (base.length <= 154) return base;
+  const fallback = `Free Academic IELTS Series ${s} Test ${t}: 3 Reading passages, ${lTotalQ} Listening Qs, Writing Tasks 1–2, and Speaking Part 1–3.`;
+  return fallback.length <= 154 ? fallback : truncWord(fallback, 150) + '.';
+}
+
+function buildPassageDesc(pTitle, s, t, pNum, qCount, typeNames) {
+  const fullPrefix = `Practice "${pTitle}" (S${s} T${t} P${pNum}, ${qCount} Qs`;
+  const tail = `) free in Split View on MockCompass.`;
+  // Prefer full passage title inside the 154-char budget, adding complete question types while they fit
+  if (fullPrefix.length + tail.length <= 154) {
+    const picked = [];
+    for (const name of typeNames) {
+      const cand = `${fullPrefix}: ${[...picked, name].join(', ')}${tail}`;
+      if (cand.length <= 154) picked.push(name);
+      else break;
+    }
+    return picked.length > 0
+      ? `${fullPrefix}: ${picked.join(', ')}${tail}`
+      : `${fullPrefix}${tail}`;
+  }
+  const shortTitle = truncWord(pTitle, Math.max(40, 154 - (`Practice "" (S${s} T${t} P${pNum}, ${qCount} Qs)${tail.slice(1)}`).length));
+  return `Practice "${shortTitle}" (S${s} T${t} P${pNum}, ${qCount} Qs)${tail.slice(1)}`;
 }
 
 function safeReadingTitle(raw, s, t, pNum) {
@@ -270,7 +311,10 @@ function renderLayout({
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:site_name" content="MockCompass" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:image" content="${BASE_URL}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
@@ -281,7 +325,7 @@ function renderLayout({
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="MockCompass logo" /><span>MockCompass</span></a>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="MockCompass logo" width="30" height="30" /><span>MockCompass</span></a>
       <nav aria-label="Primary">
         <a href="/ielts-tests/">84 Tests</a>
         <a href="/ielts-listening-practice/">Listening</a>
@@ -498,8 +542,8 @@ for (let s = 1; s <= 21; s++) {
   writePage(
     `ielts-tests/series-${s}`,
     renderLayout({
-      title: `Academic IELTS Series ${s} Practice Tests (Tests 1–4) | MockCompass`,
-      description: `Free Academic IELTS Series ${s} mock tests (Tests 1–4) with Reading passages, Listening transcripts, Writing Task 1 & 2 topics, and Speaking Part 2 cue cards.`,
+      title: `IELTS Series ${s} Practice Tests (1–4) | MockCompass`,
+      description: `Free Academic IELTS Series ${s} mock tests (Tests 1–4) with Reading passages, Listening audio, Writing prompts, and Speaking cue cards.`,
       canonicalPath: `/ielts-tests/series-${s}/`,
       badge: `Series ${s} of 21 · 4 Full Tests`,
       h1: `Academic IELTS Series ${s} Practice Tests`,
@@ -542,10 +586,7 @@ for (let idx = 0; idx < catalog.length; idx++) {
     .map((tp) => `<span class="chip">${esc(TYPE_LABELS[tp] || tp)}</span>`)
     .join('');
 
-  const desc = truncWord(
-    `Free Academic IELTS Series ${s} Test ${t}: Reading (${rTitles.slice(0, 2).join(', ') || '3 passages'}), Listening (${lTotalQ} Qs), Writing (${w1}), Speaking (${sp2}).`,
-    158
-  );
+  const desc = buildTestDesc(s, t, rTitles, lTotalQ, w1, sp2);
 
   const prevRec = idx > 0 ? catalog[idx - 1] : null;
   const nextRec = idx < catalog.length - 1 ? catalog[idx + 1] : null;
@@ -553,7 +594,7 @@ for (let idx = 0; idx < catalog.length; idx++) {
   writePage(
     `ielts-tests/series-${s}/test-${t}`,
     renderLayout({
-      title: `IELTS S${s} T${t}: ${rTitles[0] ? truncWord(rTitles[0], 30) : 'Full Mock Test'} | MockCompass`,
+      title: `IELTS S${s} T${t}: ${rTitles[0] ? truncWord(rTitles[0], 31) : 'Full Mock Test'} | MockCompass`,
       description: desc,
       canonicalPath: `/ielts-tests/series-${s}/test-${t}/`,
       badge: `Series ${s} · Test ${t} · All 4 Skills`,
@@ -576,7 +617,9 @@ for (let idx = 0; idx < catalog.length; idx++) {
           learningResourceType: 'Practice Test',
           isAccessibleForFree: true,
           inLanguage: 'en',
-          provider: { '@type': 'EducationalOrganization', name: 'MockCompass', url: `${BASE_URL}/` },
+          dateModified: TODAY,
+          author: { '@type': 'Person', name: 'Shihab Miah' },
+          provider: { '@type': 'EducationalOrganization', '@id': `${BASE_URL}/#organization`, name: 'MockCompass', url: `${BASE_URL}/` },
         },
       ],
       faqs: [
@@ -693,14 +736,12 @@ for (let i = 0; i < allReadingPassages.length; i++) {
     guideLinks.push(`<a href="/ielts-reading-yes-no-not-given/" style="color:var(--green);font-weight:700;">YNNG, Matching Info &amp; Summary Guide →</a>`);
   if (pTypes.includes('select-section-given-list')) guideLinks.push(`<a href="/ielts-reading-matching-headings/" style="color:var(--green);font-weight:700;">Matching Headings Method →</a>`);
 
-  const shortTitle = truncWord(pTitle, 32);
   const pageTitle = pTitle.startsWith('Academic Reading Passage ')
     ? `IELTS S${s} T${t} Passage ${pNum} Practice | MockCompass`
-    : `${shortTitle} — IELTS Reading | MockCompass`;
-  const pageDesc = truncWord(
-    `Practice "${pTitle}" (Series ${s} Test ${t}, Passage ${pNum}, ${qCount} Qs${typeNames.length ? ': ' + typeNames.join(', ') : ''}) free in Split View on MockCompass.`,
-    158
-  );
+    : pTitle.length <= 30
+      ? `${pTitle} — IELTS Reading | MockCompass`
+      : `${smartPassageTitle(pTitle, 46)} | MockCompass`;
+  const pageDesc = buildPassageDesc(pTitle, s, t, pNum, qCount, typeNames);
   const canonPath = `/ielts-tests/series-${s}/test-${t}/reading-passage-${pNum}/`;
   const prevP = i > 0 ? allReadingPassages[i - 1] : null;
   const nextP = i < allReadingPassages.length - 1 ? allReadingPassages[i + 1] : null;
@@ -738,7 +779,9 @@ for (let i = 0; i < allReadingPassages.length; i++) {
           learningResourceType: 'Reading Practice Passage',
           isAccessibleForFree: true,
           inLanguage: 'en',
-          provider: { '@type': 'EducationalOrganization', name: 'MockCompass', url: `${BASE_URL}/` },
+          dateModified: TODAY,
+          author: { '@type': 'Person', name: 'Shihab Miah' },
+          provider: { '@type': 'EducationalOrganization', '@id': `${BASE_URL}/#organization`, name: 'MockCompass', url: `${BASE_URL}/` },
         },
       ],
       faqs: [
@@ -795,7 +838,7 @@ for (let i = 0; i < allReadingPassages.length; i++) {
 writePage(
   'ielts-mock-test-free',
   renderLayout({
-    title: 'Free IELTS Mock Test Online (84 Academic Tests) | MockCompass',
+    title: 'Free IELTS Mock Test Online (84 Tests) | MockCompass',
     description: 'Take a free IELTS test online with zero ads or signup. 84 full Academic mock exams with real timing, synced audio, and Split View Reading.',
     canonicalPath: '/ielts-mock-test-free/',
     badge: 'Free Full Mock Exam · 84 Tests',
@@ -884,7 +927,7 @@ writePage(
   'ielts-reading-matching-headings',
   renderLayout({
     title: 'IELTS Reading Matching Headings Method | MockCompass',
-    description: 'Master Academic IELTS Matching Headings faster without rereading paragraphs three times. Learn how to spot main ideas vs distractor details and practice free.',
+    description: 'Master IELTS Matching Headings without rereading passages three times. Spot main ideas vs keyword traps and practice free.',
     canonicalPath: '/ielts-reading-matching-headings/',
     badge: 'Reading Strategy Guide',
     h1: 'IELTS Reading: Matching Headings Method',
@@ -1004,7 +1047,7 @@ addUrl('/ielts-writing-task-1-academic-guide/', 'monthly', '0.8');
 writePage(
   'ielts-writing-task-2-essay-types',
   renderLayout({
-    title: 'IELTS Writing Task 2 Essay Types & Band 8 Structure | MockCompass',
+    title: 'IELTS Writing Task 2 Essay Types Guide | MockCompass',
     description: 'Master all 5 IELTS Writing Task 2 essay types (Opinion, Discussion, Adv/Disadv, Problem/Solution, Double Question) with clear structures and free review.',
     canonicalPath: '/ielts-writing-task-2-essay-types/',
     badge: 'Writing Task 2 · 40 Minutes',
@@ -1041,7 +1084,7 @@ writePage(
   'ielts-speaking-part-2-cue-cards',
   renderLayout({
     title: '84 IELTS Speaking Part 2 Cue Cards | MockCompass',
-    description: 'Search 84 real Academic IELTS Speaking Part 2 cue card topics and practice with our sealed cue card reveal, 1-minute silent prep timer, and 2:15 talk timer.',
+    description: 'Search 84 Academic IELTS Speaking Part 2 cue cards. Practice with sealed reveal, 1-minute silent prep, and a 2:15 talk timer.',
     canonicalPath: '/ielts-speaking-part-2-cue-cards/',
     badge: 'Speaking Part 2 · 84 Cue Cards',
     h1: '84 IELTS Speaking Part 2 Cue Card Topics',
@@ -1909,5 +1952,42 @@ MockCompass is an independent educational practice platform. It is not affiliate
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf8');
 
+// Full catalog markdown reference for AI search engines requesting /llms-full.txt
+const llmsFull = [
+  '# MockCompass — Full Academic IELTS Test Index (llms-full.txt)',
+  '',
+  '> Free, ad-free Academic IELTS practice platform (https://mockcompass.app/) with 84 complete mock tests across Series 1–21 (336 Listening parts, 252 Reading passages, 168 Writing tasks, 252 Speaking parts). Independent educational tool; not affiliated with British Council, IDP IELTS, or Cambridge.',
+  '',
+  '## Platform Highlights',
+  '- Zero ads, zero paywalls, instant guest access with optional Google Sign-In cloud sync.',
+  '- Desktop & mobile resizable Split View Reading, blue/yellow/green highlights, BN/HI/UR glossaries, SM-2 vocab flashcards.',
+  '- Synced click-to-seek Listening transcripts, HD map diagrams, reading-break markers.',
+  '- CD-IELTS spellcheck-OFF Writing workspace, zoomable Task 1 charts, Typing Speed Lab, saved 4-criterion band estimates.',
+  '- Speaking Studio: Part 1 warm-ups, sealed Part 2 cue card reveal + British examiner briefing audio + 1m silent prep + 2:15 talk timer, Part 3 follow-ups, live captions, private local audio recording.',
+  '- Tools: Band Calculator, IELTS-to-CLB, IELTS-to-CEFR, 2-Year Validity Calculator, 30-Day Study Plan.',
+  '- Contact: hello@mockcompass.app | Builder: Shihab Miah | Repo: https://github.com/Shihab-Miah/mockcompass',
+  '',
+  '## Complete Test Directory (84 Tests)',
+  ...catalog.flatMap((r) => {
+    const rLines = (r.reading || []).map(
+      (p) => `  - Reading P${p.part}: [${safeReadingTitle(p.title, r.series, r.test, p.part)}](${BASE_URL}/ielts-tests/series-${r.series}/test-${r.test}/reading-passage-${p.part}/) (${p.questions} Qs)`
+    );
+    const lTitles = (r.listening || []).map((p) => `P${p.part}: ${p.title}`).join(' | ');
+    const w1 = (r.writing || []).find((w) => w.task === 1)?.title || 'Task 1';
+    const w2 = (r.writing || []).find((w) => w.task === 2)?.title || 'Task 2';
+    const cue = (r.speaking || []).find((p) => p.part === 2)?.title || 'Cue Card';
+    return [
+      `### Series ${r.series} Test ${r.test} — ${BASE_URL}/ielts-tests/series-${r.series}/test-${r.test}/`,
+      ...rLines,
+      `  - Listening: ${lTitles}`,
+      `  - Writing T1: ${w1}`,
+      `  - Writing T2: ${w2}`,
+      `  - Speaking P2 Cue Card: ${cue}`,
+      '',
+    ];
+  }),
+].join('\n');
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFull, 'utf8');
+
 // Also save the exact URL list for IndexNow submission
-console.log(`Generated ${sitemapUrls.length} unique crawlable URLs + sitemap.xml + llms.txt + IndexNow key file.`);
+console.log(`Generated ${sitemapUrls.length} unique crawlable URLs + sitemap.xml + llms.txt + llms-full.txt + IndexNow key file.`);
