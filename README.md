@@ -11,13 +11,13 @@ Live site: **[https://mockcompass.app/](https://mockcompass.app/)**
 - **Writing Studio (CD-IELTS Accurate):** Official `20m` / `40m` timers, spellcheck **OFF** default, zoomable Task 1 charts, per-task saved 4-criterion band reviews, and a built-in **Typing Speed Lab** (WPM & accuracy).
 - **Speaking Simulator (Parts 1–3):** Timed Part 1 warm-ups, sealed Part 2 cue card reveal with British examiner briefing audio, `1:00` silent prep + `2:15` talk timer, Part 3 follow-ups, live captions with WPM/filler cues, and private on-device audio recording (raw voice stays in your browser).
 - **Official Accessibility & Themes:** Light, Dark, **Black on Yellow**, and **Yellow on Black** CD-IELTS high-contrast modes, plus 23+ custom Option 7 animated bunny mascots.
-- **Free Tools & Calculators (`140` static SEO/GEO pages):** [Band Score Calculator](https://mockcompass.app/ielts-band-calculator/), [IELTS to CLB](https://mockcompass.app/ielts-to-clb-calculator/), [IELTS to CEFR](https://mockcompass.app/ielts-to-cefr-converter/), [2-Year Validity Calculator](https://mockcompass.app/ielts-score-validity-calculator/), [CD-IELTS Typing Speed Test](https://mockcompass.app/ielts-typing-speed-test/), [84 Part 2 Cue Cards](https://mockcompass.app/ielts-speaking-part-2-cue-cards/), [30-Day Study Plan](https://mockcompass.app/ielts-30-day-study-plan/), and strategy guides for every major question type.
+- **Free Tools & Calculators (`392` static SEO/GEO pages):** [Band Score Calculator](https://mockcompass.app/ielts-band-calculator/), [IELTS to CLB](https://mockcompass.app/ielts-to-clb-calculator/), [IELTS to CEFR](https://mockcompass.app/ielts-to-cefr-converter/), [2-Year Validity Calculator](https://mockcompass.app/ielts-score-validity-calculator/), [CD-IELTS Typing Speed Test](https://mockcompass.app/ielts-typing-speed-test/), [84 Part 2 Cue Cards](https://mockcompass.app/ielts-speaking-part-2-cue-cards/), [30-Day Study Plan](https://mockcompass.app/ielts-30-day-study-plan/), and 252 Reading Passage overview hubs.
 - **Progress Tracking & Sync:** Daily fire streak calendar, target band goal tracker (`6.0–9.0`), study notes, saved review history, and optional Google OAuth + Cloudflare D1 sync.
 
 ## Tech Stack ($0/month Architecture)
 - **Frontend:** React 19, Vite 6, Tailwind CSS 4, TypeScript (`pnpm`), deployed on Cloudflare Pages (`https://mockcompass.app/`).
 - **Backend & Sync:** Cloudflare Workers + D1 SQLite (Google OAuth PKCE, 90-day sliding sessions, daily AI quotas, dual-key NVIDIA NIM proxy).
-- **Static SEO/GEO Engine:** `scripts/generate_seo_pages.mjs` generates `140` unique `HTTP 200` static HTML pages with JSON-LD, `sitemap.xml`, `llms.txt`, and IndexNow pings.
+- **Static SEO/GEO Engine:** `scripts/generate_seo_pages.mjs` generates `392` unique `HTTP 200` static HTML pages with JSON-LD, `sitemap.xml`, `llms.txt`, `llms-full.txt`, security `_headers`, RFC 9309 `robots.txt`, and IndexNow pings.
 
 ## Local Development (`pnpm`)
 ```bash

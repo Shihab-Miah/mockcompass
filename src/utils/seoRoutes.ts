@@ -183,4 +183,15 @@ export function syncDocumentSeo(opts: {
   if (descEl) descEl.setAttribute('content', description);
   const canonEl = document.querySelector('link[rel="canonical"]');
   if (canonEl) canonEl.setAttribute('href', canonical);
+  // Keep only the canonical home URL indexable in the SPA; all /?view= and workspace shells
+  // defer indexing to the 392 pre-rendered static HTML pages in /public/.
+  const robotsEl = document.querySelector('meta[name="robots"]');
+  if (robotsEl) {
+    robotsEl.setAttribute(
+      'content',
+      view === 'home'
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : 'noindex, follow'
+    );
+  }
 }

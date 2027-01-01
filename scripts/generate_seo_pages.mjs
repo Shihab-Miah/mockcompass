@@ -341,7 +341,12 @@ function renderLayout({
     ${badge ? `<span class="badge">${esc(badge)}</span>` : ''}
     <h1>${esc(h1)}</h1>
     <p class="lead">${esc(lead)}</p>
-    ${bodyHtml.replace(/<table\b/g, '<div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable table"><table').replace(/<\/table>/g, '</table></div>')}
+    ${bodyHtml
+      .replace(/<table\b/g, '<div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable table"><table')
+      .replace(/<\/table>/g, '</table></div>')
+      .replace(/<a\b([^>]*href="\/\?view=[^"]*"[^>]*)>/g, (m, attrs) =>
+        /rel="/i.test(attrs) ? m : `<a${attrs} rel="nofollow">`
+      )}
     ${faqHtml}
     <div class="cta-row" style="margin:10px 0 0;">
       <a class="cta" style="padding:7px 13px;min-height:36px;font-size:12.5px;" href="/ielts-band-calculator/">Band Calculator</a>
