@@ -189,8 +189,12 @@ export function QuestionGroupRenderer({
             </button>
           )}
           {isLastSlot && g && q && (
-            <span className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
-              {g.isCorrect ? '✓' : `Key: ${q.acceptedVariants.join(' | ')}`}
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
+              {g.isCorrect ? (
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              ) : (
+                `Key: ${q.acceptedVariants.join(' | ')}`
+              )}
             </span>
           )}
         </span>

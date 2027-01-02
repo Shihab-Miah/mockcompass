@@ -731,8 +731,9 @@ export function WritingWorkspace({
                 />
               </svg>
               <div>
-                <p className="font-mono-num text-sm font-bold" style={{ color: meetsMin ? 'var(--mc-reading)' : 'var(--mc-writing)' }}>
-                  {words} / {task.minWords} words {meetsMin ? '✓' : ''}
+                <p className="font-mono-num inline-flex items-center gap-1 text-sm font-bold" style={{ color: meetsMin ? 'var(--mc-reading)' : 'var(--mc-writing)' }}>
+                  <span>{words} / {task.minWords} words</span>
+                  {meetsMin && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
                 </p>
                 <p className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
                   {paragraphs} paragraph(s) · Autosaved locally

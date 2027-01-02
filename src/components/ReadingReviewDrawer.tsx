@@ -308,7 +308,7 @@ export function ReadingReviewDrawer({
                             </span>
                           ) : (
                             <span className="inline-flex flex-wrap items-center gap-1 font-bold text-rose-700 dark:text-rose-400">
-                              <span aria-hidden="true">❌</span>
+                              <X className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                               <span className="break-words italic">{userDisplay}</span>
                             </span>
                           )}

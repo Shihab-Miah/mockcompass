@@ -4,12 +4,14 @@ import {
   Check,
   ChevronsDown,
   Eraser,
+  Flame,
   Headphones,
   Mic,
   PenLine,
   Play,
   Search,
   Sparkles,
+  Star,
 } from 'lucide-react';
 import { BUILD_META } from '../config/buildMeta';
 import type { LastSessionRecord, SkillId } from '../types/ielts';
@@ -273,9 +275,9 @@ export function HomeView({
   const visibleBooks = showAllBooks || searchQuery.trim() ? filteredBooks : filteredBooks.slice(0, 6);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
+    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
       {/* Top Split: Left = Vertical Monthly Streak Widget | Right = Hero + "Test Your Skills" 4 cards (exact top-to-bottom alignment!) */}
-      <div className="grid gap-4 lg:grid-cols-[296px_1fr] lg:items-stretch">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[296px_1fr] lg:items-stretch">
         {/* Left Column on PC/Laptop (stacks cleanly below on mobile): Vertical Duolingo-Style Streak Calendar */}
         <aside
           aria-label="Daily visit streak and monthly calendar"
@@ -307,7 +309,8 @@ export function HomeView({
                   </span>
                 </div>
                 <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
-                  🔥 {calendarInfo.streak}-day streak
+                  <Flame className="h-3 w-3 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  {calendarInfo.streak}-day streak
                 </p>
               </div>
             </div>
@@ -389,7 +392,7 @@ export function HomeView({
         <div className="order-1 flex min-w-0 flex-col lg:order-2">
           {/* Compact Sunrise Hero + Integrated Resume Session Pill + Motivating Goal Ring */}
           <section
-            className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-5 xl:grid-cols-[1fr_auto] xl:items-center"
+            className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-6 xl:grid-cols-[1fr_auto] xl:items-center"
             style={{
               backgroundImage:
                 'radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--mc-reward) 16%, transparent), transparent 52%), radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--mc-brand) 11%, transparent), transparent 48%)',
@@ -493,7 +496,7 @@ export function HomeView({
             </svg>
             <div className="absolute text-center">
               <span className="font-mono-num block text-base font-extrabold leading-none" style={{ color: 'var(--mc-brand)' }}>
-                {skillCount === 0 ? '★' : skillCount < 4 ? `${skillCount}/4` : fullBand?.toFixed(1) ?? '—'}
+                {skillCount === 0 ? <Star className="mx-auto h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> : skillCount < 4 ? `${skillCount}/4` : fullBand?.toFixed(1) ?? '—'}
               </span>
               <span className="font-mono-num mt-0.5 block text-[9px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
                 / {bandKey}
@@ -512,7 +515,7 @@ export function HomeView({
               aria-label="Target IELTS band goal"
               value={targetBand}
               onChange={(e) => onChangeTargetBand(Number(e.target.value))}
-              className="font-mono-num min-h-[34px] rounded-md border px-2.5 py-1 text-[11px] font-bold"
+              className="font-mono-num min-h-[40px] rounded-md border px-2.5 py-1 text-[11px] font-bold"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
             >
               {[6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => (
@@ -526,7 +529,7 @@ export function HomeView({
       </section>
 
       {/* 4 Core Skill Cards — "Test Your Skills" */}
-      <div className="mt-5 flex items-center justify-between gap-2">
+      <div className="mt-6 flex items-center justify-between gap-2">
         <h2 className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-muted)' }}>
           Test Your Skills
         </h2>
@@ -535,7 +538,7 @@ export function HomeView({
         </span>
       </div>
 
-      <section className="mt-2.5 grid flex-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-3 grid flex-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SkillCard
           delayClass="mc-stagger-1"
           title="Listening"

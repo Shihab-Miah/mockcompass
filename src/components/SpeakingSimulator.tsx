@@ -3313,14 +3313,15 @@ export function SpeakingSimulator({
                               setActivePartNum(p.partNumber);
                               setCustomFollowUp(null);
                             }}
-                            className="font-mono-num rounded-md border px-2 py-1 text-[10px] font-extrabold transition hover:opacity-85"
+                            className="font-mono-num inline-flex min-h-[36px] items-center gap-1 rounded-md border px-2.5 py-1 text-[10px] font-extrabold transition hover:opacity-85"
                             style={{
                               borderColor: done ? 'var(--mc-reading)' : 'var(--mc-border)',
                               backgroundColor: done ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
                               color: done ? 'var(--mc-reading)' : 'var(--mc-muted)',
                             }}
                           >
-                            P{p.partNumber} {done ? '✓' : '·'}
+                            <span>P{p.partNumber}</span>
+                            {done && <Check className="h-3 w-3 shrink-0" strokeWidth={2.25} aria-hidden="true" />}
                           </button>
                         );
                       })}
