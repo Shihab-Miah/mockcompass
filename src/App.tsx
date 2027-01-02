@@ -11,6 +11,7 @@ import { Header, MobileBottomNav, type AppView, type ColorSchemePref } from './c
 import {
   fetchAuthState,
   isSyncableKey,
+  isTimerOnlyKey,
   markSettingsUpdatedNow,
   pullCloudSync,
   pushCloudSync,
@@ -283,12 +284,28 @@ export function App() {
         markSettingsUpdatedNow();
       }
       dirtySyncRef.current = true;
+      if (isTimerOnlyKey(key)) {
+        // Timer ticks fire every second; never reset a pending fast sync or hammer pull/push every 10s
+        if (!syncTimerRef.current) {
+          syncTimerRef.current = window.setTimeout(() => {
+            syncTimerRef.current = null;
+            if (dirtySyncRef.current && authUserRef.current) {
+              void runSyncCycle(false, false);
+            }
+          }, 30_000);
+        }
+        return;
+      }
+      const isUrgentSave =
+        /:(?:w-results|s-results|s-full-result|w1-submitted|w2-submitted|l-submitted|r-submitted)$/.test(key) ||
+        key === 'mockcompass:v2:attempts';
       if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
       syncTimerRef.current = window.setTimeout(() => {
+        syncTimerRef.current = null;
         if (dirtySyncRef.current && authUserRef.current) {
           void runSyncCycle(false, false);
         }
-      }, 10_000);
+      }, isUrgentSave ? 2_500 : 10_000);
     };
     const onHide = () => {
       if (document.visibilityState === 'hidden' && dirtySyncRef.current && authUserRef.current) {

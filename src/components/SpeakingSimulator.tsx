@@ -33,7 +33,7 @@ import {
   PART2_CUE_SPEAK_SEC,
 } from '../utils/speakingTiming';
 import { clearSpeakingCacheKeys } from '../utils/testCache';
-import { AiExaminerDrawer } from './AiExaminerDrawer';
+import { AiExaminerDrawer, SectionOverallBandCard } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { Mascot } from './Mascot';
 import { RacingFlags } from './RacingFlags';
@@ -1901,7 +1901,16 @@ export function SpeakingSimulator({
                 }}
               >
                 <span>Part {p.partNumber}</span>
-                {partDone && <Check className="h-3.5 w-3.5" />}
+                {aiResults[p.partNumber] ? (
+                  <span
+                    className="font-mono-num rounded-full px-1.5 py-0.5 text-xs font-extrabold leading-none"
+                    style={{ backgroundColor: 'var(--mc-speaking)', color: '#ffffff' }}
+                  >
+                    {aiResults[p.partNumber]!.overall_band.toFixed(1)}
+                  </span>
+                ) : partDone ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : null}
               </button>
             ) : (
               <button
@@ -1922,6 +1931,11 @@ export function SpeakingSimulator({
                 }}
               >
                 <span>P{p.partNumber}</span>
+                {aiResults[p.partNumber] && (
+                  <span className="font-mono-num text-xs font-extrabold leading-none">
+                    · {aiResults[p.partNumber]!.overall_band.toFixed(1)}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -3498,7 +3512,7 @@ export function SpeakingSimulator({
                 style={{ backgroundColor: 'var(--mc-brand)' }}
               >
                 <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
-                <span>View Review (Band {activeResult.overall_band.toFixed(1)})</span>
+                <span>Part {activePartNum} Review · Band {activeResult.overall_band.toFixed(1)}</span>
               </button>
             ) : (
               <button
@@ -3551,46 +3565,20 @@ export function SpeakingSimulator({
           const displayBand = fullResult ? fullResult.overall_band : avg.overallBand;
           const isComplete = Boolean(fullResult) || graded.length === 3;
           return (
-            <section
-              className="rounded-2xl border p-4"
-              style={{
-                borderColor: 'var(--mc-speaking)',
-                backgroundColor: 'var(--mc-speaking-soft)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
-                Combined Speaking Overall ({fullResult ? 'Full 3-Part Eval' : isComplete ? 'All 3 Parts Average' : `${graded.length}/3 Parts Graded`})
-              </p>
-              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
-                  Band {displayBand.toFixed(1)}
-                </p>
-                {!fullResult && graded.length >= 2 && (
-                  <p className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
-                    Avg: {avg.rawAvg.toFixed(2)} → {avg.overallBand.toFixed(1)}
-                  </p>
-                )}
-              </div>
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {([
-                  { n: 1, r: r1 },
-                  { n: 2, r: r2 },
-                  { n: 3, r: r3 },
-                ]).map(({ n, r }) => (
-                  <div
-                    key={n}
-                    className="rounded-xl border p-2 text-center"
-                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
-                  >
-                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Part {n}</p>
-                    <p className="font-mono-num text-sm font-extrabold" style={{ color: r ? 'var(--mc-speaking)' : 'var(--mc-muted)' }}>
-                      {r ? r.overall_band.toFixed(1) : '—'}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <SectionOverallBandCard
+              eyebrow="Final Speaking Band"
+              band={isComplete ? displayBand : null}
+              badge={fullResult ? 'Full Eval' : isComplete ? 'P1–P3 Avg' : `${graded.length}/3 done`}
+              accent="var(--mc-speaking)"
+              soft="var(--mc-speaking-soft)"
+              complete={isComplete}
+              pendingLabel={`${graded.length}/3 parts graded`}
+              tiles={[
+                { label: 'Part 1', value: r1 ? r1.overall_band.toFixed(1) : '—', done: Boolean(r1) },
+                { label: 'Part 2', value: r2 ? r2.overall_band.toFixed(1) : '—', done: Boolean(r2) },
+                { label: 'Part 3', value: r3 ? r3.overall_band.toFixed(1) : '—', done: Boolean(r3) },
+              ]}
+            />
           );
         })()}
         onClose={() => setDrawerOpen(false)}

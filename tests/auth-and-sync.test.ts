@@ -4,6 +4,7 @@ import { __resetSchemaFlagForTests } from '../worker/db.ts';
 import workerEntry from '../worker/index.ts';
 import { SESSION_COOKIE_NAME, sha256Hex } from '../worker/auth.ts';
 import type { D1Database, D1PreparedStatement, D1Result } from '../worker/types.ts';
+import { isTimerOnlyKey, mergeCloudIntoLocal } from '../src/utils/cloudSync.ts';
 
 /** Tiny in-memory fake D1 matching the queries used by worker/auth.ts & worker/sync.ts. */
 function makeFakeD1() {
@@ -393,4 +394,78 @@ test('GET /api/admin/users-export enforces admin auth & exports newsletter email
   const body = await rJson.json();
   assert.equal(body.count, 2);
   assert.equal(body.users[1].email, 'student@test.com');
+});
+
+test('mergeCloudIntoLocal preserves local w-results/s-results, submitted lock, and attempt subPart/questionResults', () => {
+  const store = new Map<string, string>();
+  const origWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+      removeItem: (k: string) => { store.delete(k); },
+      key: (i: number) => Array.from(store.keys())[i] ?? null,
+      get length() { return store.size; },
+    },
+    dispatchEvent: () => true,
+  };
+
+  try {
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:w1-timer'), true);
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:w2-timer'), true);
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:r-timer'), true);
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:l-timer'), true);
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:w-results'), false);
+    assert.equal(isTimerOnlyKey('mc:v2:ac-s1-t1:w2-submitted'), false);
+
+    // Local has Task 2 graded & submitted
+    store.set('mc:v2:ac-s1-t1:w-results', JSON.stringify({ 2: { overall_band: 7.0 } }));
+    store.set('mc:v2:ac-s1-t1:w2-submitted', JSON.stringify(true));
+
+    // Stale remote pull only has Task 1 graded and w2-submitted = false
+    mergeCloudIntoLocal({
+      testStates: [
+        {
+          testKey: 'ac-s1-t1',
+          writing: {
+            'w-results': { 1: { overall_band: 6.5 } },
+            'w2-submitted': false,
+          },
+        },
+      ],
+      attempts: [
+        {
+          id: 'att-w-1',
+          skill: 'writing',
+          testKey: 'ac-s1-t1',
+          title: 'Task 2',
+          mode: 'practice',
+          band: 7.0,
+          rawScore: null,
+          totalQuestions: null,
+          durationSec: 1800,
+          summary: {
+            subPart: 'task2',
+            questionResults: [{ n: 1, u: 'a', c: 'a', ok: true, status: 'correct' }],
+          },
+          createdAt: Date.now(),
+        },
+      ],
+    });
+
+    const mergedResults = JSON.parse(store.get('mc:v2:ac-s1-t1:w-results') ?? '{}');
+    assert.equal(mergedResults['1']?.overall_band, 6.5);
+    assert.equal(mergedResults['2']?.overall_band, 7.0);
+    assert.equal(JSON.parse(store.get('mc:v2:ac-s1-t1:w2-submitted') ?? 'false'), true);
+
+    const mergedAttempts = JSON.parse(store.get('mockcompass:v2:attempts') ?? '[]');
+    assert.equal(mergedAttempts[0]?.subPart, 'task2');
+    assert.equal(mergedAttempts[0]?.questionResults?.[0]?.n, 1);
+  } finally {
+    if (origWindow === undefined) {
+      delete (globalThis as { window?: unknown }).window;
+    } else {
+      (globalThis as { window?: unknown }).window = origWindow;
+    }
+  }
 });

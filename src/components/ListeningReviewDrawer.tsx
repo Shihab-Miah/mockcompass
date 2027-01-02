@@ -3,6 +3,7 @@ import { ArrowRight, Check, Eye, EyeOff, KeyRound, LocateFixed, RotateCcw, X } f
 import { usePersistentState } from '../hooks/usePersistentState';
 import type { ReviewItem } from '../types/ielts';
 import { scaledRawToBand } from '../utils/answerNormalizer';
+import { SectionOverallBandCard } from './AiExaminerDrawer';
 import { Mascot } from './Mascot';
 
 interface ListeningReviewDrawerProps {
@@ -65,6 +66,14 @@ export function ListeningReviewDrawer({
     return { total: scopedItems.length, correct, wrong, unanswered, band };
   }, [scopedItems]);
 
+  const overallSummary = useMemo(() => {
+    const correct = items.filter((i) => i.isCorrect).length;
+    const wrong = items.filter((i) => !i.isCorrect && i.status !== 'unanswered').length;
+    const unanswered = items.filter((i) => i.status === 'unanswered').length;
+    const band = scaledRawToBand(correct, items.length, 'listening');
+    return { total: items.length, correct, wrong, unanswered, band };
+  }, [items]);
+
   const filtered = useMemo(() => {
     if (filter === 'correct') return scopedItems.filter((i) => i.isCorrect);
     if (filter === 'wrong') return scopedItems.filter((i) => !i.isCorrect && i.status !== 'unanswered');
@@ -109,12 +118,16 @@ export function ListeningReviewDrawer({
             <Mascot pose="key_reveal" size={48} halo="#1CB0F6" motion="hover" />
             <div>
               <h2 className="font-display text-lg font-extrabold leading-tight">
-                {isAnswerKeys ? 'Answer Keys' : 'Answer Review'}
+                {isAnswerKeys
+                  ? 'Listening Answer Keys'
+                  : partScope === 'active' && defaultPartFilter
+                    ? `Part ${defaultPartFilter} Review`
+                    : 'Listening Review'}
               </h2>
               <p className="font-mono-num mt-0.5 text-xs font-bold" style={{ color: 'var(--mc-listening)' }}>
-                {partScope === 'active' && defaultPartFilter ? `Part ${defaultPartFilter} · ` : ''}
+                {partScope === 'active' && defaultPartFilter ? `Part ${defaultPartFilter}: ` : 'All Parts: '}
                 {summary.correct}/{summary.total} Correct
-                {!isAnswerKeys && ` · Est. Band ${summary.band.toFixed(1)}`}
+                {!isAnswerKeys && partScope === 'active' && defaultPartFilter && ` · Est. ${summary.band.toFixed(1)}`}
               </p>
             </div>
           </div>
@@ -215,6 +228,21 @@ export function ListeningReviewDrawer({
 
         {/* Scrollable Question Review Table */}
         <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+          {!isAnswerKeys && (
+            <SectionOverallBandCard
+              eyebrow="Final Listening Band"
+              band={overallSummary.band}
+              badge={`${overallSummary.correct}/${overallSummary.total}`}
+              accent="var(--mc-listening)"
+              soft="var(--mc-listening-soft)"
+              complete={true}
+              tiles={[
+                { label: 'Right', value: String(overallSummary.correct), done: true },
+                { label: 'Wrong', value: String(overallSummary.wrong), done: overallSummary.wrong === 0 },
+                { label: 'Blank', value: String(overallSummary.unanswered), done: overallSummary.unanswered === 0 },
+              ]}
+            />
+          )}
           {groupedByPart.length === 0 ? (
             <p className="py-10 text-center text-sm font-semibold" style={{ color: 'var(--mc-muted)' }}>
               No questions in this filter.

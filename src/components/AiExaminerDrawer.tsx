@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Award,
   CheckCircle2,
   Home,
   Mic,
@@ -414,6 +415,107 @@ function VocabStarChips({
   );
 }
 
+export interface SectionBandTile {
+  label: string;
+  value: string;
+  done?: boolean;
+  highlight?: boolean;
+}
+
+export function SectionOverallBandCard({
+  eyebrow,
+  band,
+  badge,
+  accent,
+  soft,
+  tiles,
+  complete = true,
+  pendingLabel,
+}: {
+  eyebrow: string;
+  band: number | null;
+  badge?: string;
+  accent: string;
+  soft: string;
+  tiles: SectionBandTile[];
+  complete?: boolean;
+  pendingLabel?: string;
+}) {
+  return (
+    <section
+      aria-label={eyebrow}
+      className={`rounded-2xl p-4 ${complete ? 'border-2 shadow-sm' : 'border border-dashed'}`}
+      style={{
+        borderColor: complete ? accent : 'var(--mc-border)',
+        backgroundColor: complete ? soft : 'var(--mc-bg)',
+        color: 'var(--mc-text)',
+      }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide"
+          style={{
+            backgroundColor: complete ? accent : 'var(--mc-surface-muted)',
+            color: complete ? '#ffffff' : 'var(--mc-muted)',
+          }}
+        >
+          <Award className="h-3.5 w-3.5 shrink-0" />
+          <span>{eyebrow}</span>
+        </span>
+        {badge && (
+          <span
+            className="font-mono-num rounded-full border px-2.5 py-0.5 text-xs font-bold"
+            style={{
+              borderColor: complete ? accent : 'var(--mc-border)',
+              backgroundColor: 'var(--mc-surface)',
+              color: complete ? accent : 'var(--mc-muted)',
+            }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          {complete && band !== null ? (
+            <p className="font-display text-3xl font-extrabold leading-none" style={{ color: accent }}>
+              Band {band.toFixed(1)}
+            </p>
+          ) : (
+            <p className="font-display text-lg font-extrabold leading-tight" style={{ color: 'var(--mc-muted)' }}>
+              {pendingLabel ?? 'Pending'}
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tiles.map((t) => (
+            <div
+              key={t.label}
+              className="rounded-xl border px-2.5 py-1.5 text-center"
+              style={{
+                borderColor: t.highlight ? accent : 'var(--mc-border)',
+                backgroundColor: 'var(--mc-surface)',
+              }}
+            >
+              <p className="text-xs font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
+                {t.label}
+              </p>
+              <p
+                className="font-mono-num text-sm font-extrabold leading-tight"
+                style={{ color: t.done === false ? 'var(--mc-muted)' : accent }}
+              >
+                {t.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WritingReportBody({
   data,
   sourceLabel,
@@ -427,9 +529,13 @@ function WritingReportBody({
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   combinedCard?: React.ReactNode;
 }) {
+  const taskMatch = /task\s*(\d)/i.exec(sourceLabel);
+  const taskTitle = taskMatch ? `Writing Task ${taskMatch[1]} Band` : `${sourceLabel} Band`;
+  const taskBadge = taskMatch ? `Task ${taskMatch[1]} of 2` : null;
+
   return (
     <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
-      {/* Overall Band Banner */}
+      {/* Active Task Band Banner (explicitly labeled so user never confuses Task 1/2 with Final Writing Band) */}
       <div
         className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4"
         style={{
@@ -441,9 +547,19 @@ function WritingReportBody({
           <div className="flex items-center gap-3">
             <Mascot pose="ai_verified" size={64} motion="hover" />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
-                Estimated Overall Writing Band
-              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+                  {taskTitle}
+                </p>
+                {taskBadge && (
+                  <span
+                    className="rounded-full px-2 py-0.5 text-xs font-bold"
+                    style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-muted)' }}
+                  >
+                    {taskBadge}
+                  </span>
+                )}
+              </div>
               <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
                 Band {data.overall_band.toFixed(1)}
               </p>
@@ -697,6 +813,15 @@ function SpeakingReportBody({
   onPracticeFollowUp?: (question: string) => void;
   combinedCard?: React.ReactNode;
 }) {
+  const isFullTest = /full\s*speaking/i.test(sourceLabel);
+  const partMatch = /part\s*(\d)/i.exec(sourceLabel);
+  const partHeading = isFullTest
+    ? 'Full Speaking Test Band (Parts 1–3)'
+    : partMatch
+      ? `Speaking Part ${partMatch[1]} Band`
+      : `${sourceLabel} Band`;
+  const partBadge = isFullTest ? 'All 3 Parts' : partMatch ? `Part ${partMatch[1]} of 3` : null;
+
   return (
     <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
       <div
@@ -707,9 +832,19 @@ function SpeakingReportBody({
           color: 'var(--mc-text)',
         }}
       >
-        <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
-          Estimated Overall Speaking Band
-        </p>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+            {partHeading}
+          </p>
+          {partBadge && (
+            <span
+              className="rounded-full px-2 py-0.5 text-xs font-bold"
+              style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-muted)' }}
+            >
+              {partBadge}
+            </span>
+          )}
+        </div>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Mascot pose="ai_verified" size={60} motion="hover" />

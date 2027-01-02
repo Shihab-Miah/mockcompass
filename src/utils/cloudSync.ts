@@ -133,6 +133,19 @@ function readJsonStorage<T>(key: string, fallback: T): T {
   }
 }
 
+export function isTimerOnlyKey(key: string): boolean {
+  return /^mc:v2:.+:(?:l|r|w1|w2)-timer$/.test(key);
+}
+
+function readJsonOrNull(key: string): unknown {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw !== null ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function isSyncableKey(key: string): boolean {
   if (key === 'mockcompass:v2:attempts' || key === 'mockcompass:vocab-cards' || key === 'mockcompass:v2:notes') {
     return true;
@@ -244,8 +257,13 @@ export function collectLocalSyncPayload(now = Date.now()) {
     totalQuestions: typeof a.rawTotal === 'number' ? a.rawTotal : null,
     durationSec: typeof a.durationSec === 'number' ? a.durationSec : null,
     summary:
-      a.aiSummary || a.questionTypes
-        ? { aiSummary: a.aiSummary, questionTypes: a.questionTypes }
+      a.aiSummary || a.questionTypes || a.subPart || a.questionResults
+        ? {
+            ...(a.aiSummary ? { aiSummary: a.aiSummary } : {}),
+            ...(a.questionTypes ? { questionTypes: a.questionTypes } : {}),
+            ...(a.subPart ? { subPart: a.subPart } : {}),
+            ...(a.questionResults ? { questionResults: a.questionResults } : {}),
+          }
         : null,
     createdAt: a.timestamp || now,
   }));
@@ -326,10 +344,40 @@ export function mergeCloudIntoLocal(payload: SyncPullResponse): number {
       for (const [suffix, val] of Object.entries(bucket)) {
         if (!SYNCABLE_TEST_SUFFIX_MAP[suffix]) continue;
         const fullKey = `mc:v2:${ts.testKey}:${suffix}`;
-        if (val !== undefined && val !== null) {
-          window.localStorage.setItem(fullKey, JSON.stringify(val));
+        if (val === undefined || val === null) continue;
+        // Merge per-task/part AI review maps so a stale pull never wipes a newly graded local task or part
+        if ((suffix === 'w-results' || suffix === 's-results') && typeof val === 'object' && !Array.isArray(val)) {
+          const localRaw = readJsonOrNull(fullKey);
+          const localObj =
+            localRaw && typeof localRaw === 'object' && !Array.isArray(localRaw)
+              ? (localRaw as Record<string, unknown>)
+              : {};
+          const mergedObj: Record<string, unknown> = { ...(val as Record<string, unknown>) };
+          for (const [subKey, subVal] of Object.entries(localObj)) {
+            if (subVal !== undefined && subVal !== null) {
+              mergedObj[subKey] = subVal;
+            }
+          }
+          window.localStorage.setItem(fullKey, JSON.stringify(mergedObj));
           updatedKeys += 1;
+          continue;
         }
+        // Keep local full speaking evaluation if already present
+        if (suffix === 's-full-result' && typeof val === 'object' && readJsonOrNull(fullKey)) {
+          continue;
+        }
+        // Never flip a submitted task back to false when its graded review already exists locally
+        if ((suffix === 'w1-submitted' || suffix === 'w2-submitted') && val === false) {
+          const taskKey = suffix === 'w1-submitted' ? '1' : '2';
+          const localResults = readJsonOrNull(`mc:v2:${ts.testKey}:w-results`);
+          const hasLocalReview =
+            Boolean(localResults && typeof localResults === 'object' && (localResults as Record<string, unknown>)[taskKey]);
+          if (readJsonOrNull(fullKey) === true && hasLocalReview) {
+            continue;
+          }
+        }
+        window.localStorage.setItem(fullKey, JSON.stringify(val));
+        updatedKeys += 1;
       }
     }
   }
@@ -349,10 +397,19 @@ export function mergeCloudIntoLocal(payload: SyncPullResponse): number {
           sumObj && Array.isArray(sumObj.questionTypes)
             ? (sumObj.questionTypes as AttemptRecord['questionTypes'])
             : undefined;
+        const subPart =
+          sumObj && typeof sumObj.subPart === 'string'
+            ? (sumObj.subPart as AttemptRecord['subPart'])
+            : undefined;
+        const questionResults =
+          sumObj && Array.isArray(sumObj.questionResults)
+            ? (sumObj.questionResults as AttemptRecord['questionResults'])
+            : undefined;
         map.set(r.id, {
           id: r.id,
           skill: r.skill as AttemptRecord['skill'],
           ...(r.testKey ? { testId: r.testKey } : {}),
+          ...(subPart ? { subPart } : {}),
           title: r.title,
           mode: (r.mode === 'exam' ? 'exam' : 'practice') as AttemptRecord['mode'],
           timestamp: r.createdAt,
@@ -361,6 +418,7 @@ export function mergeCloudIntoLocal(payload: SyncPullResponse): number {
           ...(typeof r.totalQuestions === 'number' ? { rawTotal: r.totalQuestions } : {}),
           ...(typeof r.durationSec === 'number' ? { durationSec: r.durationSec } : {}),
           ...(questionTypes ? { questionTypes } : {}),
+          ...(questionResults ? { questionResults } : {}),
           ...(aiSummary ? { aiSummary } : {}),
         });
       }

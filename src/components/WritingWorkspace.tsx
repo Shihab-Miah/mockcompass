@@ -30,7 +30,7 @@ import { calculateWritingBand, countWords } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
 import { clearWritingCacheKeys } from '../utils/testCache';
-import { AiExaminerDrawer } from './AiExaminerDrawer';
+import { AiExaminerDrawer, SectionOverallBandCard } from './AiExaminerDrawer';
 import { ClearAnswersMenu } from './ClearAnswersMenu';
 import { Mascot } from './Mascot';
 
@@ -185,7 +185,6 @@ export function WritingWorkspace({
 
       setAiLoadingTask(targetTaskNum);
       setAiErrors((prev) => ({ ...prev, [targetTaskNum]: undefined }));
-      setAiResults((prev) => ({ ...prev, [targetTaskNum]: undefined }));
 
       let chartKey: string | undefined;
       let imageDataUrl: string | undefined;
@@ -402,6 +401,7 @@ export function WritingWorkspace({
     >
       {tasks.map((t) => {
         const active = t.task === activeTaskNum;
+        const graded = aiResults[t.task];
         return (
           <button
             key={`top-${t.id}`}
@@ -409,13 +409,24 @@ export function WritingWorkspace({
             type="button"
             aria-selected={active}
             onClick={() => setActiveTaskNum(t.task)}
-            className="min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:text-sm"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 sm:min-h-[36px] sm:text-sm"
             style={{
               backgroundColor: active ? 'var(--mc-writing)' : 'transparent',
               color: active ? '#ffffff' : 'var(--mc-muted)',
             }}
           >
-            Task {t.task}
+            <span>Task {t.task}</span>
+            {graded && (
+              <span
+                className="font-mono-num rounded-full px-1.5 py-0.5 text-xs font-extrabold leading-none"
+                style={{
+                  backgroundColor: active ? 'rgba(255,255,255,0.22)' : 'var(--mc-writing-soft)',
+                  color: active ? '#ffffff' : 'var(--mc-writing)',
+                }}
+              >
+                {graded.overall_band.toFixed(1)}
+              </span>
+            )}
           </button>
         );
       })}
@@ -982,7 +993,7 @@ export function WritingWorkspace({
           </div>
 
           <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
-            {isTaskLocked ? (
+            {isTaskLocked || aiResult ? (
               <>
                 <button
                   type="button"
@@ -992,9 +1003,26 @@ export function WritingWorkspace({
                 >
                   <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
                   <span>
-                    {aiResult ? `View Review (Band ${aiResult.overall_band.toFixed(1)})` : 'View Review'}
+                    {aiResult
+                      ? `Task ${activeTaskNum} Review · Band ${aiResult.overall_band.toFixed(1)}`
+                      : `View Task ${activeTaskNum} Review`}
                   </span>
                 </button>
+                {!isTaskLocked && (
+                  <button
+                    type="button"
+                    disabled={aiLoading}
+                    onClick={() => handleSubmitAndRequestReview(false)}
+                    className="min-h-[42px] flex-1 rounded-xl border px-3.5 py-2 text-xs font-extrabold whitespace-nowrap transition hover:opacity-90 disabled:opacity-60 sm:min-h-[36px] sm:flex-none sm:py-1.5"
+                    style={{
+                      borderColor: 'var(--mc-writing)',
+                      backgroundColor: 'var(--mc-writing-soft)',
+                      color: 'var(--mc-writing)',
+                    }}
+                  >
+                    Re-evaluate
+                  </button>
+                )}
                 {activeTaskNum === 1 && nextTask && (
                   <button
                     type="button"
@@ -1135,57 +1163,35 @@ export function WritingWorkspace({
           if (r1 && r2) {
             const comb = calculateWritingBand(r1.overall_band, r2.overall_band);
             return (
-              <section
-                className="rounded-2xl border p-4"
-                style={{
-                  borderColor: 'var(--mc-writing)',
-                  backgroundColor: 'var(--mc-writing-soft)',
-                  color: 'var(--mc-text)',
-                }}
-              >
-                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
-                  Combined Writing Overall (Official IELTS Formula)
-                </p>
-                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-writing)' }}>
-                    Band {comb.overallBand.toFixed(1)}
-                  </p>
-                  <p className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
-                    ({r1.overall_band.toFixed(1)} + 2 × {r2.overall_band.toFixed(1)}) ÷ 3 = {comb.rawWeighted.toFixed(2)}
-                  </p>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <div className="rounded-xl border p-2.5" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
-                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Task 1 (1/3 weight)</p>
-                    <p className="font-mono-num text-sm font-extrabold" style={{ color: 'var(--mc-writing)' }}>Band {r1.overall_band.toFixed(1)}</p>
-                  </div>
-                  <div className="rounded-xl border p-2.5" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
-                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Task 2 (2/3 weight)</p>
-                    <p className="font-mono-num text-sm font-extrabold" style={{ color: 'var(--mc-writing)' }}>Band {r2.overall_band.toFixed(1)}</p>
-                  </div>
-                </div>
-              </section>
+              <SectionOverallBandCard
+                eyebrow="Final Writing Band"
+                band={comb.overallBand}
+                badge="1:2 IELTS"
+                accent="var(--mc-writing)"
+                soft="var(--mc-writing-soft)"
+                complete={true}
+                tiles={[
+                  { label: 'Task 1', value: r1.overall_band.toFixed(1), done: true },
+                  { label: 'Task 2 ×2', value: r2.overall_band.toFixed(1), done: true, highlight: true },
+                ]}
+              />
             );
           }
-          const doneTask = r1 ? 1 : 2;
           const missingTask = r1 ? 2 : 1;
-          const doneBand = (r1 ?? r2)!.overall_band;
           return (
-            <section
-              className="rounded-2xl border p-4"
-              style={{
-                borderColor: 'var(--mc-border)',
-                backgroundColor: 'var(--mc-bg)',
-                color: 'var(--mc-text)',
-              }}
-            >
-              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
-                Combined Writing Band
-              </p>
-              <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
-                Task {doneTask} scored <strong className="font-mono-num" style={{ color: 'var(--mc-writing)' }}>Band {doneBand.toFixed(1)}</strong>. Complete Task {missingTask} to unlock your official weighted Writing Overall (1/3 Task 1 + 2/3 Task 2).
-              </p>
-            </section>
+            <SectionOverallBandCard
+              eyebrow="Final Writing Band"
+              band={null}
+              badge="1:2 IELTS"
+              accent="var(--mc-writing)"
+              soft="var(--mc-writing-soft)"
+              complete={false}
+              pendingLabel={`Finish Task ${missingTask}`}
+              tiles={[
+                { label: 'Task 1', value: r1 ? r1.overall_band.toFixed(1) : '—', done: Boolean(r1) },
+                { label: 'Task 2 ×2', value: r2 ? r2.overall_band.toFixed(1) : '—', done: Boolean(r2) },
+              ]}
+            />
           );
         })()}
         onClose={() => setDrawerOpen(false)}
