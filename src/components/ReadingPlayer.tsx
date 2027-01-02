@@ -1306,20 +1306,22 @@ export function ReadingPlayer({
 
       {/* Mobile-Only Reading Fullscreen Focus Orb (strictly hidden on desktop/laptop!) */}
       {!fsActive ? (
-        <button
-          type="button"
-          onClick={enterMobileFullscreen}
-          aria-label="Enter fullscreen reading mode"
-          title="Fullscreen focus mode"
-          className="mc-focus-orb-wiggle mc-glass-sheet fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3.5 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-xl transition hover:scale-105 md:hidden"
-          style={{
-            backgroundColor: 'var(--mc-reading)',
-            borderColor: 'color-mix(in oklab, var(--mc-surface) 85%, transparent)',
-            color: '#ffffff',
-          }}
-        >
-          <Maximize2 className="h-5 w-5" strokeWidth={2.2} />
-        </button>
+        <div className="fixed right-3 top-1/2 z-40 -translate-y-1/2 md:hidden">
+          <button
+            type="button"
+            onClick={enterMobileFullscreen}
+            aria-label="Enter fullscreen reading mode"
+            title="Fullscreen focus mode"
+            className="mc-focus-orb-wiggle mc-glass-sheet flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-xl transition hover:scale-105"
+            style={{
+              backgroundColor: 'var(--mc-reading)',
+              borderColor: 'color-mix(in oklab, var(--mc-surface) 85%, transparent)',
+              color: '#ffffff',
+            }}
+          >
+            <Maximize2 className="h-5 w-5" strokeWidth={2.2} />
+          </button>
+        </div>
       ) : (
         <div
           className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top,0px))] z-[70] flex flex-col items-end gap-2 md:hidden"
