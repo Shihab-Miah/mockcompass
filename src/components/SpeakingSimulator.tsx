@@ -23,6 +23,7 @@ import {
   type SpeakingEvaluationResult,
   type SuggestedVocabItem,
 } from '../utils/aiParser';
+import { calculateAverageHalfBand } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playRaceWhistle, playSoftCue, warmupAudio } from '../utils/soundCue';
 import {
@@ -49,6 +50,7 @@ interface SpeakingSimulatorProps {
   onClearHistory?: () => void;
   onSessionUpdate?: (part: number, count: number, total: number) => void;
   onPartVisit?: (part: number) => void;
+  onOpenFullReport?: () => void;
 }
 
 type CueStage = 'idle' | 'prep' | 'speak' | 'done';
@@ -164,6 +166,7 @@ export function SpeakingSimulator({
   onClearHistory,
   onSessionUpdate,
   onPartVisit,
+  onOpenFullReport,
 }: SpeakingSimulatorProps) {
   const safeTestId = testId ?? 'demo';
   const [activePartNum, setActivePartNum] = useState<1 | 2 | 3>(initialPart ?? 1);
@@ -1509,6 +1512,8 @@ export function SpeakingSimulator({
     onRecordAttempt({
       id: `att-s-${Date.now()}`,
       skill: 'speaking',
+      testId: safeTestId,
+      subPart: `part${evalPart}` as 'part1' | 'part2' | 'part3',
       title: `Part ${evalPart} · ${activeTopic}`,
       mode,
       timestamp: Date.now(),
@@ -1596,6 +1601,8 @@ export function SpeakingSimulator({
     onRecordAttempt({
       id: `att-s-full-${Date.now()}`,
       skill: 'speaking',
+      testId: safeTestId,
+      subPart: 'full',
       title: 'Full Speaking Test · Parts 1–3',
       mode,
       timestamp: Date.now(),
@@ -3534,9 +3541,63 @@ export function SpeakingSimulator({
         result={drawerResult}
         sourceLabel={drawerTarget === 'full' ? 'Full Speaking Test (Parts 1–3)' : `Speaking Part ${drawerTarget}`}
         starredWords={starredWords}
+        combinedCard={(() => {
+          const r1 = aiResults[1];
+          const r2 = aiResults[2];
+          const r3 = aiResults[3];
+          const graded = [r1, r2, r3].filter((r): r is SpeakingEvaluationResult => Boolean(r));
+          if (graded.length === 0 && !fullResult) return null;
+          const avg = calculateAverageHalfBand(graded.map((r) => r.overall_band));
+          const displayBand = fullResult ? fullResult.overall_band : avg.overallBand;
+          const isComplete = Boolean(fullResult) || graded.length === 3;
+          return (
+            <section
+              className="rounded-2xl border p-4"
+              style={{
+                borderColor: 'var(--mc-speaking)',
+                backgroundColor: 'var(--mc-speaking-soft)',
+                color: 'var(--mc-text)',
+              }}
+            >
+              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+                Combined Speaking Overall ({fullResult ? 'Full 3-Part Eval' : isComplete ? 'All 3 Parts Average' : `${graded.length}/3 Parts Graded`})
+              </p>
+              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
+                  Band {displayBand.toFixed(1)}
+                </p>
+                {!fullResult && graded.length >= 2 && (
+                  <p className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
+                    Avg: {avg.rawAvg.toFixed(2)} → {avg.overallBand.toFixed(1)}
+                  </p>
+                )}
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {([
+                  { n: 1, r: r1 },
+                  { n: 2, r: r2 },
+                  { n: 3, r: r3 },
+                ]).map(({ n, r }) => (
+                  <div
+                    key={n}
+                    className="rounded-xl border p-2 text-center"
+                    style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
+                  >
+                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Part {n}</p>
+                    <p className="font-mono-num text-sm font-extrabold" style={{ color: r ? 'var(--mc-speaking)' : 'var(--mc-muted)' }}>
+                      {r ? r.overall_band.toFixed(1) : '—'}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
         onClose={() => setDrawerOpen(false)}
         onRetry={() => void (drawerTarget === 'full' ? runFullSpeakingEvaluation() : runSpeakingEvaluation())}
         onStarVocab={onStarVocab}
+        onNextPart={drawerTarget === 3 || drawerTarget === 'full' ? (onOpenFullReport ? () => { setDrawerOpen(false); onOpenFullReport(); } : undefined) : undefined}
+        nextPartLabel={drawerTarget === 3 || drawerTarget === 'full' ? 'View Full 4-Skill Score Report' : undefined}
         onPracticeFollowUp={(fq) => {
           setDrawerOpen(false);
           setActivePartNum(3);

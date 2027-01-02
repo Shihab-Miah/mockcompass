@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { BUILD_META } from '../config/buildMeta';
 import type { LastSessionRecord, SkillId } from '../types/ielts';
-import { computeDashboardSummary, type AttemptRecord } from '../utils/historyStore';
+import { computeDashboardSummary, computeTestScoreSummaryMap, type AttemptRecord, type TestScoreSummary } from '../utils/historyStore';
 import type { AppView } from './Header';
 import { Mascot, type MascotPose } from './Mascot';
 
@@ -32,6 +32,7 @@ interface HomeViewProps {
   visitDays: string[];
   onLaunchSeriesPart: (series: number, test: number, skill: SkillId, part: number) => void;
   onClearTestData?: (series: number, test: number) => void;
+  onOpenTestReport?: (testId: string) => void;
 }
 
 const ALL_SERIES_DESC = Array.from({ length: 21 }, (_, i) => 21 - i);
@@ -112,6 +113,7 @@ export function HomeView({
   visitDays,
   onLaunchSeriesPart,
   onClearTestData,
+  onOpenTestReport,
 }: HomeViewProps) {
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -158,6 +160,7 @@ export function HomeView({
   }, []);
 
   const summary = useMemo(() => computeDashboardSummary(attempts), [attempts]);
+  const testScoresMap = useMemo(() => computeTestScoreSummaryMap(attempts), [attempts]);
 
   // O(1) lookup for whether any part of a Test+Skill has been visited
   const visitedSkillKeys = useMemo(() => {
@@ -689,7 +692,9 @@ export function HomeView({
                         testNum={tNum}
                         isActiveTest={isActiveTest}
                         visitedSkillKeys={visitedSkillKeys}
+                        testSummary={testScoresMap.get(`ac-s${seriesNum}-t${tNum}`)}
                         onLaunchSeriesPart={onLaunchSeriesPart}
+                        onOpenTestReport={onOpenTestReport}
                         onErase={() => {
                           onClearTestData?.(seriesNum, tNum);
                           setEraseToast(`Erased saved data for IELTS BOOK ${seriesNum} Test ${tNum}`);
@@ -769,14 +774,18 @@ function TestBoxCard({
   testNum,
   isActiveTest,
   visitedSkillKeys,
+  testSummary,
   onLaunchSeriesPart,
+  onOpenTestReport,
   onErase,
 }: {
   seriesNum: number;
   testNum: number;
   isActiveTest: boolean;
   visitedSkillKeys: Set<string>;
+  testSummary?: TestScoreSummary;
   onLaunchSeriesPart: (series: number, test: number, skill: SkillId, part: number) => void;
+  onOpenTestReport?: (testId: string) => void;
   onErase: () => void;
 }) {
   const [showEraser, setShowEraser] = useState(false);
@@ -839,11 +848,28 @@ function TestBoxCard({
       }}
     >
       <div className="mb-2 flex items-center justify-between gap-1">
-        <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
-          Test {testNum}
-        </span>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="text-xs font-extrabold whitespace-nowrap" style={{ color: 'var(--mc-text)' }}>
+            Test {testNum}
+          </span>
+          {testSummary && (
+            <button
+              type="button"
+              onClick={() => onOpenTestReport?.(testSummary.testId)}
+              className="font-mono-num inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-extrabold whitespace-nowrap transition hover:opacity-85"
+              style={{
+                borderColor: testSummary.overallBand !== null ? 'var(--mc-brand)' : 'var(--mc-pop)',
+                backgroundColor: testSummary.overallBand !== null ? 'var(--mc-brand-soft)' : 'var(--mc-pop-soft)',
+                color: testSummary.overallBand !== null ? 'var(--mc-brand)' : 'var(--mc-pop)',
+              }}
+              title="Open full 4-skill score report"
+            >
+              {testSummary.overallBand !== null ? `Band ${testSummary.overallBand.toFixed(1)}` : 'Report'}
+            </button>
+          )}
+        </div>
         <div className="flex items-center gap-1.5">
-          {seriesNum >= 20 && testNum === 1 && !showEraser && (
+          {seriesNum >= 20 && testNum === 1 && !showEraser && !testSummary && (
             <span
               className="rounded-full px-2 py-0.5 text-xs font-extrabold uppercase"
               style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
@@ -939,13 +965,23 @@ function TestBoxCard({
           {SKILL_BUTTON_META.map((sk) => {
             const Icon = sk.icon;
             const visited = visitedSkillKeys.has(`ac-s${seriesNum}-t${testNum}-${sk.id}`);
+            const badgeText =
+              sk.id === 'listening' && testSummary?.listening
+                ? `${testSummary.listening.band.toFixed(1)} · ${testSummary.listening.correct}/${testSummary.listening.total}`
+                : sk.id === 'reading' && testSummary?.reading
+                  ? `${testSummary.reading.band.toFixed(1)} · ${testSummary.reading.correct}/${testSummary.reading.total}`
+                  : sk.id === 'writing' && testSummary?.writing
+                    ? `${testSummary.writing.isComplete ? '' : '~'}${testSummary.writing.overallBand.toFixed(1)}`
+                    : sk.id === 'speaking' && testSummary?.speaking
+                      ? `${testSummary.speaking.isComplete ? '' : '~'}${testSummary.speaking.overallBand.toFixed(1)}`
+                      : null;
             return (
               <button
                 key={sk.id}
                 type="button"
-                aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${visited ? ' (visited)' : ''}`}
+                aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${badgeText ? ` (${badgeText})` : ''}${visited ? ' (visited)' : ''}`}
                 onClick={() => onLaunchSeriesPart(seriesNum, testNum, sk.id, 1)}
-                className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-150 hover:opacity-90 sm:min-h-[38px] sm:rounded-lg sm:text-xs"
+                className="flex min-h-[42px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold transition-colors duration-150 hover:opacity-90 sm:min-h-[40px] sm:rounded-lg"
                 style={
                   visited
                     ? {
@@ -960,12 +996,22 @@ function TestBoxCard({
                       }
                 }
               >
-                {visited ? (
-                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
-                ) : (
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="flex items-center justify-center gap-1.5">
+                  {visited ? (
+                    <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
+                  ) : (
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span className="truncate">{sk.label}</span>
+                </span>
+                {badgeText && (
+                  <span
+                    className="font-mono-num mt-0.5 truncate text-xs font-extrabold leading-tight"
+                    style={{ color: visited ? 'var(--mc-visited-ink)' : sk.color }}
+                  >
+                    {badgeText}
+                  </span>
                 )}
-                <span className="truncate">{sk.label}</span>
               </button>
             );
           })}

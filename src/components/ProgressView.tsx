@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { BarChart3, Flame, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import { QUESTION_TYPE_LABELS } from '../data/contentAdapter';
 import type { SkillId } from '../types/ielts';
-import { computeDashboardSummary, type AttemptRecord } from '../utils/historyStore';
+import { computeDashboardSummary, computeTestScoreSummaryMap, type AttemptRecord } from '../utils/historyStore';
 import type { AppView } from './Header';
 import { Mascot } from './Mascot';
 
@@ -12,6 +12,7 @@ interface ProgressViewProps {
   onNavigate: (view: AppView) => void;
   onClearHistory: () => void;
   onViewAiReport: (att: AttemptRecord) => void;
+  onOpenTestReport?: (testId: string) => void;
 }
 
 const SKILL_META: Record<SkillId, { label: string; color: string; soft: string }> = {
@@ -27,9 +28,17 @@ export function ProgressView({
   onNavigate,
   onClearHistory,
   onViewAiReport,
+  onOpenTestReport,
 }: ProgressViewProps) {
   const [skillFilter, setSkillFilter] = useState<'all' | SkillId>('all');
   const summary = useMemo(() => computeDashboardSummary(attempts), [attempts]);
+  const testReports = useMemo(
+    () =>
+      Array.from(computeTestScoreSummaryMap(attempts).values()).sort(
+        (a, b) => b.latestTimestamp - a.latestTimestamp
+      ),
+    [attempts]
+  );
 
   const filtered = useMemo(() => {
     const sorted = [...attempts].sort((a, b) => b.timestamp - a.timestamp);
@@ -190,6 +199,57 @@ export function ProgressView({
           )}
         </section>
       </div>
+
+      {/* Per-Test Full 4-Skill Score Reports */}
+      {testReports.length > 0 && (
+        <section className="mc-card mt-5 rounded-2xl p-5">
+          <h2 className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+            Full Test Score Reports (L + R + W + S)
+          </h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {testReports.map((tr) => {
+              const m = /^ac-s(\d+)-t(\d+)$/.exec(tr.testId);
+              const label = m ? `IELTS BOOK ${m[1]} · Test ${m[2]}` : tr.testId;
+              return (
+                <button
+                  key={tr.testId}
+                  type="button"
+                  onClick={() => onOpenTestReport?.(tr.testId)}
+                  className="flex flex-col gap-2 rounded-2xl border p-4 text-left transition hover:opacity-90"
+                  style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-extrabold">{label}</span>
+                    <span
+                      className="font-mono-num rounded-full px-2.5 py-0.5 text-xs font-extrabold"
+                      style={{
+                        backgroundColor: tr.overallBand !== null ? 'var(--mc-brand-soft)' : 'var(--mc-surface-muted)',
+                        color: tr.overallBand !== null ? 'var(--mc-brand)' : 'var(--mc-muted)',
+                      }}
+                    >
+                      {tr.overallBand !== null ? `Band ${tr.overallBand.toFixed(1)}` : `${tr.completedSkillCount}/4`}
+                    </span>
+                  </div>
+                  <div className="font-mono-num flex flex-wrap gap-2 text-xs font-bold">
+                    <span style={{ color: 'var(--mc-listening)' }}>
+                      L: {tr.listening ? `${tr.listening.band.toFixed(1)} (${tr.listening.correct}/${tr.listening.total})` : '—'}
+                    </span>
+                    <span style={{ color: 'var(--mc-reading)' }}>
+                      R: {tr.reading ? `${tr.reading.band.toFixed(1)} (${tr.reading.correct}/${tr.reading.total})` : '—'}
+                    </span>
+                    <span style={{ color: 'var(--mc-writing)' }}>
+                      W: {tr.writing ? tr.writing.overallBand.toFixed(1) : '—'}
+                    </span>
+                    <span style={{ color: 'var(--mc-speaking)' }}>
+                      S: {tr.speaking ? tr.speaking.overallBand.toFixed(1) : '—'}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Attempt History Table */}
       <section className="mc-card mc-enter mc-stagger-4 mt-5 rounded-2xl p-5">

@@ -26,7 +26,7 @@ import {
   type SuggestedVocabItem,
   type WritingEvaluationResult,
 } from '../utils/aiParser';
-import { countWords } from '../utils/answerNormalizer';
+import { calculateWritingBand, countWords } from '../utils/answerNormalizer';
 import type { AttemptRecord } from '../utils/historyStore';
 import { playSoftCue } from '../utils/soundCue';
 import { clearWritingCacheKeys } from '../utils/testCache';
@@ -243,6 +243,8 @@ export function WritingWorkspace({
       onRecordAttempt({
         id: `att-w-${Date.now()}`,
         skill: 'writing',
+        testId,
+        subPart: targetTaskNum === 1 ? 'task1' : 'task2',
         title: `Task ${targetTaskNum} · ${targetTask.title}`,
         mode,
         timestamp: Date.now(),
@@ -1126,6 +1128,66 @@ export function WritingWorkspace({
         result={aiResult}
         sourceLabel={`Writing Task ${activeTaskNum}`}
         starredWords={starredWords}
+        combinedCard={(() => {
+          const r1 = aiResults[1];
+          const r2 = aiResults[2];
+          if (!r1 && !r2) return null;
+          if (r1 && r2) {
+            const comb = calculateWritingBand(r1.overall_band, r2.overall_band);
+            return (
+              <section
+                className="rounded-2xl border p-4"
+                style={{
+                  borderColor: 'var(--mc-writing)',
+                  backgroundColor: 'var(--mc-writing-soft)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
+                  Combined Writing Overall (Official IELTS Formula)
+                </p>
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-writing)' }}>
+                    Band {comb.overallBand.toFixed(1)}
+                  </p>
+                  <p className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
+                    ({r1.overall_band.toFixed(1)} + 2 × {r2.overall_band.toFixed(1)}) ÷ 3 = {comb.rawWeighted.toFixed(2)}
+                  </p>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="rounded-xl border p-2.5" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
+                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Task 1 (1/3 weight)</p>
+                    <p className="font-mono-num text-sm font-extrabold" style={{ color: 'var(--mc-writing)' }}>Band {r1.overall_band.toFixed(1)}</p>
+                  </div>
+                  <div className="rounded-xl border p-2.5" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}>
+                    <p className="text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>Task 2 (2/3 weight)</p>
+                    <p className="font-mono-num text-sm font-extrabold" style={{ color: 'var(--mc-writing)' }}>Band {r2.overall_band.toFixed(1)}</p>
+                  </div>
+                </div>
+              </section>
+            );
+          }
+          const doneTask = r1 ? 1 : 2;
+          const missingTask = r1 ? 2 : 1;
+          const doneBand = (r1 ?? r2)!.overall_band;
+          return (
+            <section
+              className="rounded-2xl border p-4"
+              style={{
+                borderColor: 'var(--mc-border)',
+                backgroundColor: 'var(--mc-bg)',
+                color: 'var(--mc-text)',
+              }}
+            >
+              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
+                Combined Writing Band
+              </p>
+              <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
+                Task {doneTask} scored <strong className="font-mono-num" style={{ color: 'var(--mc-writing)' }}>Band {doneBand.toFixed(1)}</strong>. Complete Task {missingTask} to unlock your official weighted Writing Overall (1/3 Task 1 + 2/3 Task 2).
+              </p>
+            </section>
+          );
+        })()}
         onClose={() => setDrawerOpen(false)}
         onRetry={() => void runAiEvaluation(activeTaskNum, { openDrawer: true })}
         onStarVocab={onStarVocab}

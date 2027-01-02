@@ -13,6 +13,8 @@ import {
   GripVertical,
   Highlighter,
   KeyRound,
+  Maximize2,
+  Minimize2,
   Rows2,
   Trash2,
   X,
@@ -88,6 +90,8 @@ export function ReadingPlayer({
   const [activeQ, setActiveQ] = useState<number>(parts[0]?.questions[0]?.number ?? 1);
   const [mobileTab, setMobileTab] = useState<'passage' | 'split' | 'questions'>('split');
   const [mobileGridOpen, setMobileGridOpen] = useState(false);
+  const [mobileFullscreen, setMobileFullscreen] = useState(false);
+  const [orbMenuOpen, setOrbMenuOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<'review' | 'answer-keys'>('review');
   const [highlightedEvidenceGid, setHighlightedEvidenceGid] = useState<string | null>(null);
@@ -161,6 +165,73 @@ export function ReadingPlayer({
     }, 1000);
     return () => window.clearInterval(id);
   }, [submitted, setSecondsLeft]);
+
+  // Auto-exit mobile fullscreen when switching to desktop or when the Reading timer hits 00:00
+  useEffect(() => {
+    if (isMdUp && mobileFullscreen) {
+      setMobileFullscreen(false);
+      setOrbMenuOpen(false);
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+  }, [isMdUp, mobileFullscreen]);
+
+  useEffect(() => {
+    if (secondsLeft === 0 && mobileFullscreen) {
+      setMobileFullscreen(false);
+      setOrbMenuOpen(false);
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+      playSoftCue('timer-end', soundEnabled);
+    }
+  }, [secondsLeft, mobileFullscreen, soundEnabled]);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        // Keep CSS overlay closed if user exited native fullscreen via OS gesture/back button
+        setMobileFullscreen(false);
+        setOrbMenuOpen(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+  }, []);
+
+  function enterMobileFullscreen() {
+    setMobileTab('split');
+    setOrbMenuOpen(false);
+    setMobileFullscreen(true);
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen && !document.fullscreenElement) {
+        void el.requestFullscreen().catch(() => {
+          // Graceful CSS fixed-inset-0 fallback on WebView/iOS Safari
+        });
+      }
+    } catch {
+      // Ignore unsupported fullscreen API
+    }
+  }
+
+  function exitMobileFullscreen() {
+    setMobileFullscreen(false);
+    setOrbMenuOpen(false);
+    try {
+      if (document.fullscreenElement) {
+        void document.exitFullscreen?.().catch(() => {});
+      }
+    } catch {
+      // Ignore
+    }
+  }
 
   useEffect(() => {
     const answered = allQuestions.filter((q) => Boolean((answers[q.number] ?? '').trim())).length;
@@ -408,12 +479,23 @@ export function ReadingPlayer({
     setSubmitted(true);
     playSoftCue('submit', soundEnabled);
     const results = allQuestions.map((q) => {
-      const r = gradeAnswer(answers[q.number] ?? '', {
+      const userAns = answers[q.number] ?? '';
+      const r = gradeAnswer(userAns, {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
         isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
-      return { type: q.type, isCorrect: r.isCorrect };
+      return {
+        type: q.type,
+        isCorrect: r.isCorrect,
+        snapshot: {
+          n: q.number,
+          u: userAns.trim(),
+          c: q.acceptedVariants.join(' | '),
+          ok: r.isCorrect,
+          status: r.status,
+        },
+      };
     });
     const correct = results.filter((r) => r.isCorrect).length;
     const typeMap = new Map<string, { type: (typeof results)[number]['type']; correct: number; total: number }>();
@@ -426,6 +508,7 @@ export function ReadingPlayer({
     onRecordAttempt({
       id: `att-r-${Date.now()}`,
       skill: 'reading',
+      testId,
       title: `Academic Reading (${parts.length} Passages)`,
       mode,
       timestamp: Date.now(),
@@ -434,6 +517,7 @@ export function ReadingPlayer({
       rawTotal: allQuestions.length,
       durationSec: Math.max(60, 60 * 60 - secondsLeft),
       questionTypes: Array.from(typeMap.values()),
+      questionResults: results.map((r) => r.snapshot),
     });
     if (opts?.openReview) {
       setDrawerMode('review');
@@ -501,20 +585,25 @@ export function ReadingPlayer({
   const totalBand = submitted ? scaledRawToBand(totalCorrect, allQuestions.length, 'academic-reading') : 0;
 
   const isWordStarred = vocabPopup ? starredWords.has(vocabPopup.cleanWord) : false;
+  const fsActive = mobileFullscreen && !isMdUp;
 
   return (
     <div
+      data-mobile-fullscreen={fsActive ? 'true' : 'false'}
       className={`flex flex-col md:h-[calc(100dvh-3.5rem)] md:overflow-hidden ${
-        mobileTab === 'split'
-          ? 'h-[calc(100dvh-3.5rem-4.25rem-env(safe-area-inset-bottom,0px))] overflow-hidden'
-          : ''
+        fsActive
+          ? 'fixed inset-0 z-[60] h-dvh w-screen overflow-hidden'
+          : mobileTab === 'split'
+            ? 'h-[calc(100dvh-3.5rem-4.25rem-env(safe-area-inset-bottom,0px))] overflow-hidden'
+            : ''
       } ${isDragging || isMobileDragging ? 'select-none' : ''}`}
+      style={fsActive ? { backgroundColor: 'var(--mc-bg)' } : undefined}
     >
-      {/* Ultra-clean Reading Toolbar (single sleek row on mobile so Split View has maximum reading room!) */}
+      {/* Ultra-clean Reading Toolbar (hidden in mobile fullscreen focus mode) */}
       <div
         role="toolbar"
         aria-label="Reading tools"
-        className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b px-2.5 py-1.5 sm:gap-2 sm:px-5 sm:py-2"
+        className={`${fsActive ? 'hidden' : 'flex'} shrink-0 flex-wrap items-center justify-between gap-1.5 border-b px-2.5 py-1.5 sm:gap-2 sm:px-5 sm:py-2`}
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         <div className="flex items-center gap-1" role="group" aria-label="Passage tabs">
@@ -606,8 +695,8 @@ export function ReadingPlayer({
         </div>
       </div>
 
-      {/* Compact Submitted Score Strip */}
-      {submitted && (
+      {/* Compact Submitted Score Strip (hidden in mobile fullscreen focus mode) */}
+      {submitted && !fsActive && (
         <div
           className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-5"
           style={{ backgroundColor: 'rgba(22,163,74,0.08)', borderColor: '#16a34a' }}
@@ -643,9 +732,9 @@ export function ReadingPlayer({
         </div>
       )}
 
-      {/* Mobile Passage / Split / Questions Segmented Toggle */}
+      {/* Mobile Passage / Split / Questions Segmented Toggle (hidden in fullscreen focus mode) */}
       <div
-        className="shrink-0 border-b px-3 py-2 md:hidden"
+        className={`${fsActive ? 'hidden' : 'block'} shrink-0 border-b px-3 py-2 md:hidden`}
         style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
       >
         <div
@@ -1020,10 +1109,10 @@ export function ReadingPlayer({
         </section>
       </div>
 
-      {/* Slim Active-Passage Question Navigator (pinned permanently to bottom of PC/laptop viewport) */}
+      {/* Slim Active-Passage Question Navigator (hidden in mobile fullscreen focus mode) */}
       <footer
         aria-label="Reading passage and question navigation"
-        className="mt-2 shrink-0 overflow-hidden border-t md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
+        className={`${fsActive ? 'hidden' : 'block'} mt-2 shrink-0 overflow-hidden border-t md:fixed md:inset-x-0 md:bottom-0 md:z-30 md:mt-0 md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]`}
         style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}
       >
         {/* Thin overall progress bar across all passages */}
@@ -1214,6 +1303,104 @@ export function ReadingPlayer({
           </div>
         </div>
       </footer>
+
+      {/* Mobile-Only Reading Fullscreen Focus Orb (strictly hidden on desktop/laptop!) */}
+      {!fsActive ? (
+        <button
+          type="button"
+          onClick={enterMobileFullscreen}
+          aria-label="Enter fullscreen reading mode"
+          title="Fullscreen focus mode"
+          className="mc-focus-orb-wiggle mc-glass-sheet fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3.5 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-xl transition hover:scale-105 md:hidden"
+          style={{
+            backgroundColor: 'var(--mc-reading)',
+            borderColor: 'color-mix(in oklab, var(--mc-surface) 85%, transparent)',
+            color: '#ffffff',
+          }}
+        >
+          <Maximize2 className="h-5 w-5" strokeWidth={2.2} />
+        </button>
+      ) : (
+        <div
+          className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top,0px))] z-[70] flex flex-col items-end gap-2 md:hidden"
+          aria-label="Fullscreen reading controls"
+        >
+          <button
+            type="button"
+            onClick={() => setOrbMenuOpen((v) => !v)}
+            aria-expanded={orbMenuOpen}
+            aria-label={`Reading timer ${mm}:${ss}. Tap to open fullscreen controls`}
+            className={`mc-glass-sheet flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 shadow-2xl transition active:scale-95 ${lowTime ? 'mc-timer-urgent' : ''}`}
+            style={{
+              borderColor: lowTime ? '#dc2626' : warnTime ? '#b45309' : 'var(--mc-reading)',
+              color: lowTime ? '#dc2626' : warnTime ? '#b45309' : 'var(--mc-reading)',
+            }}
+          >
+            <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+            <span className="font-mono-num text-xs font-extrabold leading-tight">
+              {mm}:{ss}
+            </span>
+          </button>
+
+          {orbMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Fullscreen passage switcher"
+              className="mc-orb-unfold mc-glass-sheet flex min-w-[200px] flex-col gap-2 rounded-2xl p-2 shadow-2xl"
+              style={{ color: 'var(--mc-text)' }}
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={exitMobileFullscreen}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-extrabold transition active:scale-95"
+                style={{
+                  borderColor: 'var(--mc-border)',
+                  backgroundColor: 'var(--mc-bg)',
+                  color: 'var(--mc-text)',
+                }}
+              >
+                <Minimize2 className="h-4 w-4 shrink-0" style={{ color: 'var(--mc-reading)' }} />
+                <span>Full screen · Exit</span>
+              </button>
+
+              <div
+                className="flex items-center justify-center gap-1.5"
+                role="group"
+                aria-label="Switch reading passage"
+              >
+                {parts.map((p) => {
+                  const active = p.partNumber === activePartNum;
+                  return (
+                    <button
+                      key={p.partNumber}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={active}
+                      onClick={() => {
+                        goToPassage(p.partNumber);
+                        setOrbMenuOpen(false);
+                      }}
+                      className={`font-mono-num flex items-center justify-center rounded-xl border font-extrabold transition-all duration-200 ${
+                        active
+                          ? 'h-12 flex-[1.7] text-sm shadow-md'
+                          : 'h-9 flex-1 text-xs opacity-85 hover:opacity-100'
+                      }`}
+                      style={{
+                        borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
+                        backgroundColor: active ? 'var(--mc-reading)' : 'var(--mc-bg)',
+                        color: active ? '#ffffff' : 'var(--mc-muted)',
+                      }}
+                    >
+                      P{p.partNumber}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       <ReadingReviewDrawer
         open={reviewOpen}

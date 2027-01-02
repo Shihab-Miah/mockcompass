@@ -405,7 +405,36 @@ export function gtReadingRawToBand(raw: number): number {
 /** Official IELTS 4-skill overall rounding (.25 rounds to .5, .75 rounds to next whole). */
 export function calculateOverallBand(l: number, r: number, w: number, s: number): number {
   const avg = (l + r + w + s) / 4;
-  return Math.round(avg * 2) / 2;
+  return Math.round((avg + 1e-9) * 2) / 2;
+}
+
+/**
+ * Official IELTS Writing overall band score:
+ * Task 1 counts for 1/3 (33.3%) and Task 2 counts for 2/3 (66.7%),
+ * rounded to the nearest 0.5 band (.25 -> .5, .75 -> next whole).
+ * Example: T1=6.0, T2=7.0 -> (6 + 14)/3 = 6.67 -> Band 6.5.
+ */
+export function calculateWritingBand(task1Band: number, task2Band: number): {
+  rawWeighted: number;
+  overallBand: number;
+} {
+  const t1 = Math.max(0, Math.min(9, task1Band));
+  const t2 = Math.max(0, Math.min(9, task2Band));
+  const rawWeighted = (t1 + 2 * t2) / 3;
+  const overallBand = Math.round((rawWeighted + 1e-9) * 2) / 2;
+  return { rawWeighted, overallBand };
+}
+
+/** Official IELTS half-band rounding helper for combining multiple speaking parts. */
+export function calculateAverageHalfBand(bands: number[]): {
+  rawAvg: number;
+  overallBand: number;
+} {
+  if (bands.length === 0) return { rawAvg: 0, overallBand: 0 };
+  const clamped = bands.map((b) => Math.max(0, Math.min(9, b)));
+  const rawAvg = clamped.reduce((a, b) => a + b, 0) / clamped.length;
+  const overallBand = Math.round((rawAvg + 1e-9) * 2) / 2;
+  return { rawAvg, overallBand };
 }
 
 /** Rough IELTS to CLB (Canadian Language Benchmark) helper for study/PR planning. */

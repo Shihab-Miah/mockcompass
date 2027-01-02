@@ -15,7 +15,8 @@ import {
 import { handleAiEvaluate, parseApiKeys } from '../server/nimProxy.ts';
 import evalHandler, { __resetRateLimitForTests, BURST_LIMIT, MAX_BODY_BYTES } from '../api/ai-evaluate.ts';
 import { TASK1_CHART_FACTS, lookupTask1ChartFact } from '../server/data/task1ChartFacts.ts';
-import { computeDashboardSummary, type AttemptRecord } from '../src/utils/historyStore.ts';
+import { computeDashboardSummary, computeTestScoreSummaryMap, type AttemptRecord } from '../src/utils/historyStore.ts';
+import { calculateAverageHalfBand, calculateOverallBand, calculateWritingBand } from '../src/utils/answerNormalizer.ts';
 import {
   getSpeakingPaceMessage,
   getSpeakingPacePhase,
@@ -597,4 +598,116 @@ test('speakingTiming enforces official IELTS pacing phases and follow-up mapping
   assert.equal(getSpeakingPacePhase(45, fu), 'warn');
   assert.equal(getSpeakingPacePhase(59, fu), 'warn');
   assert.equal(getSpeakingPacePhase(60, fu), 'wrapup');
+});
+
+test('official IELTS Writing 1:2 weighting, Speaking part average, and per-test aggregation', () => {
+  // Writing: Task 1 (1/3) + Task 2 (2/3)
+  assert.equal(calculateWritingBand(6.0, 6.0).overallBand, 6.0);
+  const w67 = calculateWritingBand(6.0, 7.0);
+  assert.ok(Math.abs(w67.rawWeighted - 6.6667) < 0.001);
+  assert.equal(w67.overallBand, 6.5); // 6.67 < 6.75 -> 6.5
+  assert.equal(calculateWritingBand(6.5, 7.0).overallBand, 7.0); // 6.83 >= 6.75 -> 7.0
+  assert.equal(calculateWritingBand(7.0, 6.0).overallBand, 6.5); // 6.33 >= 6.25 -> 6.5
+
+  // Speaking average
+  assert.equal(calculateAverageHalfBand([6.0, 6.5, 7.0]).overallBand, 6.5);
+  assert.equal(calculateAverageHalfBand([6.5, 7.0, 7.0]).overallBand, 7.0); // 6.83 -> 7.0
+
+  // Overall 4-skill
+  assert.equal(calculateOverallBand(8.0, 7.5, 6.5, 7.0), 7.5); // 7.25 -> 7.5
+
+  const baseTs = 1700000000000;
+  const attempts: AttemptRecord[] = [
+    {
+      id: 'l1',
+      skill: 'listening',
+      testId: 'ac-s20-t1',
+      title: 'Academic Listening (4 Parts)',
+      mode: 'exam',
+      timestamp: baseTs + 1,
+      band: 6.5,
+      rawCorrect: 26,
+      rawTotal: 40,
+      questionResults: [
+        { n: 1, u: 'fish', c: 'fish', ok: true, status: 'correct' },
+        { n: 2, u: 'cat', c: 'roof', ok: false, status: 'wrong' },
+        { n: 3, u: '', c: 'spanish', ok: false, status: 'unanswered' },
+      ],
+    },
+    {
+      id: 'r1',
+      skill: 'reading',
+      testId: 'ac-s20-t1',
+      title: 'Academic Reading (3 Passages)',
+      mode: 'exam',
+      timestamp: baseTs + 2,
+      band: 8.0,
+      rawCorrect: 35,
+      rawTotal: 40,
+    },
+    {
+      id: 'w1',
+      skill: 'writing',
+      testId: 'ac-s20-t1',
+      subPart: 'task1',
+      title: 'Task 1 · Chart',
+      mode: 'exam',
+      timestamp: baseTs + 3,
+      band: 6.0,
+    },
+    {
+      id: 'w2',
+      skill: 'writing',
+      testId: 'ac-s20-t1',
+      subPart: 'task2',
+      title: 'Task 2 · Essay',
+      mode: 'exam',
+      timestamp: baseTs + 4,
+      band: 7.0,
+    },
+    {
+      id: 's1',
+      skill: 'speaking',
+      testId: 'ac-s20-t1',
+      subPart: 'part1',
+      title: 'Part 1 · Home',
+      mode: 'exam',
+      timestamp: baseTs + 5,
+      band: 6.5,
+    },
+    {
+      id: 's2',
+      skill: 'speaking',
+      testId: 'ac-s20-t1',
+      subPart: 'part2',
+      title: 'Part 2 · Club',
+      mode: 'exam',
+      timestamp: baseTs + 6,
+      band: 7.0,
+    },
+    {
+      id: 's3',
+      skill: 'speaking',
+      testId: 'ac-s20-t1',
+      subPart: 'part3',
+      title: 'Part 3 · Society',
+      mode: 'exam',
+      timestamp: baseTs + 7,
+      band: 7.0,
+    },
+  ];
+  const map = computeTestScoreSummaryMap(attempts);
+  const sum = map.get('ac-s20-t1');
+  assert.ok(sum);
+  assert.equal(sum.completedSkillCount, 4);
+  assert.equal(sum.listening?.correct, 1);
+  assert.equal(sum.listening?.wrong, 1);
+  assert.equal(sum.listening?.unanswered, 1);
+  assert.equal(sum.reading?.band, 8.0);
+  assert.equal(sum.reading?.correct, 35);
+  assert.equal(sum.writing?.isComplete, true);
+  assert.equal(sum.writing?.overallBand, 6.5); // (6 + 2*7)/3 = 6.67 -> 6.5
+  assert.equal(sum.speaking?.isComplete, true);
+  assert.equal(sum.speaking?.overallBand, 7.0); // (6.5 + 7 + 7)/3 = 6.83 -> 7.0
+  assert.equal(sum.overallBand, 7.0); // (6.5 + 8.0 + 6.5 + 7.0)/4 = 7.0
 });

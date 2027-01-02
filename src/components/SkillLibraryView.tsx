@@ -9,6 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import type { SkillId } from '../types/ielts';
+import { computeTestScoreSummaryMap, type AttemptRecord } from '../utils/historyStore';
 import { makeVisitedKey } from './HomeView';
 import { Mascot } from './Mascot';
 
@@ -17,8 +18,10 @@ interface SkillLibraryViewProps {
   selectedSeries: number;
   selectedTest: number;
   visitedParts: Set<string>;
+  attempts?: AttemptRecord[];
   onBackHome: () => void;
   onLaunchPart: (series: number, test: number, skill: SkillId, part: number) => void;
+  onOpenTestReport?: (testId: string) => void;
 }
 
 const ALL_SERIES_DESC = Array.from({ length: 21 }, (_, i) => 21 - i);
@@ -88,8 +91,10 @@ export function SkillLibraryView({
   selectedSeries,
   selectedTest,
   visitedParts,
+  attempts = [],
   onBackHome,
   onLaunchPart,
+  onOpenTestReport,
 }: SkillLibraryViewProps) {
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'latest' | 'classic'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -98,6 +103,7 @@ export function SkillLibraryView({
   const cfg = SKILL_CONFIG[skill];
   const Icon = cfg.icon;
   const totalParts = 21 * 4 * cfg.parts.length;
+  const testScoresMap = useMemo(() => computeTestScoreSummaryMap(attempts), [attempts]);
 
   const visitedSkillCount = useMemo(() => {
     const marker = `-${skill}-p`;
@@ -266,7 +272,19 @@ export function SkillLibraryView({
 
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {[1, 2, 3, 4].map((tNum) => {
+                  const testId = `ac-s${seriesNum}-t${tNum}`;
                   const isActiveTest = seriesNum === selectedSeries && tNum === selectedTest;
+                  const tSum = testScoresMap.get(testId);
+                  const scoreChip =
+                    skill === 'listening' && tSum?.listening
+                      ? `Band ${tSum.listening.band.toFixed(1)} · ${tSum.listening.correct}/${tSum.listening.total}`
+                      : skill === 'reading' && tSum?.reading
+                        ? `Band ${tSum.reading.band.toFixed(1)} · ${tSum.reading.correct}/${tSum.reading.total}`
+                        : skill === 'writing' && tSum?.writing
+                          ? `${tSum.writing.isComplete ? 'Band ' : '~Band '}${tSum.writing.overallBand.toFixed(1)}`
+                          : skill === 'speaking' && tSum?.speaking
+                            ? `${tSum.speaking.isComplete ? 'Band ' : '~Band '}${tSum.speaking.overallBand.toFixed(1)}`
+                            : null;
                   return (
                     <div
                       key={tNum}
@@ -276,13 +294,30 @@ export function SkillLibraryView({
                         borderColor: isActiveTest ? cfg.color : 'var(--mc-border)',
                       }}
                     >
-                      <div className="mb-2 flex items-center justify-between gap-1">
-                        <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
-                          Test {tNum}
-                        </span>
-                        {seriesNum >= 20 && tNum === 1 && (
+                      <div className="mb-2 flex items-center justify-between gap-1.5">
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <span className="text-xs font-extrabold whitespace-nowrap" style={{ color: 'var(--mc-text)' }}>
+                            Test {tNum}
+                          </span>
+                          {scoreChip && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenTestReport?.(testId)}
+                              className="font-mono-num truncate rounded-full border px-2 py-0.5 text-xs font-extrabold transition hover:opacity-85"
+                              style={{
+                                borderColor: cfg.color,
+                                backgroundColor: cfg.soft,
+                                color: cfg.color,
+                              }}
+                              title="Open full test score report"
+                            >
+                              {scoreChip}
+                            </button>
+                          )}
+                        </div>
+                        {seriesNum >= 20 && tNum === 1 && !scoreChip && (
                           <span
-                            className="rounded-full px-2 py-0.5 text-xs font-extrabold uppercase"
+                            className="shrink-0 rounded-full px-2 py-0.5 text-xs font-extrabold uppercase"
                             style={{ backgroundColor: cfg.soft, color: cfg.color }}
                           >
                             Recommended

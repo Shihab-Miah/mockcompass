@@ -689,6 +689,41 @@ textarea:user-invalid {
   animation: mc-tools-breathe 20s ease-in-out infinite;
 }
 
+/* Mobile Reading Fullscreen Focus Orb: gentle constant wiggle (GPU transform-only) */
+@keyframes mc-focus-orb-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  18% { transform: rotate(-7deg) scale(1.04); }
+  36% { transform: rotate(7deg) scale(1.06); }
+  54% { transform: rotate(-4deg) scale(1.03); }
+  72% { transform: rotate(4deg) scale(1.01); }
+  88% { transform: rotate(0deg) scale(1); }
+}
+.mc-focus-orb-wiggle {
+  animation: mc-focus-orb-wiggle 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  transform-origin: center;
+}
+
+@keyframes mc-orb-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.mc-orb-unfold {
+  animation: mc-orb-unfold 260ms var(--mc-ease-enter) both;
+  transform-origin: top right;
+}
+
+:root[data-contrast="black-on-yellow"] .mc-focus-orb-wiggle,
+:root[data-contrast="yellow-black"] .mc-focus-orb-wiggle,
+:root[data-contrast="yellow-on-black"] .mc-focus-orb-wiggle {
+  animation: none !important;
+}
+
 /* Gentle glass scroll-down hint arrow after 10s idle on Home */
 @keyframes mc-scroll-bob {
   0%, 100% { transform: translateY(0); }
@@ -883,6 +918,8 @@ textarea:user-invalid {
   .mc-mini-flame,
   .mc-eraser-wiggle,
   .mc-tools-fab,
+  .mc-focus-orb-wiggle,
+  .mc-orb-unfold,
   .mc-scroll-hint-arrow,
   .mc-kbd-wiggle,
   .mc-subtitle-wiggle,

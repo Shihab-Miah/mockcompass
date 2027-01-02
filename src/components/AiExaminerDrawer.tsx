@@ -23,6 +23,7 @@ interface AiExaminerDrawerProps {
   result: WritingEvaluationResult | SpeakingEvaluationResult | null;
   sourceLabel: string;
   starredWords: Set<string>;
+  combinedCard?: React.ReactNode;
   onClose: () => void;
   onRetry: () => void;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
@@ -39,6 +40,7 @@ export function AiExaminerDrawer({
   result,
   sourceLabel,
   starredWords,
+  combinedCard,
   onClose,
   onRetry,
   onStarVocab,
@@ -186,6 +188,7 @@ export function AiExaminerDrawer({
               sourceLabel={sourceLabel}
               starredWords={starredWords}
               onStarVocab={onStarVocab}
+              combinedCard={combinedCard}
             />
           )}
 
@@ -196,6 +199,7 @@ export function AiExaminerDrawer({
               starredWords={starredWords}
               onStarVocab={onStarVocab}
               onPracticeFollowUp={onPracticeFollowUp}
+              combinedCard={combinedCard}
             />
           )}
         </div>
@@ -415,11 +419,13 @@ function WritingReportBody({
   sourceLabel,
   starredWords,
   onStarVocab,
+  combinedCard,
 }: {
   data: WritingEvaluationResult;
   sourceLabel: string;
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
+  combinedCard?: React.ReactNode;
 }) {
   return (
     <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
@@ -565,6 +571,8 @@ function WritingReportBody({
         />
       </div>
 
+      {combinedCard}
+
       {/* Strengths & Priorities */}
       <div className="grid gap-3 sm:grid-cols-2">
         <div
@@ -680,12 +688,14 @@ function SpeakingReportBody({
   starredWords,
   onStarVocab,
   onPracticeFollowUp,
+  combinedCard,
 }: {
   data: SpeakingEvaluationResult;
   sourceLabel: string;
   starredWords: Set<string>;
   onStarVocab: (item: SuggestedVocabItem, sourceLabel: string) => void;
   onPracticeFollowUp?: (question: string) => void;
+  combinedCard?: React.ReactNode;
 }) {
   return (
     <div className="space-y-5" style={{ color: 'var(--mc-text)' }}>
@@ -740,6 +750,8 @@ function SpeakingReportBody({
         <CriterionBar label="Grammatical Range" band={data.criteria.grammatical_range_and_accuracy.band} feedback={data.criteria.grammatical_range_and_accuracy.feedback} delayMs={160} />
         <CriterionBar label="Pronunciation (est.)" band={data.criteria.pronunciation_estimated.band} feedback={data.criteria.pronunciation_estimated.feedback} delayMs={220} />
       </div>
+
+      {combinedCard}
 
       {data.strengths.length > 0 && (
         <div

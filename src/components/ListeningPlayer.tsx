@@ -395,12 +395,23 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     setSubmitted(true);
     playSoftCue('submit', soundEnabled);
     const results = allQuestions.map((q) => {
-      const r = gradeAnswer(answers[q.number] ?? '', {
+      const userAns = answers[q.number] ?? '';
+      const r = gradeAnswer(userAns, {
         accepted: q.acceptedVariants,
         maxWords: q.maxWords,
         isMultiSelect: q.type === 'mcq-multi' && !q.sharedGroupKey,
       });
-      return { type: q.type, isCorrect: r.isCorrect };
+      return {
+        type: q.type,
+        isCorrect: r.isCorrect,
+        snapshot: {
+          n: q.number,
+          u: userAns.trim(),
+          c: q.acceptedVariants.join(' | '),
+          ok: r.isCorrect,
+          status: r.status,
+        },
+      };
     });
     const correct = results.filter((r) => r.isCorrect).length;
     const typeMap = new Map<string, { type: (typeof results)[number]['type']; correct: number; total: number }>();
@@ -413,6 +424,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
     onRecordAttempt({
       id: `att-l-${Date.now()}`,
       skill: 'listening',
+      testId,
       title: `Academic Listening (${parts.length} Parts)`,
       mode,
       timestamp: Date.now(),
@@ -421,6 +433,7 @@ export function ListeningPlayer({ parts, testId, initialPart, mode, soundEnabled
       rawTotal: allQuestions.length,
       durationSec: Math.max(60, 30 * 60 - secondsLeft),
       questionTypes: Array.from(typeMap.values()),
+      questionResults: results.map((r) => r.snapshot),
     });
     if (opts?.openReview) {
       setDrawerMode('review');

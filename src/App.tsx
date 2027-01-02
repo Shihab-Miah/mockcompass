@@ -48,6 +48,7 @@ const DevBoundsOverlay = lazy(() => import('./components/DevLab').then((m) => ({
 const DevNetworkDrawer = lazy(() => import('./components/DevLab').then((m) => ({ default: m.DevNetworkDrawer })));
 const VocabNotebook = lazy(() => import('./components/VocabNotebook').then((m) => ({ default: m.VocabNotebook })));
 const WritingWorkspace = lazy(() => import('./components/WritingWorkspace').then((m) => ({ default: m.WritingWorkspace })));
+const TestScoreReportModal = lazy(() => import('./components/TestScoreReportModal').then((m) => ({ default: m.TestScoreReportModal })));
 import type {
   ContrastMode,
   DataSourceMode,
@@ -60,7 +61,7 @@ import type {
   SkillId,
 } from './types/ielts';
 import type { SuggestedVocabItem } from './utils/aiParser';
-import type { AttemptRecord } from './utils/historyStore';
+import { computeTestScoreSummaryMap, type AttemptRecord } from './utils/historyStore';
 import { buildCanonicalPath, parseRouteFromLocation, syncDocumentSeo } from './utils/seoRoutes';
 
 const SKILL_VIEWS = new Set<AppView>(['listening', 'reading', 'writing', 'speaking']);
@@ -172,6 +173,8 @@ export function App() {
   const [cheatToast, setCheatToast] = useState<string | null>(null);
   const cheatTimerRef = useRef<number | null>(null);
   const [historyDrawerAttempt, setHistoryDrawerAttempt] = useState<AttemptRecord | null>(null);
+  const [reportTestId, setReportTestId] = useState<string | null>(null);
+  const testScoreMap = useMemo(() => computeTestScoreSummaryMap(attempts), [attempts]);
 
   // Cloud auth + debounced D1 sync state (guest-first; safe no-op off mockcompass.app)
   const [authUser, setAuthUser] = useState<CloudUser | null>(null);
@@ -859,6 +862,7 @@ export function App() {
             visitDays={visitDays}
             onLaunchSeriesPart={handleLaunchSeriesPart}
             onClearTestData={handleClearTestAllSkills}
+            onOpenTestReport={(id) => setReportTestId(id)}
           />
         )}
 
@@ -868,8 +872,10 @@ export function App() {
             selectedSeries={selectedSeries}
             selectedTest={selectedTest}
             visitedParts={visitedPartsSet}
+            attempts={attempts}
             onBackHome={() => navigate('home')}
             onLaunchPart={handleLaunchSeriesPart}
+            onOpenTestReport={(id) => setReportTestId(id)}
           />
         )}
 
@@ -1020,6 +1026,7 @@ export function App() {
                     onClearHistory={() => handleClearTestAttempts('speaking')}
                     onSessionUpdate={handleSpeakingUpdate}
                     onPartVisit={handleSpeakingVisit}
+                    onOpenFullReport={() => setReportTestId(activeTestId)}
                   />
                 )
             : (
@@ -1034,6 +1041,7 @@ export function App() {
                   onRecordAttempt={handleRecordAttempt}
                   onClearHistory={() => handleClearTestAttempts('speaking')}
                   onSessionUpdate={handleSpeakingUpdate}
+                  onOpenFullReport={() => setReportTestId(activeTestId)}
                 />
               ))}
 
@@ -1044,6 +1052,7 @@ export function App() {
             onNavigate={navigate}
             onClearHistory={() => setAttempts([])}
             onViewAiReport={(att) => setHistoryDrawerAttempt(att)}
+            onOpenTestReport={(id) => setReportTestId(id)}
           />
         )}
         {activeView === 'notes' && <NotesView notes={notes} onChangeNotes={setNotes} />}
@@ -1189,6 +1198,25 @@ export function App() {
             onClose={() => setHistoryDrawerAttempt(null)}
             onRetry={() => setHistoryDrawerAttempt(null)}
             onStarVocab={handleStarAiVocab}
+          />
+        </Suspense>
+      )}
+
+      {/* Jumpinto-style Full 4-Skill Test Score Report (40-Q L/R strips + W/S combined bands) */}
+      {reportTestId && (
+        <Suspense fallback={null}>
+          <TestScoreReportModal
+            open
+            summary={testScoreMap.get(reportTestId) ?? null}
+            onClose={() => setReportTestId(null)}
+            onOpenSkill={(s, t, skill, part) => {
+              setReportTestId(null);
+              handleLaunchSeriesPart(s, t, skill, part);
+            }}
+            onViewAiReport={(att) => {
+              setReportTestId(null);
+              setHistoryDrawerAttempt(att);
+            }}
           />
         </Suspense>
       )}
