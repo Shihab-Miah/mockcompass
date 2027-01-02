@@ -126,7 +126,7 @@ export function QuestionGroupRenderer({
         >
           {isPrimarySlot && (
             <span
-              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
               style={{
                 backgroundColor: activeQ === qNum ? accentVar : 'var(--mc-surface-muted)',
                 color: activeQ === qNum ? '#fff' : 'var(--mc-text)',
@@ -189,7 +189,7 @@ export function QuestionGroupRenderer({
             </button>
           )}
           {isLastSlot && g && q && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
               {g.isCorrect ? (
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
               ) : (
@@ -313,7 +313,7 @@ export function QuestionGroupRenderer({
                     <span
                       key={qn}
                       id={qn !== qNums[0] ? `mc-q-${qn}` : undefined}
-                      className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold"
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-extrabold"
                       style={{
                         backgroundColor: answers[qn] ? accentVar : 'var(--mc-surface-muted)',
                         color: answers[qn] ? '#fff' : 'var(--mc-muted)',
@@ -358,7 +358,7 @@ export function QuestionGroupRenderer({
                       />
                       <span className="flex-1">{opt.label}</span>
                       {submitted && isKey && (
-                        <span className="text-[11px] font-bold text-emerald-600">Key</span>
+                        <span className="text-xs font-bold text-emerald-600">Key</span>
                       )}
                     </label>
                   );
@@ -414,7 +414,7 @@ export function QuestionGroupRenderer({
                   >
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
                         style={{
                           backgroundColor:
                             activeQ === cell.questionNumber ? accentVar : 'var(--mc-surface-muted)',
@@ -456,7 +456,7 @@ export function QuestionGroupRenderer({
                       </button>
                     </div>
                     {g && q && (
-                      <p className="text-[11px] font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
+                      <p className="text-xs font-semibold" style={{ color: g.isCorrect ? '#16a34a' : '#dc2626' }}>
                         {g.isCorrect ? 'Correct' : `Key: ${q.acceptedVariants.join(' | ')}`}
                       </p>
                     )}
@@ -485,7 +485,7 @@ export function QuestionGroupRenderer({
                         >
                           {colLabel && (
                             <p
-                              className="mb-1 text-[10px] font-extrabold uppercase tracking-wider"
+                              className="mb-1 text-xs font-extrabold uppercase tracking-wider"
                               style={{ color: accentVar }}
                             >
                               {colLabel}
@@ -563,7 +563,7 @@ export function QuestionGroupRenderer({
             }
             if (line.kind === 'arrow') {
               return (
-                <div key={lIdx} className="py-0.5 text-center text-base font-bold opacity-50" aria-hidden="true">
+                <div key={lIdx} className="py-0.5 text-center text-sm font-bold opacity-50" aria-hidden="true">
                   {line.text}
                 </div>
               );
@@ -659,7 +659,7 @@ export function QuestionGroupRenderer({
                           e.stopPropagation();
                           onLocateEvidence(q.number, q.evidenceGid!);
                         }}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold"
                         style={{ backgroundColor: softVar, color: accentVar }}
                       >
                         <MapPin className="h-3 w-3" />
@@ -795,7 +795,7 @@ export function QuestionGroupRenderer({
 
                 {q.type === 'mcq-multi' && q.options && (
                   <div className="mt-2.5 space-y-1.5" role="group" aria-label={`Question ${q.number} select ${q.chooseCount ?? 2}`}>
-                    <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                    <p className="text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
                       Select exactly {q.chooseCount ?? 2} options ({selectedMulti.size} selected).
                     </p>
                     {q.options.map((opt) => {

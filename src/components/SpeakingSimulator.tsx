@@ -1886,7 +1886,7 @@ export function SpeakingSimulator({
                   setActivePartNum(p.partNumber);
                   setCustomFollowUp(null);
                 }}
-                className="font-display inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition sm:text-base"
+                className="font-display inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition sm:text-sm"
                 style={{
                   borderColor: 'var(--mc-speaking)',
                   backgroundColor: 'var(--mc-speaking-soft)',
@@ -1918,7 +1918,7 @@ export function SpeakingSimulator({
               </button>
             );
           })}
-          <span className="ml-1 hidden text-[11px] font-semibold sm:inline" style={{ color: 'var(--mc-muted)' }}>
+          <span className="ml-1 hidden text-xs font-semibold sm:inline" style={{ color: 'var(--mc-muted)' }}>
             {partSubtitle}
           </span>
         </div>
@@ -1972,7 +1972,7 @@ export function SpeakingSimulator({
                 <button
                   type="button"
                   onClick={() => setCustomFollowUp(null)}
-                  className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
+                  className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold"
                   style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-text)' }}
                 >
                   <X className="h-3 w-3" />
@@ -1980,7 +1980,7 @@ export function SpeakingSimulator({
                 </button>
               </div>
               <div
-                className="rounded-xl border p-4 text-base font-bold leading-relaxed"
+                className="rounded-xl border p-4 text-sm font-bold leading-relaxed"
                 style={{ borderColor: 'var(--mc-brass)', backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-text)' }}
               >
                 {customFollowUp}
@@ -2004,7 +2004,7 @@ export function SpeakingSimulator({
                       backgroundColor: 'var(--mc-bg)',
                     }}
                   >
-                    <h1 className="font-display text-lg font-extrabold leading-snug sm:text-xl" style={{ color: 'var(--mc-text)' }}>
+                    <h1 className="font-display text-lg font-extrabold leading-snug sm:text-lg" style={{ color: 'var(--mc-text)' }}>
                       {cueCardTopic.title}
                     </h1>
                     <p className="mt-3 text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
@@ -2037,7 +2037,7 @@ export function SpeakingSimulator({
                   >
                     <Mascot pose={guidedStage === 'briefing' ? 'listening' : 'exam_lock'} size={64} motion="hover" />
                     <div className="space-y-1">
-                      <p className="font-display text-base font-extrabold" style={{ color: 'var(--mc-text)' }}>
+                      <p className="font-display text-sm font-extrabold" style={{ color: 'var(--mc-text)' }}>
                         {guidedStage === 'briefing'
                           ? 'Listening to examiner briefing…'
                           : guidedStage === 'countdown'
@@ -2054,7 +2054,7 @@ export function SpeakingSimulator({
                       <button
                         type="button"
                         onClick={() => setP2CueRevealed(true)}
-                        className="text-[11px] font-bold underline"
+                        className="text-xs font-bold underline"
                         style={{ color: 'var(--mc-muted)' }}
                       >
                         Peek card early
@@ -2103,7 +2103,7 @@ export function SpeakingSimulator({
                     }}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+                      <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
                         Part {activePartNum} · {activeSlot.topicTitle} · Q{activeSlotIdx + 1}/{partSlots.length}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -2112,7 +2112,7 @@ export function SpeakingSimulator({
                             type="button"
                             onClick={() => toggleExaminerAudio(activeSlot.audioUrl, activeSlot.key)}
                             aria-label={isPlaying ? 'Pause examiner audio' : 'Play examiner audio'}
-                            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm transition hover:opacity-90"
+                            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-extrabold text-white shadow-sm transition hover:opacity-90"
                             style={{ backgroundColor: 'var(--mc-speaking)' }}
                           >
                             {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
@@ -2123,7 +2123,7 @@ export function SpeakingSimulator({
                           <button
                             type="button"
                             onClick={() => handleNextQuestion(autoPlayNext)}
-                            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition hover:opacity-85"
                             style={{
                               borderColor: 'var(--mc-border)',
                               backgroundColor: 'var(--mc-surface)',
@@ -2136,7 +2136,7 @@ export function SpeakingSimulator({
                         )}
                       </div>
                     </div>
-                    <h1 className="font-display mt-2 text-lg font-extrabold leading-snug sm:text-xl" style={{ color: 'var(--mc-text)' }}>
+                    <h1 className="font-display mt-2 text-lg font-extrabold leading-snug sm:text-lg" style={{ color: 'var(--mc-text)' }}>
                       {main}
                     </h1>
                     {hints.length > 0 && (
@@ -2144,7 +2144,7 @@ export function SpeakingSimulator({
                         {hints.map((h, i) => (
                           <span
                             key={i}
-                            className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                            className="rounded-full border px-2 py-0.5 text-xs font-bold"
                             style={{
                               borderColor: 'var(--mc-speaking)',
                               backgroundColor: 'var(--mc-surface)',
@@ -2163,10 +2163,10 @@ export function SpeakingSimulator({
               {/* Topic Question Switcher List */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+                  <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
                     All Questions ({partSlots.filter((s) => Boolean((transcripts[s.key] ?? '').trim())).length}/{partSlots.length} drafted)
                   </p>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
                     <input
                       type="checkbox"
                       checked={autoPlayNext}
@@ -2227,7 +2227,7 @@ export function SpeakingSimulator({
                                 <span className={isActive ? 'font-bold' : ''}>{main}</span>
                                 {hints.length > 0 && (
                                   <span
-                                    className="ml-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold"
+                                    className="ml-1.5 inline-block rounded px-1.5 py-0.5 text-xs font-bold"
                                     style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-muted)' }}
                                   >
                                     {hints.join(' · ')}
@@ -2235,7 +2235,7 @@ export function SpeakingSimulator({
                                 )}
                                 {isFinalizing && (
                                   <span
-                                    className="ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                                    className="ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-bold"
                                     style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
                                   >
                                     <Loader2 className="h-2.5 w-2.5 animate-spin" />
@@ -2262,7 +2262,7 @@ export function SpeakingSimulator({
                                   toggleExaminerAudio(url, key);
                                 }}
                                 aria-label={isPlaying ? 'Pause question audio' : 'Play question audio'}
-                                className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold text-white"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-white"
                                 style={{ backgroundColor: 'var(--mc-speaking)' }}
                               >
                                 {isPlaying ? <Pause className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
@@ -2277,7 +2277,7 @@ export function SpeakingSimulator({
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] font-bold" htmlFor={`sp-note-p${activePartNum}`}>
+                <label className="mb-1 block text-xs font-bold" htmlFor={`sp-note-p${activePartNum}`}>
                   Part {activePartNum} Idea Notes
                 </label>
                 <textarea
@@ -2474,7 +2474,7 @@ export function SpeakingSimulator({
                 <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
                   1-Min Prep Active
                 </p>
-                <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-text)' }}>
+                <p className="text-xs font-semibold" style={{ color: 'var(--mc-text)' }}>
                   Jot notes on the left — your mic opens automatically at 0:00.
                 </p>
               </div>
@@ -2501,7 +2501,7 @@ export function SpeakingSimulator({
                   <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
                     Recording Paused · {fmtSec(recordSec)}
                   </p>
-                  <p className="text-[11px] font-semibold" style={{ color: 'var(--mc-text)' }}>
+                  <p className="text-xs font-semibold" style={{ color: 'var(--mc-text)' }}>
                     Tap Resume to keep answering, or Stop to save.
                   </p>
                 </div>
@@ -2544,12 +2544,12 @@ export function SpeakingSimulator({
                   <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
                     Part 2 Cue-Card Timer
                   </p>
-                  <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
                     1:00 prep → 2:15 speaking (red &amp; unstable after 2:00)
                   </p>
                 </div>
                 <span
-                  className={`font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-2xl font-extrabold transition-colors ${cueStage === 'speak' && cueSecLeft <= 15 ? 'mc-unstable-shake ring-2 ring-red-500/80' : ''}`}
+                  className={`font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-lg font-extrabold transition-colors ${cueStage === 'speak' && cueSecLeft <= 15 ? 'mc-unstable-shake ring-2 ring-red-500/80' : ''}`}
                   style={{
                     backgroundColor: cueStage === 'speak' && cueSecLeft <= 15 ? 'rgba(220,38,38,0.16)' : 'var(--mc-speaking-soft)',
                     color: cueStage === 'speak' && cueSecLeft <= 15 ? '#dc2626' : 'var(--mc-speaking)',
@@ -2615,7 +2615,7 @@ export function SpeakingSimulator({
                 </button>
               </div>
               {cueStage !== 'idle' && (
-                <p className="mt-2 text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+                <p className="mt-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
                   {cueStage === 'prep' && (cueRunning ? 'Preparation in progress' : 'Preparation paused')}
                   {cueStage === 'speak' && (cueRunning ? 'Speaking turn in progress' : 'Speaking turn paused')}
                   {cueStage === 'done' && 'Time complete — stop recording and review!'}
@@ -2646,7 +2646,7 @@ export function SpeakingSimulator({
                       setSttNotice(null);
                       setSttCanSwitchRecord(false);
                     }}
-                    className="rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition hover:opacity-85"
+                    className="rounded-full border px-2.5 py-0.5 text-xs font-bold transition hover:opacity-85"
                     style={{
                       borderColor: 'var(--mc-border)',
                       color: 'var(--mc-muted)',
@@ -2663,7 +2663,7 @@ export function SpeakingSimulator({
                     releaseWarmStream();
                     setGuidedStage('ready');
                   }}
-                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold transition hover:opacity-85"
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-extrabold transition hover:opacity-85"
                   style={{
                     borderColor: 'var(--mc-speaking)',
                     backgroundColor: 'var(--mc-speaking-soft)',
@@ -2774,7 +2774,7 @@ export function SpeakingSimulator({
                   color: 'var(--mc-text)',
                 }}
               >
-                <div className="mb-1 flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wide">
+                <div className="mb-1 flex items-center justify-between gap-2 text-xs font-extrabold uppercase tracking-wide">
                   <span className="inline-flex items-center gap-1.5" style={{ color: sttActive ? 'var(--mc-reading)' : 'var(--mc-muted)' }}>
                     <span
                       className="h-1.5 w-1.5 rounded-full"
@@ -2819,7 +2819,7 @@ export function SpeakingSimulator({
             {!recording && autoNextCountdown !== null && hasNextQuestion && (
               <div
                 aria-live="polite"
-                className="mt-2.5 flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-bold"
+                className="mt-2.5 flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold"
                 style={{ backgroundColor: 'var(--mc-brand-soft)', color: 'var(--mc-brand)' }}
               >
                 <span>Loading next question in {autoNextCountdown}s…</span>
@@ -2831,7 +2831,7 @@ export function SpeakingSimulator({
 
             {/* Official IELTS Per-Question Pacing Bar + Wrap-Up Alert */}
             <div className="mt-3 space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+              <div className="flex items-center justify-between gap-2 text-xs font-bold">
                 <span style={{ color: 'var(--mc-muted)' }}>
                   IELTS Part {timingSpec.part} target: <span className="font-mono-num">{timingSpec.rangeLabel}</span>
                 </span>
@@ -2900,7 +2900,7 @@ export function SpeakingSimulator({
               {recording && !recordPaused && (
                 <p
                   aria-live="polite"
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isWrapupAlert ? 'ring-1 ring-red-500/60' : ''}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${isWrapupAlert ? 'ring-1 ring-red-500/60' : ''}`}
                   style={{
                     backgroundColor:
                       pacePhase === 'wrapup'
@@ -2939,7 +2939,7 @@ export function SpeakingSimulator({
 
               {!recording && lastCompletedMsg && (
                 <p
-                  className="rounded-lg px-2.5 py-1.5 text-[11px] font-bold"
+                  className="rounded-lg px-2.5 py-1.5 text-xs font-bold"
                   style={{ backgroundColor: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' }}
                 >
                   {lastCompletedMsg}
@@ -2980,7 +2980,7 @@ export function SpeakingSimulator({
                       setSttNotice(null);
                       setSttCanSwitchRecord(false);
                     }}
-                    className="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition hover:opacity-90"
+                    className="shrink-0 rounded-lg border px-2.5 py-1 text-xs font-extrabold transition hover:opacity-90"
                     style={{
                       borderColor: 'var(--mc-pop)',
                       backgroundColor: 'var(--mc-surface)',
@@ -2999,7 +2999,7 @@ export function SpeakingSimulator({
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
               >
                 <span
-                  className="font-mono-num shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase"
+                  className="font-mono-num shrink-0 rounded-md px-2 py-0.5 text-xs font-extrabold uppercase"
                   style={{ backgroundColor: 'var(--mc-reading-soft)', color: 'var(--mc-reading)' }}
                 >
                   Playback · {fmtSec(durations[currentSlotKey] ?? recordSec)}
@@ -3021,13 +3021,13 @@ export function SpeakingSimulator({
                       : `Transcript · Q${activeSlotIdx + 1}`}
                   {sttActive && <span className="ml-1.5 text-emerald-600">● Live STT</span>}
                 </h3>
-                <p className="mt-0.5 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                <p className="mt-0.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
                   Pronunciation is estimated from transcript cues &amp; cadence — not raw audio.
                 </p>
               </div>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono-num text-[11px] font-bold">
+            <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono-num text-xs font-bold">
               <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface-muted)' }}>
                 {currentWords} words
               </span>
@@ -3065,7 +3065,7 @@ export function SpeakingSimulator({
               className="mt-3 min-h-[210px] w-full flex-1 resize-y rounded-xl border p-3.5 text-sm leading-relaxed"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
             />
-            <p className="mt-2 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+            <p className="mt-2 text-xs" style={{ color: 'var(--mc-muted)' }}>
               {captureMode === 'live'
                 ? 'Live Transcript runs standalone with zero audio upload — only transcript text & speaking duration are sent for review.'
                 : 'Audio-only clip stays saved locally for playback. Type your answer above for review, or switch back to Live Text.'}
@@ -3104,7 +3104,7 @@ export function SpeakingSimulator({
                 {guidedStage === 'countdown' ? (
                   <>
                     <span
-                      className="font-mono-num text-5xl font-extrabold leading-none sm:text-6xl"
+                      className="font-mono-num text-3xl font-extrabold leading-none sm:text-6xl"
                       style={{ color: 'var(--mc-speaking)' }}
                     >
                       {guidedCountdown}
@@ -3131,7 +3131,7 @@ export function SpeakingSimulator({
                   </>
                 ) : guidedStage === 'paused-ask' ? (
                   <>
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
+                    <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
                       {pausedAudioStageRef.current === 'briefing'
                         ? 'Paused · Examiner Briefing'
                         : 'Paused · Examiner Audio'}
@@ -3172,7 +3172,7 @@ export function SpeakingSimulator({
                   </>
                 ) : (
                   <>
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
+                    <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-speaking)' }}>
                       {customFollowUp
                         ? 'Examiner Follow-Up'
                         : activePartNum === 2
@@ -3287,7 +3287,7 @@ export function SpeakingSimulator({
                           ? 'Audio saved — type your answer above to evaluate'
                           : `${activePartStats.answered}/${activePartStats.total} answered · Q${activePartStats.firstEmptyNum} still empty`}
                     </p>
-                    <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                    <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
                       {partWordCount < 8
                         ? `Add at least 8 words in Part ${activePartNum} to unlock evaluation.`
                         : activeResult
@@ -3313,7 +3313,7 @@ export function SpeakingSimulator({
                               setActivePartNum(p.partNumber);
                               setCustomFollowUp(null);
                             }}
-                            className="font-mono-num inline-flex min-h-[36px] items-center gap-1 rounded-md border px-2.5 py-1 text-[10px] font-extrabold transition hover:opacity-85"
+                            className="font-mono-num inline-flex min-h-[36px] items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-extrabold transition hover:opacity-85"
                             style={{
                               borderColor: done ? 'var(--mc-reading)' : 'var(--mc-border)',
                               backgroundColor: done ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
@@ -3423,7 +3423,7 @@ export function SpeakingSimulator({
                           type="button"
                           disabled={aiLoading || finalizingCount > 0 || totalTestWords < 8}
                           onClick={() => void runFullSpeakingEvaluation()}
-                          className="text-[11px] font-bold underline disabled:opacity-50"
+                          className="text-xs font-bold underline disabled:opacity-50"
                           style={{ color: 'var(--mc-muted)' }}
                         >
                           Re-evaluate
@@ -3463,12 +3463,12 @@ export function SpeakingSimulator({
       >
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono-num text-xs font-bold sm:text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-xs font-bold sm:text-xs" style={{ color: 'var(--mc-muted)' }}>
               Part {activePartNum} of {parts.length} · {partWordCount} words
             </span>
             {finalizingCount > 0 && (
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
                 style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
               >
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -3476,7 +3476,7 @@ export function SpeakingSimulator({
               </span>
             )}
             {aiLoading && (
-              <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+              <span className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-brand)' }}>
                 Preparing review…
               </span>
             )}

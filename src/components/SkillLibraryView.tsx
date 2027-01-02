@@ -160,7 +160,7 @@ export function SkillLibraryView({
             </span>
           </div>
 
-          <h1 className="font-display mt-2.5 text-2xl font-bold leading-tight sm:text-3xl">
+          <h1 className="font-display mt-2.5 text-lg font-bold leading-tight sm:text-3xl">
             Academic <span style={{ color: cfg.color }}>{cfg.label}</span>
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--mc-muted)' }}>
@@ -174,10 +174,10 @@ export function SkillLibraryView({
             className="flex shrink-0 flex-col items-center rounded-2xl border px-4 py-2.5 text-center"
             style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
           >
-            <span className="font-mono-num text-xl font-extrabold leading-none" style={{ color: cfg.color }}>
+            <span className="font-mono-num text-lg font-extrabold leading-none" style={{ color: cfg.color }}>
               {visitedSkillCount}
             </span>
-            <span className="font-mono-num mt-1 text-[10px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num mt-1 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
               / {totalParts} {cfg.partLabel.toLowerCase()}s visited
             </span>
           </div>
@@ -245,20 +245,20 @@ export function SkillLibraryView({
           {visibleBooks.map((seriesNum) => (
             <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display flex items-center gap-2 text-lg font-bold sm:text-xl">
+                <h2 className="font-display flex items-center gap-2 text-lg font-bold sm:text-lg">
                   <span>
                     IELTS BOOK {seriesNum} <span style={{ color: cfg.color }}>{cfg.label}</span>
                   </span>
                 </h2>
                 {seriesNum >= 20 ? (
                   <span
-                    className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
+                    className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase"
                     style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
                   >
                     {seriesNum === 21 ? 'New · Latest' : 'Popular'}
                   </span>
                 ) : (
-                  <span className="font-mono-num shrink-0 text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num shrink-0 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
                     4 Tests
                   </span>
                 )}
@@ -282,7 +282,7 @@ export function SkillLibraryView({
                         </span>
                         {seriesNum >= 20 && tNum === 1 && (
                           <span
-                            className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
+                            className="rounded-full px-2 py-0.5 text-xs font-extrabold uppercase"
                             style={{ backgroundColor: cfg.soft, color: cfg.color }}
                           >
                             Recommended
@@ -299,7 +299,7 @@ export function SkillLibraryView({
                               type="button"
                               aria-label={`Open IELTS BOOK ${seriesNum} Test ${tNum} ${cfg.label} ${cfg.partLabel} ${pNum}${visited ? ' (visited)' : ''}`}
                               onClick={() => onLaunchPart(seriesNum, tNum, skill, pNum)}
-                              className="flex items-center justify-center gap-1 rounded-lg border px-1.5 py-2 text-[11px] font-bold transition-colors duration-150 hover:opacity-90"
+                              className="flex items-center justify-center gap-1 rounded-lg border px-1.5 py-2 text-xs font-bold transition-colors duration-150 hover:opacity-90"
                               style={
                                 visited
                                   ? {

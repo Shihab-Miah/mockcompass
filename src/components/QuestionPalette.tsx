@@ -54,7 +54,7 @@ export function QuestionPalette({
                 backgroundColor: part.partNumber === activePart ? softVar : 'var(--mc-bg)',
               }}
             >
-              <span className="mr-1 text-[10px] font-extrabold uppercase tracking-wide" style={{ color: accentVar }}>
+              <span className="mr-1 text-xs font-extrabold uppercase tracking-wide" style={{ color: accentVar }}>
                 {part.label}
               </span>
               {part.questions.map((q) => {
@@ -88,7 +88,7 @@ export function QuestionPalette({
                     onClick={() => onSelectQuestion(part.partNumber, q.number)}
                     aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}`}
                     aria-current={isCurrent ? 'step' : undefined}
-                    className="relative flex h-7 min-w-7 items-center justify-center rounded-md border text-[11px] font-bold transition"
+                    className="relative flex h-7 min-w-7 items-center justify-center rounded-md border text-xs font-bold transition"
                     style={{
                       backgroundColor: bg,
                       borderColor: border,

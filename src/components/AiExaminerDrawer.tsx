@@ -74,12 +74,8 @@ export function AiExaminerDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={isWriting ? 'Writing Review' : 'Performance Review'}
-        className="mc-drawer flex h-dvh w-full max-w-xl flex-col border-l shadow-2xl"
-        style={{
-          backgroundColor: 'var(--mc-surface)',
-          borderColor: 'var(--mc-border)',
-          color: 'var(--mc-text)',
-        }}
+        className="mc-drawer mc-glass-sheet flex h-dvh w-full max-w-xl flex-col border-l"
+        style={{ color: 'var(--mc-text)' }}
       >
         {/* Drawer Header */}
         <div
@@ -93,7 +89,7 @@ export function AiExaminerDrawer({
             <h2 className="font-display text-lg font-extrabold leading-tight" style={{ color: 'var(--mc-text)' }}>
               {isWriting ? 'Writing Review' : 'Speaking Review'}
             </h2>
-            <p className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+            <p className="font-mono-num text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
               {result?.meta?.latencyMs
                 ? `${sourceLabel} · ${(result.meta.latencyMs / 1000).toFixed(1)}s`
                 : sourceLabel}
@@ -155,7 +151,7 @@ export function AiExaminerDrawer({
                       {error.message}
                     </p>
                     {isValidationHint && !isWriting && (
-                      <p className="mt-1.5 text-[11px] leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
+                      <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--mc-muted)' }}>
                         Tip: If you used Record (audio-only) mode, switch to Live Text or type your response in the transcript box before submitting.
                       </p>
                     )}
@@ -342,7 +338,7 @@ function CriterionBar({
         {feedback}
       </p>
       {evidence && evidence.length > 0 && (
-        <ul className="mt-2 space-y-1 text-[11px] italic" style={{ color: 'var(--mc-muted)' }}>
+        <ul className="mt-2 space-y-1 text-xs italic" style={{ color: 'var(--mc-muted)' }}>
           {evidence.map((ev, i) => (
             <li key={i} className="rounded border-l-2 pl-2" style={{ borderColor: color }}>
               &ldquo;{ev}&rdquo;
@@ -396,7 +392,7 @@ function VocabStarChips({
               <button
                 type="button"
                 onClick={() => onStarVocab(v, sourceLabel)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold"
                 style={{
                   borderColor: isStarred ? 'var(--mc-reading)' : 'var(--mc-border)',
                   backgroundColor: isStarred ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
@@ -439,15 +435,15 @@ function WritingReportBody({
           <div className="flex items-center gap-3">
             <Mascot pose="ai_verified" size={64} motion="hover" />
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
+              <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-brand)' }}>
                 Estimated Overall Writing Band
               </p>
-              <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
+              <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
                 Band {data.overall_band.toFixed(1)}
               </p>
               {data.meta?.usedChartFacts || data.meta?.usedImage ? (
                 <span
-                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold"
                   style={{
                     backgroundColor: 'var(--mc-surface)',
                     borderColor: 'var(--mc-reading)',
@@ -460,7 +456,7 @@ function WritingReportBody({
               ) : data.meta && (data.meta.imageRequested || data.meta.usedFallback || /task\s*1/i.test(sourceLabel)) ? (
                 <span
                   title="Scored from the written prompt and essay."
-                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  className="mt-1 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold"
                   style={{
                     backgroundColor: 'var(--mc-surface)',
                     borderColor: 'var(--mc-brass)',
@@ -475,7 +471,7 @@ function WritingReportBody({
           </div>
         {data.word_count_penalty_note && (
           <p
-            className="max-w-xs rounded-lg border p-2.5 text-[11px] font-semibold"
+            className="max-w-xs rounded-lg border p-2.5 text-xs font-semibold"
             style={{
               backgroundColor: 'var(--mc-surface)',
               borderColor: 'var(--mc-brass)',
@@ -621,7 +617,7 @@ function WritingReportBody({
                 }}
               >
                 <span
-                  className="mb-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                  className="mb-1.5 inline-block rounded px-1.5 py-0.5 text-xs font-bold uppercase"
                   style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-brand)' }}
                 >
                   {c.category}
@@ -665,7 +661,7 @@ function WritingReportBody({
       />
 
       <p
-        className="rounded-xl border px-3 py-2 text-center text-[11px] font-medium"
+        className="rounded-xl border px-3 py-2 text-center text-xs font-medium"
         style={{
           backgroundColor: 'var(--mc-bg)',
           borderColor: 'var(--mc-border)',
@@ -701,17 +697,17 @@ function SpeakingReportBody({
           color: 'var(--mc-text)',
         }}
       >
-        <p className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
+        <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-speaking)' }}>
           Estimated Overall Speaking Band
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Mascot pose="ai_verified" size={60} motion="hover" />
-            <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
+            <p className="font-display text-3xl font-extrabold" style={{ color: 'var(--mc-speaking)' }}>
               Band {data.overall_band.toFixed(1)}
             </p>
           </div>
-          <div className="font-mono-num flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <div className="font-mono-num flex flex-wrap gap-1.5 text-xs font-bold">
             <span className="rounded-md px-2 py-0.5" style={{ backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}>
               {data.delivery_metrics.wpm} WPM
             </span>
@@ -726,7 +722,7 @@ function SpeakingReportBody({
       </div>
 
       <p
-        className="rounded-lg border px-3 py-2 text-[11px]"
+        className="rounded-lg border px-3 py-2 text-xs"
         style={{
           borderColor: 'var(--mc-border)',
           backgroundColor: 'var(--mc-surface-muted)',
@@ -827,7 +823,7 @@ function SpeakingReportBody({
                   <button
                     type="button"
                     onClick={() => onPracticeFollowUp(fq)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold text-white"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-white"
                     style={{ backgroundColor: 'var(--mc-speaking)' }}
                   >
                     <Mic className="h-3 w-3" />
@@ -848,7 +844,7 @@ function SpeakingReportBody({
       />
 
       <p
-        className="rounded-xl border px-3 py-2 text-center text-[11px] font-medium"
+        className="rounded-xl border px-3 py-2 text-center text-xs font-medium"
         style={{
           backgroundColor: 'var(--mc-bg)',
           borderColor: 'var(--mc-border)',

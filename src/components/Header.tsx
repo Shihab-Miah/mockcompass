@@ -176,16 +176,12 @@ export function Header({
       data-header-compact={compact ? 'true' : 'false'}
       className={`sticky top-0 z-40 h-14 px-2.5 sm:px-5 ${compact ? 'pointer-events-none' : ''}`}
     >
-      {/* Dedicated GPU-only sliding surface layer (never changes header height -> zero layout lag!) */}
+      {/* Dedicated GPU-only sliding layered-glass surface (never changes header height -> zero layout lag!) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 border-b backdrop-blur-md transition-[transform,opacity] will-change-transform ${glideEase} ${
+        className={`mc-glass-bar pointer-events-none absolute inset-0 border-b transition-[transform,opacity] will-change-transform ${glideEase} ${
           compact ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
         }`}
-        style={{
-          backgroundColor: 'color-mix(in srgb, var(--mc-surface) 92%, transparent)',
-          borderColor: 'var(--mc-border)',
-        }}
       />
 
       <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 sm:gap-2">
@@ -215,11 +211,11 @@ export function Header({
           >
             <Mascot pose="peek_buddy" size={isInTest ? 30 : 34} halo="#1CB0F6" motion="hover" decorative />
             <span className="hidden leading-tight md:block">
-              <span className="font-display block text-base font-bold tracking-tight">
+              <span className="font-display block text-sm font-bold tracking-tight">
                 {BUILD_META.appName}
               </span>
               <span
-                className={`font-mono-num block text-[10px] font-medium transition-opacity ${glideEase} ${
+                className={`font-mono-num block text-xs font-medium transition-opacity ${glideEase} ${
                   compact ? 'h-0 overflow-hidden opacity-0' : 'opacity-100'
                 }`}
                 style={{ color: 'var(--mc-muted)' }}
@@ -300,7 +296,7 @@ export function Header({
         {/* Mobile Compact Title Pill */}
         {!isInTest && (
           <span
-            className={`font-display truncate text-base font-bold transition-[transform,opacity] will-change-transform md:hidden ${glideEase} ${
+            className={`font-display truncate text-sm font-bold transition-[transform,opacity] will-change-transform md:hidden ${glideEase} ${
               compact ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
             }`}
           >
@@ -365,11 +361,7 @@ export function Header({
               <div
                 role="dialog"
                 aria-label="Display preferences"
-                className="mc-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border p-3.5 shadow-xl"
-                style={{
-                  backgroundColor: 'var(--mc-surface)',
-                  borderColor: 'var(--mc-border)',
-                }}
+                className="mc-sheet mc-glass-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl p-4"
               >
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
                   Color Theme
@@ -423,7 +415,7 @@ export function Header({
                       <span>{soundEnabled ? 'Sound cues enabled' : 'Sound cues muted'}</span>
                     </span>
                     <span
-                      className="rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase"
+                      className="rounded px-1.5 py-0.5 text-xs font-extrabold uppercase"
                       style={{
                         backgroundColor: soundEnabled ? 'var(--mc-brand)' : 'var(--mc-surface-muted)',
                         color: soundEnabled ? '#fff' : 'var(--mc-muted)',
@@ -447,7 +439,7 @@ export function Header({
                     >
                       <span>{subtitleWiggleEnabled ? 'Subtitle wiggle (15s)' : 'Subtitle wiggle off'}</span>
                       <span
-                        className="rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase"
+                        className="rounded px-1.5 py-0.5 text-xs font-extrabold uppercase"
                         style={{
                           backgroundColor: subtitleWiggleEnabled ? 'var(--mc-listening)' : 'var(--mc-surface-muted)',
                           color: subtitleWiggleEnabled ? '#fff' : 'var(--mc-muted)',
@@ -491,14 +483,14 @@ export function Header({
                             </span>
                             <span>{pal.name}</span>
                           </span>
-                          <span className="text-[10px] font-bold uppercase" style={{ color: 'var(--mc-brand)' }}>
+                          <span className="text-xs font-bold uppercase" style={{ color: 'var(--mc-brand)' }}>
                             {active ? 'Active' : 'Use'}
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="mt-1.5 text-[10px]" style={{ color: 'var(--mc-muted)' }}>
+                  <p className="mt-1.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
                     Testing phase: additional palettes unlock here later without code changes.
                   </p>
                 </div>
@@ -607,11 +599,7 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around gap-1 border-t px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--mc-surface) 96%, transparent)',
-        borderColor: 'var(--mc-border)',
-      }}
+      className="mc-glass-bar fixed inset-x-0 bottom-0 z-30 flex items-center justify-around gap-2 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] md:hidden"
     >
       {items.map((item) => {
         const Icon = item.icon;
@@ -622,7 +610,7 @@ export function MobileBottomNav({ activeView, onNavigate }: { activeView: AppVie
             type="button"
             onClick={() => onNavigate(item.id)}
             aria-current={active ? 'page' : undefined}
-            className="flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-extrabold transition"
+            className="flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-xs font-extrabold transition"
             style={{
               color: active ? item.accent ?? 'var(--mc-brand)' : 'var(--mc-muted)',
               backgroundColor: active ? 'var(--mc-brand-soft)' : 'transparent',

@@ -108,7 +108,7 @@ export function ReadingReviewDrawer({
           <div className="flex items-center gap-2.5">
             <Mascot pose="key_reveal" size={48} halo="#1CB0F6" motion="hover" />
             <div>
-              <h2 className="font-display text-xl font-extrabold leading-tight">
+              <h2 className="font-display text-lg font-extrabold leading-tight">
                 {isAnswerKeys ? 'Answer Keys' : 'Answer Review'}
               </h2>
               <p className="font-mono-num mt-0.5 text-xs font-bold" style={{ color: 'var(--mc-reading)' }}>
@@ -140,7 +140,7 @@ export function ReadingReviewDrawer({
                 type="button"
                 aria-pressed={partScope === 'active'}
                 onClick={() => setPartScope('active')}
-                className="rounded-md px-2.5 py-1 text-[11px] font-bold transition"
+                className="rounded-md px-2.5 py-1 text-xs font-bold transition"
                 style={{
                   backgroundColor: partScope === 'active' ? 'var(--mc-reading)' : 'transparent',
                   color: partScope === 'active' ? '#fff' : 'var(--mc-muted)',
@@ -152,7 +152,7 @@ export function ReadingReviewDrawer({
                 type="button"
                 aria-pressed={partScope === 'all'}
                 onClick={() => setPartScope('all')}
-                className="rounded-md px-2.5 py-1 text-[11px] font-bold transition"
+                className="rounded-md px-2.5 py-1 text-xs font-bold transition"
                 style={{
                   backgroundColor: partScope === 'all' ? 'var(--mc-reading)' : 'transparent',
                   color: partScope === 'all' ? '#fff' : 'var(--mc-muted)',
@@ -170,7 +170,7 @@ export function ReadingReviewDrawer({
             role="switch"
             aria-checked={showUnanswered}
             onClick={() => setShowUnanswered((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition"
             style={{
               borderColor: showUnanswered ? 'var(--mc-reading)' : 'var(--mc-border)',
               backgroundColor: showUnanswered ? 'var(--mc-reading-soft)' : 'var(--mc-surface)',
@@ -200,7 +200,7 @@ export function ReadingReviewDrawer({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(chip.id)}
-                className="font-mono-num rounded-full border px-3 py-1 text-[11px] font-bold transition"
+                className="font-mono-num rounded-full border px-3 py-1 text-xs font-bold transition"
                 style={{
                   borderColor: active ? 'var(--mc-reading)' : 'var(--mc-border)',
                   backgroundColor: active ? 'var(--mc-reading)' : 'var(--mc-surface)',
@@ -234,7 +234,7 @@ export function ReadingReviewDrawer({
                   style={{ borderColor: 'var(--mc-border)' }}
                 >
                   <div
-                    className="grid grid-cols-[48px_1fr_1fr] gap-2 border-b px-3 py-2 text-[10px] font-extrabold uppercase tracking-wide"
+                    className="grid grid-cols-[48px_1fr_1fr] gap-2 border-b px-3 py-2 text-xs font-extrabold uppercase tracking-wide"
                     style={{
                       backgroundColor: 'var(--mc-surface-muted)',
                       borderColor: 'var(--mc-border)',
@@ -268,7 +268,7 @@ export function ReadingReviewDrawer({
                       >
                         <div className="flex flex-col items-start gap-1">
                           <span
-                            className="font-mono-num inline-flex h-6 min-w-7 items-center justify-center rounded-md px-1 text-[11px] font-extrabold text-white"
+                            className="font-mono-num inline-flex h-6 min-w-7 items-center justify-center rounded-md px-1 text-xs font-extrabold text-white"
                             style={{
                               backgroundColor: isUnanswered
                                 ? '#d97706'
@@ -287,7 +287,7 @@ export function ReadingReviewDrawer({
                                 onClose();
                               }}
                               title="Jump to passage evidence"
-                              className="inline-flex items-center gap-0.5 text-[10px] font-bold underline"
+                              className="inline-flex items-center gap-0.5 text-xs font-bold underline"
                               style={{ color: 'var(--mc-reading)' }}
                             >
                               <LocateFixed className="h-3 w-3" />
@@ -324,7 +324,7 @@ export function ReadingReviewDrawer({
                             {item.acceptedVariants.map((v) => (
                               <span
                                 key={v}
-                                className="rounded border px-1.5 py-0.5 font-mono text-[11px] font-bold"
+                                className="rounded border px-1.5 py-0.5 font-mono text-xs font-bold"
                                 style={{
                                   borderColor: 'color-mix(in srgb, #16a34a 35%, var(--mc-border))',
                                   backgroundColor: 'var(--mc-surface)',
@@ -347,7 +347,7 @@ export function ReadingReviewDrawer({
                               }
                               aria-label={`Reveal answer for question ${item.number}`}
                               title="Tap key to reveal this answer"
-                              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition hover:opacity-90"
+                              className="mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition hover:opacity-90"
                               style={{
                                 borderColor: 'var(--mc-reading)',
                                 backgroundColor: 'var(--mc-reading-soft)',
@@ -359,7 +359,7 @@ export function ReadingReviewDrawer({
                             </button>
                           ) : (
                             hasMultiple && (
-                              <span className="mt-0.5 block text-[10px] font-medium" style={{ color: 'var(--mc-muted)' }}>
+                              <span className="mt-0.5 block text-xs font-medium" style={{ color: 'var(--mc-muted)' }}>
                                 Any listed answer accepted
                               </span>
                             )

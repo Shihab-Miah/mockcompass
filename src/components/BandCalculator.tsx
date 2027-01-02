@@ -29,7 +29,7 @@ export function BandCalculator() {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display flex items-center gap-2 text-2xl font-extrabold sm:text-3xl">
+          <h1 className="font-display flex items-center gap-2 text-lg font-extrabold sm:text-3xl">
             <Calculator className="h-6 w-6" style={{ color: 'var(--mc-brand)' }} />
             IELTS Band Score &amp; CLB Calculator
           </h1>
@@ -69,7 +69,7 @@ export function BandCalculator() {
             <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
               Overall Band
             </p>
-            <p className="font-display mt-1 text-5xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
+            <p className="font-display mt-1 text-3xl font-extrabold" style={{ color: 'var(--mc-brand)' }}>
               {overall.toFixed(1)}
             </p>
             <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
@@ -102,10 +102,10 @@ export function BandCalculator() {
           <p className="text-xs font-bold uppercase" style={{ color: gap <= 0 ? 'var(--mc-reading)' : 'var(--mc-writing)' }}>
             {gap <= 0 ? 'Target Reached' : 'Gap to Target'}
           </p>
-          <p className="font-display mt-1 text-2xl font-extrabold" style={{ color: gap <= 0 ? 'var(--mc-reading)' : 'var(--mc-writing)' }}>
+          <p className="font-display mt-1 text-lg font-extrabold" style={{ color: gap <= 0 ? 'var(--mc-reading)' : 'var(--mc-writing)' }}>
             {gap <= 0 ? 'Ready!' : `+${gap.toFixed(1)} band`}
           </p>
-          <p className="mt-1 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+          <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
             {gap <= 0
               ? 'Keep practicing strict timed mocks to lock consistency.'
               : `Need +${Math.ceil(gap * 4)} half-band step(s) across the 4 skills.`}
@@ -118,7 +118,7 @@ export function BandCalculator() {
         <div className="rounded-2xl border p-5" style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}>
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold" style={{ color: 'var(--mc-listening)' }}>Listening (0–40)</span>
-            <span className="font-display text-xl font-extrabold">Band {lBand.toFixed(1)}</span>
+            <span className="font-display text-lg font-extrabold">Band {lBand.toFixed(1)}</span>
           </div>
           <input
             type="range"
@@ -139,7 +139,7 @@ export function BandCalculator() {
             <span className="text-sm font-bold" style={{ color: 'var(--mc-reading)' }}>
               {track === 'academic' ? 'Academic Reading' : 'GT Reading'} (0–40)
             </span>
-            <span className="font-display text-xl font-extrabold">Band {rBand.toFixed(1)}</span>
+            <span className="font-display text-lg font-extrabold">Band {rBand.toFixed(1)}</span>
           </div>
           <input
             type="range"
@@ -158,7 +158,7 @@ export function BandCalculator() {
         <div className="rounded-2xl border p-5" style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}>
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold" style={{ color: 'var(--mc-writing)' }}>Writing Band</span>
-            <span className="font-display text-xl font-extrabold">Band {writingBand.toFixed(1)}</span>
+            <span className="font-display text-lg font-extrabold">Band {writingBand.toFixed(1)}</span>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {halfBands.map((b) => (
@@ -184,7 +184,7 @@ export function BandCalculator() {
         <div className="rounded-2xl border p-5" style={{ backgroundColor: 'var(--mc-surface)', borderColor: 'var(--mc-border)' }}>
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold" style={{ color: 'var(--mc-speaking)' }}>Speaking Band</span>
-            <span className="font-display text-xl font-extrabold">Band {speakingBand.toFixed(1)}</span>
+            <span className="font-display text-lg font-extrabold">Band {speakingBand.toFixed(1)}</span>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {halfBands.map((b) => (

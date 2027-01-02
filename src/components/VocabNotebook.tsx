@@ -22,7 +22,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
         <div className="flex items-center gap-3">
           <Mascot pose="vocab_sm2" size={48} halo="#1CB0F6" motion="hover" />
           <div>
-            <h1 className="font-display flex items-center gap-2 text-2xl font-extrabold">
+            <h1 className="font-display flex items-center gap-2 text-lg font-extrabold">
               <Layers className="h-6 w-6" style={{ color: 'var(--mc-reading)' }} />
               Spaced-Repetition Vocabulary Deck
             </h1>
@@ -114,7 +114,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
                     style={{ borderColor: btn.color, color: btn.color }}
                   >
                     {btn.label}
-                    <span className="block text-[10px] opacity-75">{btn.sub}</span>
+                    <span className="block text-xs opacity-75">{btn.sub}</span>
                   </button>
                 ))}
               </div>
@@ -131,8 +131,8 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-extrabold">{card.word}</h3>
-                  <p className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <h3 className="text-sm font-extrabold">{card.word}</h3>
+                  <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
                     {card.pos ? `${card.pos} · ` : ''}{card.sourceLabel} · next in {card.intervalDays < 1 ? '<1' : card.intervalDays}d
                   </p>
                 </div>
@@ -142,7 +142,7 @@ export function VocabNotebook({ cards, onRate, onDelete }: VocabNotebookProps) {
               </div>
               <p className="mt-2 text-xs">{card.definition}</p>
               {(card.bn || card.hi || card.ur) && (
-                <p className="mt-2 text-[11px]" style={{ color: 'var(--mc-brand)' }}>
+                <p className="mt-2 text-xs" style={{ color: 'var(--mc-brand)' }}>
                   {card.bn && `BN: ${card.bn}`}
                   {card.hi && ` · HI: ${card.hi}`}
                   {card.ur && ` · UR: ${card.ur}`}

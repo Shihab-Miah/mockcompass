@@ -528,13 +528,13 @@ export function WritingWorkspace({
             <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: 'var(--mc-writing)' }}>
               {task.label} · Target {task.minutes}m · Min {task.minWords} words
             </p>
-            <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
               Elapsed {elMm}:{elSs}
             </span>
           </div>
 
           <div>
-            <h1 className="font-display mt-1 text-xl font-bold">{task.title}</h1>
+            <h1 className="font-display mt-1 text-lg font-bold">{task.title}</h1>
 
             <div
               className="mt-3 space-y-2 rounded-xl border p-4 text-sm leading-relaxed"
@@ -583,10 +583,10 @@ export function WritingWorkspace({
                 className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5"
                 style={{ backgroundColor: 'var(--mc-surface-muted)', borderColor: 'var(--mc-border)' }}
               >
-                <span className="hidden text-[11px] font-semibold lg:inline" style={{ color: 'var(--mc-muted)' }}>
+                <span className="hidden text-xs font-semibold lg:inline" style={{ color: 'var(--mc-muted)' }}>
                   Tip: Drag the center border right to enlarge the chart cleanly.
                 </span>
-                <span className="text-[11px] font-semibold lg:hidden" style={{ color: 'var(--mc-muted)' }}>
+                <span className="text-xs font-semibold lg:hidden" style={{ color: 'var(--mc-muted)' }}>
                   Chart zoom
                 </span>
                 <div className="flex items-center gap-1">
@@ -607,7 +607,7 @@ export function WritingWorkspace({
                       setSplitPct(50);
                     }}
                     title="Reset image zoom and split width"
-                    className="font-mono-num min-w-[46px] rounded-lg border px-1.5 py-1 text-center text-[11px] font-bold transition hover:opacity-85"
+                    className="font-mono-num min-w-[46px] rounded-lg border px-1.5 py-1 text-center text-xs font-bold transition hover:opacity-85"
                     style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
                   >
                     {imgScale}%
@@ -626,7 +626,7 @@ export function WritingWorkspace({
                     type="button"
                     onClick={() => setChartZoomOpen(true)}
                     aria-label="Open fullscreen zoom"
-                    className="ml-1 inline-flex h-7 items-center justify-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold transition hover:opacity-85"
+                    className="ml-1 inline-flex h-7 items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-bold transition hover:opacity-85"
                     style={{ color: 'var(--mc-text)', borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)' }}
                   >
                     <Maximize2 className="h-3 w-3" />
@@ -664,7 +664,7 @@ export function WritingWorkspace({
                       type="button"
                       aria-expanded={showSample}
                       onClick={() => setShowSample((v) => !v)}
-                      className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold"
+                      className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold"
                       style={{ borderColor: 'var(--mc-brand)', color: 'var(--mc-brand)', backgroundColor: 'var(--mc-surface)' }}
                     >
                       {showSample ? 'Hide Sample' : 'Reveal Sample'}
@@ -735,7 +735,7 @@ export function WritingWorkspace({
                   <span>{words} / {task.minWords} words</span>
                   {meetsMin && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
                 </p>
-                <p className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                <p className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
                   {paragraphs} paragraph(s) · Autosaved locally
                 </p>
               </div>
@@ -747,7 +747,7 @@ export function WritingWorkspace({
                   setConfirmEraseAll(false);
                   setEditPromptOpen((v) => !v);
                 }}
-                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold transition hover:opacity-85"
                 style={{
                   borderColor: 'var(--mc-border)',
                   backgroundColor: 'var(--mc-surface-muted)',
@@ -843,7 +843,7 @@ export function WritingWorkspace({
                     </span>
                     <div>
                       <p className="text-xs font-extrabold">Essay locked after review</p>
-                      <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--mc-muted)' }}>
+                      <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--mc-muted)' }}>
                         Double-tap the text to edit, or erase content to start fresh.
                       </p>
                     </div>
@@ -884,7 +884,7 @@ export function WritingWorkspace({
                   </div>
                 ) : (
                   <div className="mt-3 space-y-2 border-t pt-2.5" style={{ borderColor: 'var(--mc-border)' }}>
-                    <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    <p className="text-xs font-bold text-rose-600 dark:text-rose-400">
                       Clear saved draft and review?
                     </p>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -896,7 +896,7 @@ export function WritingWorkspace({
                           setConfirmEraseAll(false);
                           window.requestAnimationFrame(() => textareaRef.current?.focus());
                         }}
-                        className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:bg-rose-700"
+                        className="rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-extrabold text-white transition hover:bg-rose-700"
                       >
                         Erase Task {activeTaskNum}
                       </button>
@@ -906,14 +906,14 @@ export function WritingWorkspace({
                           clearAllWriting(false);
                           window.requestAnimationFrame(() => textareaRef.current?.focus());
                         }}
-                        className="rounded-lg border border-rose-500/50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-500/10 dark:text-rose-300"
+                        className="rounded-lg border border-rose-500/50 px-2.5 py-1 text-xs font-bold text-rose-700 transition hover:bg-rose-500/10 dark:text-rose-300"
                       >
                         Erase both
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmEraseAll(false)}
-                        className="ml-auto rounded-lg border px-2.5 py-1 text-[11px] font-semibold"
+                        className="ml-auto rounded-lg border px-2.5 py-1 text-xs font-semibold"
                         style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                       >
                         Cancel
@@ -939,14 +939,14 @@ export function WritingWorkspace({
       >
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono-num text-xs font-bold sm:text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+            <span className="font-mono-num text-xs font-bold sm:text-xs" style={{ color: 'var(--mc-muted)' }}>
               Task {activeTaskNum} of {tasks.length} · {words} words written
             </span>
 
             {aiResult && activeTaskNum === 1 && aiResult.meta && (
               aiResult.meta.usedChartFacts || aiResult.meta.usedImage ? (
                 <span
-                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold"
                   style={{
                     backgroundColor: 'var(--mc-reading-soft)',
                     borderColor: 'var(--mc-reading)',
@@ -959,7 +959,7 @@ export function WritingWorkspace({
               ) : (
                 <span
                   title="Scored from the written prompt and essay."
-                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                  className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold"
                   style={{
                     backgroundColor: 'var(--mc-brass-soft)',
                     borderColor: 'var(--mc-brass)',
@@ -973,7 +973,7 @@ export function WritingWorkspace({
             )}
 
             {aiLoading && (
-              <span className="font-mono-num text-[11px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+              <span className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-brand)' }}>
                 Preparing review…
               </span>
             )}
@@ -1167,7 +1167,7 @@ function ApplicantsChart({ svgRef }: { svgRef?: React.RefObject<SVGSVGElement | 
 
   return (
     <div className="rounded-xl border p-3" style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}>
-      <div className="mb-2 flex flex-wrap gap-3 text-[11px] font-semibold" style={{ color: 'var(--mc-text)' }}>
+      <div className="mb-2 flex flex-wrap gap-3 text-xs font-semibold" style={{ color: 'var(--mc-text)' }}>
         {labels.map((lbl, idx) => (
           <span key={lbl} className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: barColors[idx] }} />

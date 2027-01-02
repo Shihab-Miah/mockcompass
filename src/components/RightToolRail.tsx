@@ -57,7 +57,7 @@ export function RightToolRail({ activeView, onNavigate, onOpenTypingTest, notesC
           aria-label="Open TOOLS sidebar"
           aria-expanded={false}
           onClick={() => setOpen(true)}
-          className="mc-tools-fab fixed right-1.5 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-3 text-[11px] font-extrabold leading-none text-white shadow-xl transition hover:opacity-95"
+          className="mc-tools-fab fixed right-1.5 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-white/35 px-2.5 py-3 text-xs font-extrabold leading-none text-white shadow-xl transition hover:opacity-95"
           style={{ backgroundColor: 'var(--mc-brand)' }}
         >
           <Menu className="mb-1 h-4 w-4 shrink-0" />
@@ -86,7 +86,7 @@ export function RightToolRail({ activeView, onNavigate, onOpenTypingTest, notesC
             style={{ borderColor: 'var(--mc-border)' }}
           >
             <span
-              className="text-[11px] font-extrabold uppercase tracking-wider"
+              className="text-xs font-extrabold uppercase tracking-wider"
               style={{ color: 'var(--mc-muted)' }}
             >
               TOOLS
@@ -125,7 +125,7 @@ export function RightToolRail({ activeView, onNavigate, onOpenTypingTest, notesC
                   <span className="flex-1 truncate">{label}</span>
                   {badge !== undefined && (
                     <span
-                      className="font-mono-num rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                      className="font-mono-num rounded-full px-1.5 py-0.5 text-xs font-bold"
                       style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
                     >
                       {badge}

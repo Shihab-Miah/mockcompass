@@ -44,7 +44,7 @@ export function ProgressView({
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display flex items-center gap-2 text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display flex items-center gap-2 text-lg font-bold sm:text-3xl">
             <BarChart3 className="h-6 w-6" style={{ color: 'var(--mc-brand)' }} />
             Progress &amp; Attempt History
           </h1>
@@ -69,10 +69,10 @@ export function ProgressView({
       {/* Top KPI Row */}
       <section className="mc-enter grid gap-4 sm:grid-cols-3">
         <div className="mc-card rounded-2xl p-5">
-          <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
             Overall Estimate
           </p>
-          <p className="font-display mt-1 text-4xl font-bold" style={{ color: 'var(--mc-brand)' }}>
+          <p className="font-display mt-1 text-3xl font-bold" style={{ color: 'var(--mc-brand)' }}>
             {summary.overallBandEstimate !== null ? summary.overallBandEstimate.toFixed(1) : '—'}
           </p>
           <p className="font-mono-num mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
@@ -84,10 +84,10 @@ export function ProgressView({
         </div>
 
         <div className="mc-card rounded-2xl p-5">
-          <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
             Study Streak
           </p>
-          <p className="font-display mt-1 flex items-center gap-2 text-4xl font-bold" style={{ color: 'var(--mc-brass)' }}>
+          <p className="font-display mt-1 flex items-center gap-2 text-3xl font-bold" style={{ color: 'var(--mc-brass)' }}>
             <Flame className="h-7 w-7" />
             {summary.streakDays} {summary.streakDays === 1 ? 'day' : 'days'}
           </p>
@@ -107,10 +107,10 @@ export function ProgressView({
         </div>
 
         <div className="mc-card rounded-2xl p-5">
-          <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
+          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--mc-muted)' }}>
             Completed Attempts
           </p>
-          <p className="font-display mt-1 text-4xl font-bold">{summary.totalAttempts}</p>
+          <p className="font-display mt-1 text-3xl font-bold">{summary.totalAttempts}</p>
           <p className="font-mono-num mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
             {summary.todayMinutes} min logged today
           </p>
@@ -249,7 +249,7 @@ export function ProgressView({
                         {new Date(att.timestamp).toLocaleDateString()}
                       </td>
                       <td className="border px-3 py-2" style={{ borderColor: 'var(--mc-border)' }}>
-                        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase" style={{ backgroundColor: meta.soft, color: meta.color }}>
+                        <span className="rounded-full px-2 py-0.5 text-xs font-bold uppercase" style={{ backgroundColor: meta.soft, color: meta.color }}>
                           {meta.label}
                         </span>
                       </td>
@@ -265,7 +265,7 @@ export function ProgressView({
                             <button
                               type="button"
                               onClick={() => onViewAiReport(att)}
-                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold"
+                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold"
                               style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
                             >
                               <Sparkles className="h-3 w-3" />
@@ -275,7 +275,7 @@ export function ProgressView({
                           <button
                             type="button"
                             onClick={() => onNavigate(att.skill)}
-                            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-bold"
+                            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-bold"
                             style={{ borderColor: 'var(--mc-border)' }}
                           >
                             <RotateCcw className="h-3 w-3" />

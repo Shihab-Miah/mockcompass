@@ -37,7 +37,7 @@ export function SeriesSwitcher({
     >
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
+          className="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold"
           style={{
             backgroundColor: isLive ? 'var(--mc-reading-soft)' : 'var(--mc-brass-soft)',
             color: isLive ? 'var(--mc-reading)' : 'var(--mc-brass)',
@@ -49,7 +49,7 @@ export function SeriesSwitcher({
 
         {HAS_LIVE_DATA_BRANCHES && (
           <div
-            className="inline-flex rounded-lg border p-0.5 text-[11px] font-bold"
+            className="inline-flex rounded-lg border p-0.5 text-xs font-bold"
             style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)' }}
           >
             <button

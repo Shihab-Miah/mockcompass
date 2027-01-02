@@ -89,12 +89,8 @@ export function AccountMenu({
               role="dialog"
               aria-modal="true"
               aria-label="Sign in to MockCompass"
-              className="mc-sheet max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border p-5 shadow-2xl"
-              style={{
-                backgroundColor: 'var(--mc-surface)',
-                borderColor: 'var(--mc-border)',
-                color: 'var(--mc-text)',
-              }}
+              className="mc-sheet mc-glass-sheet max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl p-6"
+              style={{ color: 'var(--mc-text)' }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -128,7 +124,7 @@ export function AccountMenu({
                   <p className="font-extrabold" style={{ color: 'var(--mc-reading)' }}>
                     Your local work transfers automatically:
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium">
+                  <p className="mt-0.5 text-xs font-medium">
                     {guestCounts.tests} test(s) · {guestCounts.attempts} score(s) · {guestCounts.vocab} vocab · {guestCounts.notes} note(s) · {guestCounts.visitDays} active day(s)
                   </p>
                 </div>
@@ -179,7 +175,7 @@ export function AccountMenu({
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t pt-3 text-[11px]" style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}>
+              <div className="mt-4 flex items-center justify-between border-t pt-3 text-xs" style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}>
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="h-3.5 w-3.5" style={{ color: 'var(--mc-reading)' }} />
                   Basic profile only · Zero ads
@@ -240,21 +236,17 @@ export function AccountMenu({
         <div
           role="dialog"
           aria-label="Account menu"
-          className="mc-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-64 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border p-3.5 shadow-xl"
-          style={{
-            backgroundColor: 'var(--mc-surface)',
-            borderColor: 'var(--mc-border)',
-            color: 'var(--mc-text)',
-          }}
+          className="mc-sheet mc-glass-sheet absolute right-0 mt-2 max-h-[calc(100dvh-4.5rem)] w-64 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl p-4"
+          style={{ color: 'var(--mc-text)' }}
         >
           <div className="border-b pb-2.5" style={{ borderColor: 'var(--mc-border)' }}>
             <p className="truncate text-sm font-extrabold">{user.name || 'IELTS Learner'}</p>
-            <p className="truncate text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+            <p className="truncate text-xs" style={{ color: 'var(--mc-muted)' }}>
               {user.email}
             </p>
           </div>
 
-          <div className="my-2.5 flex items-center justify-between gap-2 text-[11px] font-semibold">
+          <div className="my-2.5 flex items-center justify-between gap-2 text-xs font-semibold">
             <span className="inline-flex items-center gap-1.5" style={{ color: syncStatus === 'error' ? '#dc2626' : 'var(--mc-reading)' }}>
               {syncStatus === 'syncing' ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: 'var(--mc-brand)' }} />

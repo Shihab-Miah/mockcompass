@@ -92,7 +92,7 @@ export function ReviewDashboard({
             <p className="text-xs font-extrabold uppercase tracking-wide" style={{ color: accentVar }}>
               Post-Submit Review Dashboard
             </p>
-            <h2 className="font-display mt-0.5 text-2xl font-extrabold">
+            <h2 className="font-display mt-0.5 text-lg font-extrabold">
               {stats.correct} / {stats.total} correct · Est. Band {stats.estBand.toFixed(1)}
             </h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--mc-muted)' }}>
@@ -122,7 +122,7 @@ export function ReviewDashboard({
             className="rounded-xl border p-3"
             style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
           >
-            <p className="text-[11px] font-bold uppercase" style={{ color: 'var(--mc-muted)' }}>
+            <p className="text-xs font-bold uppercase" style={{ color: 'var(--mc-muted)' }}>
               Part {p.part}
             </p>
             <p className="font-display text-lg font-extrabold">
@@ -134,7 +134,7 @@ export function ReviewDashboard({
           className="rounded-xl border p-3"
           style={{ backgroundColor: 'var(--mc-bg)', borderColor: 'var(--mc-border)' }}
         >
-          <p className="text-[11px] font-bold uppercase" style={{ color: 'var(--mc-muted)' }}>
+          <p className="text-xs font-bold uppercase" style={{ color: 'var(--mc-muted)' }}>
             Wrong / Unanswered / Flagged
           </p>
           <p className="font-display text-lg font-extrabold">

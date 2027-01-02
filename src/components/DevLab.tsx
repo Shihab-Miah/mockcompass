@@ -251,11 +251,11 @@ export function DevLabModal({
           <div className="flex items-center gap-2.5">
             <Mascot pose="dev_lab" size={48} halo="#1CB0F6" motion="hover" />
             <div>
-              <h2 className="font-display flex items-center gap-1.5 text-base font-extrabold leading-tight">
+              <h2 className="font-display flex items-center gap-1.5 text-sm font-extrabold leading-tight">
                 <Terminal className="h-4 w-4 shrink-0" style={{ color: 'var(--mc-brand)' }} />
                 <span>Developer Testing Lab</span>
               </h2>
-              <p className="text-[11px] font-medium" style={{ color: 'var(--mc-muted)' }}>
+              <p className="text-xs font-medium" style={{ color: 'var(--mc-muted)' }}>
                 Cheat codes, layout bounds &amp; human-readable network inspector
               </p>
             </div>
@@ -330,7 +330,7 @@ export function DevLabModal({
 
               {lastMsg && (
                 <div
-                  className="rounded-xl border px-3 py-2 font-mono text-[11px] font-bold"
+                  className="rounded-xl border px-3 py-2 font-mono text-xs font-bold"
                   style={{ borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,0.1)', color: 'var(--mc-text)' }}
                 >
                   {lastMsg}
@@ -349,7 +349,7 @@ export function DevLabModal({
                     <span className="font-mono text-xs font-extrabold" style={{ color: 'var(--mc-brand)' }}>
                       {item.code}
                     </span>
-                    <span className="text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                    <span className="text-xs" style={{ color: 'var(--mc-muted)' }}>
                       {item.desc}
                     </span>
                   </button>
@@ -513,7 +513,7 @@ export function DevBoundsOverlay({ enabled, onDisable }: { enabled: boolean; onD
       )}
 
       {/* Top-right compact viewport / animation counter */}
-      <div className="pointer-events-auto fixed right-3 top-16 flex items-center gap-2 rounded-full border border-sky-500/60 bg-slate-950/90 px-3 py-1 font-mono text-[10px] font-bold text-sky-200 shadow-xl backdrop-blur-sm">
+      <div className="pointer-events-auto fixed right-3 top-16 flex items-center gap-2 rounded-full border border-sky-500/60 bg-slate-950/90 px-3 py-1 font-mono text-xs font-bold text-sky-200 shadow-xl backdrop-blur-sm">
         <span>BOUNDS ON</span>
         <span className="text-slate-400">|</span>
         <span>{stats.vw}×{stats.vh}</span>
@@ -524,7 +524,7 @@ export function DevBoundsOverlay({ enabled, onDisable }: { enabled: boolean; onD
         <button
           type="button"
           onClick={onDisable}
-          className="ml-1 rounded-full bg-sky-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white hover:bg-sky-500"
+          className="ml-1 rounded-full bg-sky-600 px-1.5 py-0.5 text-xs font-extrabold text-white hover:bg-sky-500"
         >
           OFF
         </button>
@@ -532,7 +532,7 @@ export function DevBoundsOverlay({ enabled, onDisable }: { enabled: boolean; onD
 
       {/* Bottom-left live element metrics inspector */}
       {info && (
-        <div className="fixed bottom-16 left-3 max-w-[340px] rounded-xl border border-sky-500/60 bg-slate-950/92 p-2.5 font-mono text-[10px] leading-relaxed text-slate-100 shadow-2xl backdrop-blur-md md:bottom-4">
+        <div className="fixed bottom-16 left-3 max-w-[340px] rounded-xl border border-sky-500/60 bg-slate-950/92 p-2.5 font-mono text-xs leading-relaxed text-slate-100 shadow-2xl backdrop-blur-md md:bottom-4">
           <p className="truncate font-extrabold text-sky-300">{info.name}</p>
           <p><span className="text-slate-400">size:</span> {info.rect} <span className="text-slate-400">display:</span> {info.display}</p>
           <p><span className="text-slate-400">pad:</span> {info.pad} <span className="text-slate-400">gap:</span> {info.gap}</p>
@@ -623,7 +623,7 @@ export function DevNetworkDrawer({ enabled, onClose }: { enabled: boolean; onClo
         data-dev-hud="true"
         type="button"
         onClick={() => setMinimized(false)}
-        className="fixed bottom-16 right-3 z-[71] inline-flex items-center gap-1.5 rounded-full border border-violet-500/70 bg-slate-950/92 px-3 py-1.5 font-mono text-[11px] font-bold text-violet-200 shadow-2xl md:bottom-4"
+        className="fixed bottom-16 right-3 z-[71] inline-flex items-center gap-1.5 rounded-full border border-violet-500/70 bg-slate-950/92 px-3 py-1.5 font-mono text-xs font-bold text-violet-200 shadow-2xl md:bottom-4"
       >
         <Activity className="h-3.5 w-3.5" />
         <span>Inspector ({entries.length})</span>
@@ -639,7 +639,7 @@ export function DevNetworkDrawer({ enabled, onClose }: { enabled: boolean; onClo
       className="fixed bottom-16 right-3 z-[71] flex max-h-[48vh] w-[min(94vw,410px)] flex-col overflow-hidden rounded-2xl border border-violet-500/60 bg-slate-950/94 text-slate-100 shadow-2xl backdrop-blur-md md:bottom-4"
     >
       <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3 py-2">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold text-violet-300">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-violet-300">
           <Activity className="h-3.5 w-3.5" />
           Human Action &amp; Network ({entries.length})
         </span>
@@ -694,7 +694,7 @@ export function DevNetworkDrawer({ enabled, onClose }: { enabled: boolean; onClo
         </div>
       </div>
 
-      <div className="flex-1 space-y-1 overflow-y-auto p-2 font-mono text-[10px]">
+      <div className="flex-1 space-y-1 overflow-y-auto p-2 font-mono text-xs">
         {entries.length === 0 ? (
           <p className="p-3 text-center text-slate-400">
             Click any button or load a test — actions &amp; pulled URLs appear here live.
@@ -717,11 +717,11 @@ export function DevNetworkDrawer({ enabled, onClose }: { enabled: boolean; onClo
                 >
                   {entry.label}
                 </span>
-                <span className="shrink-0 text-[9px] text-slate-400">
+                <span className="shrink-0 text-xs text-slate-400">
                   {entry.status ? `${entry.status} · ${entry.durationMs ?? 0}ms` : entry.time}
                 </span>
               </div>
-              <p className="mt-0.5 truncate text-[9px] text-slate-400">{entry.detail}</p>
+              <p className="mt-0.5 truncate text-xs text-slate-400">{entry.detail}</p>
             </div>
           ))
         )}

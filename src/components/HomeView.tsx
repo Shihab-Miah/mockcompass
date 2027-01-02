@@ -281,11 +281,9 @@ export function HomeView({
         {/* Left Column on PC/Laptop (stacks cleanly below on mobile): Vertical Duolingo-Style Streak Calendar */}
         <aside
           aria-label="Daily visit streak and monthly calendar"
-          className="mc-card mc-enter order-2 flex flex-col justify-between rounded-2xl p-4 lg:order-1"
+          className="mc-card mc-enter order-2 flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:order-1"
           style={{
-            backgroundImage:
-              'linear-gradient(165deg, var(--mc-surface) 0%, var(--mc-surface-muted) 56%, var(--mc-brass-soft) 100%)',
-            borderColor: 'color-mix(in srgb, var(--mc-brand) 32%, var(--mc-border))',
+            borderColor: 'color-mix(in oklab, var(--mc-brand) 28%, var(--mc-border))',
           }}
         >
           {/* Top: Animated Compass Mascot + Days Visited Headline + Motivation */}
@@ -308,7 +306,7 @@ export function HomeView({
                     {calendarInfo.totalVisited === 1 ? 'Day Visited' : 'Days Visited'}
                   </span>
                 </div>
-                <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
+                <p className="font-mono-num mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-extrabold text-white" style={{ background: 'linear-gradient(90deg, #b91c1c, #f97316)' }}>
                   <Flame className="h-3 w-3 shrink-0" strokeWidth={2} aria-hidden="true" />
                   {calendarInfo.streak}-day streak
                 </p>
@@ -321,7 +319,7 @@ export function HomeView({
 
             {/* Daily Goal Ember Progress Bar */}
             <div className="mt-3">
-              <div className="flex items-center justify-between font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+              <div className="flex items-center justify-between font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
                 <span>Today&apos;s goal</span>
                 <span>{summary.todayMinutes} / 60 min</span>
               </div>
@@ -343,12 +341,12 @@ export function HomeView({
               <span className="text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
                 {calendarInfo.monthName}
               </span>
-              <span className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-brand)' }}>
+              <span className="font-mono-num text-xs font-bold" style={{ color: 'var(--mc-brand)' }}>
                 {calendarInfo.monthVisitedCount}/{calendarInfo.daysInMonth} days
               </span>
             </div>
 
-            <div className="grid grid-cols-7 gap-1 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+            <div className="grid grid-cols-7 gap-1 text-center font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
               {DAY_LABELS.map((lbl, idx) => (
                 <span key={idx} className="pb-0.5">
                   {lbl}
@@ -364,7 +362,7 @@ export function HomeView({
                     key={cell.key}
                     title={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ' — Visited!' : ''}`}
                     aria-label={`${calendarInfo.monthShort} ${cell.day}${cell.visited ? ', visited' : ''}`}
-                    className="font-mono-num flex h-7 items-center justify-center rounded-lg text-[11px] font-bold transition"
+                    className="font-mono-num flex h-7 items-center justify-center rounded-lg text-xs font-bold transition"
                     style={{
                       backgroundColor: cell.visited
                         ? 'rgba(249, 115, 22, 0.14)'
@@ -383,7 +381,7 @@ export function HomeView({
           </div>
 
           {/* Footer Micro-Stat */}
-          <p className="mt-2.5 text-center font-mono-num text-[10px] font-bold" style={{ color: 'var(--mc-muted)' }}>
+          <p className="mt-2.5 text-center font-mono-num text-xs font-bold" style={{ color: 'var(--mc-muted)' }}>
             {summary.totalAttempts} module{summary.totalAttempts === 1 ? '' : 's'} completed · Fire marks every visit
           </p>
         </aside>
@@ -392,22 +390,18 @@ export function HomeView({
         <div className="order-1 flex min-w-0 flex-col lg:order-2">
           {/* Compact Sunrise Hero + Integrated Resume Session Pill + Motivating Goal Ring */}
           <section
-            className="mc-card mc-enter grid gap-4 rounded-2xl p-4 sm:p-6 xl:grid-cols-[1fr_auto] xl:items-center"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--mc-reward) 16%, transparent), transparent 52%), radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--mc-brand) 11%, transparent), transparent 48%)',
-            }}
+            className="mc-card mc-enter grid gap-6 rounded-2xl p-4 sm:p-6 xl:grid-cols-[1fr_auto] xl:items-center"
           >
         <div>
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold"
             style={{ backgroundColor: 'var(--mc-brand-soft)', color: 'var(--mc-brand)' }}
           >
             <Sparkles className="h-3 w-3" />
             Academic IELTS · Zero Ads
           </span>
 
-          <h1 className="font-display mt-2.5 text-2xl font-bold leading-tight sm:text-4xl">
+          <h1 className="font-display mt-2 text-3xl font-bold leading-tight">
             Build joyful momentum for your{' '}
             <span
               style={{
@@ -437,7 +431,7 @@ export function HomeView({
                 }}
               >
                 <span
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-white"
                   style={{ backgroundColor: 'var(--mc-brand)' }}
                 >
                   <Play className="h-3 w-3 fill-current" />
@@ -447,7 +441,7 @@ export function HomeView({
                   <span className="block truncate text-xs font-extrabold sm:text-sm" style={{ color: 'var(--mc-text)' }}>
                     {formatResumePart(lastSession.skill, lastSession.part)}
                   </span>
-                  <span className="font-mono-num block truncate text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <span className="font-mono-num block truncate text-xs" style={{ color: 'var(--mc-muted)' }}>
                     {lastSession.label} · {lastSession.mode} ({lastSession.answeredCount}/{lastSession.totalCount})
                   </span>
                 </span>
@@ -460,7 +454,7 @@ export function HomeView({
                 <Mascot pose="spin_guide" size={64} motion="idle" />
                 <div className="flex min-w-0 flex-col gap-1">
                   <span
-                    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white"
+                    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase text-white"
                     style={{ backgroundColor: 'var(--mc-brand)' }}
                   >
                     <Play className="h-2.5 w-2.5 fill-current" />
@@ -495,10 +489,10 @@ export function HomeView({
               />
             </svg>
             <div className="absolute text-center">
-              <span className="font-mono-num block text-base font-extrabold leading-none" style={{ color: 'var(--mc-brand)' }}>
+              <span className="font-mono-num block text-sm font-extrabold leading-none" style={{ color: 'var(--mc-brand)' }}>
                 {skillCount === 0 ? <Star className="mx-auto h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> : skillCount < 4 ? `${skillCount}/4` : fullBand?.toFixed(1) ?? '—'}
               </span>
-              <span className="font-mono-num mt-0.5 block text-[9px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+              <span className="font-mono-num mt-0.5 block text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
                 / {bandKey}
               </span>
             </div>
@@ -506,16 +500,16 @@ export function HomeView({
           <p className="mt-2 text-center text-xs font-extrabold" style={{ color: 'var(--mc-text)' }}>
             {goalHeadline}
           </p>
-          <p className="mt-0.5 min-h-[30px] text-center text-[11px] leading-snug" style={{ color: 'var(--mc-muted)' }}>
+          <p className="mt-0.5 min-h-[30px] text-center text-xs leading-snug" style={{ color: 'var(--mc-muted)' }}>
             {bandSentence}
           </p>
-          <label className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+          <label className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
             Goal:
             <select
               aria-label="Target IELTS band goal"
               value={targetBand}
               onChange={(e) => onChangeTargetBand(Number(e.target.value))}
-              className="font-mono-num min-h-[40px] rounded-md border px-2.5 py-1 text-[11px] font-bold"
+              className="font-mono-num min-h-[40px] rounded-md border px-2.5 py-1 text-xs font-bold"
               style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-surface)', color: 'var(--mc-text)' }}
             >
               {[6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => (
@@ -533,7 +527,7 @@ export function HomeView({
         <h2 className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-muted)' }}>
           Test Your Skills
         </h2>
-        <span className="font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+        <span className="font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
           Open any module directly
         </span>
       </div>
@@ -600,16 +594,16 @@ export function HomeView({
       </div>
 
       {/* IELTS BOOK Library (2×2 Test 1–4 Grid with 4-Skill Tiles & Visited Highlight) */}
-      <section ref={libraryRef} id="mc-series-library" className="mt-7">
+      <section ref={libraryRef} id="mc-series-library" className="mt-8">
         <div>
-          <h2 className="font-display text-2xl font-bold">IELTS BOOK Library</h2>
-          <p className="text-xs" style={{ color: 'var(--mc-muted)' }}>
+          <h2 className="font-display text-lg font-bold">IELTS BOOK Library</h2>
+          <p className="mt-1 text-xs" style={{ color: 'var(--mc-muted)' }}>
             All 4 tests visible per book — open Listening, Reading, Writing, or Speaking in one tap.
           </p>
         </div>
 
         {/* Clean Toolbar: Larger Wider Search Bar + All / Latest / Classic */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <div className="relative w-full min-w-0 flex-1 sm:min-w-[230px]">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
@@ -669,16 +663,16 @@ export function HomeView({
             {visibleBooks.map((seriesNum) => (
               <article key={seriesNum} className="mc-card flex flex-col gap-3 rounded-2xl p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-xl font-bold">IELTS BOOK {seriesNum}</h3>
+                  <h3 className="font-display text-lg font-bold">IELTS BOOK {seriesNum}</h3>
                   {seriesNum >= 20 ? (
                     <span
-                      className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase"
+                      className="rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase"
                       style={{ backgroundColor: 'var(--mc-brass-soft)', color: 'var(--mc-brass)' }}
                     >
                       {seriesNum === 21 ? 'New · Latest' : 'Popular'}
                     </span>
                   ) : (
-                    <span className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--mc-muted)' }}>
+                    <span className="font-mono-num text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
                       4 Tests
                     </span>
                   )}
@@ -851,7 +845,7 @@ function TestBoxCard({
         <div className="flex items-center gap-1.5">
           {seriesNum >= 20 && testNum === 1 && !showEraser && (
             <span
-              className="rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase"
+              className="rounded-full px-2 py-0.5 text-xs font-extrabold uppercase"
               style={{ backgroundColor: 'var(--mc-pop-soft)', color: 'var(--mc-pop)' }}
             >
               Recommended
@@ -896,7 +890,7 @@ function TestBoxCard({
               {hoveringEraser && !confirmOpen && (
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute -top-8 right-0 z-30 whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-bold shadow-lg"
+                  className="pointer-events-none absolute -top-8 right-0 z-30 whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold shadow-lg"
                   style={{
                     backgroundColor: 'var(--mc-surface)',
                     borderColor: 'var(--mc-border)',
@@ -917,7 +911,7 @@ function TestBoxCard({
           style={{ borderColor: '#dc2626', backgroundColor: '#fef2f2', color: '#7f1d1d' }}
         >
           <Mascot pose="copy_guard" size={44} motion="hover" />
-          <p className="text-[11px] font-extrabold">Erase saved data for Test {testNum}?</p>
+          <p className="text-xs font-extrabold">Erase saved data for Test {testNum}?</p>
           <div className="flex gap-1.5">
             <button
               type="button"
@@ -927,14 +921,14 @@ function TestBoxCard({
                 setShowEraser(false);
                 clearTimers();
               }}
-              className="rounded-md bg-rose-600 px-2.5 py-1 text-[11px] font-extrabold text-white hover:bg-rose-700"
+              className="rounded-md bg-rose-600 px-2.5 py-1 text-xs font-extrabold text-white hover:bg-rose-700"
             >
               Erase
             </button>
             <button
               type="button"
               onClick={() => setConfirmOpen(false)}
-              className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-800 hover:bg-rose-50"
+              className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-bold text-rose-800 hover:bg-rose-50"
             >
               Cancel
             </button>
@@ -951,7 +945,7 @@ function TestBoxCard({
                 type="button"
                 aria-label={`Open IELTS BOOK ${seriesNum} Test ${testNum} ${sk.label}${visited ? ' (visited)' : ''}`}
                 onClick={() => onLaunchSeriesPart(seriesNum, testNum, sk.id, 1)}
-                className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-150 hover:opacity-90 sm:min-h-[38px] sm:rounded-lg sm:text-[11px]"
+                className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-150 hover:opacity-90 sm:min-h-[38px] sm:rounded-lg sm:text-xs"
                 style={
                   visited
                     ? {
@@ -1026,7 +1020,7 @@ function SkillCard({
             </span>
           </div>
           <span
-            className="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
+            className="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase"
             style={{ backgroundColor: soft, color }}
           >
             {badge}
@@ -1039,7 +1033,7 @@ function SkillCard({
       </div>
 
       <div className="mt-3.5">
-        <div className="flex items-center justify-between font-mono-num text-[11px] font-semibold">
+        <div className="flex items-center justify-between font-mono-num text-xs font-semibold">
           <span style={{ color: 'var(--mc-muted)' }}>{attempts > 0 ? `${attempts} run(s)` : 'Ready'}</span>
           <span style={{ color }}>{lastBand !== null ? `Band ${lastBand.toFixed(1)}` : `${mastery}%`}</span>
         </div>

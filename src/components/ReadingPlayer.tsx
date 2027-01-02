@@ -694,7 +694,7 @@ export function ReadingPlayer({
         {isDragging && isMdUp && (
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-[11px] font-extrabold shadow-lg"
+            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-xs font-extrabold shadow-lg"
             style={{
               backgroundColor: 'var(--mc-surface)',
               borderColor: 'var(--mc-reading)',
@@ -707,7 +707,7 @@ export function ReadingPlayer({
         {isMobileDragging && !isMdUp && (
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-[11px] font-extrabold shadow-lg"
+            className="pointer-events-none fixed left-1/2 top-24 z-50 -translate-x-1/2 rounded-full border px-3 py-1 font-mono-num text-xs font-extrabold shadow-lg"
             style={{
               backgroundColor: 'var(--mc-surface)',
               borderColor: 'var(--mc-reading)',
@@ -742,7 +742,7 @@ export function ReadingPlayer({
           <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
             {part.label} · {part.rangeLabel} · Tap to highlight blue · Double-click word to add to Vocab
           </p>
-          <h1 className="font-display mt-2 text-2xl font-extrabold">{part.title}</h1>
+          <h1 className="font-display mt-2 text-lg font-extrabold">{part.title}</h1>
           {part.subtitle && (
             <p className="mt-1 text-sm italic" style={{ color: 'var(--mc-muted)' }}>
               {part.subtitle}
@@ -793,7 +793,7 @@ export function ReadingPlayer({
             </div>
           )}
 
-          <div className="font-reading-serif mt-6 space-y-5 break-words text-[15.5px] leading-8">
+          <div className="font-reading-serif mt-6 space-y-5 break-words text-sm leading-8">
             {part.paragraphs.map((para, pIdx) => {
               // Partition paragraph sentences into text runs (<p>) and standalone image blocks (<figure>)
               // so <figure> is NEVER illegally nested inside <p>.
@@ -818,7 +818,7 @@ export function ReadingPlayer({
               return (
                 <div key={pIdx} className="space-y-3">
                   {para.heading && (
-                    <h2 className="font-display m-0 text-base font-bold sm:text-lg" style={{ color: 'var(--mc-text)' }}>
+                    <h2 className="font-display m-0 text-sm font-bold sm:text-lg" style={{ color: 'var(--mc-text)' }}>
                       {para.heading}
                     </h2>
                   )}
@@ -884,7 +884,7 @@ export function ReadingPlayer({
                                 })}
                                 {isGuided && (
                                   <span
-                                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full align-middle text-[10px] font-bold text-white"
+                                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full align-middle text-xs font-bold text-white"
                                     style={{ backgroundColor: 'var(--mc-reading)' }}
                                   >
                                     {activeQ}
@@ -1041,7 +1041,7 @@ export function ReadingPlayer({
               <span className="text-xs font-extrabold leading-tight" style={{ color: 'var(--mc-reading)' }}>
                 Passage {activePartNum}
               </span>
-              <span className="font-mono-num text-[10px] font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
+              <span className="font-mono-num text-xs font-bold leading-tight" style={{ color: 'var(--mc-muted)' }}>
                 {partAnsweredCount}/{activePartQs.length} · {totalAnsweredCount}/{allQuestions.length} all
               </span>
             </div>
@@ -1050,7 +1050,7 @@ export function ReadingPlayer({
                 type="button"
                 onClick={() => setMobileGridOpen((o) => !o)}
                 aria-expanded={mobileGridOpen}
-                className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold md:hidden"
+                className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold md:hidden"
                 style={{
                   borderColor: mobileGridOpen ? 'var(--mc-reading)' : 'var(--mc-border)',
                   backgroundColor: mobileGridOpen ? 'var(--mc-reading-soft)' : 'var(--mc-bg)',
@@ -1102,7 +1102,7 @@ export function ReadingPlayer({
                   onClick={() => handlePaletteSelect(activePartNum, q.number)}
                   aria-label={`Question ${q.number}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}`}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className="font-mono-num relative flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-7 sm:rounded-md sm:text-[11px]"
+                  className="font-mono-num relative flex h-8 w-full min-w-0 items-center justify-center rounded-lg border text-xs font-bold transition hover:opacity-90 sm:h-7 sm:rounded-md sm:text-xs"
                   style={{
                     backgroundColor: bg,
                     borderColor: border,
@@ -1132,7 +1132,7 @@ export function ReadingPlayer({
                 setDrawerMode(submitted ? 'review' : 'answer-keys');
                 setReviewOpen(true);
               }}
-              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-xs"
               style={{
                 borderColor: 'var(--mc-reading)',
                 backgroundColor: 'var(--mc-reading-soft)',
@@ -1147,7 +1147,7 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(prevPartNum)}
-                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
+                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition hover:opacity-85 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-xs"
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
               >
                 <ArrowLeft className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
@@ -1160,7 +1160,7 @@ export function ReadingPlayer({
               <button
                 type="button"
                 onClick={() => goToPassage(nextPartNum)}
-                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
+                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-xs"
                 style={{ backgroundColor: 'var(--mc-reading)' }}
               >
                 <span className="sm:hidden">Next · P{nextPartNum}</span>
@@ -1181,7 +1181,7 @@ export function ReadingPlayer({
                       submitReading({ openReview: true });
                     }
                   }}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
+                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-xs"
                   style={{ backgroundColor: 'var(--mc-reading)' }}
                 >
                   <ClipboardCheck className="h-3.5 w-3.5 shrink-0 sm:h-3 sm:w-3" />
@@ -1191,7 +1191,7 @@ export function ReadingPlayer({
                   <button
                     type="button"
                     onClick={() => submitReading({ goWriting: true })}
-                    className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-[11px]"
+                    className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap text-white shadow-sm transition hover:opacity-90 sm:min-h-0 sm:flex-none sm:rounded-full sm:py-1 sm:text-xs"
                     style={{ backgroundColor: 'var(--mc-writing)' }}
                   >
                     <span className="sm:hidden">Writing</span>
@@ -1203,7 +1203,7 @@ export function ReadingPlayer({
                   <button
                     type="button"
                     onClick={() => resetAll(false)}
-                    className="min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-bold sm:min-h-0 sm:rounded-full sm:py-1 sm:text-[11px]"
+                    className="min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-bold sm:min-h-0 sm:rounded-full sm:py-1 sm:text-xs"
                     style={{ borderColor: 'var(--mc-border)', color: 'var(--mc-muted)' }}
                   >
                     Reset
@@ -1243,10 +1243,10 @@ export function ReadingPlayer({
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
+                <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--mc-reading)' }}>
                   Tools → Vocab Notebook
                 </p>
-                <h3 className="font-display mt-0.5 text-xl font-extrabold">{vocabPopup.displayWord}</h3>
+                <h3 className="font-display mt-0.5 text-lg font-extrabold">{vocabPopup.displayWord}</h3>
               </div>
               <button type="button" onClick={() => setVocabPopup(null)} aria-label="Close">
                 <X className="h-5 w-5" />

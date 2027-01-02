@@ -722,7 +722,7 @@ export function App() {
         <div className="flex flex-wrap items-start gap-4">
           <Mascot pose="offline_retry" size={96} motion="hover" />
           <div className="min-w-[200px] flex-1">
-            <h2 className="flex items-center gap-1.5 text-base font-bold text-rose-700 dark:text-rose-400">
+            <h2 className="flex items-center gap-1.5 text-sm font-bold text-rose-700 dark:text-rose-400">
               <AlertTriangle className="h-4.5 w-4.5 shrink-0" />
               <span>Could not load {activeTestLabel} ({activeView})</span>
             </h2>

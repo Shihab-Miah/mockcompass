@@ -1,6 +1,22 @@
 @import "tailwindcss";
 
 /*
+ * Strict 4-Step Type Scale (Title, Headline, Body, Caption)
+ * Keeps all 3 functional font families (Newsreader serif, Plus Jakarta Sans UI, JetBrains Mono timers)
+ * while consolidating UI sizing to exactly 4 fluid steps across mobile & desktop.
+ */
+@theme {
+  --text-xs: 0.75rem;                                    /* Caption: 12px */
+  --text-xs--line-height: 1.35;
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);/* Body: 14px -> 15px */
+  --text-sm--line-height: 1.5;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem); /* Headline: 18px -> 20px */
+  --text-lg--line-height: 1.28;
+  --text-3xl: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem); /* Title: 26px -> 36px */
+  --text-3xl--line-height: 1.15;
+}
+
+/*
  * MockCompass v0.4.0 — Classic Citrus + Ocean Blue (Joyful Light Default)
  * Extensible palette architecture via `data-palette` (testing phase: citrus-ocean active).
  *
@@ -66,14 +82,37 @@
   --mc-sub-active: light-dark(#ffe58f, #1e4068);
   --mc-sub-hover: light-dark(rgba(28, 100, 214, 0.1), rgba(110, 168, 255, 0.16));
 
+  /* 8-Point Spacing Grid Tokens */
+  --mc-space-1: 8px;
+  --mc-space-2: 16px;
+  --mc-space-3: 24px;
+  --mc-space-4: 32px;
+  --mc-space-6: 48px;
+
+  /* 4-Step Type Scale Tokens */
+  --mc-type-caption: 0.75rem;
+  --mc-type-body: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --mc-type-headline: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  --mc-type-title: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+
+  /* Layered Glass Tokens (color-mix in oklab avoids neutral hue shifts) */
+  --mc-glass-panel: color-mix(in oklab, var(--mc-surface) 80%, transparent);
+  --mc-glass-bar: color-mix(in oklab, var(--mc-surface) 78%, transparent);
+  --mc-glass-sheet: color-mix(in oklab, var(--mc-surface) 90%, transparent);
+  --mc-glass-border: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08));
+  --mc-glass-highlight: light-dark(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.1));
+  --mc-ambient-citrus: light-dark(rgba(255, 165, 92, 0.22), rgba(255, 138, 76, 0.13));
+  --mc-ambient-ocean: light-dark(rgba(74, 152, 255, 0.18), rgba(110, 168, 255, 0.12));
+  --mc-ambient-mint: light-dark(rgba(64, 196, 136, 0.13), rgba(74, 222, 128, 0.07));
+
   /* Single Top-Left Key Light Elevation */
   --mc-shadow-sm: light-dark(
-    0 2px 10px -2px rgba(200, 75, 14, 0.08),
-    0 2px 10px -2px rgba(0, 0, 0, 0.35)
+    0 2px 12px -2px rgba(43, 33, 24, 0.06),
+    0 2px 12px -2px rgba(0, 0, 0, 0.36)
   );
   --mc-shadow-md: light-dark(
-    0 12px 28px -8px rgba(200, 75, 14, 0.16),
-    0 12px 32px -8px rgba(0, 0, 0, 0.5)
+    0 12px 32px -8px rgba(43, 33, 24, 0.14),
+    0 14px 36px -8px rgba(0, 0, 0, 0.54)
   );
 
   /* Motion Director Easing Tokens (never linear for UI!) */
@@ -244,15 +283,25 @@ video {
   }
 }
 
-/* Subtle editorial paper vignette on light mode */
-@media (min-width: 768px) {
-  body {
-    background-image: radial-gradient(
-      ellipse 90% 60% at 15% 0%,
-      color-mix(in srgb, var(--mc-brand) 5%, transparent),
-      transparent 70%
-    );
-  }
+/* Subtle GPU-composited ambient light atmosphere behind layered glass (mobile + desktop) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(62% 48% at 8% -4%, var(--mc-ambient-citrus), transparent 72%),
+    radial-gradient(56% 44% at 94% 6%, var(--mc-ambient-ocean), transparent 70%),
+    radial-gradient(52% 40% at 32% 96%, var(--mc-ambient-mint), transparent 74%);
+  transform: translateZ(0);
+}
+
+/* Official CD-IELTS high-contrast modes keep 100% solid flat surfaces (zero glass blur / ambient glow) */
+:root[data-contrast="black-on-yellow"] body::before,
+:root[data-contrast="yellow-black"] body::before,
+:root[data-contrast="yellow-on-black"] body::before {
+  display: none;
 }
 
 ::selection {
@@ -274,17 +323,59 @@ video {
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial card surface with unified top-left key-light shadow */
+/* Semantic 4-Step Type Scale Utilities */
+.mc-title { font-size: var(--mc-type-title); line-height: 1.15; letter-spacing: -0.02em; }
+.mc-headline { font-size: var(--mc-type-headline); line-height: 1.28; letter-spacing: -0.01em; }
+.mc-body { font-size: var(--mc-type-body); line-height: 1.5; }
+.mc-caption { font-size: var(--mc-type-caption); line-height: 1.35; }
+
+/* Layered Glass Surface 1: Floating bars (Header, MobileBottomNav) */
+.mc-glass-bar {
+  background-color: var(--mc-glass-bar);
+  border-color: color-mix(in oklab, var(--mc-border) 82%, var(--mc-glass-border));
+  box-shadow: inset 0 1px 0 var(--mc-glass-highlight), 0 4px 20px -6px rgba(43, 33, 24, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Layered Glass Surface 2: Editorial content cards */
 .mc-card {
+  background-color: var(--mc-glass-panel);
+  border: 1px solid color-mix(in oklab, var(--mc-border) 78%, var(--mc-glass-border));
+  box-shadow: inset 0 1px 0 var(--mc-glass-highlight), var(--mc-shadow-sm);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+
+/* Layered Glass Surface 3: Floating sheets, dropdowns & drawers */
+.mc-glass-sheet {
+  background-color: var(--mc-glass-sheet);
+  border: 1px solid color-mix(in oklab, var(--mc-border) 70%, var(--mc-glass-border));
+  box-shadow: inset 0 1px 0 var(--mc-glass-highlight), var(--mc-shadow-md);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+:root[data-contrast="black-on-yellow"] .mc-glass-bar,
+:root[data-contrast="yellow-black"] .mc-glass-bar,
+:root[data-contrast="yellow-on-black"] .mc-glass-bar,
+:root[data-contrast="black-on-yellow"] .mc-card,
+:root[data-contrast="yellow-black"] .mc-card,
+:root[data-contrast="yellow-on-black"] .mc-card,
+:root[data-contrast="black-on-yellow"] .mc-glass-sheet,
+:root[data-contrast="yellow-black"] .mc-glass-sheet,
+:root[data-contrast="yellow-on-black"] .mc-glass-sheet {
   background-color: var(--mc-surface);
-  border: 1px solid var(--mc-border);
-  box-shadow: var(--mc-shadow-sm);
+  border-color: var(--mc-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 @media (hover: hover) {
   .mc-card-hover:hover {
-    box-shadow: var(--mc-shadow-md);
-    border-color: color-mix(in srgb, var(--mc-brand) 38%, var(--mc-border));
+    box-shadow: inset 0 1px 0 var(--mc-glass-highlight), var(--mc-shadow-md);
+    border-color: color-mix(in oklab, var(--mc-brand) 42%, var(--mc-border));
     transform: translateY(-2px);
   }
 }

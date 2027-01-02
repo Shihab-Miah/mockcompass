@@ -70,7 +70,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display flex items-center gap-2 text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display flex items-center gap-2 text-lg font-bold sm:text-3xl">
             <StickyNote className="h-6 w-6" style={{ color: 'var(--mc-brand)' }} />
             Study Notes
           </h1>
@@ -111,7 +111,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                 key={t}
                 type="button"
                 onClick={() => setTagFilter(t)}
-                className="rounded-full border px-3 py-1 text-[11px] font-bold capitalize transition"
+                className="rounded-full border px-3 py-1 text-xs font-bold capitalize transition"
                 style={{
                   borderColor: active ? 'var(--mc-brand)' : 'var(--mc-border)',
                   backgroundColor: active ? 'var(--mc-brand-soft)' : 'var(--mc-surface)',
@@ -155,10 +155,10 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                     <span className="truncate text-xs font-extrabold">{note.title || 'Untitled Note'}</span>
                     {note.pinned && <Pin className="h-3 w-3 shrink-0" style={{ color: 'var(--mc-brand)' }} />}
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+                  <p className="mt-1 line-clamp-2 text-xs" style={{ color: 'var(--mc-muted)' }}>
                     {note.body.trim() || 'Empty note — tap to write…'}
                   </p>
-                  <div className="mt-2 flex items-center justify-between gap-2 text-[10px] font-bold">
+                  <div className="mt-2 flex items-center justify-between gap-2 text-xs font-bold">
                     <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: meta.bg, color: meta.color }}>
                       {meta.label}
                     </span>
@@ -183,7 +183,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                   value={activeNote.title}
                   onChange={(e) => updateNote(activeNote.id, { title: e.target.value })}
                   placeholder="Note title…"
-                  className="font-display min-w-0 flex-1 bg-transparent text-xl font-bold outline-none"
+                  className="font-display min-w-0 flex-1 bg-transparent text-lg font-bold outline-none"
                   style={{ color: 'var(--mc-text)' }}
                 />
                 <div className="flex items-center gap-1.5">
@@ -233,7 +233,7 @@ export function NotesView({ notes, onChangeNotes }: NotesViewProps) {
                 style={{ borderColor: 'var(--mc-border)', backgroundColor: 'var(--mc-bg)', color: 'var(--mc-text)' }}
               />
 
-              <div className="mt-2.5 flex items-center justify-between font-mono-num text-[11px]" style={{ color: 'var(--mc-muted)' }}>
+              <div className="mt-2.5 flex items-center justify-between font-mono-num text-xs" style={{ color: 'var(--mc-muted)' }}>
                 <span>{countWords(activeNote.body)} word(s)</span>
                 <span>Autosaved locally · {new Date(activeNote.updatedAt).toLocaleTimeString()}</span>
               </div>

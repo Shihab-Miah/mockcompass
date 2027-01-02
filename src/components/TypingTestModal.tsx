@@ -337,7 +337,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               <Keyboard className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <h2 id="mc-typing-title" className="font-display text-xl font-extrabold leading-tight">
+              <h2 id="mc-typing-title" className="font-display text-lg font-extrabold leading-tight">
                 Typing Skill
               </h2>
               <p className="flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--mc-muted)' }}>
@@ -386,7 +386,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               );
             })}
             <span
-              className="font-mono-num ml-1 rounded-md px-2 py-0.5 text-[11px] font-bold"
+              className="font-mono-num ml-1 rounded-md px-2 py-0.5 text-xs font-bold"
               style={{ backgroundColor: 'var(--mc-surface-muted)', color: 'var(--mc-muted)' }}
             >
               Para {paraCount}
@@ -443,7 +443,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
                 userSelect: 'none',
               }}
             >
-              <p className="font-mono select-none break-words text-base leading-8 tracking-[0.01em] sm:text-2xl sm:leading-[2.9rem]">
+              <p className="font-mono select-none break-words text-sm leading-8 tracking-[0.01em] sm:text-lg sm:leading-[2.9rem]">
                 {prompt.split('').map((ch, idx) => {
                   const isCurrent = !isCountingDown && idx === typed.length;
                   const isTyped = idx < typed.length;
@@ -502,7 +502,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               >
                 {countdown <= 2 && <RacingFlags waving />}
                 <span
-                  className="font-mono-num text-5xl font-extrabold leading-none sm:text-6xl"
+                  className="font-mono-num text-3xl font-extrabold leading-none sm:text-6xl"
                   style={{ color: 'var(--mc-brand)' }}
                 >
                   {countdown}
@@ -534,7 +534,7 @@ export function TypingTestModal({ open, onClose, soundEnabled }: TypingTestModal
               >
                 <RotateCcw className="h-4 w-4" />
                 Run Again
-                <kbd className="ml-1 rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] font-bold">Enter</kbd>
+                <kbd className="ml-1 rounded bg-white/20 px-1.5 py-0.5 font-mono text-xs font-bold">Enter</kbd>
               </button>
             </div>
           </div>
